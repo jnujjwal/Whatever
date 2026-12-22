@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Art of Letting Go — 2×2 Study Slide Deck</title>
+    <link id="favicon" rel="icon" type="image/webp" href="">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Lora', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0F172A; color: #F1F5F9; }
+        .slide-enter { animation: slideFade 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes slideFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0F172A; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        @media print {
+            header, nav, .no-print { display: none !important; }
+            body { background: #ffffff !important; color: #0f172a !important; }
+            #slide-view { display: none !important; }
+            #deck-overview { display: block !important; }
+            .print-slide { break-inside: avoid; border: 1px solid #cbd5e1 !important; background: #ffffff !important; color: #0f172a !important; margin-bottom: 1.5rem !important; }
+            .print-box { border: 1px solid #e2e8f0 !important; background: #f8fafc !important; color: #1e293b !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+    <header class="sticky top-0 z-30 bg-[#0F172A]/90 backdrop-blur-md border-b border-slate-800/80 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0 flex-1 sm:flex-initial">
+                <button type="button" data-cover-only onclick="openCoverModal()" title="View full book cover"
+                    class="hidden shrink-0 group relative rounded-md overflow-hidden border border-slate-700/80 hover:border-amber-400/70 transition focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+                    <img data-book-cover alt="The Art of Letting Go Book Cover" class="w-8 h-11 object-cover block group-hover:scale-105 transition-transform duration-200">
+                </button>
+                <div class="hidden sm:block">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90 block">Nick Trenton</span>
+                    <h1 class="text-sm font-bold text-slate-100 leading-tight">The Art of Letting Go</h1>
+                </div>
+                <span class="hidden sm:inline-block h-6 w-px bg-slate-800"></span>
+                <select id="chapter-select" aria-label="Jump to slide" onchange="goToSlide(this.value)"
+                    class="w-full sm:w-72 md:w-80 bg-slate-900/90 border border-slate-700/80 text-slate-200 text-xs sm:text-sm font-medium rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 transition truncate">
+                </select>
+            </div>
+            <div class="flex items-center gap-2">
+                <div id="layout-toggle-group" class="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-800" role="group" aria-label="Slide layout mode">
+                    <button type="button" id="btn-layout-grid" onclick="setLayoutMode('grid')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition">2×2 Grid</button>
+                    <button type="button" id="btn-layout-focus" onclick="setLayoutMode('focus')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition">Focused Box</button>
+                </div>
+                <button type="button" id="btn-view-mode" onclick="toggleOverview()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition">All Slides</button>
+                <button type="button" onclick="saveOfflineDeck()" class="px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-xs font-semibold text-amber-300 transition">Save</button>
+            </div>
+        </div>
+        <div class="w-full h-0.5 bg-slate-900">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-amber-400 transition-all duration-300" style="width: 8%;"></div>
+        </div>
+    </header>
+
+    <main id="slide-view" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8 flex flex-col justify-between">
+        <!-- Cover Slide (Slide 0, shown when BOOK_COVER is provided) -->
+        <section id="cover-slide" class="hidden slide-enter bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/40">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-5 flex justify-center">
+                    <div class="relative group cursor-pointer" onclick="openCoverModal()">
+                        <div class="absolute -inset-1 bg-gradient-to-tr from-indigo-500/30 via-teal-500/20 to-amber-400/30 rounded-2xl blur-md opacity-70 group-hover:opacity-100 transition"></div>
+                        <img data-book-cover alt="The Art of Letting Go Book Cover"
+                            class="relative w-56 sm:w-64 md:w-72 rounded-xl shadow-2xl shadow-black/60 border border-slate-700/70 block">
+                    </div>
+                </div>
+                <div class="md:col-span-7 space-y-5 text-center md:text-left">
+                    <div>
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-xs font-bold uppercase tracking-widest text-indigo-300">2×2 Study Slide Deck</span>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-amber-400/90 mb-1.5">Nick Trenton</p>
+                        <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-50 leading-tight">The Art of Letting Go</h2>
+                        <p id="cover-subtitle" class="text-sm sm:text-base text-slate-400 mt-1">Stop Overthinking, Stop Negative Spirals, and Find Emotional Freedom</p>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto md:mx-0">A practical 2×2 study slide deck synthesizing Nick Trenton’s core frameworks on releasing overthinking, reframing negative spirals, practicing psychological self-distancing, and building emotional freedom.</p>
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 text-xs text-slate-400 pt-1">
+                        <span id="cover-chapter-count" class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800"></span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">4-Box Bento Schema</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">Offline &amp; Print Ready</span>
+                    </div>
+                    <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                        <button type="button" onclick="goToSlide(1)"
+                            class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 transition">
+                            Start Deck →
+                        </button>
+                        <button type="button" onclick="toggleOverview()"
+                            class="px-5 py-3 rounded-xl bg-slate-950/70 hover:bg-slate-800 border border-slate-700/80 text-sm font-semibold text-slate-200 transition">
+                            Browse All Chapters
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter Slide Canvas -->
+        <section id="slide-canvas" class="hidden slide-enter bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl shadow-black/40 flex flex-col justify-between">
+            <div class="pb-5 mb-6 border-b border-slate-800/90">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span id="slide-badge" class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter 01</span>
+                    <span class="text-xs text-slate-500 hidden sm:inline">Use ← → keys or swipe to navigate</span>
+                </div>
+                <h2 id="slide-title" class="font-serif text-xl sm:text-2xl md:text-3xl font-semibold text-slate-50 leading-snug"></h2>
+                <p id="slide-context" class="mt-2.5 text-sm sm:text-base text-amber-200/90 font-serif italic leading-relaxed"></p>
+            </div>
+
+            <div id="focus-tabs" class="hidden mb-5 flex flex-wrap gap-2">
+                <button type="button" onclick="selectFocusBox(0)" id="ftab-0" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">1. What to Learn</button>
+                <button type="button" onclick="selectFocusBox(1)" id="ftab-1" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">2. Key Takeaways</button>
+                <button type="button" onclick="selectFocusBox(2)" id="ftab-2" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">3. Proverbs &amp; Sayings</button>
+                <button type="button" onclick="selectFocusBox(3)" id="ftab-3" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">4. Day-to-Day &amp; Work</button>
+            </div>
+
+            <div id="bento-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                <article id="box-0" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">1. What to Learn</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Core Concepts</span>
+                        </div>
+                        <ul id="box-learn" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400"></ul>
+                    </div>
+                </article>
+                <article id="box-1" class="bg-slate-950/60 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">2. Key Takeaways</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Core Insights</span>
+                        </div>
+                        <ul id="box-takeaways" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400"></ul>
+                    </div>
+                </article>
+                <article id="box-2" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">3. Proverbs &amp; Notable Sayings</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Memorable Wisdom</span>
+                        </div>
+                        <div id="box-proverbs" class="text-sm sm:text-[15px] leading-relaxed"></div>
+                    </div>
+                </article>
+                <article id="box-3" class="bg-slate-950/60 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">4. Day-to-Day &amp; Work Application</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Actionable Steps</span>
+                        </div>
+                        <ul id="box-application" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400"></ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <nav class="mt-5 sm:mt-6 flex items-center justify-between gap-3 no-print">
+            <button type="button" id="btn-prev" onclick="prevSlide()" class="px-4 sm:px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs sm:text-sm font-semibold text-slate-200 disabled:opacity-35 disabled:pointer-events-none transition">← Previous</button>
+            <div class="text-center"><span id="slide-counter" class="text-xs sm:text-sm font-semibold text-slate-300"></span></div>
+            <button type="button" id="btn-next" onclick="nextSlide()" class="px-4 sm:px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 disabled:opacity-35 disabled:pointer-events-none transition">Next →</button>
+        </nav>
+    </main>
+
+    <section id="deck-overview" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <!-- Overview & Print Cover Banner (shown when BOOK_COVER is provided) -->
+        <div data-cover-only class="hidden print-slide mb-6 bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-5">
+            <img data-book-cover alt="The Art of Letting Go Book Cover" class="w-24 sm:w-28 rounded-lg shadow-lg border border-slate-700/70 shrink-0">
+            <div class="text-center sm:text-left">
+                <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90">Nick Trenton</span>
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-0.5">The Art of Letting Go</h2>
+                <p id="overview-subtitle" class="text-xs sm:text-sm text-slate-400 mt-1"></p>
+            </div>
+        </div>
+
+        <div class="mb-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 no-print">
+            <input type="text" id="search-input" oninput="renderOverview()" placeholder="Search across all slides..." class="flex-1 bg-slate-900 border border-slate-800 text-slate-200 placeholder-slate-500 text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+            <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 whitespace-nowrap transition">Print / Save PDF</button>
+        </div>
+        <div id="overview-container" class="space-y-8"></div>
+    </section>
+
+    <!-- Full-Size Cover Lightbox Modal -->
+    <div id="cover-modal" onclick="closeCoverModal()" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="relative max-w-sm w-full" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeCoverModal()" aria-label="Close cover preview"
+                class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm font-bold flex items-center justify-center shadow-lg transition">✕</button>
+            <img data-book-cover alt="The Art of Letting Go Book Cover" class="w-full rounded-xl shadow-2xl border border-slate-700/80 block">
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-800 border border-slate-700 text-slate-100 text-xs font-medium px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 no-print">Saved offline HTML deck</div>
+
+    <script>
+        const DOWNLOAD_FILENAME = "The-Art-of-Letting-Go-2x2-Study-Slides.html";
+        const BOOK_COVER = "data:image/webp;base64,UklGRg5VAABXRUJQVlA4IAJVAABQLAGdASqQAQUCPmEulEakIqIhJtOqmIAMCU3fh9ci+M/JfXylgWf+v7KeR/Sn6P/NfuB7WfJPdp76++fr72sdynbfl6c8/8T/EfkN8z/+R6uP6t/q//F7gv6xf83/Hf4r21PWt+73/F9in7YftF7rn++/Yv3w/2H8nv7H8g38//wn/49rz/uezZ/lP+r///cW/oH+v///ru/uj8M39f/5X7b+07/89aI8xf4j0veEv47+7/tH5w+Rr2/+0/ub/ifcMyJ9fX+56Ffy/8D/sf8J+5Xxl/nv+l/n/3B83flx/keoR+Y/07/T/m3/kPkLfM9ZqBPzv+xf9b/E/5z/1e6l9t/v/RX7T/8z7h/sC/oH9u/4P5z/3f6I/7Ph2+r+wL/Q/8F/1/8P/hv3V+nP/N/+H+q/2n7c+7/64/9n+z+A7+b/2//tfdH4P/3q9nj9zy7AYQMIGEDCBhAwgYQMIGCfksUQNx4KZt8x5DLY1H1bWzzU3uzyUumCt13hj2HhopxcKKSdR2RiKSB75CyIT2sN1PyPSAcPNm//2sl6UBrg1wMPomsmIvfDm9fvdJ8Wz4aKs+8vnGKgPe/W6YF8Mw+pv8Fh3aoqpQS2Ev8qIZcKO4bE3BtVAx2TU9LSqDRf6cqLeQBoJXuGqaSob81CcorEPh9X43tD+7OhSuexFsTXCbwp6g3w7/0b54wLZqrptFd79KCVqKg2nI+2UkmLyW+1a34IAKw5CfQTRyzbB5HBi8LjYOpNCbnyX6S0ceqFnFnk6GU6wVZxTPfUCcDEX5Sb+8EAxGqYEdpuWKqKM+RL8g1g19TVqe98eIfEQ6ulLXTE0qgMhqTakJlFHo6nSqjW+Q9w2LItBm5/swtpXJQullDTzTi9ZgeCT02STMWUYXAtHRavZS9MgIh6jNorxYiHxD4h72V1uisFKRVSZ08My+7QNqlWsk0DfaVayOZ5ngh3OLMJ+Y5tO+l1tJEMJRsogPGnCxAyyT1MNekyGw3ujIn4WE3hclxwm1qwRPEufha3FBdbyKy6CZKKRxqXxjjS+w3jed5v54t2EDeGHnUxFnJhzwi7eCocbufjeqvSEAkZm7aq6Qn2yanI5vLjGbcAqxbqkFCCm4fSO9FdPkxVVfvExiSNXfKxrKYPvEQ/x3roY3J2Yi8XQnQ6P5bAGGU+Um9pAwm2bptdfv/U+uWBxJa83Qe9Vl82dXx2OsyfaJB1U96qighoocLtVEH/sNkmmPggg0Pv4k9ssl1fY/mydewGEhUTW8VsAmxddP9ziTDAlCkKJLkUygba0l2UQTRe6WcyvuF2oZi6yNZfdlcOJKPO6iievmwRbldLNz5UIWtJ1IDkOFd6f9ciqE2CE6OsccF5VlhrV/Y6RLbre3rqIu4P34BqCHyVVTqNjiXTlGj/2QQKUb3iiP09564JGo8HWG9ylCWls9qtlGbnYOhUMnSRSYBKgxNXGrapmIryDgPf2erhlqmPfpcwuX4LxwczP5Em59qFYZNxCbZE/I1RsMmXZhAwfeeuccLi08pt7/ZFE4Opu8vTvkkcf0jgof9RprzhQu/wBCMyF9eO/urjMI4oy8sXowQko4h8Q+IfEPdJPewR829N1fUx5XiQTH+/8rLRqPXUOWEl9PpnkpeBPLq41cauNW1PKkiFycbhQ8HapX7DU3w1yX7IqV5Ka1XBrg1wa4NcAEYleCdRV1mPUGk6J/bP+2YRa2q6lsyFcsfkXEej7wwLg1wa4NcGuDXEhmyyyxY8Q+IfEPiHxD4hyncA1lPoyJJya2HHCaoyQurhrZhAwgYQMIGD+UKR+IfRCrJtzccm43lOOvI7xSmjf+Qzplx2Ycs3SfkdyO5HcjuR1BJo5+RX9t8ofhghUjHus8v7UjCs8bQXNEWTsCFKMNUPnvOy+whyV3/D43/KmOMABpr19+30PfeVLX2CqbKNlGyjZQcOpLhjMau2NDXY8yFkTxgjr/W++W3QXYb0EJkkj7RDnU0IeLlQC+oJ2w89lTflWSWKyU91Z9OPXum1STqvf07NQWmOn4GrjxD4h8Q+H0PunNSY5R8ne9+UbeNmpes9Eyjz7qX0cl2JspHZwdCSs61617uGtJ0P14w8nruAQe0MSvwoOpL6OGrdJmLy77oPyGl8+fVA4Qsx8FrEPY2dlla05JN9gU+eOA21KIXLdWsGhwbpdoZ3fBwMRQpebmIUZ9eI82NCRqxIyyA5umnubCP37rJUyl3aMf5ZQSsNBqLpO+m8ba1UJzhhmju226mx5l47uu5l7iRZCNRXTvVLcW045Lfl4PVNFhwCHSk636Zlb6cijLDQbun49zxGtVXe3p9BXG9Frx/UjWZXh6a8HNfCqcm5Bp/ydQstlHTeQEZ9dxlfroCQ4D3dwPIWLjG5VR2/n4bThWDc9s/k4LHj8/qOugi9l0zPhaLswexwIDtjXZQy/4vX2H1Dl61doigexQ4Ef+LDrqrXWDcZYVj8pIVVii7J9SW7gTZncV5WR53JUJjjtj2yVbVogHhfGxRJKxEz8fPgNComWPyW6m4KTePQ99fUs5Nv4eECCFHpWm6wAgjPYFD8wtXmcaJ7wIBb1qThX8mNcWEh86lzGxm1Zmym97XoULz8lIpRny72JCKlx3FWkrVdH3I4Nrrdtl+PRqUkDrqhh/oZG/wKXF7SFvSOaMVIqFsLhx0hdWgHQtGOmQeo8c8dqs7t8MQG6xVhl9fFRkwuN+jERUDchFcrllv4Uk1RbnpnK4uY8wMtAlBN229INUNmIm4fTqx/XlDxU3zPUNW359vFwbJc3f93fo+vjvfvGCjBFcIlN6oYobZJYdIeZTB0FR1FmjM8ItIJKWvv0wDqC3QWOnCl9ZDZ2zw5DCEfQ1zOikBvJbS7627zracBhAwgYQKc2zwp6yjkhi5pybSoPJlnjJqiZrVcFJGEZo8LwJvxNwPJp8Q65IRzZq3ssqAhMuBUp1f0HPaXImXqNlGyjZRso2LL+5QDjSq+T3JmFxZGkmjUWjqvCfAi6d3b6ey8Gyiouvx+OaAT1TUEngzCXDISjYVIFzM2OqETmYQMDaBxBw2/5m0fSoNlEuX5SQ/PHjJAHiKSDkajQRoISwyIV4xllOk1nvM4kgDYDk2+5EWjeSdazxSX/MeIfEOSz1xDxhfzLBlgrDu0bsRrMjjA9aSBjq6XxmffYgfUlPS6AF5bHpvrVcGuDXBrg1wa+7wYAAD++Zcns3/oCYDAgAABrT0I2pIpR6nPIpoACLq7F6VN9YfDmPUZ1liCBl7joq58Rgr6bmKPS7seXXzYnpAdwqjUThobGdjX8kFAL/Dx67am4+SJii/rPFfe3ckXaRpZuPQXUcYdq3zv6+zQlr5dtiYUpUevN1iIM80dIloKpJaVZov6hb+ftz2Z80FhrG7gmEaHDTBXbm6ZgXpQH3MfEFyRfVFPfm8FbOl5RwyaQMfMu9nqDr5+FSxcWAA61wnxODyZ22gXO9cs3imSVzKKMO927oWd601YpEWaSgNQqt9TrZV34SO937uciL4h3V+vi5l3OACbz3vhFT45zfximiYPJzrvK5D4hLxIkdLryvYlPVhuo3+K6/i9o/kJbwccoimWI71d4vRujI08h3Wypquz2EB4atswqcgx+mAbCI19QFRn/KLG/b/iPVcWA8rPnQMB286aNZTXoQgc84GPcBHLKr3OenmQ2tM9xzCMyC/PpEpqVE7ddsd+VIvCoYVVkfmqmpY5kzFf/EsbkJg+vwjy7mdHE5PcgdP8XFiXbMvGM9z4RNEh6rfm0HYKHsd9oasU4ArMpHSQKRxYs84e1qqsyXQPaqEokKm8dL115U7ak0ZpWKwxVC16GG5oI+p/W+9e2GQslKqv5PGcLL0WoHf0Ze3IsLg2ReFPaP3ZqfgcVc4w/LIkH/9Ojy2kYmfG8+Vh/zmHNYDVlYyz5JJvwjE4ldbn29ofqrCQ5QcAVP/FeUa+ojd0d0tMF8iAVKxmEjnTO6KDXvbxheOkaQv29nMWV2JbBbN/BrhGHlary9+Y1vulzz9iOk+l4Qynfj/TXhT7i4ezWGqs2LEKmeJdypN3JTvpPpN2yjDw/xhkzWY1Fq36eDHpny7Ui2q93KaIODG3KRMkxn4joEnehnDFsdjwF3JnOaEG3Ae9U+gra5dgohk5L7M1SYfStFE4deSdMrM5CJc+vx3BqKuZ76b3T/Q+EqQ67acXS/OPgwcp+vXqAM8GAf9Mxu2vpwX26hWtzI7CAnFuASvvfNVlR0zO2kU1QpkIp6SzBuc3iyfaGNcUVuwQq70DrYNPmlRHDHOcSv1odK1Ilq3n3rvIa+HcI+EQymWbOTXHg13VW6xkL//T4VSYm1nJEYSWkppulHM7YHcMeK0t/uTJCxqKZx4BIBSJ7P86nRNJ/K6RFZew+WsuIJA3+dfhsArx7/NnEKjvMxSSjTulveWa3ZwhY2SHA5fYQo5gdxWkj8e8/w1gm41aqt55ahJuENTUV/Ug/4aC0hBo/KX92XJKT/ImS6Z84oJsLZHN5FZgRt+O2qj/k7Le6KXglIl7yf/QLm/oFbt0FcDOVHbmR/wzgFvsxWq3Y/CB1AvUsVM/4d99j1DQBdsJcueCG4QrLLVvVoE4NImoGPYreCneu32R+tFZDyWcQJ3EwAUSkqslJN44Ts2uAKCYU3iCkl7udka0VqMd2lIGxCOZIAZmYv+adTeKHpfv7w+/5mP4bLqp1N2aKqzaZzhk9wWefeT5OuiQWMt5R8fINiS7W+uvJLGYAQt5d+uK201khzFaCFQuZKlyj1CfNIiIXGaiRiomNogBzc2FR8+tFhcDpJ8Ve5ZnbhgLXR16mGC//e6CT3ZEvVpOpEMkP5tUxqOdA9dLmYlch8JjxT0xktmc8ChhDZsCGqSfx9ONOfmBrtErsx6SFXc39WoSBclU3jGw0JFF5iXhpda96tOSPpxFyjnHfTNpds2m7Z99AlFUMpdC3U+dQyAR1X5Kuqhx+LkZ4dhSgvSHrMMDTIw4ZW/TfwPp6wI+l9xZF5D//Dwl0+9iHuBGtjaHEA/giTQ3XEEMhiUkATp5HPlh8DL4OKf4h1MzC38e1e6AAc+Nf6baUboCJ+1GCZ1vVP1QEIaveUS1M29DL5gxiNg2KZ2MhsMvefvdeG4r0Ai9Q0PmH0hQcDZt3ykvcPm4hHbl9ih4CoAzb9MAVM3Cap62qqHiDttKXPNro9UnunVhkfg9rXz/WDolV8b9Ayc3QvgI7Xr6wYQXlD+xk77hI/sQsOwFHIAWXlI/bwA1SjSQoq6WPzfSlZjPG3EdG9oKL15/3Xk38Y7o8HIQYG0a9MglZg7PfYkl3QE0E3GW3krxSvntT89TdDOfqx8JQtnvdB/3Ap+m8fS465jDdA/+uXWGr5K1yjWMjvXAuZs6jQ9tdaO2vLCqR3/TRxfUIbYPigiBIDUAseCiFWt42xnIX1vfGsa9A60O1zXfjIDF4eM0HwTTdz1yt+HQsuJwN70YDu01SAtik8YjFrVfFE2gEhEStuneQH3TUbQjN2LEP0cqJrPcDfmu1veliTwvmf5KP4t9vxPH7+Eq5D57XKwX62O1o/4IyiAMRyhEgRRdr9+LJlCWr7ggfoidXyTqOqjVTzgiKXp13A/1dHdwcgMUumZMrWvW2Nqdd+ZM7YjWFqw86axN2BfMaiYI3NiIfFZMDMVrLpPgUhb2KmwBes2ly7JiswVmPhrH1vbDkdkYQXlUoDgBMP3WxFNPlu5RS9+NXuxuECCa1IWpWovipb214XM3nrVXriiWYB4DiYCBelaShPnXI0lCTia37OY30TzdHJSJoZMAHG+12JMwA8gLdu7NeRhFSivGqjoASu7Mfh+pXEgqh7nMyxao5aLzOUGsuCkFFLEW+1d1CM4vfIPCLMh1pDlFqW+b+/3rD3jTN3E5lK4pMevy7u56vw79TZZSQmOJHX+LL+HSR+uVdkGMgNi7XCUsRA2mlQ0pCE9ff/39q0+fLRL7h4zkWGSAsykw0OzS/bUuiPXRoGnG7Zx1DceMXitpDdV25qVG6TB9X595dfVCiSP7vT/goPkQjXeo//ZcFNe1MhY8F/EkMkcWf0NBF/8edzz8EtfRcarODdnyxZEZAea32xrdZuZh7UxyzKXVnyg4ENWCW4EfHHS+4t0LnsvEat+jYtjshG2scmBoXccu+RkNOI1sEkmqMg4CCo+qtv/CKBFcxwVZJbPzyKKDcFO92o2tDV3sV/qhlGDYiIx6gPdj/ibNAmuq8Z6nkQ5QJkCrm/GFCE8saNdnkdKoQxNI9QplXkEfRGlh/1ODgl1V5/vi5juIhbQrJbc5WwWMExmzwoTG2shHT80QwdFS38Ar56MfZCk4nMJtzt3bYU9cYCjKr36aiG/4ENk+XqGUC5eO3Xeu8kZHW6IyzJlxyJNzGdq15vMwHXB8DbOoE1U49npu19N0pk/ICpMJEHf4cDeg2/m11rvqSDSmM/2EomvIfWbMVboeJ11C9QLb5XgpcMLKrrv68IcWaYqWb+y9KZ/EcMUjDVgIfRELrDzkCsDezxcyZ8Z5gJYloX+rAMnLhY31JZTHzuxgDctQcy8jrfOAJSIbHMb0nM+YT4EuygxaVfQTuRwM6ywOB7gB7lRm8m8tSIjvXpte9a83d13W2m/7hRqXglHLocoX9VEJplZV1bk1Tj/ejs+sA0LHJd0JDiACb7YmPXWn6XMtbk5YQdHzxr/EoBLgq0dmy6n1dWZH8SFaelhwWETcsgFOoD23wG3LDAm0BZgEGLZ47fKz1tNWr/FW8e0/fP9k7b5Ay5ltYrtj0Uu4Ff67c3+hokrRQ4RyENWffSXqctr5mBd7FX8DGdmF21OpdUAtP61rYMVQ7XazFWRNc0d9vBFIme/hs4YhlbgCrj1ex8CjOjsorux0g6HjijC32UolPQ61FRWfRbdJvziplwNkxW647bAK5XO1nUECmQCi1K17me6D5WFzvF24ghNUKW7jU5jakcjzF9PvQJJWfjqyv+4G0aUkTsGMOQjMYQf7RL86TOwmlYxlJhOsI6n4n64d2pFb96bEiIQF5hihrszn1uVj3EyyhG39UpxwPMYUnXw/qtLJ5N5POycQZ6cuXUSx80MiXzZ+54zE892RH7JgjZ42sWSjFPt1feuBSfy3GflkDH6NV8yQZCRjf52Kh4Y6nh0BtR9yIC0vf+hZLDuKSADuwSf+hLZclIdl7vpOcFPZPIfp0oQa7YGL7mkthZjtSNTHBjtesACvbzzZtMH4ZvQEE/UOh2bBDvlmFvNYWtc3O5LzXEt4VOhEff5GweZ9Qi7l6JL+tSFg4tZ1ap87rht/eZ8OksPd3nxUojPZNhIqzT6ai1cr1rJ2xppvIGKM+/g4APazjHd8xcjnm5spUu2sc691TvVy+BzKEMxZL7J+JWz0/IxQxZkcHB07lQjSf1MxCEGhaf1vtbUu5i0Et0dQ4d9Ss/FxbIW6BAGjyQy/N2jcydylLpJ4lBJVh3HQ8G9f+AKR9BlkiwYgIlgyx+OFeuApQnQo91/v5F0uXZFlasIpuGwCZZMRK8sjuPWJcpyIpC2ykb22pivn0iROIlrgWdt3Tbnc/Rl1P17Io1XG8DkD4XvjbCu3NX9JJMiFOWYbxAsLozX4ACfh8AqwTxZWETMJ/7rJD8/1Y4s3iW0VRP36MIwhDog2Uaj1d5wiVpnGbIho1hAAJSXC1heCpOJ2SVqw5ZmiXxHFHuK9+4+bXjI7ECgkbVyWY1xlPNM5taptPrSJfE44ono4EiWOfymFcA5FFxq9hnNEJ5kgAnuDhvEiW4Iab+uFTu/08ud2Tno9+uNWrIdXOCY0SeO6kj57NYqK5y4lbEmZlNbsu31BeVh7tjG4wFSeEYup8JSQopjNefo8kaK080p3u8osGaxzvLiccixVTbrxS9MurBQKUEjO33SH35pb8o03mJ5Nv30v+WN9YgLbehtdZFz82cSaeRTSh6CZ33BsAYYnRo4k227TDpm57AW+25AfSeRaSgALnrr1tmGLQk9nINkdHU5dmhRDuyhJ0MAV5uUxnL+pb+/qWvHNQSjYg2sgdSe+pu92YmezqOPrpc0PgG4cFfiVb0aDlfeTOhnZ2xTvxqZDHCTPhowSPGSiWH9N+SmSMbgsW6EhTRGWd1KG+Q5uvPy3Dny+5CPhUet3/wqosDs0yjR2dtqaLtJOWfMA6BKpcwidQAwYpgBZTCjwnqlyqM1E1tRxaBgVXSUb7+hrEZkfsEJqBaD0FBZXwWY2ues/fXIB7LyPlhFuTmew9/Sh4p4RiQzcUpYoHmXQSgGA68Jxr2CDQ4p8DAYwm8xyzjo3rX1XnDQpzpO4UDWZ7eh0H3gYMXX3YkPzU18KXkEs1d1BTmykD/v4BTAhJQqgKXWuezAOVubgdPMU59fiKMNFkNBQGkuZieMJlxofZp2ag8ZBrIEoIBFpNBPXH6T0GVTNBpIrw27eqAOuMt17rwfz04fRC6bDIkUkMXjVECUGi4LvHIAMj06XPdoQSX9tRayQLEzbRLv+jIa+SpKWRlK1nRMqDzhCOSVxa2PxD0KGMVpKiMcpXKbgIjhq5F8dEJNdx26PkhQRxEsO4Xdh9Q4O6yUVyQRhPqmU2KYtzp3F81UPY4HptXvw1geE4r3ViCFhX3fHdckET+jfoZvOXWwCAP86LVI+Cg/ZpzuGXyrMCpBPkWgHnSc6Xg0TVWBU1u5vuDIjz2aYD+9NTdO76tnx0Z//TuchQKgLrOjg9RzWP4+19nTKy7sv8Vw5LTDBIUvQBymSbbaRqj0t+mCJRrd04bSKBPhH9ULZaLL3JQ4wL4F7O6C8dtTX5LQHlQTFfMGHig0sb4RwpG+iljPOAW/ifwfTehlosCG0QReKazjf47YsKBU8uibotB7uyjLr8gmH80fHHUfjfeXvZZaDQyf18J9MIMHGBpVECSsGCAGmt2cjPNrQ2L0JcDEvGk4K4kLVdy/PDJS8kN55wYNskUpIGlSSfl0Sqjr8bCGmMw09/9fEjBfhhHV5i5AOfc57ANnlL/vMbJjp7TUqzqHIFJnKTRLUQfnqYAQZIXt3oxuy8P7dKREoHu4oszqojfEW6B/WXEGVVMhs3Ie3AAEIWVhvv9kHUNu00nmfZ7WnmLCiSORaVok56CVSrCwR9hk0ikkZktaqghJ+6H1p2rNaaMcU9+aJB8skNh4vhl0UPba2Kn4OEsambjWvEQLF/uTluifBm6juEJQGBMncBxm1r2FNbuCU9NmXlaHSowGLIRGIc7peBArokg51PQhx179BzHdby8UHsLb+JnczDfsosSWxfVD7Q8yztKS9Yj+qgI6S45DQoXZwASj6ji2TEIfZKVGARdIt9XdL8kdcGKyoII2XFGyoi4EYBeBZ9cAnERbZ0780PQYuQ8XP4FZoe6UAwtwBtiVlj3wiuyBgjaLIg0c+eWapWfgt9fYgNFnExoOIK2yHTLQwkkY4+6jkm+bOevpscRF6dMYuyDzGlTZGs17t10jU/HiCzLqCnaMnS8dI2Wx71utLde7vXXVmPZZJp1RI6i5vufmoiIK9kH4nwsO5kLla44i9fLZ4/TJkRbqRIcHOChfx0Xeb5c+K1AkoDTT5m92tYbG14XV5jSC65W6eAAV7RNk138/X2oZQoio6jLov97aqzlaWzjvsnhdPrMHS/m4BBzY1Q30vVD8HM/ZAYxPkMpplw7bgZtodTPLuZ2dpyBHYHVQt+b81WFH0Gt/orji9gQLD1FQBWYH1lmOBHX77v0FlJC4NWiy+WfPqr350JK2e5CD/m51ALVrPThB2vSrgIUF25laRM9Y9NR+lGIWjB05CrUIS0yHSvW652tek0VocK1w/NJyGkujIREMWPVXquLuSUEWSZSyeAF7S6z4m2BOB9wxGCl/rCRPtj/PClwvsd+o3WbUN3fr2sIy+40JP2OHQVYMaImvwPZ4nYVHSk2FQlZRShQkEzoYeWewLq9cupVD0A+0BBVf+NvGk50fkigytYVM+ry0NYJ7FBgdqbEZa+TzpQip0qmD6qbqk35byeyF4v2dWPzfPJZ7m3nZLtxwiVJxFhAbjQzGYlPLoC1THh/MgOrYWEUqdCPdNGwUtfHhfgc+7XjNqKiW/7OYF66e+clTZvCxCT0jjGeGcDeLd6a7wAYORlAQ1ap06XDVd745C5XnLMszF6LOQcbw7tJJRJVz/c6YJ/B/SASLNK7x3wkBar2YAGNPg4adVyl0KPxbWNRK1nsHJiiyDpzpGPQOougyqkuh0mJ0RMd1JhdRTiEPqW6r4KI5rzwwmQdN0bSZDZR8Ef7PmCX0q5fIeWcWHObP1m1wr6BKGCpQCYYgdb0iA4iTJ7IeBgKPVJwTVEiOAv3wcUz35WgqI7/4onmOQegrvW360MLTtTTlu4iBKAONIjOtxRDjuHbENCZb80IWEyNOaGKUO1/srmt6EItGX959sCorSxqCkfbh3dLuKez9EpBkSFD4SH9VsVQJH1Lt/MeN2tDnQXHsRnrjffAY/qJ1lOlMiB21HDVtx94gPQWIkfQTvscvnurunQDjyzdlcvLXkyEYc5deY+pvGjuouDAAuRvraVdM1pWaFthbF5FzA2moQYFecC5RUTmVgRv8W8jKs/y33z/ZlFVhWw63/Vi7sXW7pajgsroE7Eh2d7fc1lE/jd537cX2AlnK/+KEarXoOXjrwqct4fBUerSDW+Q2VJhY/FH5UHk2pR4JVXTgz2FiGCkkE3+yqH1Z/LVIK7BNvEaMEVZVh0E2K43AZ0bR356BwpMDytbfnwXRbhTQJdfSQ0lBcL8uBvUHZ/EW1GWY7eCTTSAfqYW13aSCKEU+nYYNfVcnWMaTiQGae+rGKHFgZXsMTaNLwCh3JjEmoFPD8gIEeG6jMC6hiR2nqT6182Bg2bd6jgc7K629c9Ga9/h/NbSn1fT/Ac0vL8vGok4MaLsTf8/STsHsAIA64iPGduOF5rUktTbsGUxrQRkdlLN6vkpW3p9sY9DAln7Ub+lIXgCRmyFdfJ1T+OCARII0dBfonPtMKi2riDFLlu0WqFiIsGMPheV7uhZTbxw4/0XPt2yHtZNRlFCBnkPpfxnnp5ENWbUl6aQ6r/jc3X5MsYXSDnve0YhZ2F0g5VfGUtG+8wN3D+1mas6YSjcRYd5A3/xLZs7Y86evorwnWfdo7f0/FqvOyrJhYk9sEjvH3T0UBBxnajLlsQH8cdUH4jwo0lEx3pWBUsRgKNiaMGz446yTsNw9KqHhk6EKFTjLqzDOu2lwtRFIjJmQpQI2WeUfaQs/DVdiZ+fHoFsMif/SACUbydKkVs/Ek+aIKe0xWOAfFAH9SZUDsxT9gLhbbFHkNidFDbResql3cOFYTCipbQsLaAZmAKBA8u6kV1E/wFPf34WGltvQtyODkIHbCGvyWXwrFXEb4xbB0Iohfmzr2Auc+SiYgZGgDZJScIgvEsDEkN+mbr+liMMnii90qOF2G+M9lFR4Z2EjPoAv261vuj8zlLLbubUHIh/FhR4c7md0jnCh0fG5ZfptYS+0QQpxdM0LqRhDDxwi8E6l7o4YO2gQ48FVvwdnAeKpIf74UyeaS76iY9+/2cbeiXzdVZEj+aJuAlgrUWs6Zcue1I9TutZ9W6RSAtYvDmVozHS+OBqbWe9EZum8yv+F9p8ylVblQxM+sMGRk16pK+iksm/NfpHebI4f3YBIiXOOipQVUhwgsinlAzTnxL82sGi8Pj90TSe/+aSyuwz9ea1kQfRkA9yt7XsiYsjG1XajAGjqRlSQySMAiFrw/bHJX2lN7+CbyaohDJQcpBwqauGi+zZivoXbrb7p8LRPhi5aJtmr3MPqnqh5YWbTLxdn8LiO7CfCPSsfMx5j8XL2aklSOlYILA8zEKEJA7hoZNm3E3ddcs/5fDIfB4+IU9YxIuW+Y4Ao6uPE0qhlcX3CYLvs4ebFVy83s9g/APbHA9cA0Trv4m8TG6QewAD+NIC1PeU3SH4PvUJjSvxvYBXgWxxE5tBS5z7gxTI0ccIYefHEV0v1z1CaHyNKB0nY8fgxZq16XfFhPjjph6F6TH9FvQHQbNhSV08LP3u9e55ejc3f2s1K5xofLO4KdFuPIC0YH+hgOxWvXKYl7oIwlG7WFg49jQWjK/V0hu6T8mt562IVyn9ZGZBo28K55A7wJpA1qojxPz4idQ/R5mvdRHlJsSaRFlUCLuuNcpqz3LWkXs3Jv6KP53i1iwOJAxVVqV2KMvjd3x+8Qf8PsmoPVr666obDkOorKIcNOPHf62ZvMrtYaYtnmdWC0a/HA3n+ys6ayj0sUivoPXNMKx0a+vHSUESQSH5tQc5kyFE8cCoaAR79qmCIy3yO3ZnCijx+VKZoOVqC5B/KXJPmVucTrxrXWYV4R1VxAX3sxBeL9P6Nl/UWbT6DD9mdsgyN+HMsI8NYeQqjmMKR7fM5F4o3UCpakX8H+I00HiEAhMSbiZgIrR6Pn96Jg7R9b5Vsn/w8yec/f3swHwSE+B7UhJZDpPtWVdf3+gnty43Zzk54ny8W/iBR3eSrsr8dCKsZGO0bweKfO2qH0YZRkDN0i/U53ofYi5fniPuvwSkSoVw5Ar56wcoSlRGV7Su1A6HJLJDWVLxgCoE1/e/C+6Hq01rkiVuYNiHJwrymEPC/pcx0Dzjfrj8JhtXE5JAnZvUC3kgjKmrTQXq7NCYYZudACn8Rjw8SzTmg+F8Sd7Gm6D0JEvUnUhC0DAaBfHK6VDAoCSk44dRxeeLsRSHsgfwFRhPgsAbUoSWy/x3zc5JF4DOya3HEpCAJT4sfNst7wE+yl8SxC4WnquvC/J62ObKScgZxD4YGpXjPz28Y8is8ppGHyd6mSYYjxHPtMmyV1K85CVvavg+R3Z0oDk5Q9WpLZf2uq1JVOJr7ogx+wkFpuANZbnhRhGgVaUmcdQbwy/2h3iZAYGtY1JmnwLrthfsGUXwlRr/Qfe+tvwJGDxLZrl3M7tnDA2tWq+rAyusirdhr4EQIRQUFvrbsuHNtjnDBAKCcS+84LEv+G6povh2EHyZgRgO1OWHc4K3qLmQ745aSTCWNjhXqmQMKUkPrKBRhaVoknl9u8C/g6OQj5Rb1pv26/1dv25Qtv+cFhfgpoEKw/DIeUdCrKdWSu1/J4Fx7dIMDFYEq4TFK8R3HYAGHRxpXGEHGxe+U53ZVnMLR5SMqJ6DYU+wos/N65xQbVidvldzvjt32kAO/d3B6W6mx5vJoBWHKeaFWlkaUD4nFK+YS1rAWSXjNQmJ9zPbjJLmxHvW//vo6BU4G09pXUCrqeeYxiGc97IrGj2RNazRHk2vuBqoNbI8AGxUODsw623+hCOFTjSiIv9yc0A+G+qTy3XTvpTS5y8F/waqbv8NUTBsvhBF6wxW81xIkperlf7DV1EdlQT93g9N/YDPvRdQ2/A+sbKqEWoTYXPVpqxPx03rl/z/BvvIKCC66993Y60HMbMctsDknHG/Me1IrNhMK7lCx61UkAKD/Kgd6oQB9+j737vfgy1vzFlB/9yUslx+OzjGITKJXaCSYPUR7G/9CByVPrUX6Yi9JXdREmpAVBPUEVpCAYThE9tNs0zKTdH0yavjr0og+ID5CBUie6IpuBg/yUYA29VabugM4WktAbrIQUuIURAAt/dgexOuY7GLjhVPo4XXZz0EIg+tlK9IpUd6n27Ui+PeKnmgvsheHA3z8Nl6v6/MoiuD3rvB8EwE89ArwhEE6CCD5xOWmbHHPUSkbvHJdQjWrrvM2Pc+j5iD/0eZ8ZqO1vl2zrnh/utQOZqvkwnhiGYPLD1ce+k6j3NAeBIgybAehOG31cUGIVw22KIKG3ztJUIBLzBVS2B5/KNJ/6nmvN6khSjVzRIkR51TqAz67ZM4JW8ojFhwn+uNmOaaTg+4sn6YhSb8+Zp+D6wQleyZvVRRy5XguDz8zN6UM0BfWpgTOqqffP6Lbi43NNgMQb4MNOLhbAfGciMOLePeJJhKv4rECUvK4CqZW7M2/YdMXsEa7iktAJcz7XNNVQiETlvLpd048igCmxbzvKbbkOswWWvTWd1hJyvlfCP+hd9RsCKlBtRodCMS9pXExpo96D1ormkFJYPz+k/2lllocwW7yccAokQpoPJr3MBzb/iPVvvCJD8FXWleFgvArpArjNPEROFl7CRqm+ps9g153/y8YGZL5JpBjeGnTRY8ouIaAAAAFOSiq52Z150PLQlWDj1XLOaEB8L3uI/Td0g5ENbjIT580ylzL53ivCeYg1CiXYxri7asuY5OyWug1A2OXYfMw6TPyXeFp1I7HE797Lh7xrK54gS3Q++KpaSKLncJtDAxpJZieEROeIP27tVY9X0dOe6mHgF7t/Q0XRagovBG3AAF3D8IBvbcrVUk03oQgWm62oMtliQi5scYSnZDE+ef+1U552izfa9UCQYycM76KWfSRQTw3j8mZMXTlwCIvra5ejKtQUl+hoiHMFfd1wGkLl4kYghjTmyMrNOt0Y13ZyejKWHWhQFbNFuD0fCuigN7Ctm0xd7EEWo32G3HDOjDf+5gBgfwkp2HmniUg48NoIqjjGSZnbSKE5QQZ4FkpfLubay9Fl8plnJxYHiOOt5UIoH1vAQyRGYhvQxrevSl4BBzWR1CdUHjL2NYc8ItRNwWgl97Vri2bJjcpPtyWHN96IjysaeInJoEG+D8Q/cAaj/dHty+Y0KLkzoLhd0dRAAfHhUF1jnjncnjTfO7WyTkMVDK7BuOZJszgiM7w67ZRYmCUcjwh3i7s3vySPv/NJGf9GIyAWSBmNVQoOHxJV8EOCJ8XCHK9tPawRfOLpJp5vDiF1/WBqgrAbK84ireG4fhE19+iGvV2A3k2zXJDPPPS9zjBsjnFrrZjtJVo0GpRcVk+jtWqVkN1ZL5YbcelD7HWgFG8tZnp0e2MB/DvEylAG4zTekScYpPO5ZKyPQ6erfet4B+6kwBedNP1WSM+8ENpfENAlNcA/40uO3e8tuMqpvlZxTmdNjeHTmTI17B/KXX7ov9aKdzwCLPdr+WIPJgaEYZ+GfjvyWkjvMOfIYCTllnzbTKoS/tx8zocGrJ5oOwr+0zehO/2J2oOLqs4F06ZSW2vhMj7G+nHk/7hd6Yc0Qvj8jD0XO5cZlYTg0ANxlML47wEQcYBnf1ZcsUkssdo8Q2tYjAVHWPn3oPJ2+5D67NomaAW9Zg52Yuct5ITvKQxUK4GntizFKB3fkOGgCV1I9p0xyLza4rEVr9VBJ1gmWDkLcJBP/Lt624s6PmYgNiyywx5DqOwb33K5Ybrd4VMRH3euWBFtXCHORg23D5Bq744hP6pL3rZt6a5o7obO0nZKcnSltH32ki5fqbZ5/AyHHRMaWhRe1rccqtfjdYVDeNHtBfO/tpKtaNelaYRDWI2B4Whfkvoa00bLT/QB7eomPbCgGVPr+rVfHPKgqSLqO1fzp3X7jgStdTiP5OGux/1sKENRJbVQba4DHdZW/ODJDCJsNX5TLMSCtPAKDzImiwZq6n4/OQsBSsQffXmGNoGeSJYTJxtmer27CpuiAPyGaqE7KbQ6vAIeKGtR58587I+YvtkZY/5cXHE/1zqj3yjJ2HmFc8mTbkS1KwmbzFHhdYr04eAZH3GCuWf6DHiZJmzQL2XrdP1+qsHJ6LIOPQVbApyoh5AHZsK9lx/CsRAANjqxxuSAVq5L/jA7ZZ9xeGkqiOMsNzRuowDsu0s2P6j0N2QJGNtn/cN+z/p3kzj11E7fKfOpw+c+IDXeTInZUZxEhYWoAPs0+/ya8JL4xcW2x2hvbUt4wzPwf+w3QO1R/aoWqX3AepJDEG/amfEnh617wFjxSCPU/GZQXBG0SPdWNXWl7msj6UuSYbOjzcxOpD4b+6WliQltwRAP8SDvF++i9WAQziDYqKdW4qONM/u20CF2+SQ2nz25EuTUOOsPNutsmhAxLFdDDYBErIFHu0y5eRZ2BYhph1jWMBFNuoNxYvJG45CDE5RmntQqmXGcnfypDZ5Ft7d3dzYBVX6HINRH3dyFChk/c0ZEiTF7D55cyABSdQiwhG61P+MX9hOcWYPRTuRXsBka+sZEwT3zP3xIysxDEyishyfiw622QZdRTn7CncxGAFksS6gEez8lEhHAexHNX5v50LFzdHQXLq/dkfuQ8gIeyPtj28Du2r4zwp5KR5/iMHcHUFvC2+OzX3i6g6jDRxN1wAABX5HsIw2te4iyUA8NNVOtvMgnXcs8aRJ35rijZzKWnSVXWk5O38Jft8TdovlSOiHFwR6Tr1nzYtYBw8aq17Eurdmeuua1ijCxM7Gs2i754OlU7qxdjEk86Ec1UJdn6AwQzaOPFMQzdCEW/dDmo+3buR2B0tVEDcNLej0+QwPQ8ouKMRXQAf9pYGgAVT+hzDTOR2G1rYZ4JK3uu42mvSl1c50glbJfP/e//7gU65Roz9mFWCaJiW3v21vOfLGKdRjZ0ZM7b/G8Fzw1+RjODhgfMtlOJr8XnL45BLnrzmw+DKN0GJo5XCtyEx2HWs7pJNGXAAJAY9uNGW5Xz3x9S1l9Ang0hL1HlOnGMEgf7iYOLv2lWMX7CQse1+VliKfHNWXEMfjFlKNiE1077vJoigk+mCOMtv0g9t77oRXxLEKo5sLACDVND+aPeVnG+iBBw2UMWMdZtF/DAJQY1+Nmm+1SWy21COEOJUwjvyePovRlVicK7gI9z2wgHb/HJOKCcWLBT51g+EucjlDWeEbV8t+1bY3nY72A6qILoKbG2UNY5C4HVlWU/mykmO0ee3VNZJr7M52GD1PQr0lhP8WBpR+anyxmwc5bdAM+vBvlJZvqmWndNvBQn0fVtJhI9vytQyEt+e3qDfxaTY7xOeOocu+bO+LGCSziS50M0sGsxl/l5uPK6S+v9r6cX3mvu6xpVkQBxbXdJavNzl6IrEOfIIZyN9kkl69NdsCKVXHQKS46EMBcJgWrkXbBUkUMpVwtOsktMVrYYgXyfngSmm0oOVoQRT/qw84opCJY2ApbvoTv71yUEkA4yLnZ7s8WJhgmlvWBUAiAam7gAAAAo0WZkglwAAAMv+SK0p/cx/rhSQHTYdDrH+sdbY+cJRFcr/TeUUN1B243OzhTAApdvsBS3y3sWeYFIGkFuVM1udzffLq+i7clfE9ePXmHOj6XyXKjWK+DiOG2cBvOHznWvSuD0fvOJep9xw/EGfWHTlndDTQVowkLA2sTogtSjxFjeQbyWfMRqTzQNP4GRHK0DpGS82K+RQ+cqrIJ0JIJchrqQFkILQutBWy9U/gAMuINPsqajAsS2YFKyHFTkkLfYIWngWCYzsAbm92sxN3GC2BkMKaGFK88ozvNAsFNW3lBZ/Vxpeb/bZ83iq/8fjwds0flqGTnqROmyO6scCgH3MhlXCgeJajruCsp+4BrPWJ4t4csBs4AEIbMV2/QspEeAoDkbT4vYWZTCKuEmFt6PfFTZ4tvN72VWXYTv0L18/8YLqu4VNycOjETLKzPkdqS+G+4ViALBOJdbKmwkNHMjWpHEJdrTpS2ONnA8ufqtg2Bpk8RTkzlD24iYtpcHBA+ysbTTkonw2pTuLYKAEe65ZNccaSI8iBTiok124e76FZIhe5Xqd0rZAZilN29BSpoME0N5RgsVXS0eQppFnh4/oACTWkFgGWGbla8is1rTTbaQjN/VXoPFMPpXXtoKkorYBR5q9FExN7KacKO68jd5+G33ptV/1zLKXlEMucm7HGj/Sxk7h9vmw/OR5n5iejXOwU4uX1T/SHzx4NaOc+SLg9H4PjUlQFK0mZsEvwEWnsejppA/iOdT6XRIWOlYObjLEz/zClkso6DRlGCl9QWZQRVffpuq6Jy5NhYMvjmZzbU7aJ37RI5N8zRVGDxzwWby13DoVVqtmgcN1NRYun8G0N3DecBn5OlehFCI/pv1h3lGzke7SOggSvNZbuHIAphrCqvwliH5NaHT0hJG/s+1n0ewDnE6zILIwwjqH4jMznna6v2PIZ3L/gzm4f7lnXCVzBNWhNBobv0V1T9bN5HyGHV1CZGjq9GwiCKZxAj9iOnrq6+kOgs4npiBaf9nyYRQOc4Lw9IRUMazZhhBJ2wpOpazwI2geLBLHD8pFAcOya6d4hllYiIdhoDv6bSueHUJS0X2bG5sdRIM5BniQIBYCL8WgCuaPTdgYPyyoJLLyNwh15cJqx3T5tLN8WO6z1KO3HZIX1h5OhfEY8B21GgIKhRoa7DvhuugoV23w68mBNKjJwEA5R/47+WjqbyLE6mNrZnYZ5Txm5G82VL8/Z5SJ8vbKrTpLNCdqbgVHJ7z9VbjKiSUAn7oZK91SEVabRP2tH4chhF6AtocngHSywgwtbH2cMobfr99oesixG6TVskiZ2LsMKEBrn7LC4YABEr3Zn49XDXs/j8x7XfN93qPP5Iz8F9j4zjVJ41O6i63HHbceLCZeiyjOpSHF0u+ms1dIH5BgxBY+UvBtBjcXmKoH2AxlI38uHAty2FFq7rFZhSJJdYh21q2GGj0Sbma0+O135tzDO8l0tnRd1kavJxyKvsOOjhruktkaFLwiH80TQfJz0mNeuXkOV+igDQg4w0GZnMK458M16QMfKBzTUewXyayqchmPHGbymPQ4b/LTx747TANpjAjAuFQ145Zc2IZNngYJSdTlKmTyjDjEY+/DynPzcYctjXoYfXYGhJA40rs169MG6QGBJ54Ff854PNZ6QVRWeZdlQOdRogNuE/9OXyih1Kv3QAwM3n0GMTroKaDXgW7UPdV9Ny60vGwnjrE4pTOmzDQ9DHH1r6ffIhtL8DeX6vTe4VDDgjp8pFXqfuEeYGo06c81HIMBo+lRnZhnqObvadFpbA8uSDi8j7ToFQDwacBdDXLFXFv9+/Lc0+BCY07FgWeSmRwX2lgoqPnvnzcHAU9e77+jDTNzp8c4FSpZEDsyBMV9RsY+1jDVFBO4d/z0cqETObgkh7cQrMRyr8nmlRvtrzDBwBdOHek9VBZckhAh2PKsyFHBaGehYTfTzzmIK9xuU/ffbg0z8/4w6Q3OFyxZCUx6WeTZpS4XLxRTv64QwZ0jWQBVBCL9DJvQEAAQraZQM2EaY2x2dtyqQKm+fWmSVV7KjGTCtlq4MaWFKoYvqcEcVWvkshcEMIIw5bZ+KUooYWMpyUO5OEcrRLRppCIf0AVW1iNX24DvCAdEybGettEVeCpQ6HRz6b6xv/OyvV3BcpRNB67lfWzKri3gAZto3QAGBfLMepHIS9zuOH3AYrpV3GSvoEk2JLjgsnKPkwM2cj2JAxSQ4DQhb7BPuRNYkvOG2oW42bucHFP4I5mLBY5D6kOcoDvl5/+d3Z1TeOkPjZapusu1SqDH3WGpbm0+2yF4X3jL8y+zM7JO93FKzLa/0EwSXZDMjDgUJ3eU4Rv9YgIa29LTEShGgqU35oOkCweSxlZo4Mx0IupHI2dTH7vBmtu9pxXYFszJW7sZXRv+HD+sGuPwwZWGcGNRYWoLezjDXsBi7zj4N97FwtmmpRQ1iIJ5GdB7gtg/FiViI9Ghujxja/1PfmqENABI6P+N54LMSGr/tcXUuk1nUmQw2WzvEIOvXBQDiceDhjghq+kzHWqofuCbv/CwWo3O6Ugx1nVKrnjcw2dN4Z8TtbfKCdMrWIUgWpZjKPJoBXPHkdL2LV/qiY03+07e+TshU1dibP51SK7ndHOXiUP2dfYLTEC2d5YtcxSoCMpwkew8hnANd+NDnEuTKeI0Z0gX2XaWiyiVOkC/T+5Wf3j9coHO1oCeKlDpbGxaNkoWLTi2c/oQ4FpDWeWJVztl2geCYb1A38u0KwwgXXXF6ba3aNKE92DA3IJYD6L2qka9ECVVObTnlyapwU8OP2q7/Cgf0u20vHRioNIlq93lgQKHs78xuS8YoC5mrXfEyrPj7tikQojWHRLv2IL5ZgKmGppX8iH6ZLi7CeGn/pQJaRK84B3Z7M+1E5DeRbX2oujkOQviRUNQCSJZNwiufW09XrTH0FVsOvrk8jnpbMcpFkuqs1zMr0xVN5Qrag5Vtn/inKfue6tKSPkGF1J/5QQ3aZKTs5aicXF9UIrghUKlfopDbMbsSpVTiNilh9ymDPjPCLjDt6tgDKO9aw+2noyuvKPR+0XI5CQy9Gw0+ZZeI2t85DXGMTfnM7uf8r1rcGkXghC9qgt0hP3kbfJMm8tI+Xwq6mNa3UlSNmF+5lIfwsxBCTfuCc9XfQCzNUG8PV38rw4OiTEGhJR8XcuCM+o7qINacO5ybWDoLJgaqfym0s76VkxqPjly1U5y+cqBJDAG0B0gngbL+hyGSfkK3pVcNqa63+WpUdUWX7fBncJFthOzzDrAKKPt2EfrHZNFEZ7MnsRz9+C5K0PvgjEyw7gatCLgZx9iOm5av4+edBxTUL8X80ceZHIC8bMCJfBIo/H+3o0LGvFOt6sLPGLxpz1JAC9JWAxdRFVIE/RGu2tMLkdUeJD/qQ+c6IIBugAEr8FwGo3C51NJlDh9p6tIn236ZOPKBuARRBUgKSIfz5HVpChlxdslfs2gVmdFUL0gP+Mj/gFpHAUvuBZ+jGttwto1zP5nHAlkTk2aMvt5xKr0qBUpivIghtdjvHqFGKPdwcGk4U+odpGVjGvfljDgB1NT+vZ6FEsM1lGj9ySmqupdtPN9QSY1LWD1nV2btYR9eVVNqwvILIlDml2MhGdXDqUOn67l/cPMwPy/G/+EWUIZloRfqlvP1nLR4M3ETqO87BTPmqAx9QCVB/A1Ft0xSej3nEh4HvVAyWhPskhpSEgtmGVKBvC4UMpvpmuXZbAsIRFsGGu22kjrcAEbspgiY0niVXMDcoi9l+Sgud0XPYXuqavdaf4g3F+3L86FuKasrW0iVtZR9pUJ61kWyE543rg8786XrHB2iMo+6+cgfWzoy0hmN2MvIZLc7YFTV6uvPCLbw3YpQVNoiIxhmu6vZIy0C33VSmRn3+CJoiUAqY1o24lzOPdAnkj9TyRxL7T/4VTFraYBTMTxGtzSlbZsCxOoTPL8gegWa+IAJZX18YPkzy04w1/mQmW1LOjjhe2J7yQ85TRYBiNN+RREcttDH5KV2Evf1PPKnSAci4BLyI5q3C3P7eclf1KQrdFOD394i/EMorh8VUUWbW3Kw7WFCNb0BVE6LP08OaK2paB++Hgmh8olteJQ161fWtIzP3Io3Iy674teq9Pgf+H96tchnq129TsiQwW2+1Cs21m+riA4ASD+RuFto5oToP9qHdUSBhaFP7zQV4EjhpnQG9okS6rKtsICAmUKkPbrOhCL58X8qlI0MBKuaKnZteJ4pKqVWS6wGmQ47v3tn3WmEYyGo0jsays7/DGG6QZB/VrLWSlMz1QVWJMBnhYGwETgN5xQT/mbb3S2P+MRR3b4z0dLPMhdK5v6VlVSr/d/A7NGZxk/NrfqTlFP7CeRGUcTvwaDt1flvecLCEhXWpa3HDhYtrH8Yj63LyXR8R+00jNlCwWp5rsUndpim4/UC/zHIV9O7NYFBUvJzCrJqzPjJizNSHQsKg2iAsfqzC7lBYT+qG2vJ9CStLeN4Q36e6ZPBpM9H4XpyyChZH9L9W4HaYqg7dUWPfyUNTQ4H77WvAGgcgJMBknoSnNtIy0RbvrwpsZhDj+KZx1b2ZkBhHiK/cHQYMk2i27r9wQYHc35KkfAJfii+vPGcUO7cKUKw7/ZYL2AB/BnHytbFaQUMx+UZBgZ7GlWv0kfNjuFa8Ei4vjHq6rtN9RoPJP0262ZNfXCIBUD8LDhbiOwsxbFix1NFf1kzjLXj3kIcBoaqdnyeN/S+0sDO8DtB5AVMayfbw4PM4+yAN0kcNy9yZZ7sqAAdT8B9dO6lQzQomrJfJzu6ANc4qaN+R5ZPI1GuF1KmSWIbMxfWENLBhgeK8hNsklILMjzM9FNEpbW3KVQ1vCRX3gOnUly4Z8vjxJH5wpbXQrBShME5sJaJqZd5qzgaNe8aEBUO1cpJ4lTcT7vpbD2eWjFB/i7bOqxsjVDVDhZ2C6RzKCs+N5s7Aab3dtsj57TYqMfUjJ8F3IS6zi5UkLozq82xFuJqlOwaJqOCdP5Zp6AxtRvmnKRik0KX9jOmMNHXgzfmP1ulNjyuErwxczWCNLew0DCiPR3yCA5nrNAr11+gsdoUsaWK7CJ42kYuShekWLazDmsrld5WYWNrScP9L50JrHmKtLeHcoRts8dl9rlsk+luOTs0YZQSbmuf0UDxLLwDcYLKgRgix0Tg1YRIH8RXsad8MtFLFomLa60bdZ4+ImfeuHReJRdbr4Ls+ebmtjUimwPUr5TKZlwQuUX8Cu0DMPwYZXOAMyQvyb4y24sKacObFMMUjyRUT0PQLD5j1PLcr9Q08xCTbqBRSV6q03HoAHBBolcyzYwLDnNRdCB77ZyHa8VSQt07d2Zte5hyTM7XoCmQ+DEBd48pNDxwy1Rak0lonMevtuOnK9XY9L3I3yZXYPiqAOXLrSpNdcGbKFeuiH6+gSDOJ8UTWBijWf1NAVfYB0rYXRRI+7TnezHoM41RLMHiPjNMaGR7chw7HEk4dB1IgsG07YBBhmY9+MGySJTQy47tAQqoVfDGmW80l+Nxv4j5v8emSDN6MTgpMLujNWMB1F2f2jIlx6MpWsT1rdCJmnv4UcVuJ7QZDDAeAsZbTrmj5dAwZDzE7QtqRhcykQMHGRd8y/U1dYrx7+kqTLgTtUyqvSQSIlV7B+/qyjWyBaFYMJ2u3WPhyhxphSSyqMe8CA2U05upqvIzmnMkmovwIWviNCBOucBXM96OFS1kjKy0702pcWpQPRo6HwQL0kvu70mPbOMrqCO4HpndxyX87W/LD68szMxNjW9BoFnsSADLVYg2Lysz25aQZwDugf4HFWzszc+9jFlnP+X0BxcQDMgkdvg8F/qzeR1fBuZaUAahZvhy0kBsBwBCgLHoYB/U9hQiroIwXscxsKVQ4cRT7TEl4WZUu8gwpUXQOU4pfgFpKYcGDVvOG6waOL6XJKksy81xMwdF+NSthoFt5PzKXzmZ7lpOa2taX+PBOMQNKwcHbZS/YHZ+87+Vbkf2F8ZopmaxY1cKxcXtVNp+ZcODRWNR7YkKcORyWDj6Q3tQainmeadlqmBMVq4Pz9dIq48GLyzyd3JCh5D3kL0ZBIaSEYLbNoCGFODJt23A1d2tXw0L+MeOZev5/mbHuyopoKlT2XHAOwfZ692qLUjXVZom5rDSBVPvN4N1VwHkyGEaemui4lHOvCY70rQ+HkVG/WltmcxJ07kfke/k62FXZbCYoOyeJTfvcA+GD7NeKAQMx2T5rWSIeNTzOMAg2erDd0zWEAfa5CZ9TLfVOqL6lbfKjZqHGEd4wC8lt+A2hgD44Z3GfupMsT262kwVB4Sl3lNcCbk/525mKT1NBu7mREV7VIBcnT7Ao7WT83+2d8ttk2lRbhviLZOXpJXkOmafjsj2OplpyCoHXFReyxi2hhS42DDaZz+aC9/t90Upv2QbBMylesBMTFRwgM1F8LwdM7aWOYZKl1SQozNWtgTFg2i8o5sNiZxhfpvsSUAXdi2uYmiN0poQXpwcMyDHga4jQ6+4eSfL2m1s8fBRgryrmZTdHl1NJtYBUJppdnla27j6kst3slSNg8vHzsT+mO+Bhldrj/HrJz9ZHR+g4RDo9rrFI+YOATTt6crOzOCS7O48rpFK1a6W/xJedISr0dih6+/+y9sieNVEq04FrDvxaqCphfrpCsQNGje6vJcLi2txufsU7OOXkPaV8cjTyrrb4hgNIZ3C3tvLWN+Fl/Ru/y5+jD6rNCsVmB6fs6i1udzYb2brnHAeZJR/NbFHb5QU3tppsaJ533qisFXW/QJFHphMFmmBOBnyn2p2YjYeqvRhq7zrLL4KGgoQDVRKzxlhYyBCfPTJCWVUSj6RMraNtigCJYvyxQAdn0e4m5l0fpC4tUt38I4yhluvTCXv6VkEcwP/e5CaM+nvXNoq+8O4OKbzJ1Jrec3Xro1YvDkcUBuQWZVtM4heXn5ac6hfFaYQFU/qYfu7p4x4kQqHGURipi4iQTnR9wm6G0pjQlSJecn+4DWAAP0O9GNnG2yZ+5Kcb2YLvpwiJeAxOPxKzyvS390bnsbquSxxTstvagU7fvRp3gmNtvVYfiwLWwFS/twnjqLgUQ+gFu6nPB5j8JAegtnSf0J/5yyLvgLpE4N94f4FbyCyUFNBa9DCsj6vnPZzNc0pdd1bQmphrc2QqoHAbPUYrmDmBIjxXuNFKZIkoFxCUsIjAClBzvFwaSljWi0Nm4CFkKt+4B3ZfdmujhK8IBRslF1Qrt4ncr/TmGr1WUVe84Y70Q4wsLneoHMGQVoFOqwBikiV1B5ICzJQO7ltveJZmV+A108JTNtyHdfN8dWFFXSx8eQ4bKpjFk4dkoTqtELB8oVmKw5BkJWfEnwxBMJW5/S55ZozN40sVgqglisvjGij7+nCVj3uGHai8NnrFJd4vkjupV0dcVy4Gr+6fj2HzmsyZ6K4TJzgOz4vj9+ZYXuXrlZ6is7q4Joqc/0u5qtpL02J3D+es9fNApu1kZ0gS2l7CMLElPcwZ5JESLhMNWNrH9uQR4KccY9IUg1cvXSdBI8Pb3J4+fw896NJMKN7B8RLZJ5xXd5O6JUB3anHvgLApUYSN4ha95gYLD7qikSRTnC4BKvFH4tlsPipndmTqVDVMI3KN5p9NHmfXAnf+tIQo8IjuehDCn5qSjLivXU/SJzQcEiVDKj5gd3y3FYACAroVHx94mYAB/YRxLc7NfdqMa9yoJ/QqcISukcY+AxnXsHMRNq8dRPmfRD/bz5dpXNj854SVMvjpmD1eG2vDQ84/QyQADNdF/AKkpDoLWDvBy2d/WQ/Ijp2rLCOvzEO2tzMXkUUdn6hVJXjvh87GP6LyKyt1gEvrLZj5e7j75IFy70ohBb3jvfQa55yadvPASSrLhqjsQjFH40CpK29EzQ+C7wBIfTHOqrhA2i9NGVgP5RYkLJ184XN8Y5HhOnT5x24y3nldhk66QQi7ONGgD6I4petwkw+GE8z2m+CuW9n8FYKQLVPfxFYZWfYTf3okeDTyu16WK5C3sv8hXbsYS8n6O2MnF8pYOO4tgdLCKSYryLfteO4T6hve6TDqRsyNF7JoXq03weysXce7YqFWXxV29vYCGT2PXV5aNj6Jfr7axsTTRG3QUiQyXGl5RKmsafTBvTb5fcZ50uZqkVCBlm/DB/oUQNjgLkUpeP3mdi2H6RrHvSXsD6YIRTTSmcFkGqJVn86yXoh7CUlIDQ3HspFv6/4xaXpKSCpGY9RPFirf353sLZo8fFVTOxyKF4SbbdU/GXFFvIvu4zGOHMLD/bdMVSvi8kt63njCtlJBB4daa36zISnQSeoQhBOztTQYtsSON7wZF9Dkbt2ZVqpY5O2mFF9r8BAi74cK5C8hPpM/EiqWcO7Rk4igf5Y4Uvu65S1p2ahWIcx43OuT6s6Yw0suJSv7Gb9V1r+un5AF1zUWGI7m9kDuPj46zJNpxYmyF6SvaVNS0uhZkPlddPPJM1ayTeNCVFGDyVM6J64fSqAAAGh/0gxGMwfxojYK9RIAcSa2eNJpUOhIHM+787gyjlP3gjS+oFPK0HX6t5aDRssbUWUTf0pyfIkc7xIdxU5WYPdFLjkhaVXS/wlOpKlYnrbp/ejzjivsSRs0FtkxLahjk15yK6bzi9szLd2tQdQnVnRusQ9ySNhHezVCgc7htJkAh5WZgvMAOhsBDZxt41NWRevVj012Awwci8QGD3IJvPt8u6TKhFxs606Or1RUElbBcD/L7DE7wlvl16eVeepau6K1QLLSFRDM25xfa/GBvgEgEuq6D65vPd+N392NzHLrmeSo6r6b/QtpBNy79aJzrh1pMT7xnWiGEPYvUVQoYgmuaQ+ozjBS+VDUzuN6bhFUN5Fc7WPvO0qzsXFD8UnPphJJxSPFiXnjLJiXRnP8lpZVJJTVpe4eEEagqBPE3RJKs0ZmsXKOPKE46OsUkctxdyG9qbpflpM3ax7i5qzjcNKCsj7G/x04GM/Vn1v4t8Lf6YhRUkFPWzO6GTZ5uUEo3NpLRsJQwW3WaxUeCXr6DvGV6EAJsfBArSf0RmKU4vTO0Cpkmq25dSBPDz9z6t7/Ms/Ey4bk0i7d6ZpqqRM9JzVgcd61dlT+yCJNB7nrcBCa4N/AOKS4s/kxHfoa/F0mpRscilxkQe8cvK+g6iIi90zqMBp0OFGnYLqfVDACDShgZ1iBeSvAHOcafvXVm66mYC8cw+woRWIXCbubt3LfDtGTuPefY+5ULtQofIcoAgt2ko3M7KLngi2+64mF2ikViAAABMCPvuCIhO2MXY8t5U7pH05m98JkZL1FQZ3PA4rZPl3wvAWq3WL66ISZqV3tWTr+Vf8eTK7nSI7J4N9cgLLt+hKQNCBBBZV66rGznl7Crr5Nd9bGtqoSHNqOJk7YjewVDqBZ+vGRa/n1Z/3jUG6FUVXLcjrbNcz6A48jDWLF4rX4eFXgNpi2VnRu/zUXrwYWKF/oscj+YQiv7u9qZbGDPIYRhZsABvTbTFjNAPQ8u42NLndICf+gm/oYgFpuhstgi2G5+jDyRyllKpqnpyPyPDVRe/pWemQhFE9BiRKDhWAm2mG1jJET+wADW6XMDLJoRjksbIBf1yGDmyjD9jttilYnzZFu9HfS7+RIiGG8B0iZ8UwBmgdIJ3qYr4dOJWuFrWRyW+eahBZjZs2KEuF5pakcF1ZkSLi/m+5jmM+oo9owZkad0m2RFPqcQto1lJzl/+Zw1zEJJByzk/XfExhu2NhFKHPYrtI3FVYNIrVZeHDiJcGf9QvUXSb/Mair3MRHyZ6QkrcEVB9WPjdb2JEStl+QMXo5Z8vceu3vLYJPX478oR1DE/K+A+fv5o252aYsFbeuyn8TRISCkfH2HdPW0dIzUVgSvLD9Yih9ydCACH++GtGKuiedkXioXtndqLXcNwNebOwTAGeESwGvvBsQw9xVaRwd1o+QABG72lIlggGQPND+g3t0EMKeXQ6jEIiOph1KxgQ1kChWRM3JldZ6ZE7Mno7p9aQRlpGFaguyhbvj7ibLSd1AvylgvQB0d/nts2zvTmJvEKxdWj3s/dK6apuLcMr4Ly+0sggmqRa3jcb+07ffgSy4wxP2fJjo8ndajHp+oaVhgWi5DGTpVbVpLPR/T8if19vQmzUB2EqLc9qkMY+ju2osdwh05a/JMMCvI/NkvgUcoTFLEYcMh+ZlbqR9gQBjAGXfG6W2gCWmPJIdZ2nU8tavxq1TotV0XH50fygC2blJKqsI9drtDvJZ5tAMdyQOC9KHJQ4YFh+EaqWSs4O3TQ71NbM534qMB7KGrpVDbCUZnMbBAqEvosJyN1Svlh1aaZacqLeEQJ/aAWzvU6hObGK2XnKN+TNMcxW+mJf1oEQ7K9sIh0Kb/XSnX8u2mTBadMpADZbnABX1V5a2f7L3EdAUAGT+3yQUdtp/JVe9HDgJbGwAf0FqjK+LjP6hXCQ+WZHEuYquexaFMcFFhkyb+SHIv+DOF9n8AENCJyy8+LQFO8vJqyrH/hqbtXp1CGXnfvrGL+TeJD3xlxyphT2/ck8xObRvyzP9TpUlmbFzxXP39bzhubFpzf8Suo3QfC3bXvpiv6wsNSoUQPJpPJXJ3y8jea+Ce9rrL7F4KAk/O0AG2pA4agTUrVjisJgsgCwcsB64z4kkpjZOha9dQkrfIXj4HLS+Zz9ioAEEYarGgbYP9EF2+nWVZjS5n0vC7nrzoL9gk2b4DB0zYddqp5xisFwk/OPlAmAXY7vSzKO9bKMF+alv/11DeO+87pirRTXizisLlmrfbezXMCCxV4XJMEB6CSS0A1Jmgu3prQeIyBz4eqyum2PQStMjENcMtjbjlLar1isFCxWg85wIMDPO3KnMeBD3niGpjBpz/RGpd4ADzLg07F+gvbXswintsfph4iHrn5Elb0yrRE9PGqP2fRx0dtJIBjyjRAXnBp020XU/Qc3USSzt8Z6wAac7fiAAHhYcZT4psDlWvHdxG0F0lH6RZ9SI4OkMZgc8mHeZLXRZgQnRckZoEXe8t292kd6b8kfAtzlUNH+wLvMiLUQ1aT1U8gfSB7eRQ8qf0FtNOQgOWJ8k4T3fvUV63mT9Jb6hdYi0SkIdJvt9ernoGJu5Gzy39v37Ukr3ByxShnG3UjPx6f3QypptcxJDQzDSu5FhRjQ9jHMkYsw8vF+T/k0W7Jp/0DGiZzHHSj3Aj84iM4XUhGllh4MKIe7RpH9MLAuItbUIBIJefj6CP0dDC7fUvTV7IRE2gy9KVzyRYESYBRyUOtdTsxV5z6TKFoHYcEzw3YujdKlUv6MlVM51roY9Heh+6WeQSDREl4ZWR83/NlUzKui3+RveXE4np0JeLnGCnAQ2N3X3WXkaswmJK/wp/znfoZObBzSRsS8w+LOgDZ/FrufZzr2OjxH/tauEzSmEK34h9nJxvxnib9aqsKV7F7U9243lJelXKMQNEZwxl7q8LMuVCR8Qgzj+kGTrOoq1yTX+ivfRtaupImddr4nKK2JtkA0s3uAou/kLhe45/S3QC5CwCEEWRQ4AiBYBuR/O3Ckiw8GnhvgBJZy+80ch69BLGfiVFh68xEm6DJIY0GRIutENAoqtMD2VPWG/tIXTnUcVwBn1hdVQ9DQaigwdDHY2nFR8KeRioTG3ezwwRwFnlJF8iWTpsZ8qddifK2wFOvU6j8p0XsowtNUTc89vUiCK2GoJ6U4QrQfnsuCkuaIJhJRgDsFrLQiIj0r98r0LKoiheu9rJmhQY+CPEk1ZWS7i60Jqde/7dOQwiUPCfpbeXTn4V5TgyxYbGZGPufNYO0XR8NX+Rio33vAS2ZWMGXQh8m7Z2NTbd5CozuKRxB9Kxne1O3nbo65tlfOHGDe4oxRjJrDwtQ2C3gGTVNEoMBqM3AUYzEE1xsxUlFvv4swzjAa1fT8g2KoUi/VH9gSO/varfDEP2n19PCvhkN7dYgQAAAABHMAAAAA=";
+        const SLIDES = [
+  {
+    "number": 1,
+    "title": "The Illusion of Control and Acceptance",
+    "context": "Emotional suffering arises when we fight reality and cling to outcomes beyond our control.",
+    "whatToLearn": [
+      "The Stoic dichotomy of control separates internal choices from external events.",
+      "Resistance to what has already happened creates secondary psychological suffering.",
+      "Acceptance is acknowledging facts objectively rather than approving of them.",
+      "Letting go is an active mental discipline, not passive resignation."
+    ],
+    "keyTakeaways": [
+      "You cannot control other people's reactions, the past, or unexpected disruptions.",
+      "Energy spent forcing external outcomes drains focus from your own responses.",
+      "Clarity begins the moment you drop the demand that reality be different."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Work: Pause before a presentation and separate your preparation (controllable) from the audience's reaction (uncontrollable).",
+      "Daily Habit: When stuck in traffic or facing delays, name the event neutrally and redirect attention to the next controllable step."
+    ]
+  },
+  {
+    "number": 2,
+    "title": "Detaching from Overthinking and Mental Loops",
+    "context": "Rumination disguises itself as problem-solving while keeping the mind trapped in worry.",
+    "whatToLearn": [
+      "How cognitive loops escalate minor uncertainties into perceived crises.",
+      "The difference between productive reflection and unproductive overthinking.",
+      "Externalizing thoughts through structured brain dumping to free working memory.",
+      "Using time-boxing to limit how long you analyze a single decision."
+    ],
+    "keyTakeaways": [
+      "Your brain is better at processing information than storing unresolved loops.",
+      "Writing down nagging worries converts vague dread into concrete items.",
+      "Action interrupts analysis paralysis faster than more thinking."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Everyday Life: Keep a trusted capture list to offload open loops before sleep or during a commute.",
+      "Work: Set a 10-minute timer for weighing trade-offs on non-critical decisions, then commit to the next reversible step."
+    ]
+  },
+  {
+    "number": 3,
+    "title": "Psychological Self-Distancing",
+    "context": "Stepping outside your immediate emotional reaction restores objective judgment.",
+    "whatToLearn": [
+      "Viewing difficult situations from a third-person observer perspective.",
+      "Separating passing emotional states from your core identity.",
+      "Recognizing anxiety as an external signal rather than a personal flaw.",
+      "Using neutral language to label emotions as temporary data."
+    ],
+    "keyTakeaways": [
+      "Objectivity grows when you create space between stimulus and response.",
+      "Emotions are weather patterns passing through, not permanent traits.",
+      "Observing a thought reduces its automatic power over your behavior."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Work: During a tough Q&A or technical pitch, treat unexpected glitches as neutral feedback rather than personal failure.",
+      "Everyday Life: Ask yourself, 'What advice would I give a close friend facing this exact situation?'"
+    ]
+  },
+  {
+    "number": 4,
+    "title": "Rewriting Negative Self-Scripts",
+    "context": "Rigid internal narratives reinforce anxiety unless deliberately examined and softened.",
+    "whatToLearn": [
+      "Identifying all-or-nothing statements and catastrophic thinking patterns.",
+      "Softening harsh labels by adding qualifying words like 'sometimes'.",
+      "Replacing self-critical scripts with grounded, compassionate observations.",
+      "Evidence-checking automatic assumptions against actual outcomes."
+    ],
+    "keyTakeaways": [
+      "Self-talk shapes whether challenges feel manageable or overwhelming.",
+      "Nuanced language breaks the grip of rigid, perfectionist expectations.",
+      "Questioning a thought is often enough to weaken its emotional charge."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Daily Habit: Rewrite 'I always mess this up' into 'Sometimes this step is tricky, and I can adjust my approach.'",
+      "Work: After a setback, document one factual lesson instead of drafting a sweeping judgment about your ability."
+    ]
+  },
+  {
+    "number": 5,
+    "title": "From Perfectionism to Excellentism",
+    "context": "Pursuing clear, meaningful value frees you from the paralysis of chasing flawlessness.",
+    "whatToLearn": [
+      "How perfectionism equates self-worth with error-free performance.",
+      "The shift toward excellentism: high standards paired with flexibility.",
+      "Treating mistakes as targeted feedback for iteration rather than defeat.",
+      "Defining 'good enough to ship' criteria for high-stakes tasks."
+    ],
+    "keyTakeaways": [
+      "Perfectionism raises anxiety while lowering actual creative output.",
+      "Excellentism keeps your focus on delivering genuine value to others.",
+      "Consistent progress outperforms rare moments of flawless execution."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Work: Focus your pitch or design review on clarity and audience impact rather than minor cosmetic flaws.",
+      "Personal Growth: Finish and iterate on a project rather than delaying release indefinitely."
+    ]
+  },
+  {
+    "number": 6,
+    "title": "Releasing Resentment and Moving Forward",
+    "context": "Holding onto past grievances keeps old wounds active in the present.",
+    "whatToLearn": [
+      "Distinguishing forgiveness from excusing harmful behavior.",
+      "Setting firm boundaries while letting go of the urge to replay past hurts.",
+      "Reclaiming mental bandwidth currently spent rehearsing old arguments.",
+      "Choosing closure as an internal decision rather than waiting for an apology."
+    ],
+    "keyTakeaways": [
+      "Resentment drains your present energy while leaving the past unchanged.",
+      "Forgiveness is primarily a gift to your own peace of mind.",
+      "Healthy boundaries protect your future without requiring lingering anger."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Relationships: Decide what boundary you need going forward, then stop replaying the past disagreement.",
+      "Everyday Life: When an old annoyance surfaces, acknowledge it briefly and redirect attention to a present priority."
+    ]
+  },
+  {
+    "number": 7,
+    "title": "Anchoring in the Present Moment",
+    "context": "Presence pulls the mind out of regret for yesterday and anxiety about tomorrow.",
+    "whatToLearn": [
+      "Simple grounding techniques to interrupt spiraling thoughts.",
+      "Shifting from threat mode to an alert, receptive state through gratitude.",
+      "Single-tasking to restore depth of focus and lower mental friction.",
+      "Noticing physical tension cues before emotional overwhelm escalates."
+    ],
+    "keyTakeaways": [
+      "Anxiety thrives in imagined futures; calm lives in immediate facts.",
+      "Gratitude interrupts automatic negativity by widening your attention.",
+      "Small pauses throughout the day compound into lasting emotional steadiness."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Daily Habit: Mentally name three specific things you are grateful for during your commute or morning routine.",
+      "Work: Take a 60-second breathing reset between back-to-back meetings to clear carryover stress."
+    ]
+  },
+  {
+    "number": 8,
+    "title": "Building Enduring Emotional Resilience",
+    "context": "Letting go is a repeatable daily practice that turns discomfort into steady strength.",
+    "whatToLearn": [
+      "Creating a sustainable routine of reflection, release, and refocus.",
+      "Treating everyday friction as training ground for composure.",
+      "Aligning daily actions with long-term values instead of fleeting moods.",
+      "Maintaining self-compassion as you navigate ongoing uncertainty."
+    ],
+    "keyTakeaways": [
+      "Resilience is built through small, repeated choices rather than grand gestures.",
+      "Discomfort becomes manageable when you stop treating it as an emergency.",
+      "Emotional freedom means choosing your response regardless of circumstance."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Weekly Review: Audit recurring stressors and ask which ones you can solve, delegate, or consciously release.",
+      "Everyday Life: Keep a simple two-step check-in: 'Is this in my control? What is my calmest next step?'"
+    ]
+  }
+];
+
+        const HAS_COVER = Boolean(BOOK_COVER && BOOK_COVER.startsWith('data:image/'));
+        // When HAS_COVER is true: 0 = Cover Slide, 1..SLIDES.length = Chapters
+        // When HAS_COVER is false: 0..SLIDES.length-1 = Chapters
+        let currentIndex = 0, layoutMode = 'grid', focusedBoxIndex = 0, isOverview = false;
+
+        function init() {
+            const subtitleEl = document.getElementById('cover-subtitle');
+            if (subtitleEl && !subtitleEl.textContent.trim()) subtitleEl.classList.add('hidden');
+            const countEl = document.getElementById('cover-chapter-count');
+            if (countEl) countEl.textContent = `${SLIDES.length} Chapters`;
+            const overviewSub = document.getElementById('overview-subtitle');
+            if (overviewSub) overviewSub.textContent = `Complete ${SLIDES.length}-Chapter 2×2 Study Slide Deck`;
+
+            if (HAS_COVER) {
+                document.querySelectorAll('img[data-book-cover]').forEach(img => { img.src = BOOK_COVER; });
+                document.querySelectorAll('[data-cover-only]').forEach(el => { el.classList.remove('hidden'); });
+                const fav = document.getElementById('favicon');
+                if (fav) fav.href = BOOK_COVER;
+            }
+
+            const select = document.getElementById('chapter-select');
+            const coverOpt = HAS_COVER ? `<option value="0">Cover: The Art of Letting Go</option>` : '';
+            const offset = HAS_COVER ? 1 : 0;
+            select.innerHTML = coverOpt +
+                SLIDES.map((s, i) => `<option value="${i + offset}">Slide ${String(s.number).padStart(2, '0')}: ${s.title}</option>`).join('');
+            renderSlide(); renderOverview(); setupTouchSwipe();
+        }
+
+        function totalPositions() { return HAS_COVER ? SLIDES.length + 1 : SLIDES.length; }
+
+        function renderSlide() {
+            const coverEl = document.getElementById('cover-slide');
+            const canvas = document.getElementById('slide-canvas');
+            const layoutGroup = document.getElementById('layout-toggle-group');
+            const total = totalPositions();
+
+            document.getElementById('chapter-select').value = currentIndex;
+            document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+            document.getElementById('btn-prev').disabled = currentIndex === 0;
+            document.getElementById('btn-next').disabled = currentIndex === total - 1;
+
+            if (HAS_COVER && currentIndex === 0) {
+                coverEl.classList.remove('hidden');
+                coverEl.classList.remove('slide-enter'); void coverEl.offsetWidth; coverEl.classList.add('slide-enter');
+                canvas.classList.add('hidden');
+                layoutGroup.classList.add('hidden');
+                document.getElementById('slide-counter').textContent = `Cover • ${SLIDES.length} Chapters`;
+                return;
+            }
+
+            coverEl.classList.add('hidden');
+            canvas.classList.remove('hidden');
+            if (!isOverview) layoutGroup.classList.remove('hidden');
+
+            const s = SLIDES[HAS_COVER ? currentIndex - 1 : currentIndex];
+            canvas.classList.remove('slide-enter'); void canvas.offsetWidth; canvas.classList.add('slide-enter');
+            document.getElementById('slide-badge').textContent = `Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}`;
+            document.getElementById('slide-counter').textContent = `Slide ${s.number} of ${SLIDES.length}`;
+            document.getElementById('slide-title').textContent = s.title;
+            document.getElementById('slide-context').textContent = `"${s.context}"`;
+            document.getElementById('box-learn').innerHTML = s.whatToLearn.map(item => `<li>${item}</li>`).join('');
+            document.getElementById('box-takeaways').innerHTML = s.keyTakeaways.map(item => `<li>${item}</li>`).join('');
+            const proverbsEl = document.getElementById('box-proverbs');
+            proverbsEl.innerHTML = s.proverbs === "None found in this chapter."
+                ? `<p class="italic text-slate-500">${s.proverbs}</p>`
+                : `<blockquote class="pl-3.5 border-l-2 border-indigo-500/70 font-serif italic text-slate-100">${s.proverbs}</blockquote>`;
+            document.getElementById('box-application').innerHTML = s.application.map(item => `<li>${item}</li>`).join('');
+            applyLayoutMode();
+        }
+
+        function setLayoutMode(mode) {
+            layoutMode = mode;
+            document.getElementById('btn-layout-grid').className = mode === 'grid' ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition" : "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+            document.getElementById('btn-layout-focus').className = mode === 'focus' ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition" : "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+            applyLayoutMode();
+        }
+        function selectFocusBox(boxIdx) { focusedBoxIndex = boxIdx; applyLayoutMode(); }
+        function applyLayoutMode() {
+            const grid = document.getElementById('bento-grid'), focusTabs = document.getElementById('focus-tabs');
+            if (layoutMode === 'grid') {
+                focusTabs.classList.add('hidden');
+                grid.className = "grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5";
+                for (let i = 0; i < 4; i++) {
+                    const box = document.getElementById(`box-${i}`);
+                    box.classList.remove('hidden', 'p-6', 'sm:p-8'); box.classList.add('p-5', 'sm:p-6');
+                }
+            } else {
+                focusTabs.classList.remove('hidden');
+                grid.className = "grid grid-cols-1 gap-4";
+                for (let i = 0; i < 4; i++) {
+                    const box = document.getElementById(`box-${i}`), tab = document.getElementById(`ftab-${i}`);
+                    if (i === focusedBoxIndex) {
+                        box.classList.remove('hidden', 'p-5', 'sm:p-6'); box.classList.add('p-6', 'sm:p-8');
+                        tab.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm transition";
+                    } else {
+                        box.classList.add('hidden');
+                        tab.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-400 hover:text-slate-200 transition";
+                    }
+                }
+            }
+        }
+        function goToSlide(idx) { currentIndex = parseInt(idx, 10); if (isOverview) toggleOverview(); renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        function nextSlide() { if (currentIndex < totalPositions() - 1) { currentIndex++; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        function prevSlide() { if (currentIndex > 0) { currentIndex--; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        function toggleOverview() {
+            isOverview = !isOverview;
+            document.getElementById('slide-view').classList.toggle('hidden', isOverview);
+            document.getElementById('deck-overview').classList.toggle('hidden', !isOverview);
+            document.getElementById('layout-toggle-group').classList.toggle('hidden', isOverview || (HAS_COVER && currentIndex === 0));
+            const btn = document.getElementById('btn-view-mode');
+            btn.textContent = isOverview ? 'Slide View' : 'All Slides';
+            btn.className = isOverview ? "px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition" : "px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition";
+        }
+        function openCoverModal() { if (HAS_COVER) document.getElementById('cover-modal').classList.remove('hidden'); }
+        function closeCoverModal() { document.getElementById('cover-modal').classList.add('hidden'); }
+        function renderOverview() {
+            const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+            const container = document.getElementById('overview-container');
+            const filtered = SLIDES.filter(s => !query || [s.title, s.context, s.proverbs, ...s.whatToLearn, ...s.keyTakeaways, ...s.application].join(' ').toLowerCase().includes(query));
+            const offset = HAS_COVER ? 0 : -1;
+            container.innerHTML = filtered.length ? filtered.map(s => `
+                <section class="print-slide bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-8 shadow-lg">
+                    <div class="pb-4 mb-5 border-b border-slate-800 flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}</span>
+                            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-1">${s.title}</h2>
+                            <p class="mt-2 text-sm text-amber-200/90 font-serif italic">"${s.context}"</p>
+                        </div>
+                        <button type="button" onclick="goToSlide(${s.number + offset})" class="no-print px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition">Open Slide</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">1. What to Learn</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400">${s.whatToLearn.map(i => `<li>${i}</li>`).join('')}</ul>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">2. Key Takeaways</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.keyTakeaways.map(i => `<li>${i}</li>`).join('')}</ul>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">3. Proverbs &amp; Notable Sayings</h3>
+                            <p class="text-sm leading-relaxed ${s.proverbs === 'None found in this chapter.' ? 'italic text-slate-500' : 'font-serif italic text-slate-100'}">${s.proverbs}</p>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">4. Day-to-Day &amp; Work Application</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.application.map(i => `<li>${i}</li>`).join('')}</ul>
+                        </div>
+                    </div>
+                </section>`).join('') : `<p class="text-center text-sm text-slate-500 py-12">No slides match your search.</p>`;
+        }
+        function saveOfflineDeck() {
+            const blob = new Blob(['<!DOCTYPE html>' + String.fromCharCode(10) + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob), link = document.createElement('a');
+            link.href = url; link.download = DOWNLOAD_FILENAME; document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(url);
+            const toast = document.getElementById('toast'); toast.classList.remove('opacity-0'); setTimeout(() => toast.classList.add('opacity-0'), 2200);
+        }
+        function setupTouchSwipe() {
+            let startX = 0; const target = document.getElementById('slide-view');
+            target.addEventListener('touchstart', e => { startX = e.changedTouches[0].screenX; }, { passive: true });
+            target.addEventListener('touchend', e => { const diff = startX - e.changedTouches[0].screenX; if (Math.abs(diff) > 55) diff > 0 ? nextSlide() : prevSlide(); }, { passive: true });
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { closeCoverModal(); return; }
+            if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName) || isOverview) return;
+            if (e.key === 'ArrowRight') nextSlide();
+            else if (e.key === 'ArrowLeft') prevSlide();
+            else if ((!HAS_COVER || currentIndex > 0) && layoutMode === 'focus' && ['1', '2', '3', '4'].includes(e.key)) selectFocusBox(parseInt(e.key, 10) - 1);
+        });
+        window.onload = init;
+    </script>
+</body>
+</html>
