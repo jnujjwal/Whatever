@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achieving High Performance (DK Essential Managers) — 2×2 Study Slide Deck</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Lora', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0F172A; color: #F1F5F9; }
+        .slide-enter { animation: slideFade 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes slideFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0F172A; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        @media print {
+            header, nav, .no-print { display: none !important; }
+            body { background: #ffffff !important; color: #0f172a !important; }
+            #slide-view { display: none !important; }
+            #deck-overview { display: block !important; }
+            .print-slide { break-inside: avoid; border: 1px solid #cbd5e1 !important; background: #ffffff !important; color: #0f172a !important; margin-bottom: 1.5rem !important; }
+            .print-box { border: 1px solid #e2e8f0 !important; background: #f8fafc !important; color: #1e293b !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+    <header class="sticky top-0 z-30 bg-[#0F172A]/90 backdrop-blur-md border-b border-slate-800/80 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0 flex-1 sm:flex-initial">
+                <div class="hidden sm:block">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90 block">Mike Bourne & Pippa Bourne</span>
+                    <h1 class="text-sm font-bold text-slate-100 leading-tight">Achieving High Performance (DK Essential Managers)</h1>
+                </div>
+                <span class="hidden sm:inline-block h-6 w-px bg-slate-800"></span>
+                <select id="chapter-select" aria-label="Jump to slide" onchange="goToSlide(this.value)"
+                    class="w-full sm:w-72 md:w-80 bg-slate-900/90 border border-slate-700/80 text-slate-200 text-xs sm:text-sm font-medium rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 transition truncate">
+                </select>
+            </div>
+            <div class="flex items-center gap-2">
+                <div id="layout-toggle-group" class="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-800" role="group" aria-label="Slide layout mode">
+                    <button type="button" id="btn-layout-grid" onclick="setLayoutMode('grid')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition">2×2 Grid</button>
+                    <button type="button" id="btn-layout-focus" onclick="setLayoutMode('focus')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition">Focused Box</button>
+                </div>
+                <button type="button" id="btn-view-mode" onclick="toggleOverview()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition">All Slides</button>
+                <button type="button" onclick="saveOfflineDeck()" class="px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-xs font-semibold text-amber-300 transition">Save</button>
+            </div>
+        </div>
+        <div class="w-full h-0.5 bg-slate-900">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-amber-400 transition-all duration-300" style="width: 10%;"></div>
+        </div>
+    </header>
+
+    <main id="slide-view" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8 flex flex-col justify-between">
+        <section id="slide-canvas" class="slide-enter bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl shadow-black/40 flex flex-col justify-between">
+            <div class="pb-5 mb-6 border-b border-slate-800/90">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span id="slide-badge" class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter 01</span>
+                    <span class="text-xs text-slate-500 hidden sm:inline">Use ← → keys or swipe to navigate</span>
+                </div>
+                <h2 id="slide-title" class="font-serif text-xl sm:text-2xl md:text-3xl font-semibold text-slate-50 leading-snug"></h2>
+                <p id="slide-context" class="mt-2.5 text-sm sm:text-base text-amber-200/90 font-serif italic leading-relaxed"></p>
+            </div>
+
+            <div id="focus-tabs" class="hidden mb-5 flex flex-wrap gap-2">
+                <button type="button" onclick="selectFocusBox(0)" id="ftab-0" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">1. What to Learn</button>
+                <button type="button" onclick="selectFocusBox(1)" id="ftab-1" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">2. Key Takeaways</button>
+                <button type="button" onclick="selectFocusBox(2)" id="ftab-2" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">3. Proverbs & Sayings</button>
+                <button type="button" onclick="selectFocusBox(3)" id="ftab-3" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">4. Day-to-Day & Work</button>
+            </div>
+
+            <div id="bento-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                <article id="box-0" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">1. What to Learn</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Core Concepts</span>
+                        </div>
+                        <ul id="box-learn" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400"></ul>
+                    </div>
+                </article>
+                <article id="box-1" class="bg-slate-950/60 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">2. Key Takeaways</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Core Insights</span>
+                        </div>
+                        <ul id="box-takeaways" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400"></ul>
+                    </div>
+                </article>
+                <article id="box-2" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">3. Proverbs & Notable Sayings</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Memorable Wisdom</span>
+                        </div>
+                        <div id="box-proverbs" class="text-sm sm:text-[15px] leading-relaxed"></div>
+                    </div>
+                </article>
+                <article id="box-3" class="bg-slate-950/60 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">4. Day-to-Day & Work Application</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Actionable Steps</span>
+                        </div>
+                        <ul id="box-application" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400"></ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <nav class="mt-5 sm:mt-6 flex items-center justify-between gap-3 no-print">
+            <button type="button" id="btn-prev" onclick="prevSlide()" class="px-4 sm:px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs sm:text-sm font-semibold text-slate-200 disabled:opacity-35 disabled:pointer-events-none transition">← Previous</button>
+            <div class="text-center"><span id="slide-counter" class="text-xs sm:text-sm font-semibold text-slate-300"></span></div>
+            <button type="button" id="btn-next" onclick="nextSlide()" class="px-4 sm:px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 disabled:opacity-35 disabled:pointer-events-none transition">Next →</button>
+        </nav>
+    </main>
+
+    <section id="deck-overview" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <div class="mb-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 no-print">
+            <input type="text" id="search-input" oninput="renderOverview()" placeholder="Search across all slides..." class="flex-1 bg-slate-900 border border-slate-800 text-slate-200 placeholder-slate-500 text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+            <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 whitespace-nowrap transition">Print / Save PDF</button>
+        </div>
+        <div id="overview-container" class="space-y-8"></div>
+    </section>
+
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-800 border border-slate-700 text-slate-100 text-xs font-medium px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 no-print">Saved offline HTML deck</div>
+
+    <script>
+        const DOWNLOAD_FILENAME = "Achieving-High-Performance-2x2-Study-Slides.html";
+        const SLIDES = [
+  {
+    "number": 1,
+    "title": "Self-Awareness, Feedback & Goal Setting",
+    "context": "High performance begins with seeing yourself clearly through others' eyes and visualizing what you truly want to achieve.",
+    "whatToLearn": [
+      "How 360-degree feedback and psychometric tools (Myers-Briggs, NERIS) reveal blind spots in how others perceive you.",
+      "The role of subconscious first-impression cues, visual signals, and vocal tone in shaping workplace opportunities.",
+      "Using 3-, 5-, and 10-year visualization exercises to clarify career and lifestyle ambitions before applying constraints.",
+      "The sticky-note prioritization method to separate what you currently enjoy from what you want to add to your role."
+    ],
+    "keyTakeaways": [
+      "70% of employers consider personality a top hiring factor; awareness lets you adjust your signals without faking who you are.",
+      "When reviewing feedback, deliberately reflect on positive strengths instead of fixating only on criticisms.",
+      "Job satisfaction does not always require leaving your job—it often comes from broadening your existing role.",
+      "Accountability works: 70% of people who sent weekly progress reports to a friend achieved their goals."
+    ],
+    "proverbs": "Reach for the sky — it is important to dream before you do a reality check.",
+    "application": [
+      "Work: Send a short 3-question feedback survey (confidence, approachability, clarity) to your manager, peers, and a client.",
+      "Career Planning: Write five things you enjoy at work on one colour of sticky notes and five things you want to do on another, then rank all ten on a wall.",
+      "Daily Habit: Pair up with a trusted peer to exchange brief weekly progress updates on your top personal goal."
+    ]
+  },
+  {
+    "number": 2,
+    "title": "Strengths, Personal Brand & Future Planning",
+    "context": "Combining a clear SWOT profile, an authentic personal brand, and a logical success map turns vague ambition into measurable progress.",
+    "whatToLearn": [
+      "Evaluating capabilities across three pillars: basic technical ability, interpersonal soft skills, and sector knowledge/experience.",
+      "Running a personal SWOT analysis (Strengths, Weaknesses, Opportunities, Threats) to spot skill gaps.",
+      "Building a consistent personal brand across three dimensions: looking the part, acting the part, and sounding the part.",
+      "Drafting a one-paragraph vision statement, a future CV (3–10 years out), and a backward-linked Success Map."
+    ],
+    "keyTakeaways": [
+      "Behaviour outweighs appearance: keeping promises, being ethical, and giving credit define your brand far more than clothes.",
+      "A plan is a reference point for judging new opportunities—helping you spot distractions versus true stepping stones.",
+      "Work backward from your ultimate goal on a Success Map and ask 'Why am I doing this?' to verify every link.",
+      "70% of people feel no urgency to achieve their goals, and only 43% set difficult or daring goals."
+    ],
+    "proverbs": "All plans are useless, but planning is vital.",
+    "application": [
+      "Career Growth: Read three job adverts for your dream role and draft a future CV showing the qualifications and experience you need.",
+      "Personal Brand: Audit your LinkedIn photo, email response speed, and speaking pace to ensure they match your target audience.",
+      "Goal Tracking: Draw a one-page Success Map connecting your 5-year goal down to concrete actions you can take this quarter."
+    ]
+  },
+  {
+    "number": 3,
+    "title": "Managing Your Time Effectively",
+    "context": "You cannot buy more hours in the day, so high performers audit where their time goes, prioritize by impact, and fiercely protect focused work.",
+    "whatToLearn": [
+      "Logging activities in 15-minute blocks for a full week (using paper or apps like RescueTime/Toggl) to see where time actually goes.",
+      "Applying the Urgency-Importance matrix: Urgent & Important first, Important & Not Urgent second, Urgent & Not Important third, and delegating or dropping the rest.",
+      "Matching creative and challenging work to your personal peak energy hours (morning vs. afternoon).",
+      "Eliminating interruptions through batched email checks, shared calendars, tidy workspaces, and clear boundaries."
+    ],
+    "keyTakeaways": [
+      "Workers check emails and messages every 6 minutes on average, and 40% never get more than 30 continuous minutes of focused time.",
+      "21% of working hours are lost to entertainment, news, and social media.",
+      "Handle documents only once whenever possible, and balance perfection against deadlines—a late masterpiece is useless.",
+      "Realistic daily plans that leave room for breaks and interruptions prevent demotivation."
+    ],
+    "proverbs": "Time is one of the few commodities you cannot buy.",
+    "application": [
+      "Work: Schedule two or three fixed 15-minute windows per day to process email and return calls instead of reacting constantly.",
+      "Daily Habit: Plan tomorrow's top priorities at the end of today, slotting deep strategic work into your highest-energy hours.",
+      "Focus: Share your online calendar and set status blocks during deadline work; if someone drops in, politely state your deadline."
+    ]
+  },
+  {
+    "number": 4,
+    "title": "Participating in & Chairing Meetings",
+    "context": "Whether in person or virtual, well-prepared participants and diplomatic chairs turn meetings from time-wasters into engines of visibility and action.",
+    "whatToLearn": [
+      "Preparing for meetings by reading materials early, sounding out allies, and drafting opening remarks in advance.",
+      "Making your mark by contributing early, supporting others clearly, asking clarifying questions, and avoiding over-talking.",
+      "Structuring clear agendas that label items 'To discuss' vs. 'To note' with realistic time allocations.",
+      "Chairing with diplomacy: drawing out quieter voices, curbing dominant speakers politely, and summarizing agreed actions for minutes."
+    ],
+    "keyTakeaways": [
+      "Before calling any meeting, ask whether an email or quick call would achieve the same outcome faster.",
+      "Minutes should focus on decisions made, action owners, and deadlines—and be circulated while the discussion is fresh.",
+      "In virtual meetings, test audio/video, check your background, mute when not speaking, and use chat for large-group Q&A.",
+      "A great chairperson ensures every attendee feels heard, valued, and clear on next steps."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Work: Before your next meeting, write down one clarifying question and one key point to introduce during the first 10 minutes.",
+      "Chairing: Use the polite redirect 'Thank you, that was useful—I see [Name] has something to add' to keep discussions balanced.",
+      "Virtual Meetings: Run a 2-minute pre-call checklist (mic, camera, background, recording permission) before joining."
+    ]
+  },
+  {
+    "number": 5,
+    "title": "Negotiating & Dealing with Conflict",
+    "context": "Successful negotiation relies on 80% preparation and clear trade-offs, while resolving conflict requires calm, early, and non-emotional intervention.",
+    "whatToLearn": [
+      "Defining four negotiation anchors beforehand: Must-Haves, Ideals, Give-Aways, and your BATNA (Best Alternative To a Negotiated Agreement).",
+      "Core bargaining tactics: timing it right, proposing conditional trades, summarizing as you go, and waiting in silence after making an offer.",
+      "Reading non-verbal cues and backing up every request with a clear reason to increase agreement.",
+      "Tailored coping strategies for five difficult workplace behaviours: Negative, Unresponsive, Overpowering, Lone Wolf, and Underachieving."
+    ],
+    "keyTakeaways": [
+      "80% of negotiation effort should go into preparation and only 20% into execution; 40% of US employees accept initial salary offers without negotiating.",
+      "Once a deal is agreed, never go back on it without exceptional cause—trust is your most valuable long-term asset.",
+      "Tackle conflict early in a private setting before toxic behaviour spreads to the rest of the team.",
+      "If someone becomes threatening or abusive, walk away with dignity and follow up later."
+    ],
+    "proverbs": "Ambiguity is the enemy of good negotiation.",
+    "application": [
+      "Salary & Deals: Before any negotiation, write a one-page sheet listing your Must-Haves, Give-Aways, BATNA, and the other side's likely priorities.",
+      "Conflict Resolution: Hold a private 1-on-1, state the issue logically without emotion, let them speak without interrupting, and co-create solutions.",
+      "Everyday Life: Practise offering conditional trades ('If you can do X, we can offer Y') in low-stakes situations."
+    ]
+  },
+  {
+    "number": 6,
+    "title": "Presenting with Impact",
+    "context": "Effortless presentations are built on structured preparation, expressive vocal delivery, clean visuals, and calm recovery when things go wrong.",
+    "whatToLearn": [
+      "The 9-step planning process: set objectives, use a 3-part structure (scene-setting, 3–4 main points, summary), signpost transitions, and use colour-coded cue cards.",
+      "Vocal technique: upright posture, projecting to the back of the room, and varying pace, tone, and pauses to avoid monotone delivery.",
+      "Visual slide hygiene: 1–2 slides per minute maximum, minimal data per slide, consistent typography, and zero typos.",
+      "Calming nerves through venue familiarity, progressive muscle relaxation, positive self-talk, and finding a friendly face."
+    ],
+    "keyTakeaways": [
+      "How you say something is remembered far better than the exact words you use.",
+      "A presentation is a two-way conversation—watch audience body language, make eye contact, and smile naturally.",
+      "In remote presentations, look directly into the camera lens, speak slightly slower, and exaggerate gestures slightly.",
+      "Audiences empathize with technical hitches; handling mishaps calmly makes you memorable for the right reasons."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Work: Trim your next slide deck to 3–4 core messages with no more than 1–2 uncluttered slides per minute.",
+      "Practice: Read a short story aloud with exaggerated tone and pauses to build natural vocal expression.",
+      "Pre-Talk Habit: Visit the room (or test your video platform) early, take slow deep breaths, and tell yourself 'I can do this!'"
+    ]
+  },
+  {
+    "number": 7,
+    "title": "Reading, Remembering & Being Creative",
+    "context": "Processing information faster through strategic scanning and mind mapping frees your brain to solve problems creatively by challenging hidden constraints.",
+    "whatToLearn": [
+      "Strategic non-fiction reading: read the introduction and final chapter first, scan headings and diagrams, then read in full after a gap.",
+      "Speed scanning by taking in whole sentences and paragraphs rather than individual words, plus visual-association tricks for remembering names.",
+      "Building colourful mind maps with central themes, branches, and outer twigs—reviewed at 1 day, 1 week, 1 month, and 1 year.",
+      "Unlocking creativity via group brainstorming (without premature judgment), perspective shifts, removing constraints, and benchmarking."
+    ],
+    "keyTakeaways": [
+      "The average silent reading speed in English is 238 words per minute; scanning a document before reading boosts both speed and recall.",
+      "Most workplace problems have already been solved elsewhere—benchmarking lets you adapt proven processes from top performers.",
+      "Asking 'What if this constraint wasn't there?' breaks linear thinking and sparks breakthrough innovations (like Dyson's bagless vacuum).",
+      "Tight deadlines can sharpen creativity, while 'sleeping on it' helps solve complex problems."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Work: Before a meeting you feel underprepared for, spend 5 minutes scanning headings, summaries, and diagrams to capture key facts.",
+      "Memory: When meeting someone new, repeat their name immediately and link it to a facial feature or vivid mental image.",
+      "Problem-Solving: List the top three 'We can't because...' assumptions on a current project and brainstorm solutions assuming they do not exist."
+    ]
+  },
+  {
+    "number": 8,
+    "title": "Building Confidence & Saying 'No'",
+    "context": "True confidence balances positive self-belief with humility, empowering you to protect your boundaries and say 'no' to work that derails your goals.",
+    "whatToLearn": [
+      "Building an 'Achievement Bank' of past wins, skills, and compliments to counter negative self-talk during moments of doubt.",
+      "Challenging inner fear by asking: 'What is the worst that can happen?', 'How likely is it?', and 'What is the best that can happen?'",
+      "Projecting outward confidence through upright posture, steady breathing, open gestures, and appropriate attire.",
+      "Recognizing overconfidence bias and evaluating requests using the 'What's in it for me?' checklist before saying yes or no."
+    ],
+    "keyTakeaways": [
+      "Positive thinking is associated with an 11% to 15% increase in life expectancy, while 73% of women report regularly lacking workplace confidence.",
+      "Overconfidence bias (acting without checking with stakeholders) can be just as damaging as low confidence.",
+      "Senior roles favour well-rounded individuals over workaholics—decide how much time you give your employer and stick to it.",
+      "Say 'no' politely, promptly, and firmly without complicated excuses when colleagues try to offload routine work."
+    ],
+    "proverbs": "Being successful is as much about what you decide not to do as what you decide to do.",
+    "application": [
+      "Daily Habit: Keep a running document of compliments, completed projects, and proud moments to review before high-stakes events.",
+      "Work Boundaries: When asked to take on extra work, pause and run the 8-question value check before replying.",
+      "Communication: Use a clean, firm refusal when overloaded: 'I'm sorry, I can't help out this time—I have a heavy workload myself.'"
+    ]
+  },
+  {
+    "number": 9,
+    "title": "Making Effective Decisions",
+    "context": "Structured decision-making combines transparent criteria, quantified alternatives, risk assessment, and emotional intuition to drive superior results.",
+    "whatToLearn": [
+      "The 7-step decision process: establish criteria, collect data, develop alternatives, evaluate options, decide, implement, and evaluate the outcome.",
+      "Using decision charts and lifetime cost calculations (such as comparing upfront cost vs. long-term running costs) to weigh options objectively.",
+      "Assessing risk by estimating best-case, most-likely, and worst-case outcomes—and checking whether you can survive the worst case.",
+      "Running transparent group decision processes that build team ownership even among those who initially disagreed."
+    ],
+    "keyTakeaways": [
+      "There is a 95% correlation between decision effectiveness and company performance, and diverse teams deliver 60% better results.",
+      "Always include 'doing nothing' as a baseline alternative to benchmark your other options against.",
+      "No major decision is purely rational; pay attention to gut discomfort—it often signals a risk your spreadsheet missed.",
+      "Post-project reviews are for learning, not apportioning blame."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Work: Before debating a major team choice, get everyone to agree on the top 3–5 evaluation criteria first.",
+      "Financial Choices: Build a simple lifetime-cost table comparing purchase price plus multi-year running costs instead of sticker price alone.",
+      "Risk Check: Overcome procrastination by writing down the worst-case scenario for each option and confirming whether you can recover from it."
+    ]
+  },
+  {
+    "number": 10,
+    "title": "Communicating & Listening Effectively",
+    "context": "Clear, audience-focused messaging paired with active, empathetic listening builds trust and gives you a decisive edge in every workplace interaction.",
+    "whatToLearn": [
+      "Matching your communication channel (phone, meeting, email, instant messaging, or formal report) to the urgency, complexity, and sensitivity of the message.",
+      "Writing sharp emails and reports: concise, jargon-free, active voice, clear punctuation, key details in attachments, and visuals for data.",
+      "Active listening: staying fully present instead of rehearsing your reply, reading vocal tone and body language, and summarizing to confirm understanding.",
+      "Knowing when to offer advice (only when asked, or gently via a personal story) versus simply listening with empathy and confidentiality."
+    ],
+    "keyTakeaways": [
+      "Communication is a two-way process—your job is to make it effortless for the audience to understand and act.",
+      "Always proofread emails before hitting send, avoid unnecessary CCs, and adjust formality to match the recipient's culture.",
+      "Never pretend to understand when you don't; asking for clarification shows engagement and prevents costly mistakes.",
+      "Ending conversations by summarizing agreed next steps in writing reinforces accountability."
+    ],
+    "proverbs": "Many people can talk, but few listen well.",
+    "application": [
+      "Writing: Edit your next report or email to replace passive phrasing ('The machine was taken away by...') with direct active verbs.",
+      "Meetings & 1-on-1s: Practice summarizing the other person's main point in your own words before sharing your own perspective.",
+      "Remote Calls: Call from a quiet space, keep your eyes on the video screen to catch visual cues, and ask before giving unsolicited advice."
+    ]
+  },
+  {
+    "number": 11,
+    "title": "Leadership & Succeeding as a Manager",
+    "context": "Great leaders inspire a shared vision and surround themselves with capable people, while effective managers coordinate resources and grow their team through clear delegation.",
+    "whatToLearn": [
+      "The three overlapping aims of leadership: creating a vision, ensuring team cohesiveness, and satisfying individual team members' needs.",
+      "Core leadership traits: integrity, enthusiasm, warmth, and being tough yet fair.",
+      "The 8-step cycle for managing team performance—from communicating the big picture and setting milestones to regular 1-on-1s and team reviews.",
+      "Delegating effectively by setting clear, measurable, time-bound, and participative objectives without micromanaging."
+    ],
+    "keyTakeaways": [
+      "Leaders are made, not born; you do not need every skill yourself if you surround yourself with trustworthy people who have them.",
+      "Delegation is not just about freeing your time—it is a primary tool for building your team's skills and confidence.",
+      "High-performing people feel valued, know what is expected, have the right tools, and see how their work helps the organization.",
+      "Share the team's successes publicly, and accept personal responsibility when things go wrong."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Management: Before delegating a task this week, write down the exact goal, deadline, quality standard, and decision boundaries.",
+      "Team Rhythm: Schedule recurring 1-on-1 check-ins to listen to concerns and support progress, alongside team reviews to adjust resources.",
+      "Leadership: Connect every new project kickoff explicitly to the organization's broader purpose."
+    ]
+  },
+  {
+    "number": 12,
+    "title": "Networking, Mentoring & Career Progression",
+    "context": "Sustained career success comes from nurturing two-way networks, learning from impartial mentors, making strategic job moves, and reviewing your plan annually.",
+    "whatToLearn": [
+      "Building internal and external networks (both in-person and virtual) by focusing on relationships and mutual value rather than hard selling.",
+      "Categorizing contacts into Decision-Makers, Influencers, Bridges, Links, and Gatekeepers—and following up consistently.",
+      "Selecting and working with an impartial mentor (internal or external) who probes your thinking and widens your perspective.",
+      "Addressing the five attributes recruiters seek (qualifications, experience, skills, position, and measurable success stories) and reviewing your plan yearly."
+    ],
+    "keyTakeaways": [
+      "79% of professionals view networking as vital to career success, yet 49% struggle to stay in touch due to lack of time.",
+      "Never leave a job on a sour note; focus on where you are moving to rather than simply escaping your current role.",
+      "Recruiters shortlist evidence of progression and concrete success stories—not just grand job titles.",
+      "Review your development plan at least once a year across four lenses: performance, learning, work-life benefits, and how your employer sees you."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Networking: Send a brief thank-you note after every new connection and set a recurring 2-month reminder to check in with key contacts.",
+      "CV & Interviews: Rewrite your top three CV bullets as outcome-focused success stories (delivered on time, under budget, or measurable impact).",
+      "Annual Review: Block one hour on your calendar every six to twelve months to audit your skills, satisfaction, and career trajectory."
+    ]
+  }
+];
+        let currentIndex = 0, layoutMode = 'grid', focusedBoxIndex = 0, isOverview = false;
+
+        function init() {
+            const select = document.getElementById('chapter-select');
+            select.innerHTML = SLIDES.map((s, i) => `<option value="${i}">Slide ${String(s.number).padStart(2, '0')}: ${s.title}</option>`).join('');
+            renderSlide(); renderOverview(); setupTouchSwipe();
+        }
+        function renderSlide() {
+            const s = SLIDES[currentIndex];
+            const canvas = document.getElementById('slide-canvas');
+            canvas.classList.remove('slide-enter'); void canvas.offsetWidth; canvas.classList.add('slide-enter');
+            document.getElementById('chapter-select').value = currentIndex;
+            document.getElementById('slide-badge').textContent = `Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}`;
+            document.getElementById('slide-counter').textContent = `Slide ${s.number} of ${SLIDES.length}`;
+            document.getElementById('slide-title').textContent = s.title;
+            document.getElementById('slide-context').textContent = `"${s.context}"`;
+            document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / SLIDES.length) * 100}%`;
+            document.getElementById('box-learn').innerHTML = s.whatToLearn.map(item => `<li>${item}</li>`).join('');
+            document.getElementById('box-takeaways').innerHTML = s.keyTakeaways.map(item => `<li>${item}</li>`).join('');
+            const proverbsEl = document.getElementById('box-proverbs');
+            proverbsEl.innerHTML = s.proverbs === "None found in this chapter."
+                ? `<p class="italic text-slate-500">${s.proverbs}</p>`
+                : `<blockquote class="pl-3.5 border-l-2 border-indigo-500/70 font-serif italic text-slate-100">${s.proverbs}</blockquote>`;
+            document.getElementById('box-application').innerHTML = s.application.map(item => `<li>${item}</li>`).join('');
+            document.getElementById('btn-prev').disabled = currentIndex === 0;
+            document.getElementById('btn-next').disabled = currentIndex === SLIDES.length - 1;
+            applyLayoutMode();
+        }
+        function setLayoutMode(mode) {
+            layoutMode = mode;
+            document.getElementById('btn-layout-grid').className = mode === 'grid' ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition" : "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+            document.getElementById('btn-layout-focus').className = mode === 'focus' ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition" : "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+            applyLayoutMode();
+        }
+        function selectFocusBox(boxIdx) { focusedBoxIndex = boxIdx; applyLayoutMode(); }
+        function applyLayoutMode() {
+            const grid = document.getElementById('bento-grid'), focusTabs = document.getElementById('focus-tabs');
+            if (layoutMode === 'grid') {
+                focusTabs.classList.add('hidden');
+                grid.className = "grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5";
+                for (let i = 0; i < 4; i++) {
+                    const box = document.getElementById(`box-${i}`);
+                    box.classList.remove('hidden', 'p-6', 'sm:p-8'); box.classList.add('p-5', 'sm:p-6');
+                }
+            } else {
+                focusTabs.classList.remove('hidden');
+                grid.className = "grid grid-cols-1 gap-4";
+                for (let i = 0; i < 4; i++) {
+                    const box = document.getElementById(`box-${i}`), tab = document.getElementById(`ftab-${i}`);
+                    if (i === focusedBoxIndex) {
+                        box.classList.remove('hidden', 'p-5', 'sm:p-6'); box.classList.add('p-6', 'sm:p-8');
+                        tab.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm transition";
+                    } else {
+                        box.classList.add('hidden');
+                        tab.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-400 hover:text-slate-200 transition";
+                    }
+                }
+            }
+        }
+        function goToSlide(idx) { currentIndex = parseInt(idx, 10); if (isOverview) toggleOverview(); renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        function nextSlide() { if (currentIndex < SLIDES.length - 1) { currentIndex++; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        function prevSlide() { if (currentIndex > 0) { currentIndex--; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        function toggleOverview() {
+            isOverview = !isOverview;
+            document.getElementById('slide-view').classList.toggle('hidden', isOverview);
+            document.getElementById('deck-overview').classList.toggle('hidden', !isOverview);
+            document.getElementById('layout-toggle-group').classList.toggle('hidden', isOverview);
+            const btn = document.getElementById('btn-view-mode');
+            btn.textContent = isOverview ? 'Slide View' : 'All Slides';
+            btn.className = isOverview ? "px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition" : "px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition";
+        }
+        function renderOverview() {
+            const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+            const container = document.getElementById('overview-container');
+            const filtered = SLIDES.filter(s => !query || [s.title, s.context, s.proverbs, ...s.whatToLearn, ...s.keyTakeaways, ...s.application].join(' ').toLowerCase().includes(query));
+            container.innerHTML = filtered.length ? filtered.map(s => `
+                <section class="print-slide bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-8 shadow-lg">
+                    <div class="pb-4 mb-5 border-b border-slate-800 flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}</span>
+                            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-1">${s.title}</h2>
+                            <p class="mt-2 text-sm text-amber-200/90 font-serif italic">"${s.context}"</p>
+                        </div>
+                        <button type="button" onclick="goToSlide(${s.number - 1})" class="no-print px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition">Open Slide</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">1. What to Learn</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400">${s.whatToLearn.map(i => `<li>${i}</li>`).join('')}</ul>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">2. Key Takeaways</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.keyTakeaways.map(i => `<li>${i}</li>`).join('')}</ul>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">3. Proverbs & Notable Sayings</h3>
+                            <p class="text-sm leading-relaxed ${s.proverbs === 'None found in this chapter.' ? 'italic text-slate-500' : 'font-serif italic text-slate-100'}">${s.proverbs}</p>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">4. Day-to-Day & Work Application</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.application.map(i => `<li>${i}</li>`).join('')}</ul>
+                        </div>
+                    </div>
+                </section>`).join('') : `<p class="text-center text-sm text-slate-500 py-12">No slides match your search.</p>`;
+        }
+        function saveOfflineDeck() {
+            const blob = new Blob(['<!DOCTYPE html>' + String.fromCharCode(10) + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob), link = document.createElement('a');
+            link.href = url; link.download = DOWNLOAD_FILENAME; document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(url);
+            const toast = document.getElementById('toast'); toast.classList.remove('opacity-0'); setTimeout(() => toast.classList.add('opacity-0'), 2200);
+        }
+        function setupTouchSwipe() {
+            let startX = 0; const target = document.getElementById('slide-canvas');
+            target.addEventListener('touchstart', e => { startX = e.changedTouches[0].screenX; }, { passive: true });
+            target.addEventListener('touchend', e => { const diff = startX - e.changedTouches[0].screenX; if (Math.abs(diff) > 55) diff > 0 ? nextSlide() : prevSlide(); }, { passive: true });
+        }
+        document.addEventListener('keydown', e => {
+            if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName) || isOverview) return;
+            if (e.key === 'ArrowRight') nextSlide();
+            else if (e.key === 'ArrowLeft') prevSlide();
+            else if (layoutMode === 'focus' && ['1', '2', '3', '4'].includes(e.key)) selectFocusBox(parseInt(e.key, 10) - 1);
+        });
+        window.onload = init;
+    </script>
+</body>
+</html>
