@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Lying to Yourself — 2×2 Study Slide Deck</title>
+    <link id="favicon" rel="icon" type="image/webp" href="">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Lora', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0F172A; color: #F1F5F9; }
+        .slide-enter { animation: slideFade 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes slideFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0F172A; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        @media print {
+            header, nav, .no-print { display: none !important; }
+            body { background: #ffffff !important; color: #0f172a !important; }
+            #slide-view { display: none !important; }
+            #deck-overview { display: block !important; }
+            .print-slide { break-inside: avoid; border: 1px solid #cbd5e1 !important; background: #ffffff !important; color: #0f172a !important; margin-bottom: 1.5rem !important; }
+            .print-box { border: 1px solid #e2e8f0 !important; background: #f8fafc !important; color: #1e293b !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+    <header class="sticky top-0 z-30 bg-[#0F172A]/90 backdrop-blur-md border-b border-slate-800/80 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0 flex-1 sm:flex-initial">
+                <button type="button" data-cover-only onclick="openCoverModal()" title="View full book cover"
+                    class="hidden shrink-0 group relative rounded-md overflow-hidden border border-slate-700/80 hover:border-amber-400/70 transition focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+                    <img data-book-cover alt="Start Lying to Yourself Book Cover" class="w-8 h-11 object-cover block group-hover:scale-105 transition-transform duration-200">
+                </button>
+                <div class="hidden sm:block">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90 block">Simon Gilham</span>
+                    <h1 class="text-sm font-bold text-slate-100 leading-tight">Start Lying to Yourself</h1>
+                </div>
+                <span class="hidden sm:inline-block h-6 w-px bg-slate-800"></span>
+                <select id="chapter-select" aria-label="Jump to slide" onchange="goToSlide(this.value)"
+                    class="w-full sm:w-72 md:w-80 bg-slate-900/90 border border-slate-700/80 text-slate-200 text-xs sm:text-sm font-medium rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 transition truncate">
+                </select>
+            </div>
+            <div class="flex items-center gap-2">
+                <div id="layout-toggle-group" class="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-800" role="group" aria-label="Slide layout mode">
+                    <button type="button" id="btn-layout-grid" onclick="setLayoutMode('grid')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition">2×2 Grid</button>
+                    <button type="button" id="btn-layout-focus" onclick="setLayoutMode('focus')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition">Focused Box</button>
+                </div>
+                <button type="button" id="btn-view-mode" onclick="toggleOverview()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition">All Slides</button>
+                <button type="button" onclick="saveOfflineDeck()" class="px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-xs font-semibold text-amber-300 transition">Save</button>
+            </div>
+        </div>
+        <div class="w-full h-0.5 bg-slate-900">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-amber-400 transition-all duration-300" style="width: 8%;"></div>
+        </div>
+    </header>
+
+    <main id="slide-view" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8 flex flex-col justify-between">
+        <!-- Cover Slide (Slide 0, shown when BOOK_COVER is provided) -->
+        <section id="cover-slide" class="hidden slide-enter bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/40">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-5 flex justify-center">
+                    <div class="relative group cursor-pointer" onclick="openCoverModal()">
+                        <div class="absolute -inset-1 bg-gradient-to-tr from-indigo-500/30 via-teal-500/20 to-amber-400/30 rounded-2xl blur-md opacity-70 group-hover:opacity-100 transition"></div>
+                        <img data-book-cover alt="Start Lying to Yourself Book Cover"
+                            class="relative w-56 sm:w-64 md:w-72 rounded-xl shadow-2xl shadow-black/60 border border-slate-700/70 block">
+                    </div>
+                </div>
+                <div class="md:col-span-7 space-y-5 text-center md:text-left">
+                    <div>
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-xs font-bold uppercase tracking-widest text-indigo-300">2×2 Study Slide Deck</span>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-amber-400/90 mb-1.5">Simon Gilham</p>
+                        <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-50 leading-tight">Start Lying to Yourself</h2>
+                        <p id="cover-subtitle" class="text-sm sm:text-base text-slate-400 mt-1">20 Truths to Manifest the Life You Want</p>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto md:mx-0">A three-stage guide to self-reprogramming through empowering lies—helping you wake up from autopilot, break inherited programming, and step into your future self using the As If principle and the LIE Method.</p>
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 text-xs text-slate-400 pt-1">
+                        <span id="cover-chapter-count" class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800"></span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">4-Box Bento Schema</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">Offline &amp; Print Ready</span>
+                    </div>
+                    <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                        <button type="button" onclick="goToSlide(1)"
+                            class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 transition">
+                            Start Deck →
+                        </button>
+                        <button type="button" onclick="toggleOverview()"
+                            class="px-5 py-3 rounded-xl bg-slate-950/70 hover:bg-slate-800 border border-slate-700/80 text-sm font-semibold text-slate-200 transition">
+                            Browse All Chapters
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter Slide Canvas -->
+        <section id="slide-canvas" class="hidden slide-enter bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl shadow-black/40 flex flex-col justify-between">
+            <div class="pb-5 mb-6 border-b border-slate-800/90">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span id="slide-badge" class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter 01</span>
+                    <span class="text-xs text-slate-500 hidden sm:inline">Use ← → keys or swipe to navigate</span>
+                </div>
+                <h2 id="slide-title" class="font-serif text-xl sm:text-2xl md:text-3xl font-semibold text-slate-50 leading-snug"></h2>
+                <p id="slide-context" class="mt-2.5 text-sm sm:text-base text-amber-200/90 font-serif italic leading-relaxed"></p>
+            </div>
+
+            <div id="focus-tabs" class="hidden mb-5 flex flex-wrap gap-2">
+                <button type="button" onclick="selectFocusBox(0)" id="ftab-0" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">1. What to Learn</button>
+                <button type="button" onclick="selectFocusBox(1)" id="ftab-1" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">2. Key Takeaways</button>
+                <button type="button" onclick="selectFocusBox(2)" id="ftab-2" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">3. Proverbs &amp; Sayings</button>
+                <button type="button" onclick="selectFocusBox(3)" id="ftab-3" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">4. Day-to-Day &amp; Work</button>
+            </div>
+
+            <div id="bento-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                <article id="box-0" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">1. What to Learn</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Core Concepts</span>
+                        </div>
+                        <ul id="box-learn" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400"></ul>
+                    </div>
+                </article>
+                <article id="box-1" class="bg-slate-950/60 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">2. Key Takeaways</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Core Insights</span>
+                        </div>
+                        <ul id="box-takeaways" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400"></ul>
+                    </div>
+                </article>
+                <article id="box-2" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">3. Proverbs &amp; Notable Sayings</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Memorable Wisdom</span>
+                        </div>
+                        <div id="box-proverbs" class="text-sm sm:text-[15px] leading-relaxed"></div>
+                    </div>
+                </article>
+                <article id="box-3" class="bg-slate-950/60 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">4. Day-to-Day &amp; Work Application</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Actionable Steps</span>
+                        </div>
+                        <ul id="box-application" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400"></ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <nav class="mt-5 sm:mt-6 flex items-center justify-between gap-3 no-print">
+            <button type="button" id="btn-prev" onclick="prevSlide()" class="px-4 sm:px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs sm:text-sm font-semibold text-slate-200 disabled:opacity-35 disabled:pointer-events-none transition">← Previous</button>
+            <div class="text-center"><span id="slide-counter" class="text-xs sm:text-sm font-semibold text-slate-300"></span></div>
+            <button type="button" id="btn-next" onclick="nextSlide()" class="px-4 sm:px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 disabled:opacity-35 disabled:pointer-events-none transition">Next →</button>
+        </nav>
+    </main>
+
+    <section id="deck-overview" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <!-- Overview & Print Cover Banner (shown when BOOK_COVER is provided) -->
+        <div data-cover-only class="hidden print-slide mb-6 bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-5">
+            <img data-book-cover alt="Start Lying to Yourself Book Cover" class="w-24 sm:w-28 rounded-lg shadow-lg border border-slate-700/70 shrink-0">
+            <div class="text-center sm:text-left">
+                <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90">Simon Gilham</span>
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-0.5">Start Lying to Yourself</h2>
+                <p id="overview-subtitle" class="text-xs sm:text-sm text-slate-400 mt-1"></p>
+            </div>
+        </div>
+
+        <div class="mb-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 no-print">
+            <input type="text" id="search-input" oninput="renderOverview()" placeholder="Search across all slides..." class="flex-1 bg-slate-900 border border-slate-800 text-slate-200 placeholder-slate-500 text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+            <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 whitespace-nowrap transition">Print / Save PDF</button>
+        </div>
+        <div id="overview-container" class="space-y-8"></div>
+    </section>
+
+    <!-- Full-Size Cover Lightbox Modal -->
+    <div id="cover-modal" onclick="closeCoverModal()" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="relative max-w-sm w-full" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeCoverModal()" aria-label="Close cover preview"
+                class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm font-bold flex items-center justify-center shadow-lg transition">✕</button>
+            <img data-book-cover alt="Start Lying to Yourself Book Cover" class="w-full rounded-xl shadow-2xl border border-slate-700/80 block">
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-800 border border-slate-700 text-slate-100 text-xs font-medium px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 no-print">Saved offline HTML deck</div>
+
+    <script>
+        const DOWNLOAD_FILENAME = "Start-Lying-to-Yourself-2x2-Study-Slides.html";
+        const BOOK_COVER = "data:image/webp;base64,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";
+        const SLIDES = [
+  {
+    "number": 1,
+    "title": "Introduction: The As If Principle & Self-Reprogramming",
+    "context": "Stop believing the lies that limit you and begin telling yourself the ones that set you free.",
+    "whatToLearn": [
+      "Empowering lies complement Stop Lying to Yourself by replacing dismantled limiting stories with a deliberate new blueprint.",
+      "The three-stage journey: Stage I (Wake Up and Reclaim Your Life), Stage II (Break the Old Programming), and Stage III (Become Your Future Self).",
+      "The As If principle treats your brain like a GPS that follows the destination you program in, not the route you are used to.",
+      "Micro-shifts matter: acting and speaking for 90 seconds as if a desired future already happened creates immediate posture and mindset shifts."
+    ],
+    "keyTakeaways": [
+      "This book is not about denying reality; it is about reshaping it through purposeful self-reprogramming.",
+      "Staying stuck is the real lie; resilience is movement and refusing to remain in limbo.",
+      "You do not need external evidence or readiness before choosing who you want to become next.",
+      "The stories you tell yourself either trap you or transform you—rehearsing a better story writes your next chapter."
+    ],
+    "proverbs": "Because sometimes the right story can save your life. — Simon Gilham",
+    "application": [
+      "Daily Reset: Pick one empowering lie and live it on purpose for the next 24 hours to test what shifts.",
+      "90-Second Rehearsal: Before an important conversation, sit, breathe, and speak as if the best outcome has already happened.",
+      "Work & Leadership: Shift from waiting for proof of readiness to modeling the posture of your future role today."
+    ]
+  },
+  {
+    "number": 2,
+    "title": "Stage I: Empowering Lies & The LIE Method (Lies 1–2)",
+    "context": "Your mind does not care if something is true; it cares if it is familiar.",
+    "whatToLearn": [
+      "Lie 1 ('I empower myself by lying'): Reframe lying like fire or a surgeon's knife—destructive when reckless, healing and constructive when purposeful.",
+      "The change algorithm: Thought → Rehearsal → Identity → Action → Outcome.",
+      "Lie 2 ('I can handle anything that comes my way'): Use past survivals as proof of resilience rather than letting old scars dictate your identity.",
+      "The 3-step LIE Method: Label the limiting belief, Install the empowering lie, and Embody it through action."
+    ],
+    "keyTakeaways": [
+      "Limiting lies whisper until familiarity hardens them into perceived facts; empowering lies interrupt that autopilot loop.",
+      "Break overwhelming challenges down into smaller handles: the next ten minutes, this conversation, or one small choice right now.",
+      "Practice resilience in calm moments so it becomes muscle memory before a crisis arrives.",
+      "Worth is present, not pending—you do not have to earn rest, praise, or belonging like a reward."
+    ],
+    "proverbs": "You don't have to earn your worth. You get to express it. — Simon Gilham",
+    "application": [
+      "Self-Talk Audit: Catch autopilot reactions to mistakes and replace 'Why do I always do this?' with 'I'm human. Let's move on.'",
+      "Accepting Offers: When complimented, say 'Thank you' and let it stand; take a 10-minute rest without guilt.",
+      "Work: Write down three hard situations you survived and keep them visible as evidence when facing a new risk."
+    ]
+  },
+  {
+    "number": 3,
+    "title": "Stage I: Identity-First Living & Belief Before Proof (Lies 3–4)",
+    "context": "Identity sticks when behavior agrees, and belief often has to precede evidence.",
+    "whatToLearn": [
+      "Lie 3 ('I already am who I want to become'): Practice Living As If and Talking As If—claim your identity before the bank account, CV, or applause agrees.",
+      "Shrinking disguises itself as humility, politeness, or being easy-going, keeping you safe at the cost of selfhood.",
+      "Lie 4 ('This is going to work'): Understand the Reticular Activating System (RAS) as your brain's search engine that filters for threat or possibility.",
+      "Flip 'What if I fail?' into 'What if it works out?' to train your mind to spot options instead of worst-case scenarios."
+    ],
+    "keyTakeaways": [
+      "The car did not create the identity; the identity created the car—transformation starts with a decision, not proof.",
+      "Taking up space is not arrogance; it is honest alignment with who you are becoming.",
+      "Realism rarely builds anything remarkable; hope with its sleeves rolled up creates momentum in the absence of certainty.",
+      "Your 'normal' does not have to be the default you inherited—you can consciously design a chosen normal."
+    ],
+    "proverbs": "Your normal doesn't have to be the default you were handed—it can be the life you consciously design. — Simon Gilham",
+    "application": [
+      "Communication: Speak in meetings as if your value is nonnegotiable and ask, 'What would the me I'm becoming do right now?'",
+      "Mental Search Filter: Each morning this week, say 'This is going to work' aloud and take one small action toward it.",
+      "Life Design: Make two columns—'Inherited Normal' and 'Chosen Normal'—and question every draining pattern."
+    ]
+  },
+  {
+    "number": 4,
+    "title": "Stage I: Invisible Motion & Action Over Certainty (Lies 5–6)",
+    "context": "Confidence is not a prerequisite for taking risks; it is the result of taking risks.",
+    "whatToLearn": [
+      "Lie 5 ('Everything is already changing'): Like a seed splitting underground, the hardest transformation happens before visible shoots appear.",
+      "Micro-victories—honest conversations, pauses before old reactions, keeping quiet promises—compound into major breakthroughs.",
+      "Lie 6 ('I know what I'm doing'): Most capable people improvise; driving at night only requires headlights showing a few meters ahead.",
+      "Separate what is truly yours to carry from invisible emotional labor taken on to keep others comfortable."
+    ],
+    "keyTakeaways": [
+      "Authenticity does not destroy—it frees; avoiding a quiet inner truth only makes it heavier over time.",
+      "When you say 'I don't know what I'm doing,' you often mean 'I don't feel like I belong here.'",
+      "Clarity and confidence arrive after you act, not before.",
+      "Responsibility was never about carrying more, but about carrying only what is truly yours."
+    ],
+    "proverbs": "Responsibility was never about carrying more, but about carrying only what's truly yours. — Simon Gilham",
+    "application": [
+      "Daily Log: Write down three invisible micro-victories at the end of the day to prove motion is already happening.",
+      "Work Boundaries: Draw a line down a page—'What's Mine' vs. 'What's Not'—and stop rescuing others from their own choices.",
+      "Facing Uncertainty: Pick one task where you feel unqualified and take the next small step as if you trust yourself."
+    ]
+  },
+  {
+    "number": 5,
+    "title": "Stage II: Claiming Belonging & Permission to Want More (Lies 7–8)",
+    "context": "Growth itself triggers imposter syndrome; wanting more is not greed, it is evolution.",
+    "whatToLearn": [
+      "Lie 7 ('I'm supposed to be here'): Imposter syndrome interrogates your right to exist rather than your actual ability.",
+      "Belonging is a posture—like taking an assigned airplane seat without asking permission from the flight attendant.",
+      "Ask 'Who taught you that?' to trace inherited fears back to their source and separate their truth from yours.",
+      "Lie 8 ('It's safe to want more'): Desire and gratitude are dance partners; you can love your life and still build an extension."
+    ],
+    "keyTakeaways": [
+      "Fitting in is about blending in; belonging is about showing up whole.",
+      "The cage of old beliefs was never locked—it was just familiar.",
+      "Reasonable dreams trimmed to fit others' comfort zones will never set you on fire.",
+      "Your wants are signals from your future self pointing toward your next chapter."
+    ],
+    "proverbs": "Your dream was never supposed to fit inside someone else's comfort zone. — Simon Gilham",
+    "application": [
+      "Posture Shift: For one week, roll your shoulders back, make eye contact, and silently say 'I'm supposed to be here' when entering any room.",
+      "Reframe Desire: Name one bold desire you have been downsizing, say it aloud, and take one tiny step toward it.",
+      "Mindset Check: When guilt arises over wanting more, ask whose scarcity story you are repeating."
+    ]
+  },
+  {
+    "number": 6,
+    "title": "Stage II: Letting Go & Trusting Beyond the 'How' (Lies 9–10)",
+    "context": "The bridge to your new life builds itself under your feet, one small act of courage at a time.",
+    "whatToLearn": [
+      "Lie 9 ('I'm happy to let go'): Releasing others' expectations ends the exhaustion of constant self-editing and auditioning.",
+      "Acknowledge invisible losses—estrangement, faded friendships, and relationships that never lived up to what you hoped.",
+      "Lie 10 ('The how doesn't matter'): Control is a seductive illusion; waiting for a complete map keeps you stuck in planning mode.",
+      "Recognize signs you have outgrown something: you have to shrink to fit, replay the past, or feel relief imagining walking away."
+    ],
+    "keyTakeaways": [
+      "Protecting your peace is not a betrayal of anyone; it is a commitment to reality.",
+      "You did not lose people because you were not enough; you lost them because they were not capable of seeing you.",
+      "Clarity is earned in the walking, not in the waiting—momentum reveals unexpected resources and allies.",
+      "Outgrowing an old life does not mean it was wasted; it taught you what you needed to reach this chapter."
+    ],
+    "proverbs": "The life you've outgrown was not wasted. — Simon Gilham",
+    "application": [
+      "Closure Practice: Write an unsent letter pouring out everything left unsaid to validate and release invisible grief.",
+      "Action Over Planning: Write down a goal as if it is already true, add 'The how doesn't matter,' and take one step today.",
+      "Audit: List one habit, role, or commitment that belongs to an older version of you and loosen your grip on it."
+    ]
+  },
+  {
+    "number": 7,
+    "title": "Stage II: Dropping Apologies & Old Survival Strategies (Lies 11–12)",
+    "context": "The self you needed then is not the self you need now.",
+    "whatToLearn": [
+      "Lie 11 ('I'm not sorry'): Stop dragging an invisible suitcase chained to your wrist filled with other people's expectations.",
+      "Examine the first version of love you learned—whether walking on eggshells, self-sacrifice, or earning affection.",
+      "Lie 12 ('I don't need the old survival strategies anymore'): Roles like people-pleaser, perfectionist, or avoider kept you safe, but now restrict growth.",
+      "Nostalgia for your old self does not mean you are meant to return; missing something is not the same as needing it."
+    ],
+    "keyTakeaways": [
+      "You do not owe the world your smallness; your presence, needs, and truth do not require disclaimers.",
+      "Love makes room—you can choose a new definition of love that does not ask you to shrink or apologize.",
+      "Integrity is honoring who you are now, not staying loyal to a former survival role.",
+      "Thank your younger self for keeping you afloat, then release the heavy armor."
+    ],
+    "proverbs": "The self you needed then is not the self you need now. — Simon Gilham",
+    "application": [
+      "Work Communication: Remove softening qualifiers like 'just my two cents' or 'ignore me' when sharing clear ideas.",
+      "Two-Line Rewrite: Write an old survival habit alongside your new rule (e.g., 'Old me explained; new me decides').",
+      "Boundary Practice: Decline one draining invitation this week with a polite 'no' and no elaborate apology."
+    ]
+  },
+  {
+    "number": 8,
+    "title": "Stage II: Choosing Presence Over Applause (Lie 13)",
+    "context": "True power is never found in a spotlight—it is in the quiet, steady presence of someone who is real.",
+    "whatToLearn": [
+      "Lie 13 ('I don't want applause—I'm doing this for myself'): Stop curating your life for an invisible audience.",
+      "Micro-performances—toning down enthusiasm, forcing smiles, hiding messy details—bury the real you beneath a mask.",
+      "Trade performance for presence by allowing yourself to be seen honestly rather than perfectly polished.",
+      "Transitioning into Stage III means shifting allegiance from the past to the future you."
+    ],
+    "keyTakeaways": [
+      "You do not need to be impressive to be powerful; choose depth over decoration and substance over show.",
+      "If nobody ever witnessed a goal or milestone, ask whether it would still matter to you.",
+      "Honesty is more magnetic than perfection—lowering the wall invites real belonging.",
+      "The deepest loyalty you can show is to the future version of yourself."
+    ],
+    "proverbs": "It's safe to be seen—exactly as you are. — Simon Gilham",
+    "application": [
+      "Decision Filter: Before chasing a new goal, ask 'Who is this truly for?'",
+      "Daily Authenticity: Admit you are tired, ask for help, or share an unpolished idea in one conversation this week.",
+      "Energy Check: Notice which rooms trigger your rehearsed persona and practice dropping the act slightly."
+    ]
+  },
+  {
+    "number": 9,
+    "title": "Stage III: Claiming Freedom & The Future You (Lies 14–15)",
+    "context": "Real freedom isn't granted. It's claimed.",
+    "whatToLearn": [
+      "Lie 14 ('I'm already free'): Most cages are closed by habit rather than iron—stop waiting for external permission to turn the handle.",
+      "Step out of lingering roles (the fixer, strong friend, overachiever, quiet one) that now feel like straitjackets.",
+      "Lie 15 ('I'm doing this for the future me'): Treat daily discipline, boundaries, and rest as compounding investments in your future self.",
+      "Question inherited timelines: no one ever truly feels 'on time,' and comparison creates an illusion of being behind."
+    ],
+    "keyTakeaways": [
+      "You do not owe the world a consistent performance; you owe yourself a truthful life.",
+      "Your future self is the only audience that truly matters when today's effort feels invisible.",
+      "You are not late—you are moving at your own pace and right on time for the life that fits you.",
+      "Every hard choice made today sends a signal forward: 'I believe you are worth it.'"
+    ],
+    "proverbs": "No one ever really feels on time. We're all pretending. We're all making it up as we go along. — Simon Gilham",
+    "application": [
+      "Role Reset: Finish two sentences in a journal—'I'm tired of being the one who...' and 'What I really want is to be the one who...'",
+      "Future-Self Anchor: When temptation to quit hits, picture yourself one year from now living inside today's disciplined choices.",
+      "Timeline Check: Whenever you feel behind, ask 'Behind compared to whom? Who made them the standard?'"
+    ]
+  },
+  {
+    "number": 10,
+    "title": "Stage III: Trusting Hard Work & Self-Acceptance (Lies 16–17)",
+    "context": "You are not falling apart. You are falling into place.",
+    "whatToLearn": [
+      "Lie 16 ('The harder the work is, the more I trust it'): Resistance is not a red flag—just like strength training, growth requires pushing past comfort.",
+      "Build a museum for old beliefs: honor them behind glass for how they helped you survive, but stop living inside them.",
+      "Lie 17 ('There's nothing wrong with me'): The belief that you are broken is inherited dust covering an intact diamond.",
+      "Reframe your past with compassion rather than trying to edit or fix what already happened."
+    ],
+    "keyTakeaways": [
+      "Ask 'Is it hard because it's wrong, or hard because it matters?' and 'Am I tired because I'm lost, or because I'm climbing?'",
+      "You are not bound to the beliefs or mistakes that built you; growth now comes from desire rather than shame.",
+      "You are not a problem to be solved—you are a person to be understood.",
+      "Radical self-acceptance means holding space for your needs without treating yourself as a never-ending repair project."
+    ],
+    "proverbs": "You are not bound to the beliefs or mistakes that built you. — Simon Gilham",
+    "application": [
+      "Reframing Struggles: Replace 'I always mess up' with 'That was a mistake, not a flaw' or 'I'm learning, not broken.'",
+      "Past Closure: When shame surfaces, reply 'That was me then. This is me now.'",
+      "Growth Mindset: Write one old limiting belief alongside a bolder replacement designed for your future self."
+    ]
+  },
+  {
+    "number": 11,
+    "title": "Stage III: Permission to Pivot & Refusing to Quit (Lies 18–19)",
+    "context": "Growth isn't about carrying more. It's about carrying only what matters.",
+    "whatToLearn": [
+      "Lie 18 ('Changing my mind is OK'): You are a garden, not a monument—pruning, replanting, and pivoting reflect life, not fickleness.",
+      "Surprise is the opposite of autopilot; doing unexpected things keeps you curious about who you can become.",
+      "Lie 19 ('I don't want to quit'): Like a tree in winter storing energy underground, progress is often invisible right before a breakthrough.",
+      "Sweating the small stuff is simply information pointing to older stories that still need attention."
+    ],
+    "keyTakeaways": [
+      "Loyalty to yesterday's choices at the expense of today's truth is not commitment—it is self-abandonment.",
+      "You do not have to see the roots; you just have to keep watering through gray, quiet seasons.",
+      "Carry only what aligns with who you are becoming—peace, values, and relationships that feel like home.",
+      "Sometimes becoming your future self means standing calmly in who you are rather than fighting to change someone's mind."
+    ],
+    "proverbs": "Growth isn't about carrying more. It's about carrying only what matters. — Simon Gilham",
+    "application": [
+      "Permission Slip: Write 'I don't need to want what I used to want' and take one shaky step toward a needed pivot.",
+      "Break Autopilot: List five things you never did because you are 'not that kind of person,' and try one.",
+      "Persistence Check: On a discouraging day, ask 'If this were working and guaranteed, how would I act today?' and do that."
+    ]
+  },
+  {
+    "number": 12,
+    "title": "Stage III: Not Waiting Anymore & Grounding Truths (Lie 20)",
+    "context": "Waiting doesn't make you ready. It only delays your becoming.",
+    "whatToLearn": [
+      "Lie 20 ('I'm not waiting anymore'): Readiness is not a prize at the end of the patience line—it is a muscle built in motion.",
+      "Distinguish 'stuck' (having no options) from 'stalling' (a choice disguised as waiting for the right time).",
+      "Write a personal oath (a to-be list, not a to-do list), practice a daily As If ritual, and forgive your old self.",
+      "Anchor in the 10 Grounding Truths: outgrowing is survival, leaving can be graduating, and success is how you feel rather than what you own."
+    ],
+    "keyTakeaways": [
+      "Life is not a rehearsal—today is for living, and some doors only open as you walk toward them.",
+      "The only guarantee waiting gives you is the regret of never having tried.",
+      "You did not become someone new; you remembered who you were before inherited scripts made you smaller.",
+      "The happiest people are not those who got it right the first time—they are the ones who kept trying."
+    ],
+    "proverbs": "The most powerful lie you'll ever live is the one you choose for yourself. — Simon Gilham",
+    "application": [
+      "Break the Wait: Name one thing you have postponed, declare 'I'm not waiting anymore,' and take one messy action today.",
+      "Personal Declaration: Complete the sentence 'The empowering lie I choose to live is...' and act on it every morning.",
+      "Presence Over Possessions: Measure success this week by how peaceful and alive you feel rather than external milestones."
+    ]
+  }
+];
+
+        const HAS_COVER = Boolean(BOOK_COVER && BOOK_COVER.startsWith('data:image/'));
+        let currentIndex = 0, layoutMode = 'grid', focusedBoxIndex = 0, isOverview = false;
+
+        function init() {
+            const subtitleEl = document.getElementById('cover-subtitle');
+            if (subtitleEl && !subtitleEl.textContent.trim()) subtitleEl.classList.add('hidden');
+            const countEl = document.getElementById('cover-chapter-count');
+            if (countEl) countEl.textContent = `${SLIDES.length} Chapters`;
+            const overviewSub = document.getElementById('overview-subtitle');
+            if (overviewSub) overviewSub.textContent = `Complete ${SLIDES.length}-Chapter 2×2 Study Slide Deck`;
+
+            if (HAS_COVER) {
+                document.querySelectorAll('img[data-book-cover]').forEach(img => { img.src = BOOK_COVER; });
+                document.querySelectorAll('[data-cover-only]').forEach(el => { el.classList.remove('hidden'); });
+                const fav = document.getElementById('favicon');
+                if (fav) fav.href = BOOK_COVER;
+            }
+
+            const select = document.getElementById('chapter-select');
+            const coverOpt = HAS_COVER ? `<option value="0">Cover: Start Lying to Yourself</option>` : '';
+            const offset = HAS_COVER ? 1 : 0;
+            select.innerHTML = coverOpt +
+                SLIDES.map((s, i) => `<option value="${i + offset}">Slide ${String(s.number).padStart(2, '0')}: ${s.title}</option>`).join('');
+            renderSlide(); renderOverview(); setupTouchSwipe();
+        }
+
+        function totalPositions() { return HAS_COVER ? SLIDES.length + 1 : SLIDES.length; }
+
+        function renderSlide() {
+            const coverEl = document.getElementById('cover-slide');
+            const canvas = document.getElementById('slide-canvas');
+            const layoutGroup = document.getElementById('layout-toggle-group');
+            const total = totalPositions();
+
+            document.getElementById('chapter-select').value = currentIndex;
+            document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+            document.getElementById('btn-prev').disabled = currentIndex === 0;
+            document.getElementById('btn-next').disabled = currentIndex === total - 1;
+
+            if (HAS_COVER && currentIndex === 0) {
+                coverEl.classList.remove('hidden');
+                coverEl.classList.remove('slide-enter'); void coverEl.offsetWidth; coverEl.classList.add('slide-enter');
+                canvas.classList.add('hidden');
+                layoutGroup.classList.add('hidden');
+                document.getElementById('slide-counter').textContent = `Cover • ${SLIDES.length} Chapters`;
+                return;
+            }
+
+            coverEl.classList.add('hidden');
+            canvas.classList.remove('hidden');
+            if (!isOverview) layoutGroup.classList.remove('hidden');
+
+            const s = SLIDES[HAS_COVER ? currentIndex - 1 : currentIndex];
+            canvas.classList.remove('slide-enter'); void canvas.offsetWidth; canvas.classList.add('slide-enter');
+            document.getElementById('slide-badge').textContent = `Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}`;
+            document.getElementById('slide-counter').textContent = `Slide ${s.number} of ${SLIDES.length}`;
+            document.getElementById('slide-title').textContent = s.title;
+            document.getElementById('slide-context').textContent = `"${s.context}"`;
+            document.getElementById('box-learn').innerHTML = s.whatToLearn.map(item => `<li>${item}</li>`).join('');
+            document.getElementById('box-takeaways').innerHTML = s.keyTakeaways.map(item => `<li>${item}</li>`).join('');
+            const proverbsEl = document.getElementById('box-proverbs');
+            proverbsEl.innerHTML = s.proverbs === "None found in this chapter."
+                ? `<p class="italic text-slate-500">${s.proverbs}</p>`
+                : `<blockquote class="pl-3.5 border-l-2 border-indigo-500/70 font-serif italic text-slate-100">${s.proverbs}</blockquote>`;
+            document.getElementById('box-application').innerHTML = s.application.map(item => `<li>${item}</li>`).join('');
+            applyLayoutMode();
+        }
+
+        function setLayoutMode(mode) {
+            layoutMode = mode;
+            document.getElementById('btn-layout-grid').className = mode === 'grid' ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition" : "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+            document.getElementById('btn-layout-focus').className = mode === 'focus' ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition" : "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+            applyLayoutMode();
+        }
+        function selectFocusBox(boxIdx) { focusedBoxIndex = boxIdx; applyLayoutMode(); }
+        function applyLayoutMode() {
+            const grid = document.getElementById('bento-grid'), focusTabs = document.getElementById('focus-tabs');
+            if (layoutMode === 'grid') {
+                focusTabs.classList.add('hidden');
+                grid.className = "grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5";
+                for (let i = 0; i < 4; i++) {
+                    const box = document.getElementById(`box-${i}`);
+                    box.classList.remove('hidden', 'p-6', 'sm:p-8'); box.classList.add('p-5', 'sm:p-6');
+                }
+            } else {
+                focusTabs.classList.remove('hidden');
+                grid.className = "grid grid-cols-1 gap-4";
+                for (let i = 0; i < 4; i++) {
+                    const box = document.getElementById(`box-${i}`), tab = document.getElementById(`ftab-${i}`);
+                    if (i === focusedBoxIndex) {
+                        box.classList.remove('hidden', 'p-5', 'sm:p-6'); box.classList.add('p-6', 'sm:p-8');
+                        tab.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm transition";
+                    } else {
+                        box.classList.add('hidden');
+                        tab.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-400 hover:text-slate-200 transition";
+                    }
+                }
+            }
+        }
+        function goToSlide(idx) { currentIndex = parseInt(idx, 10); if (isOverview) toggleOverview(); renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        function nextSlide() { if (currentIndex < totalPositions() - 1) { currentIndex++; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        function prevSlide() { if (currentIndex > 0) { currentIndex--; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        function toggleOverview() {
+            isOverview = !isOverview;
+            document.getElementById('slide-view').classList.toggle('hidden', isOverview);
+            document.getElementById('deck-overview').classList.toggle('hidden', !isOverview);
+            document.getElementById('layout-toggle-group').classList.toggle('hidden', isOverview || (HAS_COVER && currentIndex === 0));
+            const btn = document.getElementById('btn-view-mode');
+            btn.textContent = isOverview ? 'Slide View' : 'All Slides';
+            btn.className = isOverview ? "px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition" : "px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition";
+        }
+        function openCoverModal() { if (HAS_COVER) document.getElementById('cover-modal').classList.remove('hidden'); }
+        function closeCoverModal() { document.getElementById('cover-modal').classList.add('hidden'); }
+        function renderOverview() {
+            const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+            const container = document.getElementById('overview-container');
+            const filtered = SLIDES.filter(s => !query || [s.title, s.context, s.proverbs, ...s.whatToLearn, ...s.keyTakeaways, ...s.application].join(' ').toLowerCase().includes(query));
+            const offset = HAS_COVER ? 0 : -1;
+            container.innerHTML = filtered.length ? filtered.map(s => `
+                <section class="print-slide bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-8 shadow-lg">
+                    <div class="pb-4 mb-5 border-b border-slate-800 flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}</span>
+                            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-1">${s.title}</h2>
+                            <p class="mt-2 text-sm text-amber-200/90 font-serif italic">"${s.context}"</p>
+                        </div>
+                        <button type="button" onclick="goToSlide(${s.number + offset})" class="no-print px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition">Open Slide</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">1. What to Learn</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400">${s.whatToLearn.map(i => `<li>${i}</li>`).join('')}</ul>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">2. Key Takeaways</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.keyTakeaways.map(i => `<li>${i}</li>`).join('')}</ul>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">3. Proverbs &amp; Notable Sayings</h3>
+                            <p class="text-sm leading-relaxed ${s.proverbs === 'None found in this chapter.' ? 'italic text-slate-500' : 'font-serif italic text-slate-100'}">${s.proverbs}</p>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">4. Day-to-Day &amp; Work Application</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.application.map(i => `<li>${i}</li>`).join('')}</ul>
+                        </div>
+                    </div>
+                </section>`).join('') : `<p class="text-center text-sm text-slate-500 py-12">No slides match your search.</p>`;
+        }
+        function saveOfflineDeck() {
+            const blob = new Blob(['<!DOCTYPE html>' + String.fromCharCode(10) + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob), link = document.createElement('a');
+            link.href = url; link.download = DOWNLOAD_FILENAME; document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(url);
+            const toast = document.getElementById('toast'); toast.classList.remove('opacity-0'); setTimeout(() => toast.classList.add('opacity-0'), 2200);
+        }
+        function setupTouchSwipe() {
+            let startX = 0; const target = document.getElementById('slide-view');
+            target.addEventListener('touchstart', e => { startX = e.changedTouches[0].screenX; }, { passive: true });
+            target.addEventListener('touchend', e => { const diff = startX - e.changedTouches[0].screenX; if (Math.abs(diff) > 55) diff > 0 ? nextSlide() : prevSlide(); }, { passive: true });
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { closeCoverModal(); return; }
+            if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName) || isOverview) return;
+            if (e.key === 'ArrowRight') nextSlide();
+            else if (e.key === 'ArrowLeft') prevSlide();
+            else if ((!HAS_COVER || currentIndex > 0) && layoutMode === 'focus' && ['1', '2', '3', '4'].includes(e.key)) selectFocusBox(parseInt(e.key, 10) - 1);
+        });
+        window.onload = init;
+    </script>
+</body>
+</html>
