@@ -1,9 +1,10 @@
 import html
 import re
+import urllib.parse
 from pathlib import Path
 
-# Folder containing your HTML study decks (default: repo root)
-DECKS_DIR = Path(".")
+# Folder containing your HTML study decks
+DECKS_DIR = Path("book-summary")
 OUTPUT_FILE = Path("index.html")
 EXCLUDE_FILES = {"index.html", "template.html"}
 
@@ -41,7 +42,7 @@ def extract_deck_metadata(file_path: Path) -> dict:
     )
 
     return {
-        "filename": file_path.name,
+        "href": file_path.as_posix(),
         "title": title,
         "author": author,
         "cover": cover,
@@ -51,7 +52,7 @@ def extract_deck_metadata(file_path: Path) -> dict:
 def render_card(book: dict) -> str:
     safe_title = html.escape(book["title"])
     safe_author = html.escape(book["author"])
-    safe_href = html.escape(book["filename"])
+    safe_href = urllib.parse.quote(book["href"], safe="/")
 
     if book["cover"]:
         cover_html = (
@@ -87,8 +88,10 @@ def render_card(book: dict) -> str:
 
 
 def build_index():
-    html_files = sorted(
-        p for p in DECKS_DIR.glob("*.html") if p.name not in EXCLUDE_FILES
+    html_files = (
+        sorted(p for p in DECKS_DIR.glob("*.html") if p.name not in EXCLUDE_FILES)
+        if DECKS_DIR.exists()
+        else []
     )
     books = [extract_deck_metadata(p) for p in html_files]
     cards_html = "\n".join(render_card(b) for b in books)
@@ -98,7 +101,7 @@ def build_index():
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Study Decks</title>
+    <title>Uj Bookshelf</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,13 +125,15 @@ def build_index():
 </head>
 <body class="min-h-screen font-sans antialiased">
     <header class="sticky top-0 z-20 bg-[#0F172A]/90 backdrop-blur-md border-b border-slate-800/80">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
             <div>
-                <h1 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50">Study Library</h1>
+                <h1 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50">Uj Bookshelf</h1>
                 <p class="text-xs text-slate-400 mt-0.5">{len(books)} Book{'s' if len(books) != 1 else ''}</p>
             </div>
-            <input type="text" id="search" oninput="filterBooks()" placeholder="Search by title or author..."
-                class="w-full sm:w-72 bg-slate-900 border border-slate-700/80 text-slate-200 placeholder-slate-500 text-sm rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+            <div class="ml-auto w-full sm:w-72">
+                <input type="text" id="search" oninput="filterBooks()" placeholder="Search by title or author..."
+                    class="w-full bg-slate-900 border border-slate-700/80 text-slate-200 placeholder-slate-500 text-sm rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+            </div>
         </div>
     </header>
 
