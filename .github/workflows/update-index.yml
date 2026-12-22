@@ -1,0 +1,36 @@
+name: Update Bookshelf Index
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "**.html"
+      - "!index.html"
+      - "generate_index.py"
+
+permissions:
+  contents: write
+
+jobs:
+  build-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate index.html
+        run: python3 generate_index.py
+
+      - name: Commit and push updated index
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add index.html
+          git diff --staged --quiet || git commit -m "Auto-update bookshelf index"
+          git push
