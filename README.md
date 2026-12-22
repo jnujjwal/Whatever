@@ -1,4 +1,6 @@
-# Book Summary
+# Whatever
+
+## Book Summary
 
 - Turns any uploaded PDF (such as a book, manual, or study guide) into a single, self-contained, offline-ready HTML study slide deck.
 
