@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grit: The Power of Passion and Perseverance — 2×2 Study Slide Deck</title>
+    <link id="favicon" rel="icon" type="image/webp" href="">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Lora', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0F172A; color: #F1F5F9; }
+        .slide-enter { animation: slideFade 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes slideFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0F172A; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        @media print {
+            header, nav, .no-print { display: none !important; }
+            body { background: #ffffff !important; color: #0f172a !important; }
+            #slide-view { display: none !important; }
+            #deck-overview { display: block !important; }
+            .print-slide { break-inside: avoid; border: 1px solid #cbd5e1 !important; background: #ffffff !important; color: #0f172a !important; margin-bottom: 1.5rem !important; }
+            .print-box { border: 1px solid #e2e8f0 !important; background: #f8fafc !important; color: #1e293b !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+    <header class="sticky top-0 z-30 bg-[#0F172A]/90 backdrop-blur-md border-b border-slate-800/80 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0 flex-1 sm:flex-initial">
+                <button type="button" data-cover-only onclick="openCoverModal()" title="View full book cover"
+                    class="hidden shrink-0 group relative rounded-md overflow-hidden border border-slate-700/80 hover:border-amber-400/70 transition focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+                    <img data-book-cover alt="Grit: The Power of Passion and Perseverance Book Cover" class="w-8 h-11 object-cover block group-hover:scale-105 transition-transform duration-200">
+                </button>
+                <div class="hidden sm:block">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90 block">Angela Duckworth</span>
+                    <h1 class="text-sm font-bold text-slate-100 leading-tight">Grit: The Power of Passion and Perseverance</h1>
+                </div>
+                <span class="hidden sm:inline-block h-6 w-px bg-slate-800"></span>
+                <select id="chapter-select" aria-label="Jump to slide" onchange="goToSlide(this.value)"
+                    class="w-full sm:w-72 md:w-80 bg-slate-900/90 border border-slate-700/80 text-slate-200 text-xs sm:text-sm font-medium rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 transition truncate">
+                </select>
+            </div>
+            <div class="flex items-center gap-2">
+                <div id="layout-toggle-group" class="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-800" role="group" aria-label="Slide layout mode">
+                    <button type="button" id="btn-layout-grid" onclick="setLayoutMode('grid')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition">2×2 Grid</button>
+                    <button type="button" id="btn-layout-focus" onclick="setLayoutMode('focus')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition">Focused Box</button>
+                </div>
+                <button type="button" id="btn-view-mode" onclick="toggleOverview()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition">All Slides</button>
+                <button type="button" onclick="saveOfflineDeck()" class="px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-xs font-semibold text-amber-300 transition">Save</button>
+            </div>
+        </div>
+        <div class="w-full h-0.5 bg-slate-900">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-amber-400 transition-all duration-300" style="width: 8%;"></div>
+        </div>
+    </header>
+
+    <main id="slide-view" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8 flex flex-col justify-between">
+        <!-- Cover Slide (Slide 0, shown when BOOK_COVER is provided) -->
+        <section id="cover-slide" class="hidden slide-enter bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/40">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-5 flex justify-center">
+                    <div class="relative group cursor-pointer" onclick="openCoverModal()">
+                        <div class="absolute -inset-1 bg-gradient-to-tr from-indigo-500/30 via-teal-500/20 to-amber-400/30 rounded-2xl blur-md opacity-70 group-hover:opacity-100 transition"></div>
+                        <img data-book-cover alt="Grit: The Power of Passion and Perseverance Book Cover"
+                            class="relative w-56 sm:w-64 md:w-72 rounded-xl shadow-2xl shadow-black/60 border border-slate-700/70 block">
+                    </div>
+                </div>
+                <div class="md:col-span-7 space-y-5 text-center md:text-left">
+                    <div>
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-xs font-bold uppercase tracking-widest text-indigo-300">2×2 Study Slide Deck</span>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-amber-400/90 mb-1.5">Angela Duckworth</p>
+                        <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-50 leading-tight">Grit: The Power of Passion and Perseverance</h2>
+                        <p id="cover-subtitle" class="text-sm sm:text-base text-slate-400 mt-1">The Power of Passion and Perseverance</p>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto md:mx-0">A complete 13-chapter study deck exploring the science of passion and perseverance—how grit outperforms innate talent, grows from the inside out through interest, practice, purpose, and hope, and flourishes in supportive cultures.</p>
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 text-xs text-slate-400 pt-1">
+                        <span id="cover-chapter-count" class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800"></span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">4-Box Bento Schema</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">Offline &amp; Print Ready</span>
+                    </div>
+                    <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                        <button type="button" onclick="goToSlide(1)"
+                            class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 transition">
+                            Start Deck →
+                        </button>
+                        <button type="button" onclick="toggleOverview()"
+                            class="px-5 py-3 rounded-xl bg-slate-950/70 hover:bg-slate-800 border border-slate-700/80 text-sm font-semibold text-slate-200 transition">
+                            Browse All Chapters
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter Slide Canvas -->
+        <section id="slide-canvas" class="hidden slide-enter bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl shadow-black/40 flex flex-col justify-between">
+            <div class="pb-5 mb-6 border-b border-slate-800/90">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span id="slide-badge" class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter 01</span>
+                    <span class="text-xs text-slate-500 hidden sm:inline">Use ← → keys or swipe to navigate</span>
+                </div>
+                <h2 id="slide-title" class="font-serif text-xl sm:text-2xl md:text-3xl font-semibold text-slate-50 leading-snug"></h2>
+                <p id="slide-context" class="mt-2.5 text-sm sm:text-base text-amber-200/90 font-serif italic leading-relaxed"></p>
+            </div>
+
+            <div id="focus-tabs" class="hidden mb-5 flex flex-wrap gap-2">
+                <button type="button" onclick="selectFocusBox(0)" id="ftab-0" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">1. What to Learn</button>
+                <button type="button" onclick="selectFocusBox(1)" id="ftab-1" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">2. Key Takeaways</button>
+                <button type="button" onclick="selectFocusBox(2)" id="ftab-2" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">3. Proverbs &amp; Sayings</button>
+                <button type="button" onclick="selectFocusBox(3)" id="ftab-3" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">4. Day-to-Day &amp; Work</button>
+            </div>
+
+            <div id="bento-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                <article id="box-0" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">1. What to Learn</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Core Concepts</span>
+                        </div>
+                        <ul id="box-learn" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400"></ul>
+                    </div>
+                </article>
+                <article id="box-1" class="bg-slate-950/60 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">2. Key Takeaways</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Core Insights</span>
+                        </div>
+                        <ul id="box-takeaways" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400"></ul>
+                    </div>
+                </article>
+                <article id="box-2" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">3. Proverbs &amp; Notable Sayings</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Memorable Wisdom</span>
+                        </div>
+                        <div id="box-proverbs" class="text-sm sm:text-[15px] leading-relaxed"></div>
+                    </div>
+                </article>
+                <article id="box-3" class="bg-slate-950/60 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">4. Day-to-Day &amp; Work Application</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Actionable Steps</span>
+                        </div>
+                        <ul id="box-application" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400"></ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <nav class="mt-5 sm:mt-6 flex items-center justify-between gap-3 no-print">
+            <button type="button" id="btn-prev" onclick="prevSlide()" class="px-4 sm:px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs sm:text-sm font-semibold text-slate-200 disabled:opacity-35 disabled:pointer-events-none transition">← Previous</button>
+            <div class="text-center"><span id="slide-counter" class="text-xs sm:text-sm font-semibold text-slate-300"></span></div>
+            <button type="button" id="btn-next" onclick="nextSlide()" class="px-4 sm:px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 disabled:opacity-35 disabled:pointer-events-none transition">Next →</button>
+        </nav>
+    </main>
+
+    <section id="deck-overview" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <!-- Overview & Print Cover Banner (shown when BOOK_COVER is provided) -->
+        <div data-cover-only class="hidden print-slide mb-6 bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-5">
+            <img data-book-cover alt="Grit: The Power of Passion and Perseverance Book Cover" class="w-24 sm:w-28 rounded-lg shadow-lg border border-slate-700/70 shrink-0">
+            <div class="text-center sm:text-left">
+                <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90">Angela Duckworth</span>
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-0.5">Grit: The Power of Passion and Perseverance</h2>
+                <p id="overview-subtitle" class="text-xs sm:text-sm text-slate-400 mt-1"></p>
+            </div>
+        </div>
+
+        <div class="mb-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 no-print">
+            <input type="text" id="search-input" oninput="renderOverview()" placeholder="Search across all slides..." class="flex-1 bg-slate-900 border border-slate-800 text-slate-200 placeholder-slate-500 text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+            <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 whitespace-nowrap transition">Print / Save PDF</button>
+        </div>
+        <div id="overview-container" class="space-y-8"></div>
+    </section>
+
+    <!-- Full-Size Cover Lightbox Modal -->
+    <div id="cover-modal" onclick="closeCoverModal()" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="relative max-w-sm w-full" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeCoverModal()" aria-label="Close cover preview"
+                class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm font-bold flex items-center justify-center shadow-lg transition">✕</button>
+            <img data-book-cover alt="Grit: The Power of Passion and Perseverance Book Cover" class="w-full rounded-xl shadow-2xl border border-slate-700/80 block">
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-800 border border-slate-700 text-slate-100 text-xs font-medium px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 no-print">Saved offline HTML deck</div>
+
+    <script>
+        const DOWNLOAD_FILENAME = "Grit-AngelaDuckworth-2x2-Study-Slides.html";
+        const BOOK_COVER = "data:image/webp;base64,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";
+        const SLIDES = [
+  {
+    "number": 1,
+    "title": "Showing Up",
+    "context": "Our potential is one thing; what we do with it is quite another.",
+    "whatToLearn": [
+      "West Point's Whole Candidate Score predicts grades and fitness but fails to predict who survives Beast Barracks.",
+      "Grit combines two distinct traits: enduring passion (consistency of interest) and perseverance (resilience and hard work).",
+      "Grit is measurable via the Grit Scale and predicts retention across sales, high school graduation, Green Beret selection, and the National Spelling Bee.",
+      "Talent and grit are statistically independent—and among Ivy League undergrads, SAT scores and grit are slightly inversely correlated."
+    ],
+    "keyTakeaways": [
+      "High achievers across every field are 'satisfied being unsatisfied'—chasing improvement over complacency.",
+      "Staying the course through early, brutal friction beats raw aptitude when challenges exceed current skill.",
+      "Consistent effort predicts advancement even when comparing individuals with identical starting ability or experience."
+    ],
+    "proverbs": "Our potential is one thing. What we do with it is quite another. — Angela Duckworth",
+    "application": [
+      "Work: When rolling out a complex architecture or project, prioritize steady daily execution over relying solely on raw analytical speed.",
+      "Everyday Life: Commit to showing up for your most difficult habit every day, especially when progress feels slow or uncomfortable.",
+      "Reflection: Identify one area where you stopped too early and examine whether lack of ability or lack of persistence was the real barrier."
+    ]
+  },
+  {
+    "number": 2,
+    "title": "Distracted by Talent",
+    "context": "By shining our spotlight on talent, we risk leaving effort and grit in the shadows.",
+    "whatToLearn": [
+      "The 'naturalness bias' (Chia-Jung Tsay's research) reveals that people secretly prefer 'naturals' over 'strivers' even when claiming to value hard work.",
+      "Charles Darwin credited his achievements to zeal, careful observation, and steady industry rather than dazzling intellect.",
+      "William James argued that most people live far within their limits, energizing below their maximum potential.",
+      "Corporate cultures obsessed with innate genius (like Enron's 'rank-and-yank') foster insecurity and short-termism over long-term growth."
+    ],
+    "keyTakeaways": [
+      "Early aptitude tests and labels can severely underestimate what determined learners accomplish over time.",
+      "Stories like David Luong and Scott Barry Kaufman prove that achievement routinely trumps initial IQ or placement scores.",
+      "Focusing exclusively on talent removes responsibility from both learners and mentors to sustain effort."
+    ],
+    "proverbs": "Compared with what we ought to be, we are only half awake. — William James",
+    "application": [
+      "Work: When hiring or mentoring, evaluate candidates' track record of learning and persistence rather than just polished credentials.",
+      "Everyday Life: Catch yourself when labeling someone a 'natural' and ask what daily habits and hours of practice produced that result.",
+      "Self-Talk: Replace 'I'm just not a natural at this' with 'I haven't put in the focused repetitions yet.'"
+    ]
+  },
+  {
+    "number": 3,
+    "title": "Effort Counts Twice",
+    "context": "Without effort, talent is unmet potential; with effort, talent becomes skill and skill becomes achievement.",
+    "whatToLearn": [
+      "Duckworth's two equations of achievement: talent × effort = skill, and skill × effort = achievement.",
+      "Dan Chambliss's 'Mundanity of Excellence' shows elite performance is the synthesis of dozens of ordinary, carefully drilled skills.",
+      "Nietzsche argued that we mythologize 'genius' so we feel excused from comparing ourselves or competing.",
+      "Harvard's Treadmill Test (followed for decades by George Vaillant) showed stamina predicted long-term adult psychological adjustment."
+    ],
+    "keyTakeaways": [
+      "Effort counts twice: first it turns raw talent into skill, and second it turns acquired skill into productive output.",
+      "As Warren MacKenzie and John Irving show, repetition and rewriting turn awkward early attempts into enduring mastery.",
+      "Getting back on the treadmill the next day matters more than intensity on any single day."
+    ],
+    "proverbs": "Eighty percent of success in life is showing up. — Woody Allen",
+    "application": [
+      "Work: Break daunting technical or creative goals into mundane, repeatable daily steps rather than waiting for breakthroughs.",
+      "Daily Habit: Protect consistency over intensity—showing up every day compounds both your skill and your output.",
+      "Projects: Stop abandoning long-term initiatives at the first plateau; treat revision and iteration as the real craft."
+    ]
+  },
+  {
+    "number": 4,
+    "title": "How Gritty Are You?",
+    "context": "Enthusiasm is common; endurance is rare.",
+    "whatToLearn": [
+      "The 10-item Grit Scale measures passion (odd items: consistency of interest over time) and perseverance (even items: resilience).",
+      "Passion is better envisioned as a steady compass than fireworks that flare brightly and fizzle out.",
+      "Goal hierarchies organize low-level tasks (pencil) under mid-level milestones and one enduring top-level goal (ink).",
+      "Catharine Cox's study of 301 historical geniuses found 'persistence of motive'—not IQ—distinguished the most eminent."
+    ],
+    "keyTakeaways": [
+      "Most adults score slightly higher on perseverance than on passion; holding one compass over years is the harder half of grit.",
+      "Stubbornness belongs at the top level of your goal hierarchy; flexibility and adaptation belong at the lower levels.",
+      "Warren Buffett's 25-5 prioritization works best when your top goals all serve one unifying ultimate concern."
+    ],
+    "proverbs": "Improvise, adapt, overcome. — U.S. Army Green Berets motto",
+    "application": [
+      "Career: Draft your top-level goal in ink, and treat failed tactics or rejected proposals as pencil items you can erase and replace.",
+      "Work: Audit your current project list and prune distractions that do not connect to your single highest-priority objective.",
+      "Everyday Life: When facing a setback, swap the low-level method instead of abandoning the overarching direction."
+    ]
+  },
+  {
+    "number": 5,
+    "title": "Grit Grows",
+    "context": "Grit is not fixed in your DNA—it matures through experience and can be cultivated from the inside out.",
+    "whatToLearn": [
+      "Twin studies estimate heritability at roughly 37% for perseverance and 20% for passion; the rest is shaped by experience.",
+      "The Flynn effect and the social multiplier effect show how culture and environment dramatically shift average human capabilities over time.",
+      "Cross-sectional data shows Grit Scale scores rise steadily with age, reflecting the 'maturity principle' of personality growth.",
+      "Four psychological assets power mature grit in order: Interest, Practice, Purpose, and Hope."
+    ],
+    "keyTakeaways": [
+      "People usually quit when they think: 'I'm bored,' 'The effort isn't worth it,' 'This isn't important,' or 'I can't do this.'",
+      "Necessity and new life demands accelerate adaptation; consequences change behavior faster than lectures.",
+      "You can deliberately grow each of the four assets of grit rather than waiting to be born with them."
+    ],
+    "proverbs": "Necessity is the mother of adaptation. — Angela Duckworth",
+    "application": [
+      "Self-Audit: Next time you feel like quitting a goal, diagnose which of the four buzz-killers (boredom, effort, meaning, doubt) triggered it.",
+      "Growth: Put yourself in environments with clear expectations and feedback that nudge you to rise to the occasion.",
+      "Planning: Treat grit as a trainable muscle—work intentionally on interest, practice, purpose, and hope."
+    ]
+  },
+  {
+    "number": 6,
+    "title": "Interest",
+    "context": "Passion is a little bit of discovery, followed by a lot of development, and then a lifetime of deepening.",
+    "whatToLearn": [
+      "Meta-analyses confirm people perform better, stay longer, and feel happier when their work matches their intrinsic interests.",
+      "Interests are triggered by real-world interaction—not introspection—and must be retriggered repeatedly with encouraging support.",
+      "Benjamin Bloom's 'early years' emphasize playful exploration and autonomy before intense specialization.",
+      "For beginners, novelty is encountering something brand new; for experts (Paul Silvia's insight), novelty is perceiving nuance."
+    ],
+    "keyTakeaways": [
+      "Even grit paragons like Julia Child, Rowdy Gaines, and Marc Vetri sampled multiple paths before locking in.",
+      "Asking anxiously whether you have 'found your passion' too early kills fragile, developing interests.",
+      "Staying engaged long-term requires shifting from chasing new fields to appreciating deeper subtleties within one craft."
+    ],
+    "proverbs": "The old in the new is what claims the attention—the old with a slightly new turn. — William James",
+    "application": [
+      "Learning: Follow Will Shortz's crossword rule—start with what you know, don't be afraid to guess, and work in pencil while exploring.",
+      "Work: Deepen your engagement in your current role by studying nuances that novices overlook.",
+      "Everyday Life: Surround yourself with curious peers and mentors who keep retriggering your fascination."
+    ]
+  },
+  {
+    "number": 7,
+    "title": "Practice",
+    "context": "Deliberate practice is for preparation, and flow is for performance.",
+    "whatToLearn": [
+      "Kaizen means continuous improvement—resisting the plateau of getting 'one year of experience twenty times in a row.'",
+      "Anders Ericsson's four elements of deliberate practice: a stretch goal, full concentration, immediate feedback, and repetition with refinement.",
+      "World-class experts can sustain only 1 hour of deliberate practice per session and 3–5 hours per day total.",
+      "Deliberate practice (effortful improvement) and Mihaly Csikszentmihalyi's flow (effortless mastery) work together across training and performance."
+    ],
+    "keyTakeaways": [
+      "Grittier spellers in the National Spelling Bee not only logged more deliberate practice—they rated it more effortful and more enjoyable.",
+      "Daily rituals eliminate the friction of deciding anew each day when and where to begin hard work.",
+      "Modeling emotion-free mistake making removes the shame that keeps learners inside their comfort zones."
+    ],
+    "proverbs": "There are no gains without pains. — Benjamin Franklin",
+    "application": [
+      "Work: Replace passive repetition with one narrow stretch goal per session, targeting your specific Achilles' heel.",
+      "Daily Habit: Anchor your hardest focused work to the exact same time and place every day so starting becomes automatic.",
+      "Mindset: After struggling through a tough task, reframe the friction by saying: 'That was hard! It was great!'"
+    ]
+  },
+  {
+    "number": 8,
+    "title": "Purpose",
+    "context": "Purpose is the conviction that what you do matters to people other than yourself.",
+    "whatToLearn": [
+      "In Benjamin Bloom's 'later years,' mature grit pairs personal interest with an other-centered purpose.",
+      "Duckworth's survey of 16,000 adults showed pleasure scores stay flat across grit levels, while purpose scores climb sharply.",
+      "Amy Wrzesniewski's parable of the bricklayers distinguishes a job, a career, and a calling—driven by mindset, not job title.",
+      "Adam Grant's research shows combining self-oriented interest and prosocial purpose produces far greater persistence than either alone."
+    ],
+    "keyTakeaways": [
+      "A calling is rarely found fully formed; it is cultivated dynamically by connecting daily tasks to how they help others.",
+      "Bill Damon's path to purpose requires a spark, a purposeful role model, seeing a need, and believing 'I can make a difference.'",
+      "Job crafting lets you tweak daily responsibilities to align more closely with your core values and impact."
+    ],
+    "proverbs": "All of us are looking for daily meaning as well as daily bread—for a sort of life rather than a Monday through Friday sort of dying. — Studs Terkel",
+    "application": [
+      "Work: Spend ten minutes job crafting—map how your current deliverables directly serve teammates, customers, or society.",
+      "Reflection: Ask Bill Damon's questions: 'What will matter most in 15 years?' and 'Whose purposeful life inspires me?'",
+      "Motivation: Pair what fascinates you personally with someone who benefits when you do it well."
+    ]
+  },
+  {
+    "number": 9,
+    "title": "Hope",
+    "context": "Grit depends on the expectation that our own efforts can improve our future.",
+    "whatToLearn": [
+      "Martin Seligman and Steve Maier's learned helplessness studies showed suffering feels hopeless only when perceived as uncontrollable.",
+      "Optimists explain setbacks as temporary and specific (fixable); pessimists see them as permanent and pervasive.",
+      "Carol Dweck's research links a growth mindset (abilities can develop) directly to optimistic self-talk and higher grit.",
+      "Cognitive behavioral therapy and resilience training teach people to observe and challenge catastrophic self-talk."
+    ],
+    "keyTakeaways": [
+      "The neurobiology of hope shows prefrontal control circuits calm stress responses when adversity is met with agency.",
+      "Both chronic uncontrollable adversity and friction-free perfection ('fragile perfects') can erode resilience.",
+      "Update your belief in neuroplasticity, practice optimistic self-talk, and ask for a helping hand when knocked down."
+    ],
+    "proverbs": "Fall seven, rise eight. — Japanese proverb",
+    "application": [
+      "Work: Swap fixed-mindset feedback ('You're a natural') for growth-mindset prompts ('That didn't work—what approach could work better?').",
+      "Self-Talk: Name your inner fixed-mindset pessimist so you can spot it quickly and reset after setbacks.",
+      "Support: Build a small circle of mentors and peers who remind you to keep going when you feel like quitting."
+    ]
+  },
+  {
+    "number": 10,
+    "title": "Parenting for Grit",
+    "context": "Wise parenting pairs warm, unconditional support with high expectations and unwavering standards.",
+    "whatToLearn": [
+      "Effective 'parenting' (meaning 'to bring forth') avoids the false choice between authoritarian harshness and permissive indulgence.",
+      "Psychologically wise parenting combines warmth, respect, and autonomy with demanding expectations—never letting kids give up out of fear.",
+      "Case studies like Steve Young (supported by 'Grit' Young) and Francesca Martinez highlight selfless love paired with bold encouragement.",
+      "Over decades of research, children of authoritative ('wise') parents consistently earn better grades, higher confidence, and greater independence."
+    ],
+    "keyTakeaways": [
+      "Tough love works only when it is visibly selfless—about the learner's growth rather than the authority figure's ego.",
+      "Leaders, coaches, and teachers all act in a parentlike way when they model passion and perseverance for those they guide.",
+      "True support means listening closely to fears while refusing to let someone retreat permanently into comfort."
+    ],
+    "proverbs": "Children have never been very good at listening to their elders, but they have never failed to imitate them. — James Baldwin",
+    "application": [
+      "Leadership & Mentoring: Hold team members to high standards explicitly because you believe in their capacity to reach them together.",
+      "Family: Offer unconditional emotional support while requiring family members to finish what they commit to.",
+      "Self-Parenting: Notice whether you are being too harsh or too permissive with yourself, and balance warmth with accountability."
+    ]
+  },
+  {
+    "number": 11,
+    "title": "The Playing Fields of Grit",
+    "context": "Structured extracurricular activities serve as the primary playing fields where grit and character are practiced.",
+    "whatToLearn": [
+      "Longitudinal research shows participation in structured activities predicts better grades, college attendance, and adult success more than test scores alone.",
+      "The Duckworth family's 'Hard Thing Rule' has three parts: everyone must do a hard thing, you may not quit mid-season, and you choose it yourself.",
+      "Extracurriculars uniquely combine both intrinsic interest and sustained challenge guided by a supportive non-parent adult.",
+      "Consistent follow-through across more than one year builds lasting habits of discipline and resilience."
+    ],
+    "keyTakeaways": [
+      "Grit isn't just taught in lectures—it is forged by doing something difficult, receiving coaching, and sticking past the rough middle.",
+      "Autonomy is essential: choosing your own hard thing preserves intrinsic motivation while honoring your commitment.",
+      "Follow-through across multi-year commitments predicts extraordinary adult accomplishment better than grades or SAT scores."
+    ],
+    "proverbs": "Do not quit on a bad day. — The Hard Thing Rule principle",
+    "application": [
+      "Personal Challenge: Adopt your own 'Hard Thing'—choose a demanding daily practice or pursuit and commit for a fixed season.",
+      "Everyday Life: Never quit a commitment on the same day it feels frustrating; honor the full interval you promised.",
+      "Work: Seek out stretch assignments led by demanding, supportive mentors who push you beyond your comfort zone."
+    ]
+  },
+  {
+    "number": 12,
+    "title": "A Culture of Grit",
+    "context": "If you want to be grittier, find a gritty culture and join it; if you are a leader, build one.",
+    "whatToLearn": [
+      "Culture—the shared norms and values of a group—shapes individual grit through conformity and social belonging.",
+      "The Seattle Seahawks under Pete Carroll demonstrate 'win forever' culture: high standards paired with obsessive support and clear philosophy.",
+      "Dan Chambliss observed that swimming on a harder, faster team transforms swimmers into grittier competitors through daily norms.",
+      "True gritty cultures value core principles over short-term wins and celebrate effort, integrity, and continuous learning."
+    ],
+    "keyTakeaways": [
+      "Joining a high-grit group pulls your own standards upward with far less willpower than striving alone.",
+      "Great team leaders articulate a vivid philosophy, repeat core sayings until they stick, and model grit every day.",
+      "Psychological safety and fierce ambition are complementary, not opposites—people push hardest when they feel supported."
+    ],
+    "proverbs": "If you want to be grittier, find a gritty culture and join it. — Angela Duckworth",
+    "application": [
+      "Work: Contribute to a team culture that praises deliberate practice, candid feedback, and long-term thinking over flashy heroics.",
+      "Everyday Life: Join a study group, club, or community whose everyday baseline matches the habits you want to embody.",
+      "Leadership: Write down your team's core values and reinforce them through consistent daily stories and rituals."
+    ]
+  },
+  {
+    "number": 13,
+    "title": "Conclusion",
+    "context": "Grit is not everything—it is one pillar of character alongside warmth, integrity, and emotional intelligence.",
+    "whatToLearn": [
+      "Duckworth distinguishes intrapersonal character (grit, self-control), interpersonal character (gratitude, kindness), and intellectual character (curiosity).",
+      "You can theoretically have 'too much' grit if rigid persistence crowds out moral judgment, relationships, or self-care.",
+      "True flourishing balances grit with compassion, humility, and the wisdom to know what truly matters.",
+      "Growing grit is a lifelong process of showing up, practicing deliberately, serving others, and rising after every fall."
+    ],
+    "keyTakeaways": [
+      "Grit matters tremendously for achieving long-term goals, yet moral character (kindness, honesty, fairness) matters most to others.",
+      "Passion and perseverance create fulfillment when aimed at goals that enrich both your own life and the wider world.",
+      "Real grit ends with calm, sustained dedication—waking up tomorrow ready to take the next deliberate step."
+    ],
+    "proverbs": "We are what we repeatedly do. Excellence, then, is not an act, but a habit. — Will Durant (paraphrasing Aristotle)",
+    "application": [
+      "Balance: Pair your hardest personal goals with daily habits of gratitude, patience, and presence with family.",
+      "Work: Check regularly that your persistence serves a healthy purpose rather than stubborn ego or burnout.",
+      "Action Plan: Pick one small daily anchor tomorrow morning and commit to repeating it steadily for the next two weeks."
+    ]
+  }
+];
+
+        const HAS_COVER = Boolean(BOOK_COVER && BOOK_COVER.startsWith('data:image/'));
+        // When HAS_COVER is true: 0 = Cover Slide, 1..SLIDES.length = Chapters
+        // When HAS_COVER is false: 0..SLIDES.length-1 = Chapters
+        let currentIndex = 0, layoutMode = 'grid', focusedBoxIndex = 0, isOverview = false;
+
+        function init() {
+            const subtitleEl = document.getElementById('cover-subtitle');
+            if (subtitleEl && !subtitleEl.textContent.trim()) subtitleEl.classList.add('hidden');
+            const countEl = document.getElementById('cover-chapter-count');
+            if (countEl) countEl.textContent = `${SLIDES.length} Chapters`;
+            const overviewSub = document.getElementById('overview-subtitle');
+            if (overviewSub) overviewSub.textContent = `Complete ${SLIDES.length}-Chapter 2×2 Study Slide Deck`;
+
+            if (HAS_COVER) {
+                document.querySelectorAll('img[data-book-cover]').forEach(img => { img.src = BOOK_COVER; });
+                document.querySelectorAll('[data-cover-only]').forEach(el => { el.classList.remove('hidden'); });
+                const fav = document.getElementById('favicon');
+                if (fav) fav.href = BOOK_COVER;
+            }
+
+            const select = document.getElementById('chapter-select');
+            const coverOpt = HAS_COVER ? `<option value="0">Cover: Grit: The Power of Passion and Perseverance</option>` : '';
+            const offset = HAS_COVER ? 1 : 0;
+            select.innerHTML = coverOpt +
+                SLIDES.map((s, i) => `<option value="${i + offset}">Slide ${String(s.number).padStart(2, '0')}: ${s.title}</option>`).join('');
+            renderSlide(); renderOverview(); setupTouchSwipe();
+        }
+
+        function totalPositions() { return HAS_COVER ? SLIDES.length + 1 : SLIDES.length; }
+
+        function renderSlide() {
+            const coverEl = document.getElementById('cover-slide');
+            const canvas = document.getElementById('slide-canvas');
+            const layoutGroup = document.getElementById('layout-toggle-group');
+            const total = totalPositions();
+
+            document.getElementById('chapter-select').value = currentIndex;
+            document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+            document.getElementById('btn-prev').disabled = currentIndex === 0;
+            document.getElementById('btn-next').disabled = currentIndex === total - 1;
+
+            if (HAS_COVER && currentIndex === 0) {
+                coverEl.classList.remove('hidden');
+                coverEl.classList.remove('slide-enter'); void coverEl.offsetWidth; coverEl.classList.add('slide-enter');
+                canvas.classList.add('hidden');
+                layoutGroup.classList.add('hidden');
+                document.getElementById('slide-counter').textContent = `Cover • ${SLIDES.length} Chapters`;
+                return;
+            }
+
+            coverEl.classList.add('hidden');
+            canvas.classList.remove('hidden');
+            if (!isOverview) layoutGroup.classList.remove('hidden');
+
+            const s = SLIDES[HAS_COVER ? currentIndex - 1 : currentIndex];
+            canvas.classList.remove('slide-enter'); void canvas.offsetWidth; canvas.classList.add('slide-enter');
+            document.getElementById('slide-badge').textContent = `Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}`;
+            document.getElementById('slide-counter').textContent = `Slide ${s.number} of ${SLIDES.length}`;
+            document.getElementById('slide-title').textContent = s.title;
+            document.getElementById('slide-context').textContent = `"${s.context}"`;
+            document.getElementById('box-learn').innerHTML = s.whatToLearn.map(item => `<li>${item}</li>`).join('');
+            document.getElementById('box-takeaways').innerHTML = s.keyTakeaways.map(item => `<li>${item}</li>`).join('');
+            const proverbsEl = document.getElementById('box-proverbs');
+            proverbsEl.innerHTML = s.proverbs === "None found in this chapter."
+                ? `<p class="italic text-slate-500">${s.proverbs}</p>`
+                : `<blockquote class="pl-3.5 border-l-2 border-indigo-500/70 font-serif italic text-slate-100">${s.proverbs}</blockquote>`;
+            document.getElementById('box-application').innerHTML = s.application.map(item => `<li>${item}</li>`).join('');
+            applyLayoutMode();
+        }
+
+        function setLayoutMode(mode) {
+            layoutMode = mode;
+            document.getElementById('btn-layout-grid').className = mode === 'grid' ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition" : "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+            document.getElementById('btn-layout-focus').className = mode === 'focus' ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition" : "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+            applyLayoutMode();
+        }
+        function selectFocusBox(boxIdx) { focusedBoxIndex = boxIdx; applyLayoutMode(); }
+        function applyLayoutMode() {
+            const grid = document.getElementById('bento-grid'), focusTabs = document.getElementById('focus-tabs');
+            if (layoutMode === 'grid') {
+                focusTabs.classList.add('hidden');
+                grid.className = "grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5";
+                for (let i = 0; i < 4; i++) {
+                    const box = document.getElementById(`box-${i}`);
+                    box.classList.remove('hidden', 'p-6', 'sm:p-8'); box.classList.add('p-5', 'sm:p-6');
+                }
+            } else {
+                focusTabs.classList.remove('hidden');
+                grid.className = "grid grid-cols-1 gap-4";
+                for (let i = 0; i < 4; i++) {
+                    const box = document.getElementById(`box-${i}`), tab = document.getElementById(`ftab-${i}`);
+                    if (i === focusedBoxIndex) {
+                        box.classList.remove('hidden', 'p-5', 'sm:p-6'); box.classList.add('p-6', 'sm:p-8');
+                        tab.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm transition";
+                    } else {
+                        box.classList.add('hidden');
+                        tab.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-400 hover:text-slate-200 transition";
+                    }
+                }
+            }
+        }
+        function goToSlide(idx) { currentIndex = parseInt(idx, 10); if (isOverview) toggleOverview(); renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        function nextSlide() { if (currentIndex < totalPositions() - 1) { currentIndex++; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        function prevSlide() { if (currentIndex > 0) { currentIndex--; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        function toggleOverview() {
+            isOverview = !isOverview;
+            document.getElementById('slide-view').classList.toggle('hidden', isOverview);
+            document.getElementById('deck-overview').classList.toggle('hidden', !isOverview);
+            document.getElementById('layout-toggle-group').classList.toggle('hidden', isOverview || (HAS_COVER && currentIndex === 0));
+            const btn = document.getElementById('btn-view-mode');
+            btn.textContent = isOverview ? 'Slide View' : 'All Slides';
+            btn.className = isOverview ? "px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition" : "px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition";
+        }
+        function openCoverModal() { if (HAS_COVER) document.getElementById('cover-modal').classList.remove('hidden'); }
+        function closeCoverModal() { document.getElementById('cover-modal').classList.add('hidden'); }
+        function renderOverview() {
+            const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+            const container = document.getElementById('overview-container');
+            const filtered = SLIDES.filter(s => !query || [s.title, s.context, s.proverbs, ...s.whatToLearn, ...s.keyTakeaways, ...s.application].join(' ').toLowerCase().includes(query));
+            const offset = HAS_COVER ? 0 : -1;
+            container.innerHTML = filtered.length ? filtered.map(s => `
+                <section class="print-slide bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-8 shadow-lg">
+                    <div class="pb-4 mb-5 border-b border-slate-800 flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}</span>
+                            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-1">${s.title}</h2>
+                            <p class="mt-2 text-sm text-amber-200/90 font-serif italic">"${s.context}"</p>
+                        </div>
+                        <button type="button" onclick="goToSlide(${s.number + offset})" class="no-print px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition">Open Slide</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">1. What to Learn</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400">${s.whatToLearn.map(i => `<li>${i}</li>`).join('')}</ul>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">2. Key Takeaways</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.keyTakeaways.map(i => `<li>${i}</li>`).join('')}</ul>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">3. Proverbs &amp; Notable Sayings</h3>
+                            <p class="text-sm leading-relaxed ${s.proverbs === 'None found in this chapter.' ? 'italic text-slate-500' : 'font-serif italic text-slate-100'}">${s.proverbs}</p>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">4. Day-to-Day &amp; Work Application</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.application.map(i => `<li>${i}</li>`).join('')}</ul>
+                        </div>
+                    </div>
+                </section>`).join('') : `<p class="text-center text-sm text-slate-500 py-12">No slides match your search.</p>`;
+        }
+        function saveOfflineDeck() {
+            const blob = new Blob(['<!DOCTYPE html>' + String.fromCharCode(10) + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob), link = document.createElement('a');
+            link.href = url; link.download = DOWNLOAD_FILENAME; document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(url);
+            const toast = document.getElementById('toast'); toast.classList.remove('opacity-0'); setTimeout(() => toast.classList.add('opacity-0'), 2200);
+        }
+        function setupTouchSwipe() {
+            let startX = 0; const target = document.getElementById('slide-view');
+            target.addEventListener('touchstart', e => { startX = e.changedTouches[0].screenX; }, { passive: true });
+            target.addEventListener('touchend', e => { const diff = startX - e.changedTouches[0].screenX; if (Math.abs(diff) > 55) diff > 0 ? nextSlide() : prevSlide(); }, { passive: true });
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { closeCoverModal(); return; }
+            if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName) || isOverview) return;
+            if (e.key === 'ArrowRight') nextSlide();
+            else if (e.key === 'ArrowLeft') prevSlide();
+            else if ((!HAS_COVER || currentIndex > 0) && layoutMode === 'focus' && ['1', '2', '3', '4'].includes(e.key)) selectFocusBox(parseInt(e.key, 10) - 1);
+        });
+        window.onload = init;
+    </script>
+</body>
+</html>
