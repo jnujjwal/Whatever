@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastering Authentic Networking — 2×2 Study Slide Deck</title>
+    <link id="favicon" rel="icon" type="image/webp" href="">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Lora', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0F172A; color: #F1F5F9; }
+        .slide-enter { animation: slideFade 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes slideFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0F172A; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        @media print {
+            header, nav, .no-print { display: none !important; }
+            body { background: #ffffff !important; color: #0f172a !important; }
+            #slide-view { display: none !important; }
+            #deck-overview { display: block !important; }
+            .print-slide { break-inside: avoid; border: 1px solid #cbd5e1 !important; background: #ffffff !important; color: #0f172a !important; margin-bottom: 1.5rem !important; }
+            .print-box { border: 1px solid #e2e8f0 !important; background: #f8fafc !important; color: #1e293b !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+    <header class="sticky top-0 z-30 bg-[#0F172A]/90 backdrop-blur-md border-b border-slate-800/80 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0 flex-1 sm:flex-initial">
+                <button type="button" data-cover-only onclick="openCoverModal()" title="View full book cover"
+                    class="hidden shrink-0 group relative rounded-md overflow-hidden border border-slate-700/80 hover:border-amber-400/70 transition focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+                    <img data-book-cover alt="Mastering Authentic Networking Book Cover" class="w-8 h-11 object-cover block group-hover:scale-105 transition-transform duration-200">
+                </button>
+                <div class="hidden sm:block">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90 block">Keith Ferrazzi</span>
+                    <h1 class="text-sm font-bold text-slate-100 leading-tight">Mastering Authentic Networking</h1>
+                </div>
+                <span class="hidden sm:inline-block h-6 w-px bg-slate-800"></span>
+                <select id="chapter-select" aria-label="Jump to slide" onchange="goToSlide(this.value)"
+                    class="w-full sm:w-72 md:w-80 bg-slate-900/90 border border-slate-700/80 text-slate-200 text-xs sm:text-sm font-medium rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 transition truncate">
+                </select>
+            </div>
+            <div class="flex items-center gap-2">
+                <div id="layout-toggle-group" class="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-800" role="group" aria-label="Slide layout mode">
+                    <button type="button" id="btn-layout-grid" onclick="setLayoutMode('grid')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition">2×2 Grid</button>
+                    <button type="button" id="btn-layout-focus" onclick="setLayoutMode('focus')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition">Focused Box</button>
+                </div>
+                <button type="button" id="btn-view-mode" onclick="toggleOverview()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition">All Slides</button>
+                <button type="button" onclick="saveOfflineDeck()" class="px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-xs font-semibold text-amber-300 transition">Save</button>
+            </div>
+        </div>
+        <div class="w-full h-0.5 bg-slate-900">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-amber-400 transition-all duration-300" style="width: 8%;"></div>
+        </div>
+    </header>
+
+    <main id="slide-view" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8 flex flex-col justify-between">
+        <!-- Cover Slide (Slide 0, shown when BOOK_COVER is provided) -->
+        <section id="cover-slide" class="hidden slide-enter bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/40">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-5 flex justify-center">
+                    <div class="relative group cursor-pointer" onclick="openCoverModal()">
+                        <div class="absolute -inset-1 bg-gradient-to-tr from-indigo-500/30 via-teal-500/20 to-amber-400/30 rounded-2xl blur-md opacity-70 group-hover:opacity-100 transition"></div>
+                        <img data-book-cover alt="Mastering Authentic Networking Book Cover"
+                            class="relative w-56 sm:w-64 md:w-72 rounded-xl shadow-2xl shadow-black/60 border border-slate-700/70 block">
+                    </div>
+                </div>
+                <div class="md:col-span-7 space-y-5 text-center md:text-left">
+                    <div>
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-xs font-bold uppercase tracking-widest text-indigo-300">2×2 Study Slide Deck</span>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-amber-400/90 mb-1.5">Keith Ferrazzi</p>
+                        <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-50 leading-tight">Mastering Authentic Networking</h2>
+                        <p id="cover-subtitle" class="text-sm sm:text-base text-slate-400 mt-1">Mindvalley Quest • 21-Day Course Summary (Weeks 1–3)</p>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto md:mx-0">A complete 21-day structured study deck covering the core mindsets, Relationship Action Plan (RAP), and co-elevation strategies from Keith Ferrazzi's Mastering Authentic Networking quest.</p>
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 text-xs text-slate-400 pt-1">
+                        <span id="cover-chapter-count" class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800"></span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">4-Box Bento Schema</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">Offline &amp; Print Ready</span>
+                    </div>
+                    <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                        <button type="button" onclick="goToSlide(1)"
+                            class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 transition">
+                            Start Deck →
+                        </button>
+                        <button type="button" onclick="toggleOverview()"
+                            class="px-5 py-3 rounded-xl bg-slate-950/70 hover:bg-slate-800 border border-slate-700/80 text-sm font-semibold text-slate-200 transition">
+                            Browse All Chapters
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter Slide Canvas -->
+        <section id="slide-canvas" class="hidden slide-enter bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl shadow-black/40 flex flex-col justify-between">
+            <div class="pb-5 mb-6 border-b border-slate-800/90">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span id="slide-badge" class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter 01</span>
+                    <span class="text-xs text-slate-500 hidden sm:inline">Use ← → keys or swipe to navigate</span>
+                </div>
+                <h2 id="slide-title" class="font-serif text-xl sm:text-2xl md:text-3xl font-semibold text-slate-50 leading-snug"></h2>
+                <p id="slide-context" class="mt-2.5 text-sm sm:text-base text-amber-200/90 font-serif italic leading-relaxed"></p>
+            </div>
+
+            <div id="focus-tabs" class="hidden mb-5 flex flex-wrap gap-2">
+                <button type="button" onclick="selectFocusBox(0)" id="ftab-0" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">1. What to Learn</button>
+                <button type="button" onclick="selectFocusBox(1)" id="ftab-1" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">2. Key Takeaways</button>
+                <button type="button" onclick="selectFocusBox(2)" id="ftab-2" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">3. Proverbs &amp; Sayings</button>
+                <button type="button" onclick="selectFocusBox(3)" id="ftab-3" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">4. Day-to-Day &amp; Work</button>
+            </div>
+
+            <div id="bento-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                <article id="box-0" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">1. What to Learn</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Core Concepts</span>
+                        </div>
+                        <ul id="box-learn" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400"></ul>
+                    </div>
+                </article>
+                <article id="box-1" class="bg-slate-950/60 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">2. Key Takeaways</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Core Insights</span>
+                        </div>
+                        <ul id="box-takeaways" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400"></ul>
+                    </div>
+                </article>
+                <article id="box-2" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">3. Proverbs &amp; Notable Sayings</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Memorable Wisdom</span>
+                        </div>
+                        <div id="box-proverbs" class="text-sm sm:text-[15px] leading-relaxed"></div>
+                    </div>
+                </article>
+                <article id="box-3" class="bg-slate-950/60 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">4. Day-to-Day &amp; Work Application</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Actionable Steps</span>
+                        </div>
+                        <ul id="box-application" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400"></ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <nav class="mt-5 sm:mt-6 flex items-center justify-between gap-3 no-print">
+            <button type="button" id="btn-prev" onclick="prevSlide()" class="px-4 sm:px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs sm:text-sm font-semibold text-slate-200 disabled:opacity-35 disabled:pointer-events-none transition">← Previous</button>
+            <div class="text-center"><span id="slide-counter" class="text-xs sm:text-sm font-semibold text-slate-300"></span></div>
+            <button type="button" id="btn-next" onclick="nextSlide()" class="px-4 sm:px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 disabled:opacity-35 disabled:pointer-events-none transition">Next →</button>
+        </nav>
+    </main>
+
+    <section id="deck-overview" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <!-- Overview & Print Cover Banner (shown when BOOK_COVER is provided) -->
+        <div data-cover-only class="hidden print-slide mb-6 bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-5">
+            <img data-book-cover alt="Mastering Authentic Networking Book Cover" class="w-24 sm:w-28 rounded-lg shadow-lg border border-slate-700/70 shrink-0">
+            <div class="text-center sm:text-left">
+                <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90">Keith Ferrazzi</span>
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-0.5">Mastering Authentic Networking</h2>
+                <p id="overview-subtitle" class="text-xs sm:text-sm text-slate-400 mt-1"></p>
+            </div>
+        </div>
+
+        <div class="mb-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 no-print">
+            <input type="text" id="search-input" oninput="renderOverview()" placeholder="Search across all slides..." class="flex-1 bg-slate-900 border border-slate-800 text-slate-200 placeholder-slate-500 text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+            <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 whitespace-nowrap transition">Print / Save PDF</button>
+        </div>
+        <div id="overview-container" class="space-y-8"></div>
+    </section>
+
+    <!-- Full-Size Cover Lightbox Modal -->
+    <div id="cover-modal" onclick="closeCoverModal()" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="relative max-w-sm w-full" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeCoverModal()" aria-label="Close cover preview"
+                class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm font-bold flex items-center justify-center shadow-lg transition">✕</button>
+            <img data-book-cover alt="Mastering Authentic Networking Book Cover" class="w-full rounded-xl shadow-2xl border border-slate-700/80 block">
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-800 border border-slate-700 text-slate-100 text-xs font-medium px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 no-print">Saved offline HTML deck</div>
+
+    <script>
+        const DOWNLOAD_FILENAME = "Mastering-Authentic-Networking-2x2-Study-Slides.html";
+        const BOOK_COVER = "data:image/webp;base64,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";
+        const SLIDES = [
+  {
+    "number": 1,
+    "title": "Week 1, Day 1: The Power of Who",
+    "context": "Success in life equals the people you meet and what you co-create with them.",
+    "whatToLearn": [
+      "Relationships are the core driver of success—focus on the question 'Who' in addition to 'What', 'Where', and 'How'.",
+      "Poverty and lack of opportunity stem from a lack of relationships, not merely a lack of money.",
+      "The 'George' trap: isolating yourself and believing you must do everything alone cuts you off from help already around you.",
+      "You do not have to be born into powerful networks (nepotism); you can intentionally create them through service and audacity."
+    ],
+    "keyTakeaways": [
+      "Relational collaborative sciences show our health, habits, and outcomes are shaped by the people we surround ourselves with.",
+      "Retrospective mapping reveals that no one succeeds alone—mentors, peers, and sponsors open doors traditional paths cannot.",
+      "Activating relationships is a conscious choice; opting into community prevents the small daily choices that lead to isolation.",
+      "Gratitude shifts your mindset from scarcity to abundance and strengthens the bonds you already have."
+    ],
+    "proverbs": "Success in life equals the people that you meet and what you co-create with them. — Keith Ferrazzi",
+    "application": [
+      "Personal Reflection: Write down every person who has ever opened a door, lent support, or mentored you at any stage of life.",
+      "Gratitude Outreach: Call, text, or email at least one person from your list today specifically to thank them for their impact.",
+      "Tribe Habit: Share one story of how someone helped you with a close friend or accountability partner to reinforce a collaborative mindset."
+    ]
+  },
+  {
+    "number": 2,
+    "title": "Week 1, Day 2: The Big Shifts in Your Thinking",
+    "context": "Trust is an outcome earned by opening porosity through the combination of generosity and intimacy.",
+    "whatToLearn": [
+      "Porosity is making someone absorptive and open to you; the formula is Generosity + Intimacy = Porosity (which yields Trust).",
+      "Lead with generosity without keeping score—transactional scorekeeping destroys authentic relationships.",
+      "The Generosity Pyramid features three levels: Universal Currency (compliments, warmth), Professional Currency (extraordinary quality work), and Personal Currency (helping with family, health, or personal goals).",
+      "Intimacy means showing up authentically and embracing vulnerability by genuinely caring about what is happening in someone's life."
+    ],
+    "keyTakeaways": [
+      "People invest in you after you first demonstrate extraordinary effort and value—like Keith arriving 30 minutes early as a caddy for Mrs. Poland.",
+      "Always monitor both what you do in a relationship and how you make the other person feel.",
+      "Universal currency is easy to give anywhere (even digitally) by praising and celebrating others sincerely.",
+      "Leading with your own vulnerability gives others psychological safety to open up in return."
+    ],
+    "proverbs": "Do not keep score in your relationships; lead with generosity instead. — Keith Ferrazzi",
+    "application": [
+      "Work: Arrive prepared and go the extra mile on a shared project to build professional currency before asking for support.",
+      "Daily Habit: Ask 'How can I help you?' in one meaningful conversation today without expecting anything in return.",
+      "Intimacy Exercise: Reach out to someone you want to know better, share something real you are working on or dreaming about, and ask them the same."
+    ]
+  },
+  {
+    "number": 3,
+    "title": "Week 1, Day 3: The Genius of Audacity",
+    "context": "Don't ever be afraid to ask—the worst anyone can ever say is no, and most people are far from the line of being too bold.",
+    "whatToLearn": [
+      "Audacity is the willingness to step out, ask bold questions, and refuse to stand quietly in the corner.",
+      "The Pat Laconto Deloitte strategy: ask a high-level leader a legacy question, follow up with tailored research, and earn permission to build an ongoing relationship.",
+      "Intimacy and generosity work hand in hand with audacity—being bold earns you the opportunity to serve others deeply.",
+      "Introverts and beginners often fear crossing a line, but if you are wondering where the line is, you are likely miles away from it."
+    ],
+    "keyTakeaways": [
+      "Small audacious steps—like asking a peer's parent about their career or emailing someone you admire—unlock doors inaccessible through standard channels.",
+      "Follow up or fail: immediate gratitude and action after an audacious meeting solidify your credibility.",
+      "You can apply audacity to careers (coffee chats), sales (researching peer insights for clients), and social life (inviting interesting people to aligned events).",
+      "Audacity becomes a comfortable habit only when practiced incrementally in low-stakes moments."
+    ],
+    "proverbs": "Don't ever be afraid to ask. The worst anybody could ever say is no. — Keith Ferrazzi's father",
+    "application": [
+      "Career: Email someone whose work you admire, express specific respect, and ask for a brief coffee chat or two thoughtful questions.",
+      "Meeting Prep: Always come prepared with smart questions and ask the person for 'homework'—then follow up immediately after completing it.",
+      "Social: Research a hobby or interest of someone in your orbit and boldly invite them to a relevant event or talk."
+    ]
+  },
+  {
+    "number": 4,
+    "title": "Week 1, Day 4: How to Define Your Value",
+    "context": "Move from the Golden Rule to the Platinum Rule by crafting five customized packets of generosity for key relationships.",
+    "whatToLearn": [
+      "The Platinum Rule: do unto others what they would have done unto them, not just what you would want.",
+      "Five Packets of Generosity: before reaching out to an important contact, research and prepare five specific ways you can help them succeed.",
+      "The Currency Wheel maps what people care about most: Professional Growth, Financial Success, Health & Wellness, Children & Family, Intellectual Stimulation, Spirituality, and Philanthropy.",
+      "Social Arbitrage means introducing people in your network to each other (such as introducing Buzz Aldrin to Disney's CEO) so everyone wins."
+    ],
+    "keyTakeaways": [
+      "Michael Milken's Big Three loyalty drivers are helping people with their Health, Wealth, and Children.",
+      "Even if someone seems to have everything, you can offer intellectual stimulation, curated research, longevity/wellness tips, or alignment with their philanthropic passion.",
+      "The most important part of outreach is the research beforehand—not just the message you send.",
+      "You can be an advocate and connector for others even when you are still building your own status."
+    ],
+    "proverbs": "Treat others the way they want to be treated—the Platinum Rule of generosity. — Keith Ferrazzi",
+    "application": [
+      "Research Sprint: Pick one A-priority person aligned to your goals and research their career, family, hobbies, and passions online.",
+      "Five Packets Draft: Write down five concrete, personalized ways you could serve or add value to that person (covering the Currency Wheel).",
+      "Social Arbitrage: Identify two people in your existing network who would genuinely benefit from knowing each other and offer to connect them."
+    ]
+  },
+  {
+    "number": 5,
+    "title": "Week 1, Day 5: What Networking Is Not",
+    "context": "Relationships are like muscles that grow stronger with use—not slices of pie that disappear when shared.",
+    "whatToLearn": [
+      "Six 'Networking Jerk' behaviors to avoid: Don't schmooze/be fake, Don't gossip, Never come empty-handed, Don't treat others poorly, Be transparent, and Don't be too efficient (avoid mass impersonal emails).",
+      "Common self-limiting beliefs: assuming important people are too busy, waiting to meet in person instead of starting digitally, thinking purposeful effort is fake, feeling unworthy, labeling networking as 'soft stuff,' and thinking introverts cannot succeed.",
+      "Managing the gatekeeper: social media managers and executive assistants deserve respect and often open access to busy leaders.",
+      "Being purposeful is not being fake—just as planning a thoughtful date for someone you love is earnest, not manipulative."
+    ],
+    "keyTakeaways": [
+      "Hoarding contacts out of scarcity thinking damages your reputation and shrinks your influence.",
+      "Do not undervalue yourself or overvalue another person's time; speakers and executives often welcome genuine, well-researched generosity.",
+      "Sunlight is the greatest disinfectant: naming your limiting beliefs aloud to your tribe strips them of power.",
+      "Authenticity beats charisma every time—you don't need to be slick to build extraordinary relationships."
+    ],
+    "proverbs": "Sunlight is the greatest disinfectant. — Justice Louis Brandeis (quoted by Keith Ferrazzi)",
+    "application": [
+      "Self-Audit: Identify one 'networking jerk' habit (like mass messaging or gossiping) and commit to stopping it this week.",
+      "Belief Reset: Write down two self-limiting beliefs holding you back from outreach and share them openly with a trusted friend or tribe member.",
+      "Personal Touch: Replace one automated or generic message with a personalized note tailored to the recipient."
+    ]
+  },
+  {
+    "number": 6,
+    "title": "Week 1, Day 6: Communication Skills",
+    "context": "Verbal fluency—not grades—is the strongest predictor of long-term success, and it is built through deliberate practice.",
+    "whatToLearn": [
+      "Stanford professor Thomas Harrell's study showed MBA graduates' ultimate success correlated most strongly with verbal fluency, not GPA.",
+      "Six tips to improve communication: Practice (digital, 1-on-1, and public), Read (to expand vocabulary), Listen ('two ears, one mouth'), Adjust the Johari Window, Learn nonverbal cues, and Be yourself.",
+      "The Johari Window adaptation: match and mirror the other person's openness and energy style so you neither overwhelm quiet communicators nor underwhelm bold ones.",
+      "Rule of thumb: do not communicate more than you need to in order to get the other person to communicate."
+    ],
+    "keyTakeaways": [
+      "Dialogue is a two-way co-creation; asking curious questions makes others feel deeply understood and finds you compelling.",
+      "Reading nonverbal cues (posture, pulling back, eye movement) helps you adapt in real time.",
+      "Digital communication is a vital modern fluency—treat it as a skill worth practicing just like public speaking or Toastmasters.",
+      "Communication is not an innate personality barrier; it is a trainable muscle."
+    ],
+    "proverbs": "Two ears, one mouth, for a reason—listen more than you speak. — Keith Ferrazzi",
+    "application": [
+      "Daily Practice: Read a passage aloud in front of a mirror or record a 60-second voice note to build comfort and fluency.",
+      "Active Listening: In your next conversation, ask two curious follow-up questions and consciously let the other person speak the majority of the time.",
+      "Style Matching: Observe a colleague's communication pace and energy (Johari Window) and deliberately calibrate your tone to match theirs."
+    ]
+  },
+  {
+    "number": 7,
+    "title": "Week 1, Day 7: Review, Integration & Digital Networking",
+    "context": "80% of building and maintaining relationships is showing up and staying on people's radar—both offline and digitally.",
+    "whatToLearn": [
+      "Week 1 integration recaps the core mindsets: Power of Who, Generosity + Intimacy = Porosity, Audacity, Five Packets of Generosity, Avoiding Networking Jerk habits, and Communication Skills.",
+      "Six tips for mastering digital networking: Utilize the power of the fringe, Become a content king, Tap your toe in the water, Ping consistently, Avoid overwhelm, and Schedule time.",
+      "The 'Fringe' is your outer online network—no longer limited by geography—that you align with your Massive Transformative Purpose (MTP).",
+      "Proactive pings (2–3 planned touchpoints/year) and reactive pings (congratulating news or checking in during challenges) keep key relationships warm."
+    ],
+    "keyTakeaways": [
+      "Curate and share generous, authentic content aligned to your MTP rather than chasing vanity followers.",
+      "If digital media feels overwhelming, start small by commenting thoughtfully and scheduling a dedicated 30-minute window daily.",
+      "Taking occasional digital breaks prevents burnout while preserving authentic presence.",
+      "Digital warmth and vulnerability (sharing real reflections, not just polished wins) deepen trust at scale."
+    ],
+    "proverbs": "80% of building and maintaining relationships is simply showing up and staying on people's radar. — Keith Ferrazzi",
+    "application": [
+      "Week 1 Reflection: Write down the single biggest mindset shift you experienced this week and share it with your tribe.",
+      "Digital Generosity: Post a short reflection online summarizing your top takeaways from Week 1 to serve your fringe network.",
+      "Ping Setup: Schedule 2–3 proactive annual touchpoints (birthdays, articles, check-ins) for your top priority contacts."
+    ]
+  },
+  {
+    "number": 8,
+    "title": "Week 2, Day 8: Where to Focus (RAP Step 1)",
+    "context": "A Relationship Action Plan (RAP) starts with a crystal-clear SMART goal aligned to your Massive Transformative Purpose.",
+    "whatToLearn": [
+      "RAP (Relationship Action Plan) is a systematic, disciplined process for building and strengthening the network most critical to your goals.",
+      "Anchor your plan in your MTP (North Star), then translate it into one concrete 6-month SMART goal.",
+      "SMART stands for Specific, Measurable, Attainable, Realistic (Relevant to your MTP), and Time-bound.",
+      "Break every 6-month SMART goal into 3 smaller, manageable sub-goals that serve as milestones you can track and celebrate."
+    ],
+    "keyTakeaways": [
+      "As Peter Drucker taught, you cannot manage what you do not measure—measurable goals turn networking from vague socializing into real progress.",
+      "Your RAP can serve any domain: career advancement, entrepreneurship, sales, health, philanthropy, family, or learning.",
+      "If breaking goals into process milestones does not come naturally, partner with a spouse, colleague, or tribe accountability buddy.",
+      "Sharing your goals publicly with a tribe creates healthy accountability."
+    ],
+    "proverbs": "You can't manage what you don't measure. — Peter Drucker (quoted by Keith Ferrazzi)",
+    "application": [
+      "SMART Goal Draft: Write one clear 6-month SMART goal aligned to your MTP (e.g., promotion, revenue target, book proposal, or fitness milestone).",
+      "Sub-Goal Breakdown: Divide that 6-month goal into 3 concrete monthly or quarterly sub-goals.",
+      "Accountability Share: Present your SMART goal and 3 sub-goals to your tribe or partner so they can help keep you on track."
+    ]
+  },
+  {
+    "number": 9,
+    "title": "Week 2, Day 9: Who to Target (RAP Step 2)",
+    "context": "Systematize your target list across three dimensions: segments and names, A/B/C priorities, and Relationship Quality (RQ).",
+    "whatToLearn": [
+      "Dimension 1 — Types/Segments & Specific Names: map the categories of people needed for each sub-goal (e.g., mentors, buyers, investors, publishers), then list specific individuals or titles.",
+      "Dimension 2 — Priorities: classify targets as A (mission-critical, 5–10 max to start), B (important supporting contacts), or C (fringe network managed via social media).",
+      "Dimension 3 — Relationship Quality (RQ) metric: -1 (strained/blocker), 0 (aspirational/never met), 1 (acquaintance/aware of you), 2 (actively engaged), 3 (deep, strong relationship).",
+      "Calculating your average RQ (or weighted average) reveals blind spots—such as having mostly 0s or a critical -1 blocker among your A priorities."
+    ],
+    "keyTakeaways": [
+      "Prioritizing contacts is not insincere; finite time requires investing deeply where it matters most—just as you prioritize your own family.",
+      "Many people waste time with comfortable B/C contacts while avoiding unfamiliar A-level priorities.",
+      "Turning a single -1 strained relationship into a +1 or +2 can remove a major bottleneck to your goal.",
+      "Reviewing your target list with a tribe often surfaces generous warm introductions."
+    ],
+    "proverbs": "Spend more time with your own priorities—time is finite, so manage your relationship list with clarity and intention. — Keith Ferrazzi",
+    "application": [
+      "Target Matrix: For your 6-month SMART goal, list 2–3 key constituencies and write 1–2 specific names (or role titles) per category.",
+      "Priority & RQ Audit: Assign each person A, B, or C priority and score your current Relationship Quality from -1 to 3.",
+      "Blocker Check: Spot any A-priority contact scored -1 or 0 and decide your first small step to improve that score."
+    ]
+  },
+  {
+    "number": 10,
+    "title": "Week 2, Day 10: Outreach Strategy (RAP Step 3)",
+    "context": "Synthesize your research, preparation, warming tactics, and follow-up into one actionable A/B/C outreach plan.",
+    "whatToLearn": [
+      "Time allocation: spend 70–80% of outreach time on A-targets (1-on-1, away from desks—coffee, dinner, or home), 10–15% on B-targets (grouped activities like runs or group dinners), and manage C-targets via social media and annual events.",
+      "Warming the cold call: ask level 2 or 3 friends to introduce you to 0 or 1 targets rather than calling completely cold.",
+      "Manage the gatekeeper: treat executive assistants and social media managers (like Deloitte's Mary Abbeau) as A-priority allies who deserve genuine respect and care.",
+      "Follow up or fail: send immediate post-meeting gratitude and act on every promised packet of generosity, then set a recurring ping cadence."
+    ],
+    "keyTakeaways": [
+      "The closer you bring an A-priority contact to your 'hearth and home' (and away from their guarded office persona), the faster intimacy grows.",
+      "Group outreach lets you stay meaningfully connected with B-targets without overextending your calendar.",
+      "A warm introduction paired with Five Packets of Generosity dramatically increases response rates.",
+      "Delaying follow-up for two weeks destroys the momentum you worked hard to create."
+    ],
+    "proverbs": "Follow up or fail. — Keith Ferrazzi",
+    "application": [
+      "Top 3 Outreach Plan: Select 1–3 A-targets from your list, prepare their Five Packets of Generosity, and draft a warm-intro or direct outreach request.",
+      "Gatekeeper Note: Identify any assistant or coordinator connected to a key leader and treat them with thoughtful respect and gratitude.",
+      "Calendar Lock: Block a 15-minute follow-up window immediately after your next key meeting to send your thank-you and set your next ping date."
+    ]
+  },
+  {
+    "number": 11,
+    "title": "Week 2, Day 11: Creating Instant Intimacy",
+    "context": "The first 60 seconds to 2 minutes define the relationship—turn small talk into deep talk using FORD and personal-professional check-ins.",
+    "whatToLearn": [
+      "Pre-meeting mindset: suspend fear and prejudgment before entering the room, and mentally picture a warm, positive greeting.",
+      "The first 60 seconds to 2 minutes: bring positive energy, a genuine smile, and match the other person's Johari Window openness style.",
+      "FORD framework for navigating beyond surface chatter: Family, Occupation (purpose/feelings, not just job title), Recreation (passions/hobbies), and Dreams (MTP and future goals).",
+      "Personal-Professional Check-in: ask and share what is most exciting, important, or challenging right now both personally and professionally."
+    ],
+    "keyTakeaways": [
+      "Small talk degrades connection; intentional vulnerability accelerates trust ('deep talk, not small talk').",
+      "Find something to genuinely care about in every person—doing light research beforehand dissolves defensiveness toward 'difficult' people.",
+      "Tiered vulnerability makes sharing easier: start with past struggles overcome, move to what keeps you up at night today, and eventually discuss fears for the future.",
+      "Become a content expert in 1–2 fascinating topics (e.g., longevity, behavior change, a cause) so you show up interesting as well as interested."
+    ],
+    "proverbs": "Move from transaction into small talk, into deep talk, and into real intimacy. — Keith Ferrazzi",
+    "application": [
+      "Pre-Meeting Reset: Pause 60 seconds before your next meeting, release any anxiety, and visualize a warm, collaborative outcome.",
+      "FORD Prompt: Use one deeper Occupation, Recreation, or Dreams question in your next casual conversation instead of talking about the weather.",
+      "Check-In Practice: Run a Personal-Professional Check-in with a tribe member or friend, leading first with one honest struggle or excitement."
+    ]
+  },
+  {
+    "number": 12,
+    "title": "Week 2, Day 12: Candor and Accountability",
+    "context": "High-performing, co-elevating relationships pair a foundation of intimacy and generosity with fluid candor and mutual accountability.",
+    "whatToLearn": [
+      "Teapot Candor: suppressing honest truth puts a lid on boiling water until pressure explodes as temper or leaks out as passive-aggressive behavior.",
+      "Candor is not an excuse to be a jerk—it means being forthright and clear after you have earned trust (level 2/3 relationships, not -1).",
+      "Three traits of a great accountability partner: (1) safe and intimate (psychological safety), (2) generous enough to show up consistently, and (3) candid enough to tell you the truth.",
+      "Research from Keith's 'Who's Got Your Back' study found fewer than 50% of Americans felt someone truly had their back."
+    ],
+    "keyTakeaways": [
+      "Workplace peers respect candid individuals as more trustworthy, less political, smarter, and more insightful.",
+      "Politeness is only harmful when it hides the truth you need to share for someone's growth.",
+      "We consistently relapse into old habits without a lifeline/accountability buddy to keep us on our MTP and SMART goals.",
+      "Co-elevation—committing to go higher together—is the North Star for your most important personal and professional relationships."
+    ],
+    "proverbs": "Candor needs to be fluid. It's not an excuse to be a jerk. — Keith Ferrazzi",
+    "application": [
+      "Pick Your Buddy: Choose one tribe member or trusted peer to serve as your accountability partner going forward.",
+      "RAP Review Session: Walk your accountability partner through your MTP, SMART goal, A/B target list, and Five Packets of Generosity—and ask them to challenge blind spots.",
+      "Small Candor Risk: Practice one honest, caring 'I see this differently—tell me more' conversation in a safe level 2 or 3 relationship."
+    ]
+  },
+  {
+    "number": 13,
+    "title": "Week 2, Day 13: Feedback",
+    "context": "Free market research surrounds you every day—treat feedback as a gift you own, analyze, and control without defensiveness.",
+    "whatToLearn": [
+      "Unlike authority-mandated feedback from childhood, adult peer feedback is raw data you own—you decide what to correlate, adopt, or discard.",
+      "Core steps to invite valuable feedback: (1) find people you respect and feel safe with, (2) frame it as general raw input/research you are correlating, (3) create a safe environment ('treat me like a sibling you don't want to fail'), (4) acknowledge you know you have faults, and (5) explain where you want to go (your MTP).",
+      "Never turn off the faucet with defensiveness or shame; thank the giver so honest insights keep flowing.",
+      "Ask open-ended questions without prescribing the answer you hope to hear."
+    ],
+    "keyTakeaways": [
+      "Ignoring everyday feedback is like paying for valuable market research and locking it in a drawer.",
+      "Hearing the same feedback from multiple sources highlights high-leverage blind spots worth fixing.",
+      "Pre-empt defensiveness by warning the giver upfront: 'Even if I get defensive, please keep it coming—I really want to grow.'",
+      "Regularly asking peers and reports for 2–3 things you can do better accelerates leadership growth."
+    ],
+    "proverbs": "Feedback is a gift—you control it, you analyze it, and you own what you do with it. — Keith Ferrazzi",
+    "application": [
+      "Safe Ask: Select one trusted person who knows you well and ask for 2–3 honest improvements framed around helping you reach your MTP.",
+      "Research Framing: Reassure them you are gathering data from several people and want raw truth, not perfection.",
+      "Zero-Defense Rule: During the conversation, only take notes and say 'thank you'—wait 24 hours before deciding how to act on the data."
+    ]
+  },
+  {
+    "number": 14,
+    "title": "Week 2, Day 14: Review, Integration & Connect with Connectors",
+    "context": "Superconnectors multiply the reach of your entire network—serve them richly so they become loyal ambassadors for you.",
+    "whatToLearn": [
+      "Week 2 integration ties together the full RAP engine: Focus (SMART goals), Target (A/B/C & RQ), Outreach (Warming & Follow-up), Instant Intimacy, Candor, Accountability, and Feedback.",
+      "Superconnectors are individuals who naturally know lots of people by role or personality: financial advisors, accountants, lawyers, restaurateurs, recruiters/headhunters, realtors, fundraisers, PR pros, journalists, politicians, writers, and actors.",
+      "Anchors are fascinating people others want to meet, making them powerful magnets for dinners and gatherings.",
+      "Ambassadors are connectors you have served so richly (5–15 packets of generosity, deep intimacy, loyalty) that they proactively recommend and represent you in the world."
+    ],
+    "keyTakeaways": [
+      "Recruiters, journalists, and restaurateurs offer dual value: they know huge networks and serve as valuable currency you can introduce to your other contacts.",
+      "Adding 2–3 superconnectors to your A-list creates disproportionate leverage compared to cold outreach alone.",
+      "You may already know natural connectors in your friend circle—recognize their role and intentionally over-invest in them.",
+      "Turning a connector into an ambassador requires consistent pinging, deep loyalty, and generous service first."
+    ],
+    "proverbs": "Over-invest in superconnectors with generosity and turn them into ambassadors who represent you. — Keith Ferrazzi",
+    "application": [
+      "Connector Audit: List 2–3 superconnectors or natural network hubs you already know (or want to meet) and add them to your RAP.",
+      "Ambassador Plan: Pick one connector and draft 5 ways you can serve them before ever asking for an introduction.",
+      "Tribe Exchange: Share your Week 2 RAP and connector list with your tribe to spark mutual warm introductions."
+    ]
+  },
+  {
+    "number": 15,
+    "title": "Week 3, Day 15: Building Your Personal Brand",
+    "context": "You are a brand with distinct attributes—shape your backstory, currency, and elevator pitch intentionally before walking into any room.",
+    "whatToLearn": [
+      "A proactive personal brand is the ultimate way to warm cold calls before you even meet someone.",
+      "Five brand-building steps: (1) clarify the space your brand occupies, (2) map your brand today and its future evolution (e.g., from 'networking' to 'co-elevation'), (3) craft your backstory, (4) connect your backstory to your MTP today, and (5) clarify what currency you offer others.",
+      "Your elevator pitch blends your relatable backstory, the problem you commit to solving, and the impact you create.",
+      "Anchor your future brand on a familiar concept people already recognize, then gradually elevate it."
+    ],
+    "keyTakeaways": [
+      "If you do not manage your brand attributes, others will define you by default—or miss the depth of what you offer.",
+      "Every compelling backstory carries vulnerability and resilience, regardless of whether you grew up poor or privileged.",
+      "When people already know your brand's value, they walk into meetings warm, excited, and ready to collaborate.",
+      "Recording yourself practicing your elevator pitch exposes weak phrasing faster than writing alone."
+    ],
+    "proverbs": "You personally are a brand with brand attributes—manage it, position it, and export it to your RAP. — Keith Ferrazzi",
+    "application": [
+      "Pitch Draft: Write a 30–60 second elevator pitch connecting your backstory, your MTP, and the value you bring to others.",
+      "Video Rehearsal: Record yourself delivering your pitch on your phone, watch it back, refine it, and practice in front of a mirror.",
+      "Candid Feedback: Deliver your pitch to a tribe member or trusted colleague and ask what stuck and what felt unclear."
+    ]
+  },
+  {
+    "number": 16,
+    "title": "Week 3, Day 16: Creating Your Learning Network",
+    "context": "Apply your RAP to your personal growth by defining hard and soft learning goals and building relationships with people who embody them.",
+    "whatToLearn": [
+      "You do not need an Ivy League degree to access world-class thinkers—build a custom learning network around your MTP.",
+      "Split learning goals into Hard Skills (trainable knowledge like psychology or online marketing) and Soft Skills (nuance, judgment, and leadership habits like focus).",
+      "Pair 'What do I need to learn?' with 'Who do I need to learn it from?'—mentors can be older, younger, peers, or public figures.",
+      "Avoid scaring busy people with formal 'Will you be my mentor?' asks upfront; earn the relationship with generosity first and apply the label 'mentor' afterward in gratitude."
+    ],
+    "keyTakeaways": [
+      "Specific admiration—sharing a concrete story of how someone's work changed your results—is powerful currency for authors and thought leaders.",
+      "Follow up with proof that you took action on a mentor's advice; very few people ever close that loop.",
+      "Every single RAP principle (research, warming the cold call, Five Packets of Generosity, follow-up) powers your learning network.",
+      "Teaching and mentoring someone else cements your own mastery and pays the generosity forward."
+    ],
+    "proverbs": "Labels can get in the way—earn the mentorship first through generosity, then apply the label in gratitude. — Keith Ferrazzi",
+    "application": [
+      "Learning Blueprint: Write 2 hard-skill goals and 2 soft-skill goals required to reach your MTP, then name 1 person you can learn each from.",
+      "Specific Praise Outreach: Reach out to one admired expert with a brief, specific story of how their work helped you.",
+      "Bonus — Mentor Someone: Invite a junior colleague or peer to coffee, ask about their MTP, and coach them using one concept from this course."
+    ]
+  },
+  {
+    "number": 17,
+    "title": "Week 3, Day 17: Hosting Dinner Parties",
+    "context": "Your strongest links are forged at the dinner table—host warm, inclusive gatherings focused on intimacy rather than expense or perfection.",
+    "whatToLearn": [
+      "Dinner parties do not need to be expensive or fancy (Keith started with rotisserie chicken, salad, and a coffee table as a student).",
+      "Key hosting tips: co-host to share cost and networks, pick a provocative theme as an entry hook (not the sole focus), match the format to your personality (seated, standing, or mixed), mix diverse groups of friends/clients, and avoid seating couples together.",
+      "Anchor Tenants: invite one notable, interesting guest (e.g., an executive, journalist, or author) to entice other high-value guests to attend.",
+      "Never be a kitchen slave—maximize your time with guests—and set the tone with a 'We are all hosts' welcome toast followed by a quiet, music-free Personal-Professional Check-in."
+    ],
+    "keyTakeaways": [
+      "Promise excitement, fun, and real connection—not a stale, schmoozy networking event—in your invitation wording.",
+      "Leading the Personal-Professional Check-in yourself with honest vulnerability gives guests permission to go deep.",
+      "A well-curated dinner turns strangers into mutual advocates who call each other a week later to help.",
+      "Excuses about small apartments, tight budgets, or cooking ability vanish when intimacy is the real centerpiece."
+    ],
+    "proverbs": "My strongest links have been forged at the dinner table. — Keith Ferrazzi",
+    "application": [
+      "Lock a Date: Pick a date this month for a small dinner party (even 3–6 people), choose a loose theme, and decide on a simple menu or potluck.",
+      "Guest Mix: Invite a blend of 1–2 close friends, 1 new acquaintance, and 1 anchor guest or connector.",
+      "Hosting Ritual: Open with a 'we are all hosts tonight' toast and guide the table through a 2-minute Personal-Professional Check-in with the music turned off."
+    ]
+  },
+  {
+    "number": 18,
+    "title": "Week 3, Day 18: Conference Commando",
+    "context": "Never merely attend a conference—plan your goals, strike early, work the breaks, and turn every event into a catalyst for deep connections.",
+    "whatToLearn": [
+      "Follow the 7 P's: Prior Proper Planning Prevents Piss-Poor Performance—set learning, networking, and opportunity goals before arriving.",
+      "Key tactics: list targets (plus local city contacts), prepare Five Packets of Generosity, strike early online before the event, ask smart brief Q&A questions tied to your MTP, meet lonely speakers before they talk, get a wingman, draft off a 'Big Kahuna' (like last year's organizer), volunteer to help organizers get lists, work the hallway breaks, and hijack/curate a dinner.",
+      "Pocket sorting system for business cards: Right pocket = A priority, Left pocket = B priority, Back pocket = C priority (plus snapping quick photos/notes).",
+      "What NOT to be: wallflower, phone-distracted, ankle-hugger (clinging to one person), celebrity hound, or card-spammer."
+    ],
+    "keyTakeaways": [
+      "The primary value of a conference is the people—not content you could watch online later—so protect breaks for conversations.",
+      "Curating a side dinner with speakers and local leaders gives you sponsor-level visibility without paying sponsorship fees.",
+      "Go deep quickly, earn permission to follow up, then move on so you don't spend the whole event stuck with one person.",
+      "Immediate post-conference follow-up turns brief hallway energy into lasting A-level relationships."
+    ],
+    "proverbs": "Prior proper planning prevents piss-poor performance. — The 7 P's (Keith Ferrazzi's father)",
+    "application": [
+      "Pre-Event Map: Before your next event, conference, or meetup, pick 3–5 target names, research them, and message them 1–2 weeks ahead.",
+      "Break Protection: Keep conference breaks free of calls and emails; spend 100% of hallway time meeting people and connecting with a wingman.",
+      "Instant Triage: Sort every contact you meet immediately into A/B/C with one memorable note, and email all A-targets within 24 hours."
+    ]
+  },
+  {
+    "number": 19,
+    "title": "Week 3, Day 19: Graduating From Networks to Communities",
+    "context": "Become the convener—not the controller—of an ongoing, co-elevating community aligned to your MTP and personal brand.",
+    "whatToLearn": [
+      "A community differs from a one-off event: it is an ongoing group of like-minded people committed to a shared passion or MTP.",
+      "How to launch: define the vision/space, invite 2–3 high-RQ (level 2 or 3) allies to co-design it, decide cadence and value promised, and invite anchor experts or speakers.",
+      "Sell it as an ongoing co-elevating community—never just a single event.",
+      "Host as a convener, not a controlling authority: give founding members co-ownership, welcome feedback, and empower them to invite others."
+    ],
+    "keyTakeaways": [
+      "Inviting busy experts or VIPs into a thriving community aligned to their topic is far easier than asking them to meet just you.",
+      "Co-elevation means every member commits to serving, supporting, and holding each other accountable to go higher together.",
+      "Communities create lasting platforms for career, business, social, and philanthropic impact that can outlast any single project.",
+      "Starting small with 2–3 committed founders builds genuine culture before scaling."
+    ],
+    "proverbs": "Be the convener, not the controller, of your community. — Keith Ferrazzi",
+    "application": [
+      "Community Seed: Define a focused topic aligned to your MTP (e.g., AI architecture, longevity, leadership, local wellness).",
+      "Co-Founders: Reach out to 2–3 trusted level 2/3 friends to brainstorm cadence, purpose, and who to invite first.",
+      "First Gathering: Schedule a kickoff conversation framed explicitly as an ongoing co-elevating community."
+    ]
+  },
+  {
+    "number": 20,
+    "title": "Week 3, Day 20: Lifeline Relationships",
+    "context": "Having three deep lifeline relationships—people who truly have your back and hold you accountable—makes achieving your dreams extraordinarily likely.",
+    "whatToLearn": [
+      "Greenlight Research Institute found that having just 3 ultra-deep 'lifeline' relationships dramatically accelerates success and resilience.",
+      "Lifeline relationships combine deep intimacy, boundless generosity, unvarnished candor, and loving accountability ('won't let you fail').",
+      "Inspired by Keith's mother's 55-year 'card club' (who cooked extra meals silently when his father was unemployed and stayed by her side through grief), lifelines show up through life's hardest seasons.",
+      "How to start: identify a level 2 or 3 contact with mutual potential and invite them to a 'long, slow dinner' to explore going deeper together."
+    ],
+    "keyTakeaways": [
+      "True lifeline commitment must be earned—lead with generosity and show up for them consistently before expecting the same in return.",
+      "Even within marriages and close teams, lifeline-level candor and accountability require intentional cultivation.",
+      "Finding the right lifeline may take multiple outreach attempts over months—do not stop searching after one lukewarm response.",
+      "Keep lifeline co-elevation as the North Star for every meaningful relationship in your life."
+    ],
+    "proverbs": "If you have three lifeline relationships around you, the likelihood of achieving your dreams is extraordinary. — Keith Ferrazzi",
+    "application": [
+      "Lifeline Candidate: Identify one level 2 or 3 friend, peer, or partner with whom you see mutual potential for deeper trust and accountability.",
+      "Long, Slow Dinner: Invite them to an unhurried dinner and open with an honest Personal-Professional Check-in.",
+      "Earn It First: Commit to showing up generously for them over the next 30 days with zero scorekeeping."
+    ]
+  },
+  {
+    "number": 21,
+    "title": "Week 3, Day 21: Joining a Movement of Co-Elevation",
+    "context": "Relationships are the doorway to your dreams—become the movement leader who opens that doorway for others.",
+    "whatToLearn": [
+      "The end of the 21-day quest is the beginning of a lifelong practice: staying connected to your tribe, your fringe, and a broader co-elevating community.",
+      "Expand co-elevation beyond yourself: ask 'For who else and where else in the world could a dose of co-elevation be valuable?'",
+      "Bring RAP and co-elevation principles into your family, work teams, nonprofits, schools, and local organizations.",
+      "Change management is driven by matching the goal ('what') with the right 'who' and enlisting people into a shared movement—no permission required."
+    ],
+    "keyTakeaways": [
+      "Teaching others to apply generosity, intimacy, candor, and accountability multiplies your impact exponentially.",
+      "Movements are led locally by individuals who step up, not by a single central authority.",
+      "Practicing co-elevation inside teams creates cultures where people refuse to let each other fail.",
+      "True mastery comes from transitioning from learner to coach and generous convener."
+    ],
+    "proverbs": "Relationships are your doorway to your dreams. Be the movement leader that opens up the doorway for other people's dreams. — Keith Ferrazzi",
+    "application": [
+      "Ripple Effect: Pick one team, family group, or nonprofit you touch and introduce one co-elevation practice (such as the Personal-Professional Check-in).",
+      "Ongoing Tribe: Set a monthly calendar reminder with your accountability buddy or tribe so the habit outlives the 21-day course.",
+      "Coach Someone: Share your favorite framework from these 21 days with someone who needs encouragement this week."
+    ]
+  }
+];
+
+        const HAS_COVER = Boolean(BOOK_COVER && BOOK_COVER.startsWith('data:image/'));
+        // When HAS_COVER is true: 0 = Cover Slide, 1..SLIDES.length = Chapters
+        // When HAS_COVER is false: 0..SLIDES.length-1 = Chapters
+        let currentIndex = 0, layoutMode = 'grid', focusedBoxIndex = 0, isOverview = false;
+
+        function init() {
+            const subtitleEl = document.getElementById('cover-subtitle');
+            if (subtitleEl && !subtitleEl.textContent.trim()) subtitleEl.classList.add('hidden');
+            const countEl = document.getElementById('cover-chapter-count');
+            if (countEl) countEl.textContent = `${SLIDES.length} Chapters`;
+            const overviewSub = document.getElementById('overview-subtitle');
+            if (overviewSub) overviewSub.textContent = `Complete ${SLIDES.length}-Chapter 2×2 Study Slide Deck`;
+
+            if (HAS_COVER) {
+                document.querySelectorAll('img[data-book-cover]').forEach(img => { img.src = BOOK_COVER; });
+                document.querySelectorAll('[data-cover-only]').forEach(el => { el.classList.remove('hidden'); });
+                const fav = document.getElementById('favicon');
+                if (fav) fav.href = BOOK_COVER;
+            }
+
+            const select = document.getElementById('chapter-select');
+            const coverOpt = HAS_COVER ? `<option value="0">Cover: Mastering Authentic Networking</option>` : '';
+            const offset = HAS_COVER ? 1 : 0;
+            select.innerHTML = coverOpt +
+                SLIDES.map((s, i) => `<option value="${i + offset}">Slide ${String(s.number).padStart(2, '0')}: ${s.title}</option>`).join('');
+            renderSlide(); renderOverview(); setupTouchSwipe();
+        }
+
+        function totalPositions() { return HAS_COVER ? SLIDES.length + 1 : SLIDES.length; }
+
+        function renderSlide() {
+            const coverEl = document.getElementById('cover-slide');
+            const canvas = document.getElementById('slide-canvas');
+            const layoutGroup = document.getElementById('layout-toggle-group');
+            const total = totalPositions();
+
+            document.getElementById('chapter-select').value = currentIndex;
+            document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+            document.getElementById('btn-prev').disabled = currentIndex === 0;
+            document.getElementById('btn-next').disabled = currentIndex === total - 1;
+
+            if (HAS_COVER && currentIndex === 0) {
+                coverEl.classList.remove('hidden');
+                coverEl.classList.remove('slide-enter'); void coverEl.offsetWidth; coverEl.classList.add('slide-enter');
+                canvas.classList.add('hidden');
+                layoutGroup.classList.add('hidden');
+                document.getElementById('slide-counter').textContent = `Cover • ${SLIDES.length} Chapters`;
+                return;
+            }
+
+            coverEl.classList.add('hidden');
+            canvas.classList.remove('hidden');
+            if (!isOverview) layoutGroup.classList.remove('hidden');
+
+            const s = SLIDES[HAS_COVER ? currentIndex - 1 : currentIndex];
+            canvas.classList.remove('slide-enter'); void canvas.offsetWidth; canvas.classList.add('slide-enter');
+            document.getElementById('slide-badge').textContent = `Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}`;
+            document.getElementById('slide-counter').textContent = `Slide ${s.number} of ${SLIDES.length}`;
+            document.getElementById('slide-title').textContent = s.title;
+            document.getElementById('slide-context').textContent = `"${s.context}"`;
+            document.getElementById('box-learn').innerHTML = s.whatToLearn.map(item => `<li>${item}</li>`).join('');
+            document.getElementById('box-takeaways').innerHTML = s.keyTakeaways.map(item => `<li>${item}</li>`).join('');
+            const proverbsEl = document.getElementById('box-proverbs');
+            proverbsEl.innerHTML = s.proverbs === "None found in this chapter."
+                ? `<p class="italic text-slate-500">${s.proverbs}</p>`
+                : `<blockquote class="pl-3.5 border-l-2 border-indigo-500/70 font-serif italic text-slate-100">${s.proverbs}</blockquote>`;
+            document.getElementById('box-application').innerHTML = s.application.map(item => `<li>${item}</li>`).join('');
+            applyLayoutMode();
+        }
+
+        function setLayoutMode(mode) {
+            layoutMode = mode;
+            document.getElementById('btn-layout-grid').className = mode === 'grid' ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition" : "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+            document.getElementById('btn-layout-focus').className = mode === 'focus' ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition" : "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+            applyLayoutMode();
+        }
+        function selectFocusBox(boxIdx) { focusedBoxIndex = boxIdx; applyLayoutMode(); }
+        function applyLayoutMode() {
+            const grid = document.getElementById('bento-grid'), focusTabs = document.getElementById('focus-tabs');
+            if (layoutMode === 'grid') {
+                focusTabs.classList.add('hidden');
+                grid.className = "grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5";
+                for (let i = 0; i < 4; i++) {
+                    const box = document.getElementById(`box-${i}`);
+                    box.classList.remove('hidden', 'p-6', 'sm:p-8'); box.classList.add('p-5', 'sm:p-6');
+                }
+            } else {
+                focusTabs.classList.remove('hidden');
+                grid.className = "grid grid-cols-1 gap-4";
+                for (let i = 0; i < 4; i++) {
+                    const box = document.getElementById(`box-${i}`), tab = document.getElementById(`ftab-${i}`);
+                    if (i === focusedBoxIndex) {
+                        box.classList.remove('hidden', 'p-5', 'sm:p-6'); box.classList.add('p-6', 'sm:p-8');
+                        tab.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm transition";
+                    } else {
+                        box.classList.add('hidden');
+                        tab.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-400 hover:text-slate-200 transition";
+                    }
+                }
+            }
+        }
+        function goToSlide(idx) { currentIndex = parseInt(idx, 10); if (isOverview) toggleOverview(); renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        function nextSlide() { if (currentIndex < totalPositions() - 1) { currentIndex++; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        function prevSlide() { if (currentIndex > 0) { currentIndex--; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        function toggleOverview() {
+            isOverview = !isOverview;
+            document.getElementById('slide-view').classList.toggle('hidden', isOverview);
+            document.getElementById('deck-overview').classList.toggle('hidden', !isOverview);
+            document.getElementById('layout-toggle-group').classList.toggle('hidden', isOverview || (HAS_COVER && currentIndex === 0));
+            const btn = document.getElementById('btn-view-mode');
+            btn.textContent = isOverview ? 'Slide View' : 'All Slides';
+            btn.className = isOverview ? "px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition" : "px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition";
+        }
+        function openCoverModal() { if (HAS_COVER) document.getElementById('cover-modal').classList.remove('hidden'); }
+        function closeCoverModal() { document.getElementById('cover-modal').classList.add('hidden'); }
+        function renderOverview() {
+            const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+            const container = document.getElementById('overview-container');
+            const filtered = SLIDES.filter(s => !query || [s.title, s.context, s.proverbs, ...s.whatToLearn, ...s.keyTakeaways, ...s.application].join(' ').toLowerCase().includes(query));
+            const offset = HAS_COVER ? 0 : -1;
+            container.innerHTML = filtered.length ? filtered.map(s => `
+                <section class="print-slide bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-8 shadow-lg">
+                    <div class="pb-4 mb-5 border-b border-slate-800 flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}</span>
+                            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-1">${s.title}</h2>
+                            <p class="mt-2 text-sm text-amber-200/90 font-serif italic">"${s.context}"</p>
+                        </div>
+                        <button type="button" onclick="goToSlide(${s.number + offset})" class="no-print px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition">Open Slide</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">1. What to Learn</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400">${s.whatToLearn.map(i => `<li>${i}</li>`).join('')}</ul>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">2. Key Takeaways</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.keyTakeaways.map(i => `<li>${i}</li>`).join('')}</ul>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">3. Proverbs &amp; Notable Sayings</h3>
+                            <p class="text-sm leading-relaxed ${s.proverbs === 'None found in this chapter.' ? 'italic text-slate-500' : 'font-serif italic text-slate-100'}">${s.proverbs}</p>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">4. Day-to-Day &amp; Work Application</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.application.map(i => `<li>${i}</li>`).join('')}</ul>
+                        </div>
+                    </div>
+                </section>`).join('') : `<p class="text-center text-sm text-slate-500 py-12">No slides match your search.</p>`;
+        }
+        function saveOfflineDeck() {
+            const blob = new Blob(['<!DOCTYPE html>' + String.fromCharCode(10) + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob), link = document.createElement('a');
+            link.href = url; link.download = DOWNLOAD_FILENAME; document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(url);
+            const toast = document.getElementById('toast'); toast.classList.remove('opacity-0'); setTimeout(() => toast.classList.add('opacity-0'), 2200);
+        }
+        function setupTouchSwipe() {
+            let startX = 0; const target = document.getElementById('slide-view');
+            target.addEventListener('touchstart', e => { startX = e.changedTouches[0].screenX; }, { passive: true });
+            target.addEventListener('touchend', e => { const diff = startX - e.changedTouches[0].screenX; if (Math.abs(diff) > 55) diff > 0 ? nextSlide() : prevSlide(); }, { passive: true });
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { closeCoverModal(); return; }
+            if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName) || isOverview) return;
+            if (e.key === 'ArrowRight') nextSlide();
+            else if (e.key === 'ArrowLeft') prevSlide();
+            else if ((!HAS_COVER || currentIndex > 0) && layoutMode === 'focus' && ['1', '2', '3', '4'].includes(e.key)) selectFocusBox(parseInt(e.key, 10) - 1);
+        });
+        window.onload = init;
+    </script>
+</body>
+</html>
