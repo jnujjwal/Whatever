@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FDE — Forward Deployed Engineer | Slide Deck</title>
+<style>
+  :root {
+    --bg: #070907;
+    --bg-card: #101410;
+    --bg-card-hi: linear-gradient(145deg, #1b2413 0%, #101410 100%);
+    --border: rgba(255, 255, 255, 0.09);
+    --border-accent: rgba(188, 240, 82, 0.35);
+    --text: #f3f6f1;
+    --muted: #9ca89a;
+    --lime: #c4f553;
+    --lime-dim: rgba(196, 245, 83, 0.16);
+    --amber: #e8b948;
+    --amber-dim: rgba(232, 185, 72, 0.14);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: radial-gradient(circle at 20% 0%, #11180d 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Top Navigation Bar */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(7, 9, 7, 0.85);
+    backdrop-filter: blur(10px);
+    z-index: 20;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+  }
+  .brand-badge {
+    background: var(--lime);
+    color: #0b0e09;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 7px;
+    border-radius: 5px;
+  }
+  .brand-sub {
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 0.82rem;
+  }
+
+  .stage-nav {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .stage-pill {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .stage-pill:hover {
+    border-color: var(--border-accent);
+    color: var(--text);
+  }
+  .stage-pill.active {
+    background: var(--lime-dim);
+    border-color: var(--lime);
+    color: var(--lime);
+    font-weight: 600;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn {
+    background: #141914;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn:hover:not(:disabled) {
+    border-color: var(--lime);
+    color: var(--lime);
+  }
+  .btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  .slide-counter {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    min-width: 58px;
+    text-align: center;
+  }
+
+  /* Progress bar */
+  .progress-track {
+    height: 3px;
+    background: rgba(255, 255, 255, 0.06);
+    width: 100%;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--lime);
+    width: 5%;
+    transition: width 0.25s ease;
+  }
+
+  /* Main Slide Viewport */
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 32px;
+    overflow-y: auto;
+    position: relative;
+  }
+
+  .slide {
+    display: none;
+    width: 100%;
+    max-width: 1120px;
+    animation: fadeIn 0.22s ease;
+  }
+  .slide.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 10px;
+  }
+
+  h1.slide-title {
+    font-size: clamp(1.8rem, 3.6vw, 2.85rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+  h1.slide-title .accent { color: var(--lime); }
+
+  .slide-subtitle {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-bottom: 26px;
+  }
+
+  /* Cards Grid */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .grid-5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    position: relative;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card.highlight {
+    background: var(--bg-card-hi);
+    border-color: var(--border-accent);
+  }
+  .card-num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--lime);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .check-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--lime);
+    color: #0b0e09;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 0.8rem;
+    box-shadow: 0 0 14px rgba(196, 245, 83, 0.45);
+  }
+  .card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.25;
+  }
+  .card p {
+    color: var(--muted);
+    font-size: 0.94rem;
+    line-height: 1.5;
+  }
+
+  /* Overview Slide specific */
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 22px 0 10px;
+  }
+  .vocab-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .vocab-term {
+    font-family: var(--font-mono);
+    color: var(--lime);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .vocab-card p { color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
+
+  .loop-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .loop-step {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--lime);
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .loop-card p { color: var(--muted); font-size: 0.82rem; line-height: 1.4; }
+
+  /* Traps Rows */
+  .trap-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 22px;
+  }
+  .trap-row {
+    display: grid;
+    grid-template-columns: 56px 1fr 1fr;
+    align-items: center;
+    gap: 20px;
+    background: linear-gradient(90deg, rgba(232, 185, 72, 0.08) 0%, var(--bg-card) 45%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+  }
+  .trap-num {
+    font-family: var(--font-mono);
+    font-size: 1.55rem;
+    font-weight: 500;
+    color: var(--amber);
+    opacity: 0.85;
+  }
+  .trap-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .trap-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #f6d57a;
+  }
+  .instead-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: var(--lime);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .instead-text {
+    font-size: 1rem;
+    color: var(--text);
+    line-height: 1.45;
+  }
+
+  /* Tools Bubble Layout */
+  .tools-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .legend {
+    display: flex;
+    gap: 18px;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%; display: inline-block;
+  }
+  .dot.first { background: var(--lime); box-shadow: 0 0 8px var(--lime); }
+  .dot.next { background: #5a6358; border: 1px solid #8a9688; }
+  .dot.good { background: #2c312b; border: 1px solid #4e564d; }
+  .tools-note {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .bubble-tiers {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .tier-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+  }
+  .bubble {
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 18px;
+    transition: transform 0.2s;
+  }
+  .bubble:hover { transform: scale(1.04); }
+  .bubble.first {
+    width: 205px;
+    height: 205px;
+    background: radial-gradient(circle at 30% 25%, #3d4d24 0%, #171e0f 75%);
+    border: 1.5px solid var(--lime);
+    box-shadow: 0 0 28px rgba(196, 245, 83, 0.18);
+  }
+  .bubble.next {
+    width: 158px;
+    height: 158px;
+    background: radial-gradient(circle at 30% 25%, #2a2f2a 0%, #121512 78%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .bubble.good {
+    width: 124px;
+    height: 124px;
+    background: radial-gradient(circle at 30% 25%, #1f231f 0%, #0e100e 80%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .bubble-cat {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 4px;
+  }
+  .bubble.next .bubble-cat, .bubble.good .bubble-cat { color: var(--muted); }
+  .bubble-name {
+    font-weight: 800;
+    font-size: 1.15rem;
+    margin-bottom: 4px;
+  }
+  .bubble.next .bubble-name { font-size: 0.98rem; }
+  .bubble.good .bubble-name { font-size: 0.88rem; }
+  .bubble-desc {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+
+  /* Slide 20: Threads Timeline */
+  .threads-wrap {
+    margin-top: 22px;
+  }
+  .threads-header {
+    display: grid;
+    grid-template-columns: 290px repeat(5, 1fr);
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-align: center;
+  }
+  .thread-row {
+    display: grid;
+    grid-template-columns: 290px 1fr;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .thread-info h3 {
+    font-size: 1.15rem;
+    margin-bottom: 4px;
+  }
+  .thread-info p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .thread-track {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    position: relative;
+    height: 24px;
+  }
+  .thread-bar {
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--lime), #9ad82f);
+    position: relative;
+    box-shadow: 0 0 14px rgba(196, 245, 83, 0.35);
+  }
+  .thread-bar::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 14px var(--lime);
+  }
+
+  /* Grid Overview Modal */
+  .grid-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 9, 7, 0.95);
+    z-index: 50;
+    padding: 28px;
+    overflow-y: auto;
+  }
+  .grid-modal.open { display: block; }
+  .grid-modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1180px;
+    margin: 0 auto 22px;
+  }
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .mini-slide {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .mini-slide:hover, .mini-slide.current {
+    border-color: var(--lime);
+    background: #141c10;
+  }
+  .mini-num {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--lime);
+    margin-bottom: 4px;
+  }
+  .mini-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  @media (max-width: 860px) {
+    body { overflow-y: auto; }
+    main { padding: 18px 16px; align-items: flex-start; }
+    .grid-3, .grid-4, .grid-5 { grid-template-columns: 1fr; }
+    .trap-row { grid-template-columns: 40px 1fr; }
+    .trap-row > div:last-child { grid-column: 2; }
+    .threads-header { display: none; }
+    .thread-row { grid-template-columns: 1fr; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-badge">FDE</span>
+    <span>Forward Deployed Engineer</span>
+    <span class="brand-sub">· also called Forward Deployed Software Engineer</span>
+  </div>
+
+  <div class="stage-nav" id="stageNav">
+    <button class="stage-pill" data-jump="0">Overview</button>
+    <button class="stage-pill" data-jump="1">4.1 Hear</button>
+    <button class="stage-pill" data-jump="2">4.2 Prototype</button>
+    <button class="stage-pill" data-jump="6">4.3 Build</button>
+    <button class="stage-pill" data-jump="10">4.4 Ship</button>
+    <button class="stage-pill" data-jump="14">4.5 Run</button>
+    <button class="stage-pill" data-jump="19">4.6 Threads</button>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="gridBtn" title="All Slides (G)">⊞ Grid</button>
+    <button class="btn" id="prevBtn" title="Previous (←)">← Prev</button>
+    <span class="slide-counter" id="counter">1 / 20</span>
+    <button class="btn" id="nextBtn" title="Next (→)">Next →</button>
+  </div>
+</header>
+
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<main id="deck">
+
+  <!-- SLIDE 1: OVERVIEW -->
+  <section class="slide active" data-stage="0" data-label="Overview · Three Small Decisions">
+    <div class="kicker">FDE · Forward Deployed Software Engineer · Overview</div>
+    <h1 class="slide-title">Three small decisions. <span class="accent">No tribunal.</span></h1>
+
+    <div class="grid-3" style="margin-top:18px;">
+      <div class="card">
+        <div class="card-num">01</div>
+        <h3>Cited answers</h3>
+        <p>Every answer comes from the policy page, with the link.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <h3>No money promises</h3>
+        <p>Refunds, fares and exceptions go to a person.</p>
+      </div>
+      <div class="card highlight">
+        <div class="card-num">03</div>
+        <h3>Tested before launch</h3>
+        <p>The tricky questions pass before a customer sees it.</p>
+      </div>
+    </div>
+
+    <div class="section-label">The words FDEs use for what you just saw</div>
+    <div class="grid-4">
+      <div class="vocab-card">
+        <div class="vocab-term">grounding</div>
+        <p>Answers come from a source you can show.</p>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-term">guardrail</div>
+        <p>Something the bot may never do on its own.</p>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-term">hand-off</div>
+        <p>A person takes over, with the context.</p>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-term">eval set</div>
+        <p>Tricky questions run before every release.</p>
+      </div>
+    </div>
+
+    <div class="section-label">And the loop it followed</div>
+    <div class="grid-5">
+      <div class="loop-card">
+        <div class="loop-step">HEAR</div>
+        <p>Three questions before any code.</p>
+      </div>
+      <div class="loop-card">
+        <div class="loop-step">PROTOTYPE</div>
+        <p>A bot that reads the policy page.</p>
+      </div>
+      <div class="loop-card">
+        <div class="loop-step">BUILD</div>
+        <p>Rules around the model.</p>
+      </div>
+      <div class="loop-card">
+        <div class="loop-step">SHIP</div>
+        <p>The test list has to pass.</p>
+      </div>
+      <div class="loop-card">
+        <div class="loop-step">RUN</div>
+        <p>Real chats become new test questions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: 4.1 HEAR · TRAPS -->
+  <section class="slide" data-stage="1" data-label="4.1 Hear · Traps">
+    <div class="kicker">4.1 HEAR · TRAPS</div>
+    <h1 class="slide-title">Three traps at this stage, and what to do instead.</h1>
+    <div class="trap-list">
+      <div class="trap-row">
+        <div class="trap-num">01</div>
+        <div>
+          <div class="trap-label">The Trap</div>
+          <div class="trap-title">Building exactly what they asked for</div>
+        </div>
+        <div>
+          <div class="instead-label">Instead</div>
+          <div class="instead-text">Ask what outcome the feature is meant to produce, then spec the outcome.</div>
+        </div>
+      </div>
+      <div class="trap-row">
+        <div class="trap-num">02</div>
+        <div>
+          <div class="trap-label">The Trap</div>
+          <div class="trap-title">Only talking to the sponsor</div>
+        </div>
+        <div>
+          <div class="instead-label">Instead</div>
+          <div class="instead-text">Meet the people who'll use it daily. They know the edge cases.</div>
+        </div>
+      </div>
+      <div class="trap-row">
+        <div class="trap-num">03</div>
+        <div>
+          <div class="trap-label">The Trap</div>
+          <div class="trap-title">No definition of done</div>
+        </div>
+        <div>
+          <div class="instead-label">Instead</div>
+          <div class="instead-text">Write how success will be measured before any code exists.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: 4.2 PROTOTYPE · PROOF OF WORK -->
+  <section class="slide" data-stage="2" data-label="4.2 Prototype · Proof of Work">
+    <div class="kicker">4.2 PROTOTYPE · PROOF OF WORK</div>
+    <h1 class="slide-title">Prove it works on their data.</h1>
+    <p class="slide-subtitle">By the end of this stage, you can put these on the table:</p>
+    <div class="grid-3">
+      <div class="card highlight">
+        <div class="card-num"><span>Artifact 01</span><span class="check-badge">✓</span></div>
+        <h3>A clicked-through prototype</h3>
+        <p>On their own data, driven by their own hands.</p>
+      </div>
+      <div class="card highlight">
+        <div class="card-num"><span>Artifact 02</span><span class="check-badge">✓</span></div>
+        <h3>A written triage decision</h3>
+        <p>What gets built next, what doesn't, and why.</p>
+      </div>
+      <div class="card highlight">
+        <div class="card-num"><span>Artifact 03</span><span class="check-badge">✓</span></div>
+        <h3>A cost-per-task estimate</h3>
+        <p>A first number, before anyone commits to a model.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: 4.2 PROTOTYPE · TRAPS -->
+  <section class="slide" data-stage="2" data-label="4.2 Prototype · Traps">
+    <div class="kicker">4.2 PROTOTYPE · TRAPS</div>
+    <h1 class="slide-title">Three traps at this stage, and what to do instead.</h1>
+    <div class="trap-list">
+      <div class="trap-row">
+        <div class="trap-num">01</div>
+        <div>
+          <div class="trap-label">The Trap</div>
+          <div class="trap-title">Polishing the prototype into the product</div>
+        </div>
+        <div>
+          <div class="instead-label">Instead</div>
+          <div class="instead-text">Throw it away on purpose. The real build starts from the spec.</div>
+        </div>
+      </div>
+      <div class="trap-row">
+        <div class="trap-num">02</div>
+        <div>
+          <div class="trap-label">The Trap</div>
+          <div class="trap-title">Demoing on clean sample data</div>
+        </div>
+        <div>
+          <div class="instead-label">Instead</div>
+          <div class="instead-text">Use their messiest real records, not a tidy sample.</div>
+        </div>
+      </div>
+      <div class="trap-row">
+        <div class="trap-num">03</div>
+        <div>
+          <div class="trap-label">The Trap</div>
+          <div class="trap-title">Reaching for the biggest model</div>
+        </div>
+        <div>
+          <div class="instead-label">Instead</div>
+          <div class="instead-text">Start with the cheapest model that passes your test cases.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: 4.2 PROTOTYPE · SKILLS -->
+  <section class="slide" data-stage="2" data-label="4.2 Prototype · Skills">
+    <div class="kicker">4.2 PROTOTYPE · SKILLS</div>
+    <h1 class="slide-title">The skills to build for this stage.</h1>
+    <div class="grid-3" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-num">Skill 01</div>
+        <h3>Coding agents</h3>
+        <p>Context files, plan-first prompting, parallel agents, and reviewing what they wrote.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">Skill 02</div>
+        <h3>How models behave</h3>
+        <p>Tokens, context windows, sampling, reasoning vs fast models, structured outputs.</p>
+      </div>
+      <div class="card highlight">
+        <div class="card-num">Skill 03</div>
+        <h3>The fast stack</h3>
+        <p>A backend in minutes, a front end they can click, a safe way to share it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: 4.2 PROTOTYPE · TOOLS -->
+  <section class="slide" data-stage="2" data-label="4.2 Prototype · Tools">
+    <div class="kicker">4.2 PROTOTYPE · TOOLS</div>
+    <h1 class="slide-title">The tools that help. Bigger bubble, learn it first.</h1>
+    <div class="tools-meta">
+      <div class="legend">
+        <span class="legend-item"><span class="dot first"></span> Learn first</span>
+        <span class="legend-item"><span class="dot next"></span> Learn next</span>
+        <span class="legend-item"><span class="dot good"></span> Good to know</span>
+      </div>
+      <div class="tools-note">My take on learning order. Tools change every quarter; the skill on the last slide is what lasts.</div>
+    </div>
+    <div class="bubble-tiers">
+      <div class="tier-row">
+        <div class="bubble first">
+          <div class="bubble-cat">Agents</div>
+          <div class="bubble-name">Cursor</div>
+          <div class="bubble-desc">AI editor for reading and review</div>
+        </div>
+        <div class="bubble first">
+          <div class="bubble-cat">Agents</div>
+          <div class="bubble-name">Claude Code</div>
+          <div class="bubble-desc">Terminal coding agent</div>
+        </div>
+        <div class="bubble first">
+          <div class="bubble-cat">Stack</div>
+          <div class="bubble-name">FastAPI</div>
+          <div class="bubble-desc">A backend in minutes</div>
+        </div>
+      </div>
+      <div class="tier-row">
+        <div class="bubble next">
+          <div class="bubble-cat">Agents</div>
+          <div class="bubble-name">Git worktrees</div>
+          <div class="bubble-desc">Parallel agents without clashes</div>
+        </div>
+        <div class="bubble next">
+          <div class="bubble-cat">Stack</div>
+          <div class="bubble-name">Next.js</div>
+          <div class="bubble-desc">The front end they click</div>
+        </div>
+        <div class="bubble next">
+          <div class="bubble-cat">Models</div>
+          <div class="bubble-name">LiteLLM</div>
+          <div class="bubble-desc">One API across many models</div>
+        </div>
+        <div class="bubble next">
+          <div class="bubble-cat">Stack</div>
+          <div class="bubble-name">Supabase</div>
+          <div class="bubble-desc">Postgres, auth and storage</div>
+        </div>
+        <div class="bubble good">
+          <div class="bubble-cat">Models</div>
+          <div class="bubble-name">Hugging Face</div>
+        </div>
+        <div class="bubble good">
+          <div class="bubble-cat">Stack</div>
+          <div class="bubble-name">ngrok</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: 4.3 BUILD · PROOF OF WORK -->
+  <section class="slide" data-stage="6" data-label="4.3 Build · Proof of Work">
+    <div class="kicker">4.3 BUILD · PROOF OF WORK</div>
+    <h1 class="slide-title">Prove it holds up in their stack.</h1>
+    <p class="slide-subtitle">By the end of this stage, you can put these on the table:</p>
+    <div class="grid-3">
+      <div class="card highlight">
+        <div class="card-num"><span>Artifact 01</span><span class="check-badge">✓</span></div>
+        <h3>A reviewed design doc</h3>
+        <p>Their engineers signed off on where the model sits.</p>
+      </div>
+      <div class="card highlight">
+        <div class="card-num"><span>Artifact 02</span><span class="check-badge">✓</span></div>
+        <h3>Measured retrieval quality</h3>
+        <p>On their real documents, not a demo set.</p>
+      </div>
+      <div class="card highlight">
+        <div class="card-num"><span>Artifact 03</span><span class="check-badge">✓</span></div>
+        <h3>Tests in CI</h3>
+        <p>Running on every change, blocking bad merges.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: 4.3 BUILD · TRAPS -->
+  <section class="slide" data-stage="6" data-label="4.3 Build · Traps">
+    <div class="kicker">4.3 BUILD · TRAPS</div>
+    <h1 class="slide-title">Three traps at this stage, and what to do instead.</h1>
+    <div class="trap-list">
+      <div class="trap-row">
+        <div class="trap-num">01</div>
+        <div>
+          <div class="trap-label">The Trap</div>
+          <div class="trap-title">Going multi-agent before one agent works</div>
+        </div>
+        <div>
+          <div class="instead-label">Instead</div>
+          <div class="instead-text">One agent, end to end, first. Split only when it hurts.</div>
+        </div>
+      </div>
+      <div class="trap-row">
+        <div class="trap-num">02</div>
+        <div>
+          <div class="trap-label">The Trap</div>
+          <div class="trap-title">Adding access rules at the end</div>
+        </div>
+        <div>
+          <div class="instead-label">Instead</div>
+          <div class="instead-text">Tag every document with who may read it before it's indexed.</div>
+        </div>
+      </div>
+      <div class="trap-row">
+        <div class="trap-num">03</div>
+        <div>
+          <div class="trap-label">The Trap</div>
+          <div class="trap-title">Ignoring the unhappy path</div>
+        </div>
+        <div>
+          <div class="instead-label">Instead</div>
+          <div class="instead-text">Design for timeouts, rate limits and bad outputs on day one.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: 4.3 BUILD · SKILLS -->
+  <section class="slide" data-stage="6" data-label="4.3 Build · Skills">
+    <div class="kicker">4.3 BUILD · SKILLS</div>
+    <h1 class="slide-title">The skills to build for this stage.</h1>
+    <div class="grid-4" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-num">Skill 01</div>
+        <h3>System design</h3>
+        <p>Where the LLM sits and where it shouldn't; queues, caching, failure modes.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">Skill 02</div>
+        <h3>Retrieval</h3>
+        <p>Parsing messy documents, hybrid search, reranking, citations, access filters.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">Skill 03</div>
+        <h3>Agents</h3>
+        <p>Tool schemas, MCP servers over their APIs, typed outputs, human approvals.</p>
+      </div>
+      <div class="card highlight">
+        <div class="card-num">Skill 04</div>
+        <h3>Testing</h3>
+        <p>Unit, end-to-end and recorded-LLM tests, written with agents.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: 4.3 BUILD · TOOLS -->
+  <section class="slide" data-stage="6" data-label="4.3 Build · Tools">
+    <div class="kicker">4.3 BUILD · TOOLS</div>
+    <h1 class="slide-title">The tools that help. Bigger bubble, learn it first.</h1>
+    <div class="tools-meta">
+      <div class="legend">
+        <span class="legend-item"><span class="dot first"></span> Learn first</span>
+        <span class="legend-item"><span class="dot next"></span> Learn next</span>
+        <span class="legend-item"><span class="dot good"></span> Good to know</span>
+      </div>
+      <div class="tools-note">My take on learning order. Tools change every quarter; the skill on the last slide is what lasts.</div>
+    </div>
+    <div class="bubble-tiers">
+      <div class="tier-row">
+        <div class="bubble first">
+          <div class="bubble-cat">Retrieval</div>
+          <div class="bubble-name">pgvector</div>
+          <div class="bubble-desc">Vectors inside Postgres</div>
+        </div>
+        <div class="bubble first">
+          <div class="bubble-cat">Agents</div>
+          <div class="bubble-name">MCP</div>
+          <div class="bubble-desc">The standard tool interface</div>
+        </div>
+        <div class="bubble first">
+          <div class="bubble-cat">Testing</div>
+          <div class="bubble-name">pytest</div>
+          <div class="bubble-desc">Unit and integration tests</div>
+        </div>
+      </div>
+      <div class="tier-row">
+        <div class="bubble next">
+          <div class="bubble-cat">Agents</div>
+          <div class="bubble-name">LangGraph</div>
+          <div class="bubble-desc">Multi-step agent graphs</div>
+        </div>
+        <div class="bubble next">
+          <div class="bubble-cat">Agents</div>
+          <div class="bubble-name">Pydantic AI</div>
+          <div class="bubble-desc">Typed, testable agents</div>
+        </div>
+        <div class="bubble next">
+          <div class="bubble-cat">Testing</div>
+          <div class="bubble-name">Playwright</div>
+          <div class="bubble-desc">End-to-end flows</div>
+        </div>
+        <div class="bubble next">
+          <div class="bubble-cat">Retrieval</div>
+          <div class="bubble-name">Unstructured</div>
+          <div class="bubble-desc">Parse PDFs and tables</div>
+        </div>
+      </div>
+      <div class="tier-row">
+        <div class="bubble good"><div class="bubble-cat">Agents</div><div class="bubble-name">Temporal</div></div>
+        <div class="bubble good"><div class="bubble-cat">Testing</div><div class="bubble-name">Hypothesis</div></div>
+        <div class="bubble good"><div class="bubble-cat">Design</div><div class="bubble-name">Mermaid</div></div>
+        <div class="bubble good"><div class="bubble-cat">Retrieval</div><div class="bubble-name">Qdrant</div></div>
+        <div class="bubble good"><div class="bubble-cat">Design</div><div class="bubble-name">Redis</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: 4.4 SHIP · IN THE FIELD -->
+  <section class="slide" data-stage="10" data-label="4.4 Ship · In the Field">
+    <div class="kicker">4.4 SHIP · IN THE FIELD</div>
+    <h1 class="slide-title">In the field, Ship looks like this.</h1>
+    <div class="grid-3" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-num">01</div>
+        <h3>The pilot scorecard</h3>
+        <p>Reviewed line by line with the sponsor.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <h3>Red-team yourself first</h3>
+        <p>Before their security team gets to it.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <h3>Gated deploys</h3>
+        <p>Evals decide what ships, not optimism.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 12: 4.4 SHIP · TRAPS -->
+  <section class="slide" data-stage="10" data-label="4.4 Ship · Traps">
+    <div class="kicker">4.4 SHIP · TRAPS</div>
+    <h1 class="slide-title">Three traps at this stage, and what to do instead.</h1>
+    <div class="trap-list">
+      <div class="trap-row">
+        <div class="trap-num">01</div>
+        <div>
+          <div class="trap-label">The Trap</div>
+          <div class="trap-title">Measuring with vibes</div>
+        </div>
+        <div>
+          <div class="instead-label">Instead</div>
+          <div class="instead-text">A golden dataset and a number, before and after every change.</div>
+        </div>
+      </div>
+      <div class="trap-row">
+        <div class="trap-num">02</div>
+        <div>
+          <div class="trap-label">The Trap</div>
+          <div class="trap-title">Security review as a surprise</div>
+        </div>
+        <div>
+          <div class="instead-label">Instead</div>
+          <div class="instead-text">Get their questionnaire in week one, not launch week.</div>
+        </div>
+      </div>
+      <div class="trap-row">
+        <div class="trap-num">03</div>
+        <div>
+          <div class="trap-label">The Trap</div>
+          <div class="trap-title">Going live without an owner</div>
+        </div>
+        <div>
+          <div class="instead-label">Instead</div>
+          <div class="instead-text">Name the owner and the rollback plan before go-live.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 13: 4.4 SHIP · SKILLS -->
+  <section class="slide" data-stage="10" data-label="4.4 Ship · Skills">
+    <div class="kicker">4.4 SHIP · SKILLS</div>
+    <h1 class="slide-title">The skills to build for this stage.</h1>
+    <div class="grid-3" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-num">Skill 01</div>
+        <h3>Evals and economics</h3>
+        <p>Golden datasets, LLM judges, regression evals, traces, cost per task at volume.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">Skill 02</div>
+        <h3>Delivery</h3>
+        <p>Containers, infrastructure as code, CI/CD with evals as a gate.</p>
+      </div>
+      <div class="card highlight">
+        <div class="card-num">Skill 03</div>
+        <h3>Security</h3>
+        <p>OWASP Top 10 for LLM apps, prompt injection, PII masking, red-teaming.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 14: 4.4 SHIP · TOOLS -->
+  <section class="slide" data-stage="10" data-label="4.4 Ship · Tools">
+    <div class="kicker">4.4 SHIP · TOOLS</div>
+    <h1 class="slide-title">The tools that help. Bigger bubble, learn it first.</h1>
+    <div class="tools-meta">
+      <div class="legend">
+        <span class="legend-item"><span class="dot first"></span> Learn first</span>
+        <span class="legend-item"><span class="dot next"></span> Learn next</span>
+        <span class="legend-item"><span class="dot good"></span> Good to know</span>
+      </div>
+      <div class="tools-note">My take on learning order. Tools change every quarter; the skill on the last slide is what lasts.</div>
+    </div>
+    <div class="bubble-tiers">
+      <div class="tier-row">
+        <div class="bubble first">
+          <div class="bubble-cat">Evals</div>
+          <div class="bubble-name">Langfuse</div>
+          <div class="bubble-desc">Tracing, cost and latency</div>
+        </div>
+        <div class="bubble first">
+          <div class="bubble-cat">Delivery</div>
+          <div class="bubble-name">Docker</div>
+          <div class="bubble-desc">Same environment everywhere</div>
+        </div>
+        <div class="bubble first">
+          <div class="bubble-cat">Evals</div>
+          <div class="bubble-name">promptfoo</div>
+          <div class="bubble-desc">Evals and regression tests</div>
+        </div>
+      </div>
+      <div class="tier-row">
+        <div class="bubble next">
+          <div class="bubble-cat">Delivery</div>
+          <div class="bubble-name">GitHub Actions</div>
+          <div class="bubble-desc">CI/CD with eval gates</div>
+        </div>
+        <div class="bubble next">
+          <div class="bubble-cat">Delivery</div>
+          <div class="bubble-name">Terraform</div>
+          <div class="bubble-desc">Infrastructure as code</div>
+        </div>
+        <div class="bubble next">
+          <div class="bubble-cat">Security</div>
+          <div class="bubble-name">Presidio</div>
+          <div class="bubble-desc">Find and mask personal data</div>
+        </div>
+        <div class="bubble good"><div class="bubble-cat">Evals</div><div class="bubble-name">OpenTelemetry</div></div>
+        <div class="bubble good"><div class="bubble-cat">Security</div><div class="bubble-name">Semgrep</div></div>
+        <div class="bubble good"><div class="bubble-cat">Security</div><div class="bubble-name">garak</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 15: 4.5 RUN · IN THE FIELD -->
+  <section class="slide" data-stage="14" data-label="4.5 Run · In the Field">
+    <div class="kicker">4.5 RUN · IN THE FIELD</div>
+    <h1 class="slide-title">In the field, Run looks like this.</h1>
+    <div class="grid-3" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-num">01</div>
+        <h3>Dashboards they read</h3>
+        <p>Quality and cost, in their language, every week.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <h3>Incident notes in hours</h3>
+        <p>Root cause, fix, and the eval that prevents a repeat.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <h3>A regular review</h3>
+        <p>Where the next problem usually shows up.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 16: 4.5 RUN · PROOF OF WORK -->
+  <section class="slide" data-stage="14" data-label="4.5 Run · Proof of Work">
+    <div class="kicker">4.5 RUN · PROOF OF WORK</div>
+    <h1 class="slide-title">Prove they can run it without you.</h1>
+    <p class="slide-subtitle">By the end of this stage, you can put these on the table:</p>
+    <div class="grid-3">
+      <div class="card highlight">
+        <div class="card-num"><span>Artifact 01</span><span class="check-badge">✓</span></div>
+        <h3>Live dashboards</h3>
+        <p>Quality and cost, read by the client every week.</p>
+      </div>
+      <div class="card highlight">
+        <div class="card-num"><span>Artifact 02</span><span class="check-badge">✓</span></div>
+        <h3>A written incident note</h3>
+        <p>Root cause, fix, and a new eval.</p>
+      </div>
+      <div class="card highlight">
+        <div class="card-num"><span>Artifact 03</span><span class="check-badge">✓</span></div>
+        <h3>The next ask</h3>
+        <p>The client brings you their next problem.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 17: 4.5 RUN · TRAPS -->
+  <section class="slide" data-stage="14" data-label="4.5 Run · Traps">
+    <div class="kicker">4.5 RUN · TRAPS</div>
+    <h1 class="slide-title">Three traps at this stage, and what to do instead.</h1>
+    <div class="trap-list">
+      <div class="trap-row">
+        <div class="trap-num">01</div>
+        <div>
+          <div class="trap-label">The Trap</div>
+          <div class="trap-title">Monitoring uptime, not quality</div>
+        </div>
+        <div>
+          <div class="instead-label">Instead</div>
+          <div class="instead-text">Alert on wrong answers and leaks, not just errors.</div>
+        </div>
+      </div>
+      <div class="trap-row">
+        <div class="trap-num">02</div>
+        <div>
+          <div class="trap-label">The Trap</div>
+          <div class="trap-title">Upgrading the model without re-running evals</div>
+        </div>
+        <div>
+          <div class="instead-label">Instead</div>
+          <div class="instead-text">Every model or prompt change goes through the regression set.</div>
+        </div>
+      </div>
+      <div class="trap-row">
+        <div class="trap-num">03</div>
+        <div>
+          <div class="trap-label">The Trap</div>
+          <div class="trap-title">Becoming the only person who can run it</div>
+        </div>
+        <div>
+          <div class="instead-label">Instead</div>
+          <div class="instead-text">Hand over until they don't need to call you.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 18: 4.5 RUN · SKILLS -->
+  <section class="slide" data-stage="14" data-label="4.5 Run · Skills">
+    <div class="kicker">4.5 RUN · SKILLS</div>
+    <h1 class="slide-title">The skills to build for this stage.</h1>
+    <div class="grid-3" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-num">Skill 01</div>
+        <h3>Observability</h3>
+        <p>Traces on real traffic, quality and cost monitors, dashboards for non-engineers.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">Skill 02</div>
+        <h3>Incidents</h3>
+        <p>Triage under pressure, rollback and hot-fix, notes a client trusts.</p>
+      </div>
+      <div class="card highlight">
+        <div class="card-num">Skill 03</div>
+        <h3>Change and growth</h3>
+        <p>Regression evals on every upgrade, drift checks, spotting the next problem.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 19: 4.5 RUN · TOOLS -->
+  <section class="slide" data-stage="14" data-label="4.5 Run · Tools">
+    <div class="kicker">4.5 RUN · TOOLS</div>
+    <h1 class="slide-title">The tools that help. Bigger bubble, learn it first.</h1>
+    <div class="tools-meta">
+      <div class="legend">
+        <span class="legend-item"><span class="dot first"></span> Learn first</span>
+        <span class="legend-item"><span class="dot next"></span> Learn next</span>
+        <span class="legend-item"><span class="dot good"></span> Good to know</span>
+      </div>
+      <div class="tools-note">My take on learning order. Tools change every quarter; the skill on the last slide is what lasts.</div>
+    </div>
+    <div class="bubble-tiers">
+      <div class="tier-row">
+        <div class="bubble first">
+          <div class="bubble-cat">Observability</div>
+          <div class="bubble-name">Langfuse</div>
+          <div class="bubble-desc">Production traces</div>
+        </div>
+        <div class="bubble first">
+          <div class="bubble-cat">Observability</div>
+          <div class="bubble-name">Grafana</div>
+          <div class="bubble-desc">Dashboards the client reads</div>
+        </div>
+      </div>
+      <div class="tier-row">
+        <div class="bubble next">
+          <div class="bubble-cat">Change</div>
+          <div class="bubble-name">promptfoo</div>
+          <div class="bubble-desc">Regression set on every upgrade</div>
+        </div>
+        <div class="bubble next">
+          <div class="bubble-cat">Observability</div>
+          <div class="bubble-name">OpenTelemetry</div>
+          <div class="bubble-desc">Standard telemetry</div>
+        </div>
+        <div class="bubble next">
+          <div class="bubble-cat">Incidents</div>
+          <div class="bubble-name">Sentry</div>
+          <div class="bubble-desc">Error tracking</div>
+        </div>
+        <div class="bubble good"><div class="bubble-cat">Incidents</div><div class="bubble-name">PagerDuty</div></div>
+        <div class="bubble good"><div class="bubble-cat">Change</div><div class="bubble-name">Loom</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 20: 4.6 THE THREADS -->
+  <section class="slide" data-stage="19" data-label="4.6 The Threads">
+    <div class="kicker">4.6 THE THREADS · DON'T SAVE THESE FOR THE END</div>
+    <h1 class="slide-title">Four threads run through every stage.</h1>
+
+    <div class="threads-wrap">
+      <div class="threads-header">
+        <div style="text-align:left;">THREAD</div>
+        <div>HEAR</div>
+        <div>PROTOTYPE</div>
+        <div>BUILD</div>
+        <div>SHIP</div>
+        <div>RUN</div>
+      </div>
+
+      <div class="thread-row">
+        <div class="thread-info">
+          <h3>Evals</h3>
+          <p>Acceptance criteria become test cases on day one, then the release gate, then the regression set.</p>
+        </div>
+        <div class="thread-track">
+          <div class="thread-bar" style="grid-column: 1 / 6;"></div>
+        </div>
+      </div>
+
+      <div class="thread-row">
+        <div class="thread-info">
+          <h3>Access and security</h3>
+          <p>Tag documents with who may read them before they're indexed.</p>
+        </div>
+        <div class="thread-track">
+          <div class="thread-bar" style="grid-column: 3 / 6;"></div>
+        </div>
+      </div>
+
+      <div class="thread-row">
+        <div class="thread-info">
+          <h3>Cost</h3>
+          <p>Price one task before you pick a model, not after the client sees the bill.</p>
+        </div>
+        <div class="thread-track">
+          <div class="thread-bar" style="grid-column: 2 / 6;"></div>
+        </div>
+      </div>
+
+      <div class="thread-row">
+        <div class="thread-info">
+          <h3>The client sees it</h3>
+          <p>Every stage ends with something they can look at.</p>
+        </div>
+        <div class="thread-track">
+          <div class="thread-bar" style="grid-column: 1 / 6;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Grid Overview Modal -->
+<div class="grid-modal" id="gridModal">
+  <div class="grid-modal-head">
+    <h2>All Slides (20)</h2>
+    <button class="btn" id="closeGridBtn">✕ Close (Esc)</button>
+  </div>
+  <div class="overview-grid" id="overviewGrid"></div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const stagePills = Array.from(document.querySelectorAll('.stage-pill'));
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const counter = document.getElementById('counter');
+  const progressFill = document.getElementById('progressFill');
+  const gridModal = document.getElementById('gridModal');
+  const overviewGrid = document.getElementById('overviewGrid');
+  const gridBtn = document.getElementById('gridBtn');
+  const closeGridBtn = document.getElementById('closeGridBtn');
+
+  let current = 0;
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    counter.textContent = `${current + 1} / ${slides.length}`;
+    progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === slides.length - 1;
+
+    const activeStage = slides[current].dataset.stage;
+    stagePills.forEach(p => p.classList.toggle('active', p.dataset.jump === activeStage));
+  }
+
+  function go(idx) {
+    current = Math.max(0, Math.min(slides.length - 1, idx));
+    render();
+  }
+
+  prevBtn.addEventListener('click', () => go(current - 1));
+  nextBtn.addEventListener('click', () => go(current + 1));
+
+  stagePills.forEach(pill => {
+    pill.addEventListener('click', () => go(parseInt(pill.dataset.jump, 10)));
+  });
+
+  function openGrid() {
+    overviewGrid.innerHTML = '';
+    slides.forEach((s, i) => {
+      const card = document.createElement('div');
+      card.className = 'mini-slide' + (i === current ? ' current' : '');
+      card.innerHTML = `<div class="mini-num">SLIDE ${String(i + 1).padStart(2, '0')}</div><div class="mini-title">${s.dataset.label}</div>`;
+      card.addEventListener('click', () => {
+        go(i);
+        gridModal.classList.remove('open');
+      });
+      overviewGrid.appendChild(card);
+    });
+    gridModal.classList.add('open');
+  }
+
+  gridBtn.addEventListener('click', openGrid);
+  closeGridBtn.addEventListener('click', () => gridModal.classList.remove('open'));
+
+  document.addEventListener('keydown', (e) => {
+    if (gridModal.classList.contains('open')) {
+      if (e.key === 'Escape') gridModal.classList.remove('open');
+      return;
+    }
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault();
+      go(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      go(current - 1);
+    } else if (e.key === 'Home') {
+      go(0);
+    } else if (e.key === 'End') {
+      go(slides.length - 1);
+    } else if (e.key.toLowerCase() === 'g') {
+      openGrid();
+    }
+  });
+
+  render();
+</script>
+</body>
+</html>
