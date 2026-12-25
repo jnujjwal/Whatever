@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build a Large Language Model (From Scratch) — 2×2 Study Slide Deck</title>
+    <link id="favicon" rel="icon" type="image/webp" href="">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Lora', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0F172A; color: #F1F5F9; }
+        .slide-enter { animation: slideFade 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes slideFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0F172A; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        @media print {
+            header, nav, .no-print { display: none !important; }
+            body { background: #ffffff !important; color: #0f172a !important; }
+            #slide-view { display: none !important; }
+            #deck-overview { display: block !important; }
+            .print-slide { break-inside: avoid; border: 1px solid #cbd5e1 !important; background: #ffffff !important; color: #0f172a !important; margin-bottom: 1.5rem !important; }
+            .print-box { border: 1px solid #e2e8f0 !important; background: #f8fafc !important; color: #1e293b !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+    <header class="sticky top-0 z-30 bg-[#0F172A]/90 backdrop-blur-md border-b border-slate-800/80 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0 flex-1 sm:flex-initial">
+                <button type="button" data-cover-only onclick="openCoverModal()" title="View full book cover"
+                    class="hidden shrink-0 group relative rounded-md overflow-hidden border border-slate-700/80 hover:border-amber-400/70 transition focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+                    <img data-book-cover alt="Build a Large Language Model (From Scratch) Book Cover" class="w-8 h-11 object-cover block group-hover:scale-105 transition-transform duration-200">
+                </button>
+                <div class="hidden sm:block">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90 block">Sebastian Raschka</span>
+                    <h1 class="text-sm font-bold text-slate-100 leading-tight">Build a Large Language Model (From Scratch)</h1>
+                </div>
+                <span class="hidden sm:inline-block h-6 w-px bg-slate-800"></span>
+                <select id="chapter-select" aria-label="Jump to slide" onchange="goToSlide(this.value)"
+                    class="w-full sm:w-72 md:w-80 bg-slate-900/90 border border-slate-700/80 text-slate-200 text-xs sm:text-sm font-medium rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 transition truncate">
+                </select>
+            </div>
+            <div class="flex items-center gap-2">
+                <div id="layout-toggle-group" class="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-800" role="group" aria-label="Slide layout mode">
+                    <button type="button" id="btn-layout-grid" onclick="setLayoutMode('grid')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition">2×2 Grid</button>
+                    <button type="button" id="btn-layout-focus" onclick="setLayoutMode('focus')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition">Focused Box</button>
+                </div>
+                <button type="button" id="btn-view-mode" onclick="toggleOverview()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition">All Slides</button>
+                <button type="button" onclick="saveOfflineDeck()" class="px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-xs font-semibold text-amber-300 transition">Save</button>
+            </div>
+        </div>
+        <div class="w-full h-0.5 bg-slate-900">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-amber-400 transition-all duration-300" style="width: 8%;"></div>
+        </div>
+    </header>
+
+    <main id="slide-view" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8 flex flex-col justify-between">
+        <!-- Cover Slide (Slide 0, shown when BOOK_COVER is provided) -->
+        <section id="cover-slide" class="hidden slide-enter bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/40">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-5 flex justify-center">
+                    <div class="relative group cursor-pointer" onclick="openCoverModal()">
+                        <div class="absolute -inset-1 bg-gradient-to-tr from-indigo-500/30 via-teal-500/20 to-amber-400/30 rounded-2xl blur-md opacity-70 group-hover:opacity-100 transition"></div>
+                        <img data-book-cover alt="Build a Large Language Model (From Scratch) Book Cover"
+                            class="relative w-56 sm:w-64 md:w-72 rounded-xl shadow-2xl shadow-black/60 border border-slate-700/70 block">
+                    </div>
+                </div>
+                <div class="md:col-span-7 space-y-5 text-center md:text-left">
+                    <div>
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-xs font-bold uppercase tracking-widest text-indigo-300">2×2 Study Slide Deck</span>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-amber-400/90 mb-1.5">Sebastian Raschka</p>
+                        <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-50 leading-tight">Build a Large Language Model (From Scratch)</h2>
+                        <p id="cover-subtitle" class="text-sm sm:text-base text-slate-400 mt-1">Manning Publications • 2025</p>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto md:mx-0">A step-by-step guide to understanding, coding, pretraining, and fine-tuning a GPT-like large language model in PyTorch from the ground up.</p>
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 text-xs text-slate-400 pt-1">
+                        <span id="cover-chapter-count" class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800"></span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">4-Box Bento Schema</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">Offline &amp; Print Ready</span>
+                    </div>
+                    <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                        <button type="button" onclick="goToSlide(1)"
+                            class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 transition">
+                            Start Deck →
+                        </button>
+                        <button type="button" onclick="toggleOverview()"
+                            class="px-5 py-3 rounded-xl bg-slate-950/70 hover:bg-slate-800 border border-slate-700/80 text-sm font-semibold text-slate-200 transition">
+                            Browse All Chapters
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter Slide Canvas -->
+        <section id="slide-canvas" class="hidden slide-enter bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl shadow-black/40 flex flex-col justify-between">
+            <div class="pb-5 mb-6 border-b border-slate-800/90">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span id="slide-badge" class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter 01</span>
+                    <span class="text-xs text-slate-500 hidden sm:inline">Use ← → keys or swipe to navigate</span>
+                </div>
+                <h2 id="slide-title" class="font-serif text-xl sm:text-2xl md:text-3xl font-semibold text-slate-50 leading-snug"></h2>
+                <p id="slide-context" class="mt-2.5 text-sm sm:text-base text-amber-200/90 font-serif italic leading-relaxed"></p>
+            </div>
+
+            <div id="focus-tabs" class="hidden mb-5 flex flex-wrap gap-2">
+                <button type="button" onclick="selectFocusBox(0)" id="ftab-0" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">1. What to Learn</button>
+                <button type="button" onclick="selectFocusBox(1)" id="ftab-1" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">2. Key Takeaways</button>
+                <button type="button" onclick="selectFocusBox(2)" id="ftab-2" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">3. Proverbs &amp; Sayings</button>
+                <button type="button" onclick="selectFocusBox(3)" id="ftab-3" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">4. Day-to-Day &amp; Work</button>
+            </div>
+
+            <div id="bento-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                <article id="box-0" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">1. What to Learn</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Core Concepts</span>
+                        </div>
+                        <ul id="box-learn" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400"></ul>
+                    </div>
+                </article>
+                <article id="box-1" class="bg-slate-950/60 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">2. Key Takeaways</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Core Insights</span>
+                        </div>
+                        <ul id="box-takeaways" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400"></ul>
+                    </div>
+                </article>
+                <article id="box-2" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">3. Proverbs &amp; Notable Sayings</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Memorable Wisdom</span>
+                        </div>
+                        <div id="box-proverbs" class="text-sm sm:text-[15px] leading-relaxed"></div>
+                    </div>
+                </article>
+                <article id="box-3" class="bg-slate-950/60 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">4. Day-to-Day &amp; Work Application</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Actionable Steps</span>
+                        </div>
+                        <ul id="box-application" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400"></ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <nav class="mt-5 sm:mt-6 flex items-center justify-between gap-3 no-print">
+            <button type="button" id="btn-prev" onclick="prevSlide()" class="px-4 sm:px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs sm:text-sm font-semibold text-slate-200 disabled:opacity-35 disabled:pointer-events-none transition">← Previous</button>
+            <div class="text-center"><span id="slide-counter" class="text-xs sm:text-sm font-semibold text-slate-300"></span></div>
+            <button type="button" id="btn-next" onclick="nextSlide()" class="px-4 sm:px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 disabled:opacity-35 disabled:pointer-events-none transition">Next →</button>
+        </nav>
+    </main>
+
+    <section id="deck-overview" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <!-- Overview & Print Cover Banner (shown when BOOK_COVER is provided) -->
+        <div data-cover-only class="hidden print-slide mb-6 bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-5">
+            <img data-book-cover alt="Build a Large Language Model (From Scratch) Book Cover" class="w-24 sm:w-28 rounded-lg shadow-lg border border-slate-700/70 shrink-0">
+            <div class="text-center sm:text-left">
+                <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90">Sebastian Raschka</span>
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-0.5">Build a Large Language Model (From Scratch)</h2>
+                <p id="overview-subtitle" class="text-xs sm:text-sm text-slate-400 mt-1"></p>
+            </div>
+        </div>
+
+        <div class="mb-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 no-print">
+            <input type="text" id="search-input" oninput="renderOverview()" placeholder="Search across all slides..." class="flex-1 bg-slate-900 border border-slate-800 text-slate-200 placeholder-slate-500 text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+            <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 whitespace-nowrap transition">Print / Save PDF</button>
+        </div>
+        <div id="overview-container" class="space-y-8"></div>
+    </section>
+
+    <!-- Full-Size Cover Lightbox Modal -->
+    <div id="cover-modal" onclick="closeCoverModal()" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="relative max-w-sm w-full" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeCoverModal()" aria-label="Close cover preview"
+                class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm font-bold flex items-center justify-center shadow-lg transition">✕</button>
+            <img data-book-cover alt="Build a Large Language Model (From Scratch) Book Cover" class="w-full rounded-xl shadow-2xl border border-slate-700/80 block">
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-800 border border-slate-700 text-slate-100 text-xs font-medium px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 no-print">Saved offline HTML deck</div>
+
+    <script>
+        const DOWNLOAD_FILENAME = "Build-a-Large-Language-Model-From-Scratch-2x2-Study-Slides.html";
+        const BOOK_COVER = "data:image/webp;base64,UklGRmJmAABXRUJQVlA4IFZmAABQOgGdASqQAfABPmEskUYkIqGhKdgaMIAMCWNu5VART1OpcxJf7TeH2G9U/iflf7a3Mvid8M8be2bt2jc9xH7T7VPnv+4ft9/vPqKfqx/uP7X75f+l68fMZ/S/8x+tnugf+T9tffD+1X+q/tf+A+QX+i/4n1nf/L7SH7lewV+0///9dn9y/hn/r3/B/Y72h//Z7AH//4GX0b/g/ST5EfmvBn8j+gfxH9t/dP/C/IV9rZF/U/4z/0/5/1I/lX3I/W/3P96P8t82P5//q+DfzK/zfUF/Lv6v/tPUk++7R3gf+X6BHu195/5P948a//n/0nqP+kf4H/q/5H4Af51/V/+L9y/y1/xvBT+7/7P9u/gC/pX98/7v+X/NT6df77/6f7P/gemX9a/2H/y/2fwGfz/+//9716////4Pg1+9H///8Pwx/vJ////+auA5cVvofy+ngBmbXTIGoM8M5ZiZEjY0ZtwDzL+YpbrPBUAjqqu4RMOXFcGYL3D3TJuo0eyNBRjCXimeT9lngl+o2IfBTXED3Hth7PmJ1OEozNrpk1Lq64DlxXBbvoFqASvatVFNqGN8vPhFqIy9QUDlxXBeVqa10yMmq9wyjvCsjs/8w9SFXTRCMXWULCaEgabVUdFjdlxW+Wl9QZN2VHkF/k4HCEqH+suS1ZbvCHRmef7m0SyUZZlJQWSymY3xL3p608AvG92nflrJNfLujQYPmXQVy4ffsC8Pjta8kIC3uh0fayZg92i71Im7+CEcQRgwbt9mXEE/5Dw+bqVVkSK5rZUkumv8orZKIHi+XUDe9sdyjDrha2kTYNGsjCn50d7JPwMOBBgSDD4jdYcZ6fK4LydDiIlqtKoav80KcmvpdTXRYESIfh1zL5M5tOx9oxfV04XwZRURzlFsqwWr3/Cx7CVGeBHSIr5Fss/jVlTVmC9h3sVtJ87wdR91fRFvRgBixQT1bjsA25zar+MbdE4uiByhrlHoZm09/ofjjYT2xvFYlV3XWuV7ldaSboVPMIeVzGFEh4l62wBM4tEE/FZvuFYFaS3WbmeHYwDBY4D+MG/rXnjU/v8ur3kCbhOMoAQlO5/ZW3u+gvckodp3WRgKI2e0rRtdt6r1fL0bwFM7PdL4jBHIEjOhzZptlkDnOlGYOVldyyFN75doA6W7VfPckA5a3vVL27z6NLzz7ArpDuW9GNunZNA4wgsL59plZykE8rbiYRMLlweiWB6bDVCPcrZ/TJuujxwK2zzOcCUyXIW0moCeq6i/nmnrXZWWjsYDC6wCo9mf1afFwKB/f4U8O5c6K18a0v783pZLr2u7s8xejgY5jmS2umTSdeOAfKM2uuWGZ5nnKw76bK0lKbVC+mtRS67cyhDNWrbNYhoKCxM5ukQISqLg+zIYbNItnRutEzI1mx4pSjbdvWz3b0DlFPlkrAxZWumTcyO6DeWPLM+UNeIZqgioDozx1E7lTvzJ0QH0jD+ImK3CDZzxkitBe+0aD/M/jBTiinnLmPI2AEromZM/xUsnDi2QsvIOaSVHahEbvrz8hKrvNd7e65gfQy4rgzNrpRm4SLwrLcLKdUkPP1CWHmyyEJY9Jv2tq0FpBnAbX0CN80PuhBm4wA440V4aLTWABlxoaS2qFwk9E8I0RSRXg9CQyEEbavZgMj+ZtwSvUEy6jbZLa6UjjKgH9G1i+CEym+7GO1ea1fEb/tYflacukPNDCvqdaanJOjYJQwR6UXXoekta/UpIXr2lTtLVqPz5+8zUPgrmr++9p5zvhmBX//3YzjBJgXFcGX2l9IydiTMe1d9ibgwfm229fCK2C5ZDhiCoC5Ma+auxnVZ+hjsYJUAv24KmYQ23+48ObHPgpoh8ufk/ifaPtLIFIFvYmqTw7BZRqI7i8zxfhUx0ZCvU1EtcPqysx0Z6b2YxckbjiUNfhLwQNRW7eV4lLTD8213Q7eSWNQC/6DvARqJTi5MUGflskNAtCoZ/9rorWncoqICCc2brjvDCXzwGdUUEj63n1UPm0PgSQeoCtOVqZgbbhckZXR1GQB6bA0jVbZ/lAuj9d70AdZn1ke7Qg3uzhadcS/XBnSomPIJ76t/dWlmxLDpud66CQxbMQ49TfqEWD1CdbNYN6LkovtexO82+9hBPveb3BesjBUR3V8tquFfTo5m3tIZ6MJESOFkCOXXRKqnL8R0vt8NztgAJ1eABJquAi0HXoLZRLYIsUgLeivMU/O+BS/rLaVLrjm9ti6eMIHlIV5wXH1ND5OaEYP1FAGaX7R40hcVwZmjPhTMTGTe1iokQ9Vqj41rOKEkkE7CwC1SYmI7xzvePJXOCSSRu+HGWuJabs9HMfvWVvOmlvYt2oinu/rG9NtyAJPUJ07dPboufbe+rFoaG8cKN7gzNrpkJrMNfjKo7zGsy+Tzr/rILUN+WCvHM98puV7fK1mehgDGNT3VYcU1ImZsTfPya0OdIyQRLpbVFagb8h51VZ86P07OPqJ4VdJgXFcF5WKUWuPY+IRqnaxKvqapm78uyHbPjoK14SAuOSpJukTVSseZPXfRKEZgFK4opjHsQD2r8eTol8MG6CfI70RWvLf1sW5nn5fMbbJbXSrDaJ1Ij55xyS48G29z9xESdq7sCi/rs0T87/tPYeOM+9KRK4rL1cEN6pNdiEncJefSJATd5DbTGmzPHV83XbCpLpslrLq5NCBboSNHeA5cViByvbXiWLdOlndM8jjv4VA6syFMNpsAx0axE32eooKp85F7u451OKqf+R8htItC/hj/vuTwbCABp1h2nsqz6prxhKhqq78W8/I+1GajvAcuKw/ho35axjJNJsGpKZCLJTYUejE+h5XeanCbMasKPC4CTKpKUNgP2vSZRx+UDBStyB/An9gvBJr2Bm7rZL0rIfsmjeZqvPXFrFVoKQf6X62kI3oSYFxW+5gw0/ZeSlBVIiiIaRM71XP3+6MIaaoExISqySKQNlTF2loUc+Wq3BW2SiFKuuZnv8x6PNHegQO/TzpGvkjDePlmAx1osnEze7eIoJycilkZfLqNtktGfV5wt9GKsTIV4gdXHcbAEpMXiAqTdGouFHp1Bvba9AHdtCAmr9QPVoGckr+EFsd71eV4nDY6BztRBtata7exglhT28LPUdE1apRyKb81XgxzP3l8lla6ZNzhHgozYgWyyyGv/S4iXmkm0WoaiVHGt1YzirpUHZkHjnv+PkTIQPP+txm3fdr44viZvv5hpdPD0k2XA2P7alLNp/HHzrpk3UbbBVkwGKxSBAWxDWJiJoz0AwZVDjhx3vegOEH2kBG7ErUxiaF+AMId06cjCjrJuo22S2sMzew6AWOx9kssTh+osPJgfkTqx4pry4CkHWTdRtsltbwAA/v+O2PqR/w2OelsANW6Wv7x+Wf+RW0MBS3TD3bVndhUogI2/7a94R40Dvt2wLUDOhKyGU8u9A0LZv/wafUM0aSzOBBUIIvZmnbhZ239mOHcIZ/90dPqNgCWqTb2mYI/taxugfwGO/9Rvng6msZttL79K/Vv0qccKvt/TEvPIennW02jV1DsIjZ+clBGGkUcBljTKnKFB2NAV+R5WMHfFXdBqV0XGZM/mF6qCaDM4EHMGVB1I5DYYV/x5C7N0TseNPiTnC08aWRWD4ZuIC1Bs+RKjH9XuGMCT9U7hNsPRbhXN89sf4YMU9khBer4BKrQdQPx8jI0u3GOq/K0zaS0D9MHdRkIhZzL6WDSao9LEAYB2vtcUfrGxLWk4OfZ9MYFVQEi59gfh7bor4A2zhhfEnL841kVbWCx7Ykl4hf89weSeuf1Zh8wx+SBnDkAQjDwAFRyKtk/26eAcNYiyNNwgOEdnrpvALDIQ40bSfgoAViuTdtw3e7vujCAuMOYnuVVqmVLtAvbobS38QzcBnRpBna3kM88Ee2XyUIgaGESd3ieMtYi9iqG6PlctBJ3LiZwU2nSF2NDPGZeV5rjHMSVQq4gjYEpnLDovnGKCqB5L0BZdA7AF0wT310MuzJDfiSMx8nPhvOZcsIVy9Iwa7uhGqgUWx7wLHvpwDuDGayor5PxIALpKAGLbIXGRAcMw1PhWahMyRK9WvFOKlx0kzLhQbnaoLit9KEk33UP5y+Yk5SRCr1SAEQSxncIEzZRREAhygof5QuZiZ6zSjBkUzKDv9/Bq/Cydg37LR/1wyk0xY7Or5L3iN9RIezX8c2tIZnCjcN+76RYpAIUiHoO/jn+2VFdKmPSuurtNDh45T+RPzOu9jwxSTHP376hABwS1cvUnS7VJzXSuqNhp9zh+MlShexWK46plCvlEvd2YF6p/YrUu35BKano9uJVsoV/Gbzrf+VKSxLKr4Dh2Rac3y1Wt45odCrglKptK4L/yNc1SEuuVPVfXbaXWiCyUx/CzBzITsV8BKzcUOPpKFytYPTgd+GIt7rLQZJ3tCh4Cob7Ytv1AylNB3iGZ4ce2tPpqsMTqbnVPe8BTqj80wmRiZcfIfBr2cXiKz4rV0RxSW1bM0lPsl+4EYVNfxroAH+whoLRwPZKykHyOUNHKoGhYYg3j9rJjZ7GJLasbf7gKLKsKYh8bS834rZDUzzckcdXZh2djUbZA7CICOcRYqSwFKIkd3YixT6tkMXweNOQkh82ffIifl9eLfqa6+tt7pCwSGsh7ztr1S8DPXp6CeVbi94bUCUaqpcHmmArWRjuoIT46uZaF75JOzbi/ALu3O6f9Y+RJprn4pXUfMJJom3uTsL/8ZpoPsC70YcXIWyNpT+yLDGk37H1oP6xsT2Lftlz3qKjDLfHS8BaRk86uB4kUeXyiD7smP/KzGvI9Id263XlUN1XOKE+RPOW9dDkG4NlDibJt1U+yxsnqZHjq4wetn4T8XpbFxsjS0KU/A3HNGGOPb2vgxjXBO9WMm8SV2MUPGd/iinxvhIIMU2soriEisPw6jAAgp6uJ+DHwNmsFeJsUOS0ANzA8oUYgK+u/ZM6bWXHOngxklhiDeGmndb4T6EAP61o5sEhzhrB8KzAdkGDTH26HzijQUT7gjt6OnrOelHlevAfGGUdHjpy45qHEZsEsO2z+rcnYFKSZSUtoI2w92Z+Sjw8U2lalUxqHjysjDrlVkO7K2+wNYqIuEQlzQIGPjwDNGX4Hcn5KLo+rBJz/YJ7WSKI1HZFziKA5ci4ej1goGc4SzxOVc8Ur8yKHahZLE5/gLgeAy6oLrZBjaZwinw6rNlKrv9IsD/sTJs7TvgSxHLLy6DiLM47qInBIKs4/P+HTsBv3Zyj7fSiHB5hLZIAlzdgq7il6prd6ZVQ/lxG8edgQs7N+lDh4V6g8+bGIIcMja19QXBbUoZ4hsyWSqy/GiTmcoyMal6OrAKW/fb00LOw+pfuGabgAwKqpz79PNZW2i0FklDYHYZI3vdiwPRnGXxIKUmaULDa+Fk4w/HQROil7Y5+AVbil03RKaxB8ioLxIbk36juGE5mnr6E42ew5LXdNpUYwqywcH/4d6WqTfTOWdYGIoGS5oddvel+Nc616o8zpmdelV/YZR0RUR7xJ5nfEKRY/qYfQ6i8c34p1xTZlnVGpqegNgLFqQkfnMqiUxMQzRpLUtoqOvpD5+D1rs0er95ey7/2Ne7AWcCsF27mVyCHYNfkd3D4ZvI3LyzGprc35WfX+SavWbX550VxwgrdwbrxzQQmNWmIM/lfvfciLcg6xAVv2Uu0IbHNA+vT+5eCghH6xD/tX1neVfheJUDKYAG67F3x7wS6gwQ1NrkdiOP7c51PLrY/o3WgLlycT5aeiG4SQ560UP0xQIZ1YVVQQCRHFrJGg+UD3r64I9o0Hru8Qx51i4Y+CgVMXPOfRjmBvcuDiMoc+mcVx69aVKVCEf7Q9WBw7i3lsRQfYoMq4pIjlGvxz6LMI3nCufSIufKr1XlznsUyZ3K4K50HUihZFq3lAgOk1D4fklAaycBA4bDboBu4bdHskD3os8hX+3m9y3PzIjsH8s9pqxG0tgzC4fpX4a4SVT4wgfPiG8+eYz+9QbF8wxjtq6j8S7Y/5NTMOpbkOwxmrBHzokxYNjeDhaFz97LHQlOWChoLo9Qx0+MhUZAIhP8K7kG1lDOka3OafPj2Ay1R5xyNa3v0FvKN5fZJfX/YOEuH2UHWU6vwSxOESGTnoPRqyj6wrstxk7njgoMVAEYevhLAadq0CMycEeZrlsS7An1qnk/YMYzpBy5I93j4/9Q2xxZGP0V9TAE1MB4xxkT74dOPviURyYzp9GLH7B/n7u/1jC3w2mckYalAQw20V+8wQCUOUxrO8CRQJOf1xymiSlVikzBTA6lnn6y+3Y0JWe8Q7Tr3tozyG9/UZrj3JPqXNryuCCh3nMuSZioDPUJzIdupS90d1wFHgwFA49VvCMm3qlYwN8sKuQMSmYyrPQQg0ic3Y2w59VrwSEMCLqIzrfaicvbGLnm8akmYM2czVf3eVmiuVuAiJpueuT7I+ryYHMjWqyHdvsMGTXCH9KU6KiXItYKSE+Qcyc8qYq/36ZJMg4ox/ba9+/dUvkLuB9lWVkXdmzmRhXcZdRXXCCW5wwM4tugLLAIP5+bGP4Bkqod+Dl5zND5WFvAxGW94LgCwBLMN2rZ4xKXQlTMRQgYhNi8eI0sqyYBOaiJSlYfj9H+waGj3wjDSGclBP/yK27D4f2AmLchi0lsgu2WSAfhIGJEI9OgXIZ/zYec9fM94IVCFwgKg974Vi2pE4ftNjM+BKVg3OJmHiFcnB9rEPlkKo+hF5uABexNzQ21/D6csmYUffofWZ4CAAYsKJaiQtHgcGpbY0Y1d2BBVyd/nY5HaXVXfYY9kNZpLwdKVqAZDaHmN7JLb6swMesjnPxvSL3uB//fyFaxRPkI9cOU+TUqqg8NJkBxXm21td68E/CTuuMV5mkX1odS5Mp0TOU0jcf+ANWap3JXe9RdKYudsBRRRxAg0uIL0GsJcw0UhIU6daej4S9YJkhBne/SXZcSug/vxUZ0bOtu3EnBElT7v0GaJ+e/3a0ZgdP0u/6/BUvc4GN8gJdJ3NpiyZp+Mz0jffCwhP8g3HLwg8vK9/2dgGx9P84QgTjhFVzhb3fdb9O+AXPyzp3PLqKFL/7Mjyu9AqvUAy/VTadfLKKbVuQ99DL1dA5x/k97UZH9WJ5hLv7S7Vfqyi4/iRaxw9Ir/jYXCevuqGUK7If8oV5kby9vwpnzPY2tPUWcwIWUxQpzaoxpiVVxs8Fj5hETDUv1kmHXzCKjJlhz+CWefKHFSaBU2/rywuWLoaVq8/NYjfBlEgiY3lz3MnOgKAj4Y+lzf+Q1ZufxQSAVC1+NAcvBIk7v0Ir5Vje1CdE1maSAMA/t4wllt4tWx8vizjdOtaYDv/uVjdzmOIFyCBgh2BTyaeh9du3/hMCrRQvh361xa5Wl+VawyO/BtT1M1FYlGMHo78tCpeYww+mfxJ6E8E3KfgjgSK4m4+0KIQG/u/puzSJ5TuRi2efZd0o8cjeyOhkjfa5q6NqoFPN6m7xfa/mbeRYBO1J3AyNXV6owvpv9DKRtdlI4Kn7pR0tVUllBgMZRtxrFNOnJq8J6UIBPuoORqcf4eCRB9Fd8u91Ldh07iYf+ioDODJqIMFChzqvaDKW4b4qv3tkrH8YFMBjQDhuAhOWHx817bV61Hac9aJJ1d3R930/9AcYN/I26CyV3xDf8+NS6xOTqMGd4VUksEdtsTIF7aEC9/KdQOaPEOW48jNo5HyVB3GlBKPndLotNIEHAhQUBwV1FXi/NtrXti7g/MpT38L36H/xp6fcDJTONej7CfFlUXydytLxQc2IRrj90qV7tTBRdxOYQoeKbWWUtgBDk4Dgh7NoVj4Rz5vzha23mO7vjdr2LB93Mhtf4a/vSZYhmwhSJH3lGprkhJdXMalNrxnbBvnNEfRmiVLVyswVinhO64WtSwswd6ElV+n6ndsu/kGl+ZITzJN2PDVbWJkCbsw7KMYI5YVRsLFoiVSO/yMSCAzt6L9WmczsVcSgleveLtm6IoYi/VTioGPVvAKagvNzcVhbpzP6hOHdZFwci1aqBMfqGELi8VGzcAFHqQWKiIfvJK4P2FSuCv676ZlGTjwe3qRMP/yFUq9ZgXZyPCC6IVpuLZAPlyZNDcVhZHz7IE2EoqnqTKxa0XD3qTd6chxIVhRpzvE9CoG40Pwv1e1h88C7Z9rZYzw4hAGfh36JMHpaQFTGPckpjdPt5kOuO9IZOPz15xHNYwUcJ3AsYvr5HTD0c8CjQJjVD2UX8/bwjVab0cIJpY9ds+c0UtneAKDNcg4886ovlI05y3kzrZjC3Xtn+eRbnkJs9zp5AheW92G5Htqm6JYHsTjCJt6m/7ptLw/IRF4lVSgy05KKOHcu/XeFY1rgljfYVPU+j33b6rk5gG7FA4wY+lHw/nFBiJ4Z44DNEYFmNKDkI/ooCZc71w3m7bqF4WzD+Ar+EoaQH7v19v4Q3RA5K3T4vgPASv/yTCBaPMMJfcNl5pINyK81iEr34QReFpyp47fIDrnq6x289G7Na80oKHJTuB68sbYNDaNy/9sTYtAa5cU4sAxDipRqAuvhd7AODjjYcR+BQAZp2SKuEQzI6O7DazNVeQCk9SY5UISpoAurbtrHvJjL3RmutGNLsyVOkvsWEwm4/UUBXfmdqnA/8l2cNq3OhD/HYQq1beLSg3V+SMhYFgK3x+U7bw9oGvmfRcUVZNXfWr2X2yYpzlGIp2zLApCT+3GWWE2KYn8Ck4D5/5inflv5XF43ibflkYhcbjRpk9aGOtbympwhzqsmnmwxdjrUVFVkSDccs08jxDdYknQTJEf7HmMaTqdXznAbiT7wjmqVrLzFDgofPSYNKEtuVpSYJouUUzNZe8pqXamqIBINe3IXlT2WIuxMP/+BqJ5t8UD0YPZbsDIt9c2qrpVj2zA2XfSwBRLB2DXpjxBtfo5ZkrxDF522WGJxyhU3acchql1mXzY8jYu+oI1Jhevvqbmhb7UXk0QKmiqqZNVpTaVq4XIJDQ2iE+uiBtv7VDN7Q0sOSyNAJY4Scgw0DCNZWPAAHsHBIB/vt8W7N6o5EhjES1nDCuz/Et8nkCPMIIyeC1ExHCoCDL74Qh/F0seFPSOp3cwLg7/CAjvWtavJDPysrnvzg2vi8MKtovklNdaYXyAqKolOtytn3ve9KSXM9wq8pOUrcDYYhLeFuXDS2Q8ZBfbTnXTbPa1qmuVpeoRqY7cYjRivH1OeKBkn0wgusg2VeCXcStCnCySJpBUBO76ySbkKPewUEGMedPYEVO54jDt4nHd3AM9J9Drxz+QLsRqUFoJZMNQX4W6h5dEgfRnO24bcg3150lZsP0o3ESAiONVHzHN1CX7MCO0I3bXTPEwvED8fQ5PTa6/f/a7vxlMLu3AKmevvh/pBpaX7YPXh68yhS4sd3LqIwZdnQUQqAlAUScfNCmFHGYROF28DI6J5Zc4+5gp3lzSlfjAzPSOl5TnuYFXra0wf6LRF79QLgEY1KHLoY339PWBzbG5V85IERije1+oP9k4ZoqBqsuIk66Yn7DLv6cD7Wzr9wi1PwAcAI35jFPnvZM8qYW3tw3GKAWUpZIbI83Z94KJp+S0UQSGSdahtaD5JBRyIiNlj/HYL6M2y5Np3CDrSyL4hyj5sPp2vB+ER64F22w04UAiJFkBA/YrPwdPNmg8/UTsVCY5fKXXnmIagOpDli+GArKZe+6DiJgYtjPtrnKqZkG+jje8HqWW7iSDbZ+M46DC3It/NTYWMrmrTwUcnIYH5jpD9h61SsJTOFf7DqPRcq5osCN4RFOsi1mm//BjUVeyn/vAmf9y1/YGjl11w5ocRsRHal2KYglk8hHonf6mhIRpwCjvbOeooPfFr6VEELBOoFgGIw6Lf4h/sS1VnD/4INuyki7yHEMja7b6D0eoeHbM3XlSQaHsXi8wTEo63NjhCHkRbI7nU1kdnTM0FSSya4P/jpbajaC7lNLvAe28aheHXdQxtgzuvjFYJI/+Fwondn7AL/EKfg1+t/k/3jTu2cP4RKlRt6vNTIvNvk85AASZwGWIa8/aCZa83ATIdB8sAQiKJy0mitNA6RO1Y5Hml7Q5gbrPC2iS/iGPzu88YOaKb7uwqUex999NgR1RwVMUEknOWsrNoZYaTqkWHsv6/JHToVMAJlowmI9hdexEdcJNd4cCHUrbEChszulu6oheNiVefKJqeQ5qRHT4/BeSOXjrpTmVtkPWe/y+iiDZgglZVMXYcQZlVJDigPwC7zU8+y8+N7sWra7TEnaWO1keboOyqVv8u/9WXutyCtFnyU1i8QlNFkJiYVN0Q+xGW6iMYULGRkULx4wZIWLeL8jt9uulRldPJQ3j3/d1lmDCK8Q03rPnE7zJh17Co3tjXkww1X7kujp/wHki90k5Hsy7VZl2b9qC4842+NebdeVypFB6KmQPWS8Nf+9p9a3v/a4gx0qkF/4ekWcu2J0zKwmU08iRSiA94tXCGARZbeZAtuXnHkh/8OBmJ1Kv8k+40j+VKkDBl4mQad8vCVDrwx38FJ9z7hiF+WhUZkoDTacZpLAulUPwugb3ysmKb97eDM+ltL7DFEdTdmlO0DSeBWNpaRgTml9mpONULz+TKXwgabJUAYlJ7gqq3bkX2rE7gnI5STzWkKPHE+b96c/3O6mQRlO9LNZM/vMhZaPQttuS6iqPHEooSPnV1gQDJ6SAh8j6PJ2ks/+yfV6spqIRFv2X638uj5tWJI1SuCYi2sIyHM5E/7V/TNMtplT8LYNtz/vbxWznTiZgB05mO1fa+pLccoJjjkrHCNCTARuBvMNCLruaqNs79qf5QDO0wSchwRqG6B/UsLMi7S0GahnSaqwUS4Coa/HIBiP2cioH7KTpNTQOh3JKlxqLHP08Cq15UMiD4HUz7VSgR3V4gA+mL2tIzKJKX1myCFNAht/G3lIjT8O1C+sqjQh0vzgtQi8RKjG86+H74MkETfrB0Vd94LaLs2Oppx8QgyS0ejSgGZMSl/abHJMg8Jk9c8gP3bBjIj0lIVtirUEydcTVp+GiBqn4QVco35CXpUX/YP75S4K5nIDLA70wWTduUl2m7QPNE+RhGosMLFt1oq67DE3vOzx7ccDWi6FhF8avDqaog2gBYdpzlslCxhn94nHgZLlmm8pdXvKWchgyRP+yHbcEpB/tTVRpkvpaiq2tGidp6CcUvI1mW0daktisvfOrwgL7aEvu5kvluDQopZJ0CWTkhwMZCA5Si7WJEqkvlE5/7/WArVi8gAqJFLSypdbKnGEb+Al3+xD1LmpEUcuUqt9SzWc8ARYgcqvFInNcXzxZ/FUx4F4Id14y0c8fbJZ464mBUp2DpsGk5kmpAcR4gjwAABIbDk6rJRiBDThhVFgpz8y2AlSOHtSf/QQ/hMjFWlvS0MnxJvP9ILPi5/V9H98p2eZScP3cnd7YVSTeJdZF0H3hSWH2q/s3vsFIHhhDt0EbJNF+mqydTaJu8+0JdpQP3XFwrK/py1GyZu0/FDPdVgceEj0bEETdkOEmu1+b77xpsw8qx3IYlmoiD8gfBQxoIHeIoHZY5r+AvwSC4jyxd/gaXhs3VRw1bC7KMa880G3PTF+Y8SfmQXKNf14fAD3sFeJ18T8smBGm+x3pNIjkP71L4f39PqR14MpNRREhuYPebumRx4FSnS0fUy5v6yXnju/Aryh3u1oGKKKk62/f/EQoa7WpDmzpgRb7/IOaEbvycY+JFw0jK197LUJ1ceu0tgAQMr0449C95NUm7nd+TPROYgkvAghZzxO5sjvTdjvXKW36cKW7FuMUPwjIFXSL6VsVrx4979x7eAxJ6zPIgk+vsUuhawxeR/aFdhXFdUhG5DMfE1lhi0OFKr2RqRT+qxMZuGygwMa+By3C+If15h5PJIV52SD7KUhBRncH6S7Hrf+R9qJAsa+sX2q4KNpP76eGTU1ewuSBfWlrxvRCcGpItss/sHpQbiMJDdE/rtEWc/8NE55hn/w2QOlfayUvuJ0zCxBV2Gww2VYyLetTCoNVa7Is5JbULO+HWaLHjvsdC2oSW2puT3mBVsaJn0PSJ+MxNbpQO9pk3RWjZxHtP7ZbsKcUSOO5ekp7pJmVUhHrT4zozaMNeS5VaFIrSSTuiojvRqjWTl+mObWHGeQK3Fr3vq5KTn9V6RgIh0nIuKikVn/vMZBbryoTFaohhDw5/fFgWvCTjKAaCOQgsAteWdJeSdQXPihCYRklLlwZy0y7OuEJoRSRfZp2MSnkZx13wvZtfKh1PDMp7bJZAFJaTu7MCL2zTL3es0GWZRhSlnl8dqEYI1eds0SCX351vGMZN2Phykj2OJdbFPyk3h4feXvb+RJ9o6df6qRQiQOa+Jh0wfD+/4tK6Vz8UapkAJj+5IckyWwofkFT0qsaGJdz55OnSrnPu3DHjX1GbFxuKOS68XlW4jd0evamngxBk0muiW+lHRod6FngW7//MWHAa2/5Pk3LsgWg/zxHg+jNh8ETRnyt2So1oW68PrVtHCREJqXeGEL9ofL+N3V6CGbYRinHwv2TEM4F0ZOr1nQeV8Nwht/x8lzlI/i49vqrQoxebf6J0HWxLD2iSKBz8KHdfscQ9EkirCjYK5gUOKx9DDmClrwMHrMFqUsU3+GgRwSpssAbMYqcydxQ9J56gknBF4ILYrRjiBsf3H4rG3E9SpzYIQVfCnQHyQCvwUjsnfb0/tkkXJQkTKb7oVsBi85EV4c6dfjxp7ae7fTceBhe7Vvnqpow6sAOraFuERZmqINfkLAkuGCkLzL7SXKImT7Jr+zkK9DkRtCO32szc5Tj60B9S/BeetofSkWoJHKk6czw9sk5PFU3G3imAinbcls3AvH5N6rTxb39SBJUIJmb0ezR8NYIn3ZZXLXHAvxICd0NWLXOBhqHzzLgpwTglDHDR/iChnUjcEfCi79ai1LuHyo5ki5Z+NonP4iAGRkyae6McuQd0nYo1smRE/CuWDdsS43oizyxwYQoDwi9ID6gnxDsXU6SuwP+4mhgk40YoRF+WPYmT4RI17NBg1gddxjGSxHuDkK/fNz1TZiuPTIbLYwi9ZBkjAkq996Zc8qaxGhR9NfBxWLDxITql6LyvYdKcUp8asWaZNBmEomjj4iDs2zMxAHASd31+JzStoiWROK9VJv+z+m+8Psz0CdL4Fcym0xbEDpSfFIMZcbPSjSXMdnTArdzmBxL6ZRR747u+ONQ7xdzjh/y+29SDXjHkjXIjIDZoOAq2A18HMp6XtO6kyNF3moZnK5h83USvUZFy5c5mNDshxDKsnHG63sn/QpjIAECpSA4iFZTbEHbIcrANL/CSmeSNlX/CezE5RsnokCbqeCU+8/G+gt3Lw+75pIyIEr8RpVOCGq9eP3dGVMs83hslJCPFpKRAC0NOfsgCIJfBGkvSmAgr/VaXLR0bIsmQPI9doScN7uAq3ti1nbAkfpUbXSwr4RI31dwOw0mMCXtR/LVCDbO8coGFP+yxSkS9gw8Y/4q+oblH5cttTT3NOmXczXg7S38XnaISM/61gvKKrY1Q/8jD072Y1FijnibSi+H3X1IIVDUlyK7tAOCRfa2yueDQrEa5eNuNiblXRAmfWD98bk3UdKj5DutiiV+ijMm13NpafuQSlfWb4ga3msrFdhPpYFYhAae1P6Ry3EZmJZ7KtsmB9y9iKYrc2/QqVYyYdfQ+wzAWogrZUxC3TnDl8sBg0jAksWG5KXrDUQVXlqbMsMu6UAuNrqA6alMxp/G8PVHB38iIoii4GoMk4Cyfmdj5Ym93Vh5FmqnPMrLhUudRC/04RDC3i9fv6TfdOUdU26Oi6dLjyvi7WO2WIMubrdsbeo1/IzqOt/2b+aTom0HQl+57CB0cQFdo4zysyyc/dNnueIK0Pr+5YMay9AWAXXnbaw4CRMtClxtaygEtiarRYbzcKkr//tJiVybGQA7UVYxMyyHfQwTnxZvX8nbHNNZhfbtMITE+dFqkuroYVaO1yjYogz6UIC7/tlvL4b72Io5AMvugT6FVYnREEa3oET4AStsuwMq4XD5LviRGfyufenxorpoQTaiJiO62dhLQ7Lbz76ETcRhkmnc5na30E9fchqD+83itdzd/0UgM4QTotENXeF3vog1arvhmVmbXynHnYGf1o9QEoidZuRQ1xtDaNaXSoLj4pSkHULB6fdwpuRy3QOccSl4VV6MrOQWdja1Rg/xL5khkh5infL5xGkYWNvrzQVsBsd6LQT9XstvbR1t4/W7076VrfI4xR1TODJgwkZxP69QOXqdzH//OhIyrv5nEMAuBgGQHnx2tifiSTDOodon5wdRAv3RUDo5yYztMyOcEXYLjTklKMXEPsi7IcS2KpnvVP27gd0MpjAzj7j9JLqDLdUkQzwGm+8Yy1Rb8PkQaCDdravujd3Fvcgi9Dra3t6jgv/uGjBY3BcrBkxkJ3dId53w2zKrLrisLfJhMq3w92odLhv0DFHZYizeDseh64OqtMrcFSt0R27FwWPjgXgSFz0BeBLktW6EznS+GgrJ0T6auXka8PC/eDqeTwnCRjIuobwheyr4IrosPLTwKRbAMAA7LA/TI4ebXoaj3QnVCEJjN5sHI33KJQ4dARu5LU+iSmKJO0XAFIzg3sgKIdIGd5nwUPOLN817OGF1bCd0whUzZCb888q4Tben7UypbnnvKr8bOIvg2kI2VWORvHj8pYiPAhfkS4j0MJpwmOIXyrbUk9qd8DaU9ZXll/7/1b/2zUQ0+hwEiGrHslUgeG7TtvVEIDdJZA4RWu2AlEVZGOjNG0rnfboDUalBUXSMH70z6T4uGxLKFkCzocWBXWKmJsXPn8LOweUp6ZIDmfWEHjBRYAd4ComhAM7WkfLjljAG3dTUHh5QYoDfu4hLlkz9aaePvlSLMfkrzxvAlqA4UQlG1VLWDQ9yN6GSN9kGRrMrnlf/SqeRfOmVFdG+nPaH+W/t1h92fBbbDYPk+1AUHFBKcdlgVHbeZk8Cl9S7bteDyqJPcBWhGGy7XsEXXT/aV9UwYjltQu1KJ6MGe8ocmJVZarYkGlW55UaMoaKRelZIlPKDsE+s0eyW1KZHK5oRz51QK3giievMHWagazPvOMUQdnXVLJ/Pyr4hdyqYCFWxiTofdthX2AEK5fNkjK+JDdybiV53KfWN1IQr9JooWGQ13WjD1nGD65xKZVojwMysb4wWKCfL/OfcX/MxT0QlKw4lEoJSgGMvtqHKImywUY6G6RoFWHx7AL/EFQwpZn48kN1SPf5RhmrubB9g5y3GNA9Hx2LPnKkFuCyp21sjK8vtmZirnQeQCJ5LqP5suk867FYyx7dogzEt0oV7tGX3TASEWNKVfTR6294d8ddG5bApJ6+8ipPnWTbpP78W9S6iH1iv1Kr/GYBKERFsvBEvNGtn5OUdiWZKoYc5E0ht6RGQoMSQxhqzvrb0goh3tt7rCM0ksVP6JQ+0DOlvkF3WoF35WeRCCGS2EUTwzS2zFsaKhCeEJpg5ltUmdGdcXLPSf5H7ggMlmBBYdnSVpxyjFc/DY5ftSrXmfAAyVmu9GQzNEr79kPRYn6ktHtCzC7PEmxYCBOJ3QBcWpX9cycektzFBwYqGhrRh6HQIVWbT0YD8LDxR1UR+Ndm2desJcilZxPoM4VpzgA2MNVm5JAWhYikBwET4IE8/j0YobaPXCzj6mKOJW/Va6MzjyyOES5CquUqJaLeC/bDflKHvwLdbI5QEizr+VL+Aa4BG8H+lZKuBQ/yQs/1Ux974Ees6SXHcJtgSwP+LxPlq1536yodCAb47ss5hbxKuZxPOxlAaMd0n14nKmV5YOWugbMilDcI1LwAiPdNT25+Oj8VQzCWcaJc7S/xOwdFQKBLD9BEr4+7Z2Wxhjlx3HyFa6cpzbLGHsfXhLrx2zwNUgXeY+261Wh0wdqnY/BjXgr0lNRjZs+uFQDYbiVpHHKg8AJVmpapWjENSAcA/N+WyDdO4enQgm/7bz20zH2wVGl4g8B22vaBbh33IAPMPZ1hzC0776+woqakV7ps2tWRID0cw1rYGQ2tQQIi8AeJ+VllfF5PVEekdYqN3HyDcAj7mmy7JnfwikCbEXIsZ7WVznFSestBS3kdHrnyWzh1d3aEOsB/ALkIgxHLAJxO2peYheW0FtFxMfiW7OpIW0lBGZLLjpHTES7wTKiXh2iM34FpbGbaNRFIfD5qLmGuTqXlXrDHJahzZswI09Vl7EC0Naw6K/tZpMWQtJYNMC1/lV5xQ85JBt4qGnY1bmKRMXXY04200kjBXf96PD7WNPemlfF+m3I74uT4BMoFqVCN+nGJ/aLpsJvtWLFFT/TsR+B0dwDHiAm10LsqWgz09TZmEmzIoFueU1nSaUFeZRgIzNXKKFw6inFqeWlXlnvkQ0TyabaOOMYyoWYAEDuke6tZIqgk7IAN5iWwU4OXJHrNxxyTXbkY2cDo9DpXXEwKQhMWtf9tovyhgr/CiojE8OKjT4SnnVO+IXMP98dcyv2w997j2iHR/ym598026JTLVhpkohmFH5IdAEAXqMxTte65wYb23X+C0OgXE8w01gn8ZHraMM9MCysTTIkAdwYxqAQgDyVDIVn0+Ai0Q5OdxHcW9iOiDBp8qGzk8m9wvCPNnXAXVVHTF0IlpEuacPP7LIKaOIYzG3taMGnd3CDJCtiHIXhDaznyN47R8LVb9xW7gApAwXyGgjUJTV9pakX0KzTyA7DzIAxRmuPffv+bu/WHRpXOrrj61/xXpoISn89isjUMv3OCnJnk5o5wTjAOzXPagqLaQx6F2uvhWnqnAiMRJFEn3qdU+w7wj9QMeaSP78wLk0AIIs+pJ0HajncU6b1oWsCVzfkQEGYW4iqyYchM/7RCVK/9j5FEb0NoUOaMUgBEUf0HeQvLccdaah85LUDNkvOqjmHFVeSCX4YF74SbNgGm/X7IW38oEwAyxK2GWhKgNLc87jTZmIvAuOqyGf6fpXmS+Wd9h5sxWWAmm9MAySW/5DKx3v1hTJ6XVnXFaC1F1RoI2mbcafrSdzDhChM5Oj03hXMuTF5W7jlfLWzOxs87yuTWa6YRMBVnD/EoIuk8gHp2MBR7/u43M6mB772ixk5VgYOwAGAdqfRhbKAyL+GLRRE3ttvevWkbncCCHdDNtO2ZaoSdIeTLCzugL89hEMBNkbg4KT0ghPWLsMBEFm6qZmBJ5uAhYUp+kNzSDS9pyAgAGI99BBlRl3xeUpjgDUv6UI42j3YhR4xND1gI6/Qlz7d3aZkVRWhToLNe15DxQmDwtczCpg1hO4kqdfBHVKzCwyQdzARXcP00Dg6NVUGbwwRT0sFIk5j4kJXZyc7aISoNKhv1xHcTULmmjjwlgb8Y/KlD0Nwj0lvFBgZi+LawUBdotHyjcnqA0fHIes/Sg4cJrXeIGVFYoUqA9ZhCdRvv/e133te6RE73GAq4sPYmrBPsKJtv7UiV90bOCHkUKtjD3YVwOhw/uxFCMgn71AgXcSjzCXymaWAlgcIFuDjUSwyEW8F/jKKpkO55wg2o+4pogT9cyLkxn0oUX5AbzYHuVSLaEXISxfTVD0p/Xh68spOOmTCAC1VO7sUzu+IJZwdB8wYka0TTSAjQ6ITtI+TXwUtuM5tzKunbVJQSXbDhm3RSJMrdI40yvmWGS2IKA55gxn1+St8p7yxI29SpVXXGTxU+xhD6OgVCjpqZo/2WQxJDO2n2x7u0U1K6rP/9tYVgF8ZRlOtnBSkY7YLbuksqhiNzXFHdEFRjG1AYf8d7GpyNUInpe3kNShBSaKp9ggZhaJ5orFKdSc4GXMrYbNgGjfgLvmhhO34YspFv2Zntu6MFcz5c+WGE7AINL366EybC73sWkShUMwD7SDL9NsB6NsDDUMbmdGFG3sywdcQcTPMOFE3kM51Ouaqo8+5JRQ9R5fDhOpNlc2z3LQSOd1uIGUmSc2B/t1Zvboq+q8zXdUTWwgLPdELTficpQ1lgHaX3LRE2oAmfGRBeiSqEG+uQP18nG3Pr5ynZo4Wl1UPcWtvtHEInsw5JNSHzUEH+lC56FBSKCT3BaoF9IK/LCElZEFVhOu6Pcs/APXnwGBTivM2nuhaZYhpYqdHjfTs0nOmFckbww04WDK3rUSJzCmTHt1foz4DTeVPP81X/V4YLR+I6hJmAN1A5g9bEuz43sr3mS4Ns+taQh4CteRAu8GAR37cnZPj7KS24/9xBcBVixWxqfDHVZc7y9yn4e0Q8Tdej30m1tAmyjTF18IA9kf+blkzUt36VKukago++u+QCnKZ9+RhqjIjfCWQW+l7rw/ndHoOwS8v+906T+FI1c5wp/jkjSQBC6o2geHAdQqNQJ0vPeSyGUcnhbDCS3hxfEGig4SMizykyY/9yJ5LbGgXZH/2McpMjKvDm7ApZMRYomUChCJtPFBahZkYP9R4TLqnzhloTfSznlacMMtqdYAZds4Nqpa2ylI0LnpHShTvhb5TfrGwk0HEhhZGwJgFmRPC5DMSNwfL1jAO4p4zHBTH12zOCMm/7/CJtgTJN9xiDHQO+VmZ+XUL0PBAHX4FjkJurd6q3eDae//e5xSNnB21uAQKzGUD9HuANbHAl2fCeMoyzxBQdPEx1z39/vxL/0djlj+sVUgJgKrlzzUPM2jqJhreP05d+Hu9PkrESQs7udevZV8fLgiqlLN/mon6w/4DEe9GpE3dSSEz9UKV7Lr6KvF81hEjDRL3GEx1oMFzRklaU5PcMq7wRJZ3YAHbnXQu3uqUFw+7cLWTo1feyCHcEFxAtWKfj++aHeTtpHUgwlzfIXVId0t/yrPLTyqXmDCIHoseZ6YLjzG2cCG2d7BWQbiBvpjG+wkwN/3D4rfS2FfRcMY6bJUjTDbh1lDnjeN6maCTvgixs6B05zHs9HiZi4D6Zxp97IHYq+YBVkNz61bbvEhQy7rpElV/XwUEsZ1KIVzoOlt6AvJKxpWFYndUB+6mNUCWGfg5Cr35GxEdOj0mGt6NyEhQdWa1HwoXl5yWJr8rEuCZIxjN+Ikhaxrf/quJWXQe7KN3YfeOCQYK2gMUDWR0u1AnaSFoM1WvLDAbU4V67bs8QqRVkI1U1hoGkTE6QyOwxXVlZSfyw33//3M08USmM1DUmNJF713pgLQyTneTJo8joxbeFIwfmW64kazeFSi3P0bFucpl6BJX5kZj3E2xWq05bxTIGFr2EemjU8m5quugIcpSVk7l3Pm3IdFl+olZXfXLA2iY5sRv2aQyMtBRuA49CkHXAKfpP1nYEMmux5X7J9cZPHhqOsr/c5pT5N/NnJwF6FSHOHKw6s6YR73oOABAOPiHD5Yt0hBHbILi+uihphwMqkxUbfRXZuoEPxh8XU7uj5KM4TAyCQzFCf5Rq/CqGoAAGP3qQacB1o/Jdu43MxB5g5eurE8j0cNFyXQ5uTBo2GCdwgmCDxYm0QlW0nndg6wK9LmWjckZRni93OsKQ+Oh/ihW1gxf+5na1EQYFazHan60ceBnh22T8tTk0eKJPaXDYFF/XjSs9Md6DpesgVETr41LjPgRzYofAk9FEOvJUfcqw7CwK6pw1TBJFXfTgZDVn1rds5NT62wAb2pG6fxBW1L8czN13aZWXWDd+0TseLRkSssdbjFU52FcAQhC5fFIDLaMEeKfubL7l2dij4WkSUs+y+JfYKzihoOb75J2n/Sg5z1+oEAYvfF9nmlPOlsL7L1DWNFFAw9X/B5DR6/DnL2QXPPaWLUAQ1qaHSGp1AZZrsQIyUxfK7Y+XsDRtQgnWNZ0izabaB6y+ENNaA3vr2aFPSK59tQKo4/QAHRXgws8XYGxOdKbmP24gO1AyzKzydJZqorxLoXFoNW72uvkSdQ56m6BXgAT2c4/VLoXtBSoqKX7Ey4AUQgDV5qniEe2ClxPXuJQkEQ9rHr9I+7nLfbvJOditR+Uslzf8wN0o3LzAIzpLomq0hF8BYJx1twkVP4W7ieMECN1HuHYLvLbU4zVy0brL+pC/aQ58W8jH3kMs2eBolB+DFXM8NgOVZv3TnB04fk7iokvOlkTjmrKmL95gx0TMBhBJx1ZBhYo9I9Q7LIpBGxsxFgrejT2Y7ixHdh9lXBIMv4EyQzTh+jeY0GgS88/eQQK64KYmNuChbvjg0o4yjIRvzV5WapW8dR+2Dyo+ANO27Fgg/RzIC+ywdfhBhc0y3FkWpeIAHF7q2rIQwh3+yHTE5Fwaud2GqIx7pgAj3T9UTa/ne+U76EBYTerzgwfzLDgUrS/m68VaW4GkHebJun+P4y0mwA/zWXXhldoobh78cf5UVENtRbg6fq6l8SfHrG+rXfAgO4Y1g1a3IlgNZthdj5zr4DD+9fwuPdO+b81Fylkz+ZnU/PQrW/4dBqn3xuc3YUjlISV1l5ld760BrJ6HDIJ9E8t4cFNeAPu7ln781fmGwm5vpcMr3B4xJWJdsHwvH+HRN9YloL6/RIso6hqDiAIT10Dw+kko6WhwMVsyEPeOuDE1hnGbhf8iCJAD1DDwiT8lFWpFiYhce1aQ8wMNgirS9eQjPew5GVaObgZP8oang2NBox4Jl3C/gw0Ns8g+4thDipKpqRUSeapVR84/P85VuVbtO4W8ES1mF4ka3bO0Rom1OPSgTmnDh4vLUVG27p6PeMCFVvXiFPuKIeDHOSz58diPMoQtg4haorEQkGOGW9UsUyl3CtcFVLFmbZSg0i8OUqAUloxKN8wWVx52QCuHvqwEyPTxqOvSTXnauWROHuYmULDMk7CwQCt5iFWIwq87cUMILpoLOnCZtwO/+ll3/JLF8NezQ7DyMOgPLEDRKltkhhs2oNZ5OlY0zO4jBShzns01AkdndUaTByUkr+JhuMd6ebWdCNCm/tFHrkNOB5hn8VtChjAv5Qev41c0tZgNSSs3ki9+7waEOCQr2d5IdxcXdfNzPlzPVgDfWJGlXkvzWVhzxsJ4da9Fi2gHaulJSOpijHcgrr6uxn2LdnObbVwnUeF8i/DF12Q+4RTIM4RoaL67v/2EDa3Myd/g9z+N/V6wkUQ+pM9PtHT1JkXFR2Y+BP+jy8KYcHBYtWzoGzadWyT84SvNxYR6FpjIt7ouT1AEDZrRdV8Qk0q8ezhRzh/0ZOYm0cT5XT6ny80ZCnBJkE56eTodp5SzqNJ3sVc0cN5YSI4gRKjm4O2W57ChhnYSbCkN3L16cT03QlvI9tr5aI5bJsaoi8rRSTfj5GQIFBByCb84O+umNo01lTinlAYYUIc8hMBWvy4itqm+CD0obxCyGY8HnLQz45s2zLFXEinFKJEUDiUkgA1ftKLSGvR7nStU/cJ/BrJv0GSA/hHYPsoWSSOfOGERCHBjUFdZLruxFN5nmmQYOgjbnz+ADY5kmxj2LYghcs1OFBdRlSpnitnJ7uZwS2cITqoyvEBpxRtkygE+hUERUx0QITirm+j8UK7h7XQq26XkJ3ai1tc3E1ela7khOncbsQoqbzgekfyVhIzFjJXbhJC/PY8UL3/xwpUBL744Cox7YvbSbU8fVXyhwslo+KphBnitwK7vHMDSHlX5aQjHMcpBbqPQ3bJSMpgfqSMDZzaolVtAJoQBVIO1Eez+1/oHLmCdyQUkLstnU9Z0XxKGxIhG8ewaGP2hPARY1H2DJP4HXfphVt88aYbAMdD/R0pmeac92Qww13kdqm3V7raEy+5npzToInFxmkrgk1kOSZz8Oek1w8fpGu5hnmLL2sW8mc4i2tIuLqMolrnR+Ir/qRfk36yexyugjKBSPIM/d2PETeOi35IKTqNKbiWMsRl8Vrt08AxFt1WJ4G9FEzb4TDmTKg5WQeeWRYBoW6UZxE8sTY6nmJjq7b2Fiw7VnqZCDgK/6BiWTGLirzviPKW+9H+ALrET8JhOsE7y2lqhdkII3Kt3RHen+Qvh2lLGvT8pOa8/0D9iWwSf5J43OL8BXJzADNIYsAt6vcj7w+GtDRMOrQbtl9wUZKZ1EMhMeiB/6Sm8iQgdmF3fj0MrW2XZsS+bxPj3qgKhsFtsT/Pd4xdlTaKJv2nl/4Wyj2QrO3KHiV1F85GtrjL1ooAzGBy3VKqMboSiab+rFGQ/vTaLZiEIcXRTfkY4EQx2cwTdyC3uutVcJobMmvGL+vFtBmYDmYXUEhh8QwA7mE9+Wzw9kNYu6x97GYkd9sg35RVFfUucE17KFvGn0uNF+odC2aAHhZHNqLXl6iYK8NF3sxeezZr7bC+wCovVRf/0LKF0VkT33pYM27HKbDEUPdf2nVJePxuLnOJg2hwlN0owADAl4qp0ZucYlJO1w9sL1VrWkiqAOd5dYazd4MQvJ5zWwN/eKfA9L7Q2I3GDu7gut+bLdfpmMuZ7rCjXpL62OVmhRhcG35cag2OMFetC8nVil5atrudsOtOPy9sVRh/YaokTe/SDj+wClucf2oZIHXEAACHCGvbzp7aAKIZGs35sMf0BqAAPE+TcyfSYXezwvlGjzJaC0CclrALZ0SWqHSQOHiowFinPabRqsW1vtbRVWxkzO/8jbg5uGb1uo+8+DSfnYKPn8WLgFpURP1IJ32msUZ2OviMmZyUtTV2bC7m5+piaDSfhCGeYUKH4qzchoObOwM7DTLe8WmC3xHiLHEzl/mNtQBfvAscaWcOj/p7gyEPfndO3/0xiBtwm8iIVlsjm5d1d148Op0J472CCc8/wiWkQqm0U0nN/iL18wpkGNx9hSYG02Qa8soBljupXlUcJ2+vN/CYjbLZzlR1Z7IcnFJznoBcJi9E4t0bBs+xPUwhSnnJtkmMJE29hvteuys14+1TYQf++gvKnaU9G3Jaz7qh+PYxMGnbasvK2fkV58b7tPEn36GcPmKB3HveWKy0LXJ+o+49yMlA+OPNSmojrNs3GeUDRi1orwo6776TNXifoi9jHrwy20l2Vi9tQjRs8ocOWqiAx3uvvJ2fVtwJ9DkzQriPU/uP21cOMURkqHMj9WM2/EkEbyDni8Vn7UdJLnRrr3aSKBrpUGJ5mrVPQdHF3V2axNLtt9mNZRl8xU/5sGVNHMXVp6hXmy6CJ/Obn3grQ9LNrzB7/92K4eoPOVjJsQPN/SIG2QeJBeRDR1ad/WhfAcLJ9OfGubRuL0yaggJeyYMKl1IUd37r83+ruOKmqXiaiQCcy3UCTPKDBf8h8cZa1m4sLsncIG2STQgTUj3tICWcVRlc2zG3pa42sUR8Tlk2xmtlEwbGHkuu+yN0pplEqp4QMmwjwsvB9r83EDazZ7R6raya4vvTt4HjpvGGrnyA5mj4lLO+5KJh9q1EOsh86qQcLwmUsXGi1mzatzUS+38gNuF1b3J+UPBNcWrrVRnTJ8OIUe+w0IaHiYkU7APipIPpcyd5KDs9C32DlO0MysHAjPL8cDnqQK2Nyeky/pQm7rwxtVzjVPmdTW39UXTD7WSJVdVbdMzko4pcVaTSlRm02fEu7jYsDo5Lb0gBWqAQIRtfnkq8UYxc+km58ixdW2+hq2unmflkHaxyBosBVRwy0YGHAh1/zabWBUZSSEt8rPiUPPIq/o6CZm2U97rM3rZFxyLHVvmqAeqezaTS0M8Q/eAJID1HyvFijBtjrkre3Il7U1Uhkzyr1zSYaQr9JAb9PLVEbE7yLOFLXe8djc83QZ0M8r1wvSepc7deAmVATBFcBMhsUOn0MvBHqUvLVnXdHjgWnxF2oC19wMaD9fU7zE2faKL5NOfzVXLOrppRY3haVyIAlFg38bU5EhmHvqfEUkhCGQZux8UFbp7cRLTI3rOF4JAtRwvOGzcY+D6kV8AFxFzbRK1OF2a9P108nxPh1b673hO3fIy5Z6O+2678SdgNJOuN5NVK7FTtP+xvm6/SoFx/S++l2i3wGL69DEttsqWOHP2bIru29uWA2xb1JlvsOPiKptvu6BWQPINFJA0JwMPBewuoKR3h3n4clTBFpUTxzP26MaBVLbs4nQOipQnVdfF6wds6Cntswb/gc9D/m/hj6M16Y4fTu/67pMMrIKvHZwC7L1oSffg67rFHsMQirdP2g8XQCEO35LGD6mmexUcAC6wb9Wj3vVb6QbET2qGwXyTYeTfbQWB3DXFceKAgrNCEiW9OdnMBaHoss1c1XnIP1QoYHO3OlTeivhwnxaJwIJAAuVniLdUxe8oSZUwh+B6yaW0wovV0n2yY0Onz2iYK3DUXoGO9gtG/fwfDKzXcTz/8L1fiS4ojHYcwBCJuLCP1ozc7RXr346bviZzmE8ePkwYMXiB4qV043eYlijilVmVxzi88O42B/sScDYzR+0lM1xYlPdUQPZbAhTttVfv83xk6852tM0VmRrBOCA4zzNpB57zXV0h3+4OkMRTHaU3Ytpu17fDWftSx5QCCSy2XWLNM4W+HjELl/mCpJWga5ks5zGFe1jiU5X6uNlYgjWuZNCOyC6ozHBLJMYx4IKE516GTc5lW1bee002trwNfy7JDQ8kFGWwf/IKPbl0wBDJI4Kv+joJBQxlj+7UZ6Tr9jriAeQDpyqvrmMVf/i3IHxPYJV4N+d3MAY4m/fjDTvWs/NFu4CFsORXUSlcfLbbPI/fivW7fyOgih3iYc36TM9vvLdBq3ICNjTnAzTF15WXNVZQswF3WUVzlYeX/xuz102RvOVB3M2eLigNKvD3jR7NIs+WSm5uRc2EguNlIPCaSCkQjRp83rwl7I01Xo3QA+KRuZR9UM7ydjoAw8QJUqrwn1BdmIsxWr4iiYfUL/yplwpcth1hWVK6YyjnSBXUmVZKiG1ty+MV/fOaoQiFmXGXp+QBg+PsLahXol4dWjE3ulp6uDPX0SH32aIlUAaR/fTxjH2VtCC0f9M1Kr84sLLzTmOmkrGPO4Bwzq7S/nrUVXgodx/CrxdXlESKwPq3B3eDE/MTeaQUMO6zKnKr3BHkWPVzrnoix6Ga9WCvM5L7590zRAaZy6uUj8pLqr2sWeFZ+N3tFh6MGKmuZ3Ki4qrounNf9OJfBWNT1gPBSe9qd2ya/hG+qpIUYl1omb39p/WMeMl3sBX7QQ9Q9IPK/L6p1NF1pd0PaPlw8is1e5wLkuC1H3IGd/5qOqQrVtLR8U29Gxj7iACoAaeZKQgGEjA4zZhhva5u1gdGZ6f0zui/ziOq0ZVU0k6L0Zy+QWYM+XnRwCXYdCm0jtEH07rOygCFgNLDMa29DwEaEwho+d8OD9FUKbKu3Hh6YSOJymZlU72gLRSQnGgSv8aEGIkWpAKJAJEeowVGyd0w4XR33tg1L9kBA9KvSGqAOXYB5hzPx6aPIfxCrWlxda5IWkiIkrjnmaoVrwiHXYl/tUcrDzb/Fn6631q6wWmjCTvvHPI8TtLFMioECOAYd/31OUE6N4ktOprQUsRDSZ8/EHH8OA8k43QlNO7dd6e4Dk45Ag2WsOMwscg2aby3ESYeNXD0Lq6TKfbdxdu4BgC+LSM2c1mtoCU1UjLwi9zITQ/UCK9PkCiG1L3JwnuZ2wnuRlwNgLw4xFtu5hKoL4HtsZp/vARa6m4w8fUimZ6MD4DxHyJDlYZqZs6QbZ3tFIkmMWlG0upmA3O66DpH52Je8wRy+K/yfVX0IRWvE4jsE1zTObJDGBSxlVadmz0d9lYvPHrF5g/OP5f32OXiXDI/xuxoTuobhqWAIVZH/5D3CR6DU1pWKwGY2DP/Ndw0sRxFt1s2FDgz2PBJSs7LH8r4hgnR+roktglStzox3fj1YjQVdhasIq2EBvBUtehjx4rmWauHAEoUcnd6LzqYUvv4IM+aV2SC0etHX9G7XkRehXPH6q/sHjMaHgGo7GQl7iGbPIiFaCAooSKmyQ93Ech8nbb8stAhX8lGse2R/qyLra9JyaueYxaGSxGGaUt0HiZjI0Zi+pbiIlt8zDwfW/XtFGfN4jf7iom0ZEo4HfDkIA5hNr0odWaUs5BM/wTYu1ho8S3QfNK3QnbsOwhU71ep9jDBhTRWgzOlSOjRKAuGGEKtJSyII3UEoQZGB/RIlCPtZObGrnku4QTJ13yKWuCXYuKw2tJZqSLIvhwV0F1JUrvq/Lrh8dHCQ0+08LupqdUY+Jw8h8fX/0xjZMAZ50qvoTtQon7lxQuOv5U95OtZK7kFWg3U6g3ykj1OvDMJmvdL8BTRLLX4aVSzhbRtD3B/Opxnwg6ZACX9LBCf5vE8FE4nbOQbvSHouYnX+gNwQNNza9YxO37m0XCBG0MnxOOSHVRpZDG2Gbl3bAiwAPX4iQduW2lh/CfGhA07+c+ALuVRP1KvgrA6hSfYO69eoXjWVc1JXyFoyeoRKmO7vuHs/xzUtHx6uQHveoTFFmOcotPA0WZAtmzbWrd2lFYF5v6Ceimr2iD6BwJ5zuBSXqQ6wYFkRz1T9pCpVa29/N9mxZZe/vNnuYrWS6D6ImapqoxoyLyREgkf9uNNbb4NQC+KqYOZccChaNxFZVa3f+MwDr+sEbJlAuBY5eli8Og3xDs5vWRDXd7uVKgUfYpwJEFhHlpZlF0oJfTKMqjwVbh2nTiJ8FukA7KVKGYeDWlHEU6z1nu06/akPOsb7qtF/u+v2FdDi+3RAYPWEUC/yZ7U0npSnTR0dGA53WcXYXNSHNLMPS0DXrA/ekk37OIUo77xVSCicJOcdhZ6Uac3gsh30C2cDV69I6MUcwKymRARGcr4QjFABqpL+9KcDmh/+H9v7j1OFVOpJw9NAi5S1IAFI8E+980JS6zLRq85nzS7JDai3sX2cbo5wjkvW1zkcoyQ+2Z+StFrY16QFUzrZaZ5OfdXwevwyrqxH3+69oc1hy5xxlTdrzKhwk6wXGHx63cv8V+U+rbyoJEq/jW86mSklbYgzV5lgm7aX7F9ZZMBbuXCUWmgdN4dS9Nut0akHaVneZ3vnhJNkHM3HwiFK3ljmzUn0fNOa346lMDegra486q/BxaXV+u8WAi3ZopqLYSu35HtqEpLI/uqWW29p2oCm2Ug9dwJ9IVsYLSyBaAweQ5mQpknbmLvJnt2Grns7oPv7LzUbgZ+cwE8we6Z2y6yzbZdVNjfE5jyqeTqeS8CDW0gra7abevVetbkFwBcrKnNd/ZIoyZDR14Z0x8AZlPy2qBCSdgDsjmQZHdHuMZTWz2BpojerpBOSi4tN35SGq4ZqAIaDLzvzpXhTaClB1cRkAwnkDve8G/1zbZ+VmoeLDt4p9TfnbMGlykk9ALh8LKGHXSKm9q7P44H61/LRqRccbDZNbub4zHT3FnHcvpMwdqwJcHVCUSBTYU627bE+MaPjWePdxRCW2lEgSCJ8V5cEq+qIdPndPO03riYKHEYCkEFtaFjrb1xu0z/bNlrZ3Igr+JbI3iSJfHVAguYLCRIRBK2qOLozUkVAvc16h+z50jrqcy77I61Noh2xuGcrpjhuBY3H5LfE+m0JKQJY21Hys6PM0YLSL0X7SzGj4T/kLxmNhepFIrsDKvjCvJeF1pgbVgSbnEa3aN96ZHMzwDEEzNBehUzwYRt7iUEhmaMgc75X83fVrTn7ch2O2h/H5JPvwe9GTcyrDfWV16+7hv2dRByiln+i0kpWbowX8ynvsDg3cvXUNnQEs1gtraB0H4CphZ1sldf1mB7M8tBg14m4FqyWDsG1Gkeoch1iHahZVb8zuAHxUkoO63Jv5qbloYk7Awy4DNKPxUlZenw5J08K7rFKcjTe2iK4K4IvC9/v2uyRLW2e8uVGxGK6CGPn/S+Fzx2xD32l1QFPkNf2rGPdrLaoIh4wJaOkfIhkYWY1YUUN7LUN2Lh/Qq57MiuR3KoSkhR32VhROR1B1Yu24+avrslqKLcAnVdrTqOngP9AFDTzEQTUHwj7OZ1lDvxC6cXZTzcuq7GtyFZzOPvc3Cf1FV9mYmYdOPT7BsieK0OBsZPjU5tpTFVXT2BJG2oJrc8kZgs9LwS6OoECKpDHNsnwhIxujvqiT/gCZcTHKEF+R35gogGeuz35SlxiFEz8YPZIo5fXos/tU5/Gwly4oXQ7JT7upxqMgvdQZIFqZEn1aJ/fr71qb9Q3yO7Rc3E8uE1oICRz+TMwf4OGqQSRWMuXUjk4Wj6kqliTKBZvBIacmlBaXVr8stVyKzFfOcARthfWoWxa8l7LFeSxPJ0Fw4YGEX1RxWIbTvN699RB9O0mvvNKqs76W7JhuSYh03qoeLFn8W516b3iX9dAouJLUs4o1+N1+ZZFHaraSkPugSVqvxaf7jdoyfFDlhSGuHzFHBtj1iMlrTSO1DvBLb2R2vFHqq1HnYRmJcKiORB5U2ZrTzwLmLromH+XvXSCQz4kyg/qQSZ+Y8YVJH2yzXw0XqVs4Uk8cAIY6+hesDPAoHu17fmLhU7wGZE94r7Qmx+O3PiBnH2n1erFNgzibfzTwk5+/dCh7hpqbp6w2KrkFoz/OtBZgJrenJ8QP35e5d6mgGvGV6u9c8iSEHcba/WWGBIJKa4Re3Qc4EUnn3UxDxNWaU8LncK65FNKHAm+P/tmcpEb7xPQ7voW0TLgYux1WynMp8kXtnP82A0DaHhxsevtnKSe9Wnn+W0dy8fAwHsRZ8hjulww/M7j6GDK2dqDRhYFpfNjvuCZLxYMEtuJioTZrh+Nb/alkhHAyToHOsbiiioHpkBpu5xgi+LXRRfiYCZctqddwewgQtPUsg7XNu6iPatG64OqsrfwW7UowweXKeLS/oG3wY3qqApiJsxPQMijXTdxDIrfIAVJW4u/cKVUWJFMCb75/S3yZ07c3GdIBo5Je/Mt6Sf0IgXskK87qCEs0HjWyP2VlxGOlKBuzKUFXeXu2o4FCeD71wmOl9bGDacyjm8fF/B3vzJeTTsqZsq6InSLs0lqooXsQTYP0kjIxv6pJd1ix0bE085MuRAjJq2a1UUEXqHR0Qr5aayID+IAhIMKAaiILBI9QVDipXUXwSId2gbwL9JGb3F2CUZRQHvhJmDfpwlHiXysJIM72hRaTrlbzXNoFA470xwvcN4hEzJks3kzLP+UCSdriyKzcTcSSXzDTnE16qeyW2xGeJxAxmFlNFGQujn9SwhfcggfeSRqWl76Sl6aBl7ASPFw+HeaKZ4HFxGJmlQxgev6J/qCR0im5Vy7FoBJRQo7+jdcWFo0RjeqFBKBUCz3ffoPKcHOSpIWMkVOkxiBFwRelUBN8Kmfopsszo5xBRjXlXWINx3ku1jkAWTMP1O/LlYoTjmidb6Ir+yMPO8iO3II8d+5D7k93RBJxiG1SUGqquc5PsIcobk36uIKdXdz0NltXjuWTBManrFOoQGTwNwf/VxZvHm4kDwrqaEoWVHZ91fteeBL0l0fLKrIYZk2CIDcB+Xwp7wlkOG53F0MuzAZVmrtsvKgjYF2TrMSllg37gj29amLj2WvrgAytmt41oOPx171lf3AXbjjWzwGFSK6pZH5N7ooXfbJdE+vYhCYv+0VUuLUOAGKdzoY2Of7IFToug8jXuFfyczi7neRZIMZdXSyMg5k/cnMuO1DphI2HZuGTxIiLPQDxbO8LLTqN/DrCuwxzzs4B9N49C2c2QBlmGFVL8p3BZPMREBE19IWlbz4oFrK8M8/V2gDIxJ2R2tKZGra1obbZWxjJZGzSh6/lez56f5Jtl/Q/gkExMD6aUUkA2EYKKsUZOX5z422T92e09iGm5gETyHR2Q70XLSLhK3pfP44plgVAZuWcQqPK2jKpAMxhsE19oS1TWLvNN99Vu7RmKLUTq6wudDpSJhrtoBnsysoFQiWGUJFAUFP8VMQ9FcfGEmK7dpkfnwXBbm79q6TqDe5tJBazKDv9Ghcpn1yPACoK8xVDJsSf63K7JO08LN+Kh4rXG7G8FIl6slgHGzSTLHf08bwih7nlES6OZbYPH5weygpoOtjjPZ5054a8VwMiH7TEyel3seQymMlJleZRVdqJOXy4fjFszRrGhNygKSCHbeYqAGT8eCqAxuV63cXDJC+bdwn69U4+8LCpkJqDXWMLbcTd/fCt9EEFqLNyD/g3nYa/w2QcKAamruLmrkz6F2Fx5PAwjro+TP+PTtjvn/Y9EmvPrfuu2bzZ0TOF5GGaJjApkxYoyIIlrlRl++00RXecnYMtJwjjLcuOdESqK+NKG5tmML6S9B1XiBKEpwNLr6oWhfDCc16/3HFqeWCnpFC7n2bXdr+C27uyckZwT0auyOb16+CACwYXBFgVchf22lBYlv0pw7PqHzXwsU2df8zy2I5axzAfvqs4EsJPF2gH+Jxhctddu+06PpEKwW+E1d8MQUN9JEOVV6CD9RTtFbOMr9GZtoDYcYtvJ4RjEqFKfiaYePgIwKTvutNigRy4QYngnloPU8zSvH4HB4kV/S2FYiesvNZC39ya14Or1JxOboukVYBVe29iaK31Gznt13oiHwaUtUWAKvwizcHDDX4YBluxOECyO0HkKqAm9OEHBbgYMyMvENg3XyxEicdItKyWPAzTtVvDE03t3awpTRi3ntd9Eq2Q1/XuGTZ9+4ntbBK1/JlHEHw2+oYs/aKeB5WIV3rrJnX9efVPOLBtD6yPvVJ4Rkcqb+8r9FiVkJ9Vltqm7RfJNnQ5gmWI0lJUq5lmF64lM1BghIHMXSgnFFLb2pm8QlWWAbEqHpPKfs0rRIyLAlvtIPelxdBPfXQOGMua54mWWXRThRhpbv8GianTXEFYPN+s/WFRFxm45mniFygyVs21IwlL+5R0X594jaoElJODHyO7olwGEZn9bbHEDrh3Ez44CXa2y7Bq8mfiy9Z9UFb17jrnJO9lOBLVyeQuB/9ZeLQNOLxLyXi2JpYWTKRswrbyGU9wi/OI3pxp/0dqVipWtJ9rxpalWxefACwqpvA80rQD49d2PQxSHhXKWB1vpgQJf//WuBA/+l1XFV+6/HIkW/wl5LJsttAhgJsTRCHk46ZDfYUt4kpBEvN85IY2HBG8HgIRShRToLXF9c/ZjYSt7lhsB6Gt70JPMEGMOgH/UkkNmVHOe5EiCgCIh0FZvgDRxsCrQTeN4H/EN6QbFCqhG9fh/opdRaeKC8eZlAgtiHLP1adjpgLYh+RDTdJIhU0FI8x+sHPdQRu+ime83+aOs/9hp9C6gZasPymJ3LxZw47l6VdKf2q8YPVO3oqQ0iVKcRsOCzbAA6ABCQVOJoKFhz7N4R4w70SdBL0sysFs4ez88cIyUcZnlHjBxgVjFxiVyViRwxj0wh2hEVNRlT+57i1ImfeluhdcqCMJRxKD1//J92QRBRy6blXWVA2/jFnrG5OY2jiUD3WiBdqLWzHPjTDBroiWml9MFDEVFFzZnfSlaiRDYdBjGhD5J7uo5qWNPdUKEmoNloptf7cinpdNOEQwC1X255pS5kKUUY5YX3QatK/mBx35wABvuMhUvYkwemlON8LKUHFnpkPEzKdVrG7rUeVZUkig4Ls0aac1Q9XeU2aiVuvrpLBrHZJJfxiycmumbPtY3ICbrjLtU+N0B2D2u4liGJEsWg7FEugZ077zdhnhXNfncuXy4mmuO/fdayyuvW+LEUYgDxHm/uRIT4CV5eKhfb68RKZkIDvTjHQkr4AUGU4TREz3NTqyZzHlDbHT2UTXvDf6wSsWU8j0VArCQW2ShnYHwj6adrWtK+MBblR2B/BGVQlFAO268oEW9F91Th00SQgNlwTHY8WuVQ2zIVNl3fwEJEsL4aUVsOSLohBnJ2srKAVB1fZN6JpjuH+TrdCHD3GFDZDltIW8IXIv4IuyQbVdSs1e5WBkpn0dKRh0TgdYGzoARX7w2QLMumYgo2qLIZXdWBEPwKVQ4W/g+xCIR90u5Way3xFig2rIKvaTLBd1V13eKqEmy7B03rFiwnkzgNONGxGOE41X6S5LHeZhlSiqbxOK1Y5ja067Qx091l1fVL7cxoB+c1cnxeqshRyj4e3jm3r307uDYth6/yJuLm/T99WUBXFHRSStxJ1FAwWiLmvYnS2rmE75uszK/qOjynUxcuPtrMR+SCyViuvp7fuMDxmT+WCqK72NmWwXLcriJ7YQ6Xtf5jgAJDwoIqYf5KeqxowI0JLNtN9IDDtErv9I0/cbQtqjB7OLwW9SlFWnP2BhXiBPpm/tfQss0MSLm2x2dt8DygA4mMACTHwvw62xV2wCS1EO7WAAyHPe4d3wtbL43+BUUtX6oKwbr+ZGyLJsuzvYOc9kLpIjd0lbn9AUtArYQRXCbcDkWeBJntv4M0v1mtqRntUxTZOnZpmnuKPENmDFFum8TVwQGhnTR9oFYhXgZ0caxId8SaF4fBh54+CQhBq3VLpseAoeKp4pcn5I5rme+jDx7Riauw29jY0B4XXU2JXPuYKl8p4yeMHx1JO9aiIrHzvsehO/3lQonOk7rpBYDy1mmSA3pUqwWu9e4lMHBXpVc8JzAXFoCUNRryHCdbhJICdfpT/q4AxlKeJ9wlgIixP4s7wYrhMaHazhDHu6QCGzw/8Mkp+V0dCoxo2yQe9FPbRgFJEBzAXGRz/kf8M7aIf7TvqxCCwrWlrMb5cgGGYMVE661vaFoyIm3D5Ye26Dqr9dcH/DJELw8plz7OhOLyWJfdmIHNtMuOv7Ira4+eQUAYlqS2ZqiBaNBpGmolMlC4HobQweONxC4vI4btMXSFOtHpUtRnW4g7Gqtxh0suszox8lWhrgKHtcsW3jIHX/ePYt9k6Hbg/wowXgfZ3DStL2EW8u1MnpxWO603Atq8yR4v9qelG1KQirfaj58RXujJ5n7wYr/fjr2B6c/KRmJ0Frd1aCXHcfbN7gkGBmEdCjDGBZgZDRW8sQARtPbuyxxWhrhtipSHGg3ekS3zNvh8pt8SZJ91uR3FfSGeqZOm08yeQkLq7SkOSVlowvAUXzKSLwwvh6CxVP/tQx8d/DUgW2oAVJa2NdU9x1z5OVbI3ZyPmGIAOkVV7CJuXJAeHOylVPTdPM+JvgJUVdzSwS4MN54m7YjcjknyeNg8d3qLLxq22iX6zotyX0exu18feZ2nXF0Zf/ULcM4zHOPjjse9qSzfKZnEHv6USfsywQVmSinwd8/6HJfrOe42D5rEaU5DRRrkh6doMmBkxMUtZbRkPnNhyvSs2mCRHcw3NOoLYPP3Tb4i2eYh8kgbnZA4TlTRIV9fcxL3BwRiVXWQUhBvS7dg5wKAMEWWFocT4AE6nR8Jbq64iR5wUZvqFsY0T1cPNZmaJEef7dbIRCj9UxDCrK1nPntwXviSb/2+yibt4C49ZWE3l881/KM4CqB08nwwM0AT8G2/C6BQEOr2Ocx2G4Fpmrszah8rUUrGWZUIAQZFprA036F6SqLvmk5hpFZgMH32Qwz1ATOokoljH8oG2ni9D6Doonr/2aBOLgV6XLbeMQ27JlHFZmIPfq+aJzW0j2s2tdCTElIJczgiDbUE3dnhzwgRqNdtgwiKpxd177CGQAAAJC2ZBvjK3zAS8bEpT/7Tmgl/+hPu1xaskS40FQZ2a26Yv8OQDxXcyu6m1ySlqe6BNkaHJDqUolcK6Orndb9nPqOA2irPjB/XHBxqQBnXYaWGr15kGKMtA6fiuTyDGD0/0D112QLZMAIvLCnn4odstU1NfRw5HKS1ZEbu6d2pCMV0+rff51q9fURkzCBfObuYP056vmBoFYwfkVw49u9h7ESDnLCQ2ED7eRXdJgYEeFslNnhUt1PSCesOe4xh8E2zJY8u0V3mbmx3Zyth/FUnkVSwR3A3Im1ph2AcquGWGbijSvkCvXGIPn6zB5eWmqqjL+acauq7G/mgO6v3YKIiact2GvLO4+3ZHDJOaUM4SblV8ntLO/vk7knT7B23GJzDkT43RvpmXEyEoBtUm0edDbrCfa/xWdI2Ly1fI8azmJBobUVQDcEfq53wiedZ1h5JAaiLN9VUBFUlPxr2fwhgVx9RS03maG+EgxKr4tbn2VdGfAm3aH3s8Q4z3ilt6Sm5krG7bOrUNevvDji13UOeplcHuhYPbOUdWtyY7wFfvdk7gUuSpIOEqaCfxw6UgaYTNCAnEJeNXPc6XWUV50kcBUTtYirPM1jbLie+JcqOO5jyPKZEnoTbM+KWAO1ThLdCo4LEEntQVRck83J852JKYSybX7dp798iRnb5R423C6Rtep01SHJ7J2pFVvFStOEhqVwJL3gE7AZtrzQ0fshZ4IafGlTI3rSVP3mqeHVwig6eyK/+Jql7fSwyWNh+JllE4iFBqf38nrENICJJXmnVL9My4r7OvD5yuXGWzmJUpzIGfubGTAEkkiAD18RyBVepnAADFx0oAJG8AABLVSmfL77aoQa4VfeQVoK27uhEwN7jdl18lCv4FL4Fu7hhLMgKo4sHcnF/39kBHnJFH8MsbjMIFew4QSu/19DjoMqfxLpM2IuJuEgExMbF3PxLawnSSp0PsEcD92JlBlC/Yh2IiJyaxIqrZALs9N0pfoLuv4VgYugOJqmoqb4uLU1T6/c315T3P/tGBVVEyqTTye8KHnRryT+l2fJw/ehKj9Z04Bqf8VZr5I003jLvzocHHThgCgEmLhjxQKwPxouWyt4YWr/d1fcGoL4k8UjiWxy/8F/zb5ZqLv8Bg2HaRp8Sdh6Ze7t/LPxx/kuyxTE0tQgT9Ff119sCO8LsLBDrkS6AocmcBNluaJP/GJR8cNCNPp3//G3zY86kNeSCDZqJ374hDHVN//D/a3/FmZn2n79RygKcYPWbhrPdpa755HSqvn1/gqpA+m3xKo5E8676nk+0Tcx31/gNxhj8n/YB++EAcCKeWH+s3v4GajwOd28fuioySzYbZWQO4E3LchcD1PB8N4ExBY7fCri4lrKkNb1mBsSVmWt8GZb0RwEy57ndD65DtLCFY8+4OP81Xk9t3x4S/M7b3Md9H8zmDjWicdDjnLVSZvwTvY79xKYKyVvs+2yx0DIIvUst5YVD4XumI0GTMSvP3MJDVfnkI8K7mjAiGWKaS7zlLPfTA9eCr83q4DMp4rp/5ElXOIUoZ+OYKn1kqomWdAzs/f8O9rKJNXEmWMMICxyB/LPj0wWCwrD8gDPpc9AAAAAAA==";
+        const SLIDES = [
+  {
+    "number": 1,
+    "title": "Understanding Large Language Models",
+    "context": "Modern LLMs harness the transformer architecture and massive next-word prediction pretraining to achieve broad language proficiency.",
+    "whatToLearn": [
+      "How LLMs fit within AI, machine learning, deep learning, and generative AI.",
+      "The three-stage lifecycle: architecture & data prep, pretraining a foundation model, and fine-tuning.",
+      "Differences between encoder-only (BERT), decoder-only (GPT), and encoder-decoder transformers.",
+      "How large unlabeled datasets (like GPT-3's CommonCrawl, WebText2, Books, Wikipedia) enable self-supervised learning.",
+      "Why autoregressive next-word prediction gives rise to emergent zero-shot and few-shot capabilities."
+    ],
+    "keyTakeaways": [
+      "Self-supervised learning turns raw text into training labels on the fly without manual annotation.",
+      "GPT models simplify the original transformer by using only the decoder stack for left-to-right generation.",
+      "Pretraining builds general language understanding; fine-tuning specializes the model for classification or instruction following.",
+      "Smaller custom LLMs fine-tuned on domain-specific data can outperform general models while preserving privacy and lowering latency."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Engineering: Build a mental map of the 3-stage pipeline before writing model code so each component has a clear purpose.",
+      "Product Strategy: Evaluate whether a task needs a general-purpose API model or a smaller, fine-tuned local model for privacy and cost control.",
+      "Research Reading: Distinguish between encoder-style models (best for classification/embeddings) and decoder-style models (best for generation)."
+    ]
+  },
+  {
+    "number": 2,
+    "title": "Working with Text Data",
+    "context": "Neural networks cannot process raw text directly, so text must be tokenized, mapped to IDs, and enriched with positional embeddings.",
+    "whatToLearn": [
+      "How word and subword embeddings map discrete text into continuous vector spaces.",
+      "Building a basic regex tokenizer and vocabulary with encode/decode methods.",
+      "Using special context tokens such as <|unk|> and <|endoftext|> to handle unknown words and document boundaries.",
+      "Byte Pair Encoding (BPE) via tiktoken to represent any word without <|unk|> tokens.",
+      "Creating input-target pairs with a sliding window Dataset/DataLoader and adding absolute positional embeddings."
+    ],
+    "keyTakeaways": [
+      "BPE breaks unseen words into subwords and characters, supporting a 50,257-token vocabulary in GPT-2.",
+      "Sliding window stride controls overlap between training chunks; setting stride equal to max_length avoids duplicate coverage.",
+      "PyTorch nn.Embedding acts as a differentiable lookup table equivalent to one-hot encoding plus linear projection.",
+      "Because self-attention is position-agnostic, positional embeddings must be added to token embeddings to preserve word order."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Data Pipelines: Use tiktoken's GPT-2 BPE encoding with <|endoftext|> separators when concatenating independent documents.",
+      "Training Prep: Tune batch_size, max_length, and stride in PyTorch DataLoader to balance GPU memory against gradient noise.",
+      "Debugging: Verify shapes early—token IDs are (batch, seq_len), while embedded inputs are (batch, seq_len, emb_dim)."
+    ]
+  },
+  {
+    "number": 3,
+    "title": "Coding Attention Mechanisms",
+    "context": "Multi-head causal self-attention lets every token selectively weigh previous tokens in parallel across distinct representation subspaces.",
+    "whatToLearn": [
+      "Why encoder-decoder RNNs struggled with long sequences and how attention resolved the bottleneck.",
+      "Simplified self-attention: computing dot-product scores, softmax normalization, and weighted context vectors.",
+      "Scaled dot-product attention with trainable Query, Key, and Value weight matrices.",
+      "Causal attention masking (upper-triangular -inf before softmax) and dropout to prevent future leakage and overfitting.",
+      "Implementing efficient MultiHeadAttention via tensor reshaping and batched matrix multiplication."
+    ],
+    "keyTakeaways": [
+      "Scaling dot products by 1/sqrt(d_k) prevents vanishing gradients in softmax for large embedding dimensions.",
+      "Masking scores with -inf before softmax is mathematically cleaner and faster than masking and renormalizing afterward.",
+      "Using nn.Linear layers provides better default weight initialization than raw nn.Parameter(torch.rand(...)).",
+      "Splitting a single projection into multiple heads enables parallel matrix multiplication instead of sequential Python loops."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Model Architecture: Use register_buffer for causal masks so they move automatically between CPU and GPU with the model.",
+      "Performance: Replace explicit Python loops over heads or tokens with batched matrix multiplications (queries @ keys.transpose).",
+      "Verification: Check that each row of masked attention weights sums to 1.0 and that upper-triangular entries are strictly zero."
+    ]
+  },
+  {
+    "number": 4,
+    "title": "Implementing a GPT Model from Scratch to Generate Text",
+    "context": "Stacking transformer blocks with layer normalization, GELU feed-forward networks, and shortcut connections creates a scalable GPT architecture.",
+    "whatToLearn": [
+      "Assembling the GPT backbone: token/positional embeddings, dropout, transformer blocks, final LayerNorm, and output head.",
+      "Pre-LayerNorm normalization across the embedding dimension to stabilize deep network training.",
+      "Building the FeedForward network (4x expansion, smooth GELU activation, contraction back to emb_dim).",
+      "How shortcut (residual) connections preserve gradient flow and mitigate vanishing gradients.",
+      "Calculating parameter counts, memory footprints, weight tying, and implementing greedy text generation."
+    ],
+    "keyTakeaways": [
+      "Transformer blocks preserve tensor shape (batch, seq_len, emb_dim), allowing 12 to 48 blocks to be stacked cleanly.",
+      "GPT-2 small (124M parameters with weight tying) requires roughly 621.83 MB in float32 without weight tying (163M parameters).",
+      "The same GPTModel class scales from GPT-2 small to XL (1.5B) simply by changing configuration dictionary values.",
+      "Before training, a GPT model produces coherent tensor shapes but outputs random gibberish tokens."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Configuration: Store architecture hyperparameters (vocab_size, context_length, emb_dim, n_heads, n_layers) in a single config dictionary.",
+      "Memory Planning: Multiply parameter count by 4 bytes (float32) to estimate raw model weight storage before training.",
+      "Inference: Always call model.eval() and torch.no_grad() during text generation to disable dropout and save memory."
+    ]
+  },
+  {
+    "number": 5,
+    "title": "Pretraining on Unlabeled Data",
+    "context": "Pretraining optimizes next-token prediction via cross-entropy loss, while decoding strategies and weight loading unlock usable text generation.",
+    "whatToLearn": [
+      "Utility functions to convert between raw text strings and batched token ID tensors.",
+      "Computing cross-entropy loss and perplexity across training and validation sets.",
+      "Writing the pretraining loop with forward pass, backward pass, optimizer step, and periodic evaluation.",
+      "Controlling generation diversity with temperature scaling and top-k sampling.",
+      "Saving/loading PyTorch checkpoints and importing official pretrained GPT-2 weights from OpenAI."
+    ],
+    "keyTakeaways": [
+      "Cross-entropy loss equals the negative average log probability of the target tokens; perplexity is exp(loss).",
+      "Lower temperature (<1) sharpens probability distributions for deterministic output; higher temperature (>1) increases randomness.",
+      "Top-k sampling restricts token selection to the k most likely candidates, reducing nonsensical generations.",
+      "Loading pretrained OpenAI weights lets learners skip millions of dollars in compute and jump straight to fine-tuning."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Training Monitoring: Track both training and validation loss every few steps to detect overfitting early on small datasets.",
+      "Checkpointing: Save model_state_dict alongside optimizer_state_dict so training can resume cleanly after interruptions.",
+      "Prompting: Adjust temperature and top-k to match the task—use low temperature for factual tasks and higher values for creative writing."
+    ]
+  },
+  {
+    "number": 6,
+    "title": "Fine-Tuning for Classification",
+    "context": "A pretrained foundation model can be adapted into an accurate classifier by replacing its output head and training on labeled examples.",
+    "whatToLearn": [
+      "Distinguishing between classification fine-tuning and instruction fine-tuning.",
+      "Balancing, splitting, and tokenizing the SMS spam dataset with padding to a uniform sequence length.",
+      "Initializing GPTModel with pretrained GPT-2 weights and verifying baseline text generation.",
+      "Replacing the vocabulary output head with a compact 2-class linear head and freezing earlier layers.",
+      "Calculating classification loss/accuracy on the final token and evaluating on held-out test data."
+    ],
+    "keyTakeaways": [
+      "Only the final transformer block, final LayerNorm, and new classification head need to be trained for strong results.",
+      "Because causal attention lets the last token attend to the entire input sequence, only the last output token is scored.",
+      "Balancing class counts prevents a classifier from achieving misleading accuracy by always predicting the majority class.",
+      "Fine-tuning a pretrained GPT-2 model for spam detection converges rapidly even on consumer hardware."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "NLP Classification: Repurpose pretrained decoder LLMs for sentiment analysis, ticket routing, or spam detection with a small linear head.",
+      "Compute Efficiency: Freeze backbone layers first when fine-tuning on small labeled datasets to reduce memory and overfitting.",
+      "Evaluation: Measure accuracy across training, validation, and test splits separately to confirm true generalization."
+    ]
+  },
+  {
+    "number": 7,
+    "title": "Fine-Tuning to Follow Instructions",
+    "context": "Supervised instruction fine-tuning transforms a text-completing base model into a responsive assistant that follows human prompts.",
+    "whatToLearn": [
+      "Formatting instruction-response pairs using structured prompt templates such as Alpaca style.",
+      "Writing a custom collate function to dynamically pad batches and mask padding tokens with -100 in cross-entropy loss.",
+      "Creating PyTorch DataLoaders for variable-length instruction datasets.",
+      "Fine-tuning a larger pretrained GPT-2 medium (355M) model on instruction data.",
+      "Extracting responses and evaluating quality automatically using an LLM-as-a-judge (e.g., Ollama / Llama 3)."
+    ],
+    "keyTakeaways": [
+      "Dynamic per-batch padding minimizes wasted compute compared to padding the entire dataset to max context length.",
+      "Setting target padding token IDs to -100 ensures PyTorch's cross_entropy ignores them during loss calculation.",
+      "Optionally masking the instruction tokens in the loss focuses optimization strictly on generating high-quality responses.",
+      "Automated rubric scoring with a stronger local LLM speeds up iteration compared to manual inspection alone."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Assistant Building: Keep prompt formatting strictly consistent between fine-tuning and inference time.",
+      "Evaluation Workflow: Save generated test responses to JSON so they can be scored reproducibly by an automated judge model.",
+      "Continuous Learning: Follow new post-training techniques (like DPO and preference tuning) after mastering supervised fine-tuning."
+    ]
+  },
+  {
+    "number": 8,
+    "title": "Appendix A: Introduction to PyTorch",
+    "context": "PyTorch provides the tensor operations, automatic differentiation, and training utilities that power modern LLM implementations.",
+    "whatToLearn": [
+      "Installing PyTorch with CPU or CUDA GPU support and understanding tensors as multidimensional arrays.",
+      "Core tensor operations: reshaping, transposing, matrix multiplication, and data types.",
+      "How autograd computes gradients automatically for backpropagation through computational graphs.",
+      "Building neural networks with nn.Module, Dataset, and DataLoader classes.",
+      "Training loops on single GPUs and scaling with Distributed Data Parallel (DDP)."
+    ],
+    "keyTakeaways": [
+      "PyTorch's dynamic computational graph makes debugging and inspecting intermediate tensor shapes straightforward.",
+      "Setting requires_grad=True tells autograd to track operations for automatic gradient calculation.",
+      "A standard training step follows: zero_grad, forward pass, compute loss, backward pass, optimizer.step().",
+      "GPU acceleration dramatically speeds up matrix multiplications common in transformers."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Skill Building: Master tensor shape manipulation (.view, .transpose, .squeeze, .unsqueeze) before diving into multi-head attention.",
+      "Debugging: Inspect device mismatches (.to(device)) and gradient accumulation (optimizer.zero_grad()) first when training stalls.",
+      "Scaling: Use DistributedDataParallel when moving beyond a single GPU for larger models or datasets."
+    ]
+  },
+  {
+    "number": 9,
+    "title": "Appendix B: References and Further Reading",
+    "context": "A curated map of foundational papers, datasets, and modern architectural variants connects from-scratch GPT code to current research.",
+    "whatToLearn": [
+      "Landmark papers behind transformers ('Attention Is All You Need'), BERT, GPT-1/2/3, InstructGPT, and Llama.",
+      "Open pretraining corpora such as Dolma and datasets for domain-specific LLMs like BloombergGPT.",
+      "Alternative sequence architectures including recurrent and convolutional LLM approaches.",
+      "Deeper reading on optimization, scaling laws, evaluation benchmarks, and reinforcement learning from human feedback."
+    ],
+    "keyTakeaways": [
+      "Modern open-weight models like Llama refine the GPT blueprint with targeted tweaks rather than replacing its core ideas.",
+      "Reading primary research papers alongside working code accelerates deep technical intuition.",
+      "Staying current requires separating durable architectural fundamentals from short-lived hype."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Study Plan: Pair each chapter implementation with its corresponding foundational paper for both theory and practice.",
+      "Architecture Exploration: Compare GPT-2 against Llama modifications (e.g., RMSNorm, RoPE, SwiGLU) as your next coding exercise.",
+      "Research Tracking: Follow reputable engineering blogs and arXiv releases to keep skills sharp in a fast-moving field."
+    ]
+  },
+  {
+    "number": 10,
+    "title": "Appendix C: Exercise Solutions",
+    "context": "Worked code solutions reinforce each chapter's core mechanics, from BPE tokenization to multi-head attention and dropout tuning.",
+    "whatToLearn": [
+      "Reproducing BPE subword splits and decoding unknown words like 'Akwirw ier' with tiktoken.",
+      "Testing different DataLoader stride and context length combinations to understand overlap.",
+      "Transferring weights between SelfAttention_v2 (nn.Linear) and SelfAttention_v1 (manual parameters).",
+      "Configuring separate dropout rates for embeddings, shortcut connections, and attention modules.",
+      "Counting parameters inside FeedForward vs. MultiHeadAttention and initializing GPT-2 medium, large, and XL."
+    ],
+    "keyTakeaways": [
+      "nn.Linear stores weights in transposed form relative to manual x @ W matrix multiplication.",
+      "In GPT-2, the FeedForward module accounts for more parameters than the MultiHeadAttention module inside each block.",
+      "Hands-on debugging of small shape and weight exercises builds lasting confidence with PyTorch models."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Self-Testing: Attempt each chapter exercise before checking Appendix C to uncover subtle misconceptions early.",
+      "Sanity Checks: Use weight-transfer tests whenever refactoring neural network layers to verify mathematical equivalence.",
+      "Capacity Planning: Run parameter-counting scripts when designing custom architectures to ensure they fit available VRAM."
+    ]
+  },
+  {
+    "number": 11,
+    "title": "Appendix D: Adding Bells and Whistles to the Training Loop",
+    "context": "Practical optimization techniques—learning rate warmup, cosine decay, and gradient clipping—make LLM training faster and more stable.",
+    "whatToLearn": [
+      "Implementing linear learning rate warmup to avoid early training instability.",
+      "Using cosine annealing decay to smoothly lower the learning rate toward the end of training.",
+      "Applying gradient clipping (clip_grad_norm_) to prevent exploding gradients and loss spikes.",
+      "Integrating these enhancements cleanly into the main pretraining loop."
+    ],
+    "keyTakeaways": [
+      "Warmup prevents large, noisy early gradients from destabilizing randomly initialized transformer weights.",
+      "Cosine decay helps the model settle into flatter, better-generalizing minima.",
+      "Gradient clipping acts as a safety guardrail when training deep LLMs with high learning rates or noisy batches."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Production Training: Enable warmup, cosine decay, and gradient clipping as defaults for any serious pretraining or fine-tuning run.",
+      "Diagnostics: Log the current learning rate and gradient norm alongside loss curves to diagnose training spikes quickly.",
+      "Scale-Up: Combine these training loop improvements with larger corpora such as Project Gutenberg books."
+    ]
+  },
+  {
+    "number": 12,
+    "title": "Appendix E: Parameter-Efficient Fine-Tuning with LoRA",
+    "context": "Low-Rank Adaptation (LoRA) fine-tunes massive LLMs efficiently by training tiny low-rank matrices while keeping base weights frozen.",
+    "whatToLearn": [
+      "The intuition behind LoRA: approximating weight updates as a product of two small low-rank matrices (A and B).",
+      "Implementing LoRALayer and LinearWithLoRA modules in PyTorch.",
+      "Replacing standard nn.Linear layers inside a pretrained GPT model with LoRA-wrapped layers.",
+      "Controlling adapter capacity and scaling with rank (r) and alpha hyperparameters."
+    ],
+    "keyTakeaways": [
+      "LoRA freezes the original model weights, cutting trainable parameter count and optimizer memory dramatically.",
+      "Initializing matrix B to zero ensures the LoRA layer starts as an exact no-op matching the pretrained model.",
+      "Because LoRA updates are additive, multiple task-specific adapters can share a single frozen base model."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Low-Budget Fine-Tuning: Use LoRA when fine-tuning large LLMs on a single consumer GPU with limited VRAM.",
+      "Multi-Task Serving: Store lightweight LoRA adapters per domain or customer instead of duplicating full model checkpoints.",
+      "Experimentation: Sweep rank r and alpha values systematically to balance adaptation quality against memory footprint."
+    ]
+  }
+];
+
+        const HAS_COVER = Boolean(BOOK_COVER && BOOK_COVER.startsWith('data:image/'));
+        // When HAS_COVER is true: 0 = Cover Slide, 1..SLIDES.length = Chapters
+        // When HAS_COVER is false: 0..SLIDES.length-1 = Chapters
+        let currentIndex = 0, layoutMode = 'grid', focusedBoxIndex = 0, isOverview = false;
+
+        function init() {
+            const subtitleEl = document.getElementById('cover-subtitle');
+            if (subtitleEl && !subtitleEl.textContent.trim()) subtitleEl.classList.add('hidden');
+            const countEl = document.getElementById('cover-chapter-count');
+            if (countEl) countEl.textContent = `${SLIDES.length} Chapters`;
+            const overviewSub = document.getElementById('overview-subtitle');
+            if (overviewSub) overviewSub.textContent = `Complete ${SLIDES.length}-Chapter 2×2 Study Slide Deck`;
+
+            if (HAS_COVER) {
+                document.querySelectorAll('img[data-book-cover]').forEach(img => { img.src = BOOK_COVER; });
+                document.querySelectorAll('[data-cover-only]').forEach(el => { el.classList.remove('hidden'); });
+                const fav = document.getElementById('favicon');
+                if (fav) fav.href = BOOK_COVER;
+            }
+
+            const select = document.getElementById('chapter-select');
+            const coverOpt = HAS_COVER ? `<option value="0">Cover: Build a Large Language Model (From Scratch)</option>` : '';
+            const offset = HAS_COVER ? 1 : 0;
+            select.innerHTML = coverOpt +
+                SLIDES.map((s, i) => `<option value="${i + offset}">Slide ${String(s.number).padStart(2, '0')}: ${s.title}</option>`).join('');
+            renderSlide(); renderOverview(); setupTouchSwipe();
+        }
+
+        function totalPositions() { return HAS_COVER ? SLIDES.length + 1 : SLIDES.length; }
+
+        function renderSlide() {
+            const coverEl = document.getElementById('cover-slide');
+            const canvas = document.getElementById('slide-canvas');
+            const layoutGroup = document.getElementById('layout-toggle-group');
+            const total = totalPositions();
+
+            document.getElementById('chapter-select').value = currentIndex;
+            document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+            document.getElementById('btn-prev').disabled = currentIndex === 0;
+            document.getElementById('btn-next').disabled = currentIndex === total - 1;
+
+            if (HAS_COVER && currentIndex === 0) {
+                coverEl.classList.remove('hidden');
+                coverEl.classList.remove('slide-enter'); void coverEl.offsetWidth; coverEl.classList.add('slide-enter');
+                canvas.classList.add('hidden');
+                layoutGroup.classList.add('hidden');
+                document.getElementById('slide-counter').textContent = `Cover • ${SLIDES.length} Chapters`;
+                return;
+            }
+
+            coverEl.classList.add('hidden');
+            canvas.classList.remove('hidden');
+            if (!isOverview) layoutGroup.classList.remove('hidden');
+
+            const s = SLIDES[HAS_COVER ? currentIndex - 1 : currentIndex];
+            canvas.classList.remove('slide-enter'); void canvas.offsetWidth; canvas.classList.add('slide-enter');
+            document.getElementById('slide-badge').textContent = `Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}`;
+            document.getElementById('slide-counter').textContent = `Slide ${s.number} of ${SLIDES.length}`;
+            document.getElementById('slide-title').textContent = s.title;
+            document.getElementById('slide-context').textContent = `"${s.context}"`;
+            document.getElementById('box-learn').innerHTML = s.whatToLearn.map(item => `<li>${item}</li>`).join('');
+            document.getElementById('box-takeaways').innerHTML = s.keyTakeaways.map(item => `<li>${item}</li>`).join('');
+            const proverbsEl = document.getElementById('box-proverbs');
+            proverbsEl.innerHTML = s.proverbs === "None found in this chapter."
+                ? `<p class="italic text-slate-500">${s.proverbs}</p>`
+                : `<blockquote class="pl-3.5 border-l-2 border-indigo-500/70 font-serif italic text-slate-100">${s.proverbs}</blockquote>`;
+            document.getElementById('box-application').innerHTML = s.application.map(item => `<li>${item}</li>`).join('');
+            applyLayoutMode();
+        }
+
+        function setLayoutMode(mode) {
+            layoutMode = mode;
+            document.getElementById('btn-layout-grid').className = mode === 'grid' ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition" : "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+            document.getElementById('btn-layout-focus').className = mode === 'focus' ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition" : "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+            applyLayoutMode();
+        }
+        function selectFocusBox(boxIdx) { focusedBoxIndex = boxIdx; applyLayoutMode(); }
+        function applyLayoutMode() {
+            const grid = document.getElementById('bento-grid'), focusTabs = document.getElementById('focus-tabs');
+            if (layoutMode === 'grid') {
+                focusTabs.classList.add('hidden');
+                grid.className = "grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5";
+                for (let i = 0; i < 4; i++) {
+                    const box = document.getElementById(`box-${i}`);
+                    box.classList.remove('hidden', 'p-6', 'sm:p-8'); box.classList.add('p-5', 'sm:p-6');
+                }
+            } else {
+                focusTabs.classList.remove('hidden');
+                grid.className = "grid grid-cols-1 gap-4";
+                for (let i = 0; i < 4; i++) {
+                    const box = document.getElementById(`box-${i}`), tab = document.getElementById(`ftab-${i}`);
+                    if (i === focusedBoxIndex) {
+                        box.classList.remove('hidden', 'p-5', 'sm:p-6'); box.classList.add('p-6', 'sm:p-8');
+                        tab.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm transition";
+                    } else {
+                        box.classList.add('hidden');
+                        tab.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-400 hover:text-slate-200 transition";
+                    }
+                }
+            }
+        }
+        function goToSlide(idx) { currentIndex = parseInt(idx, 10); if (isOverview) toggleOverview(); renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        function nextSlide() { if (currentIndex < totalPositions() - 1) { currentIndex++; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        function prevSlide() { if (currentIndex > 0) { currentIndex--; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        function toggleOverview() {
+            isOverview = !isOverview;
+            document.getElementById('slide-view').classList.toggle('hidden', isOverview);
+            document.getElementById('deck-overview').classList.toggle('hidden', !isOverview);
+            document.getElementById('layout-toggle-group').classList.toggle('hidden', isOverview || (HAS_COVER && currentIndex === 0));
+            const btn = document.getElementById('btn-view-mode');
+            btn.textContent = isOverview ? 'Slide View' : 'All Slides';
+            btn.className = isOverview ? "px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition" : "px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition";
+        }
+        function openCoverModal() { if (HAS_COVER) document.getElementById('cover-modal').classList.remove('hidden'); }
+        function closeCoverModal() { document.getElementById('cover-modal').classList.add('hidden'); }
+        function renderOverview() {
+            const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+            const container = document.getElementById('overview-container');
+            const filtered = SLIDES.filter(s => !query || [s.title, s.context, s.proverbs, ...s.whatToLearn, ...s.keyTakeaways, ...s.application].join(' ').toLowerCase().includes(query));
+            const offset = HAS_COVER ? 0 : -1;
+            container.innerHTML = filtered.length ? filtered.map(s => `
+                <section class="print-slide bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-8 shadow-lg">
+                    <div class="pb-4 mb-5 border-b border-slate-800 flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}</span>
+                            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-1">${s.title}</h2>
+                            <p class="mt-2 text-sm text-amber-200/90 font-serif italic">"${s.context}"</p>
+                        </div>
+                        <button type="button" onclick="goToSlide(${s.number + offset})" class="no-print px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition">Open Slide</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">1. What to Learn</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400">${s.whatToLearn.map(i => `<li>${i}</li>`).join('')}</ul>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">2. Key Takeaways</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.keyTakeaways.map(i => `<li>${i}</li>`).join('')}</ul>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">3. Proverbs &amp; Notable Sayings</h3>
+                            <p class="text-sm leading-relaxed ${s.proverbs === 'None found in this chapter.' ? 'italic text-slate-500' : 'font-serif italic text-slate-100'}">${s.proverbs}</p>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">4. Day-to-Day &amp; Work Application</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.application.map(i => `<li>${i}</li>`).join('')}</ul>
+                        </div>
+                    </div>
+                </section>`).join('') : `<p class="text-center text-sm text-slate-500 py-12">No slides match your search.</p>`;
+        }
+        function saveOfflineDeck() {
+            const blob = new Blob(['<!DOCTYPE html>' + String.fromCharCode(10) + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob), link = document.createElement('a');
+            link.href = url; link.download = DOWNLOAD_FILENAME; document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(url);
+            const toast = document.getElementById('toast'); toast.classList.remove('opacity-0'); setTimeout(() => toast.classList.add('opacity-0'), 2200);
+        }
+        function setupTouchSwipe() {
+            let startX = 0; const target = document.getElementById('slide-view');
+            target.addEventListener('touchstart', e => { startX = e.changedTouches[0].screenX; }, { passive: true });
+            target.addEventListener('touchend', e => { const diff = startX - e.changedTouches[0].screenX; if (Math.abs(diff) > 55) diff > 0 ? nextSlide() : prevSlide(); }, { passive: true });
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { closeCoverModal(); return; }
+            if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName) || isOverview) return;
+            if (e.key === 'ArrowRight') nextSlide();
+            else if (e.key === 'ArrowLeft') prevSlide();
+            else if ((!HAS_COVER || currentIndex > 0) && layoutMode === 'focus' && ['1', '2', '3', '4'].includes(e.key)) selectFocusBox(parseInt(e.key, 10) - 1);
+        });
+        window.onload = init;
+    </script>
+</body>
+</html>
