@@ -148,7 +148,7 @@ def build_index():
         body {{ background-color: #0F172A; color: #F1F5F9; }}
     </style>
 </head>
-<body class="min-h-screen font-sans antialiased">
+<body class="min-h-screen flex flex-col font-sans antialiased">
     <header class="sticky top-0 z-20 bg-[#0F172A]/90 backdrop-blur-md border-b border-slate-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -162,12 +162,36 @@ def build_index():
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5">
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5">
         <div id="grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3.5">
             {cards_html}
         </div>
         <p id="empty" class="hidden text-center text-sm text-slate-500 py-16">No matching books found.</p>
     </main>
+
+    <footer class="border-t border-slate-800/80 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 text-center">
+            <div id="disclaimer-wrap" class="relative inline-block group">
+                <button type="button" id="disclaimer-btn" onclick="toggleDisclaimer(event)"
+                    aria-expanded="false" aria-controls="disclaimer-tooltip"
+                    class="text-xs text-slate-400 hover:text-slate-200 leading-relaxed underline decoration-dotted decoration-slate-600 underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/60 rounded px-1">
+                    Disclaimer: This summary is compiled solely for personal self-study and knowledge gathering; all rights and credit belong to the respective authors and publishers.
+                </button>
+                <div id="disclaimer-tooltip" role="tooltip"
+                    class="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity duration-200 absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 w-72 sm:w-96 p-3.5 text-left text-[11px] leading-relaxed text-slate-200 bg-slate-900 border border-slate-700/90 rounded-xl shadow-xl z-30">
+                    <p class="font-semibold text-slate-100 mb-1.5">Copyright & Ownership Notice</p>
+                    <ul class="space-y-1 text-slate-300 list-disc pl-4">
+                        <li><span class="text-slate-100 font-medium">Non-Commercial:</span> Free, ad-free, and created solely for personal study.</li>
+                        <li><span class="text-slate-100 font-medium">Unofficial:</span> Not affiliated with, endorsed, or sponsored by any author or publisher.</li>
+                        <li><span class="text-slate-100 font-medium">Not a Substitute:</span> Please purchase the original books to support the authors.</li>
+                        <li><span class="text-slate-100 font-medium">Trademarks & Covers:</span> Book titles, trademarks, and cover artwork belong to their respective owners.</li>
+                        <li><span class="text-slate-100 font-medium">Removal Requests:</span> If you are a rights holder and want content removed, please reach out for prompt takedown.</li>
+                    </ul>
+                    <div class="absolute top-full left-1/2 -translate-x-1/2 -mt-px border-8 border-transparent border-t-slate-900"></div>
+                </div>
+            </div>
+        </div>
+    </footer>
 
     <script>
         function filterBooks() {{
@@ -180,6 +204,26 @@ def build_index():
             }});
             document.getElementById('empty').classList.toggle('hidden', visible > 0);
         }}
+
+        function toggleDisclaimer(event) {{
+            event.stopPropagation();
+            const btn = document.getElementById('disclaimer-btn');
+            const tip = document.getElementById('disclaimer-tooltip');
+            const isOpen = tip.classList.contains('!visible');
+            tip.classList.toggle('!visible', !isOpen);
+            tip.classList.toggle('!opacity-100', !isOpen);
+            btn.setAttribute('aria-expanded', String(!isOpen));
+        }}
+
+        document.addEventListener('click', (event) => {{
+            const wrap = document.getElementById('disclaimer-wrap');
+            if (wrap && !wrap.contains(event.target)) {{
+                const tip = document.getElementById('disclaimer-tooltip');
+                const btn = document.getElementById('disclaimer-btn');
+                tip.classList.remove('!visible', '!opacity-100');
+                btn.setAttribute('aria-expanded', 'false');
+            }}
+        }});
     </script>
 </body>
 </html>
