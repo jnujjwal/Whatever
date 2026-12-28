@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Greg Styan & Dan Williams">
+    <meta name="description" content="A clutter-free, honest guide to escaping the 86% coaching failure cycle by replacing generic AI content and guru tactics with sharp positioning, resonance-based marketing, warm outreach, community-led trust, and sustainable systems.">
+    <meta name="keywords" content="Coaching Business, Client Acquisition, Personal Branding, AI Era Marketing, Community Building">
+    <title>The Coach Trap — 2×2 Study Slide Deck</title>
+    <link id="favicon" rel="icon" type="image/webp" href="">
+    <style>
+        :root {
+            color-scheme: dark;
+            --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-serif: "Lora", Georgia, Cambria, "Times New Roman", Times, serif;
+        }
+        html.light {
+            color-scheme: light;
+        }
+
+        /* Preflight Reset (Zero-Dependency Offline Base) */
+        *, *::before, *::after { box-sizing: border-box; }
+        html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: var(--font-sans); }
+        body { margin: 0; background-color: #0F172A; color: #F1F5F9; font-family: var(--font-sans); line-height: inherit; transition: background-color 0.2s ease, color 0.2s ease; }
+        h1, h2, h3, h4, h5, h6, p, blockquote, figure, ul, ol { margin: 0; padding: 0; }
+        h1, h2, h3 { font-size: inherit; font-weight: inherit; }
+        ul, ol { list-style: none; }
+        img { display: block; max-width: 100%; height: auto; }
+        button, input, select, textarea {
+            font-family: inherit; font-size: 100%; font-weight: inherit; line-height: inherit;
+            color: inherit; margin: 0; padding: 0; background-color: transparent; border: 0 solid transparent;
+        }
+        button, select { text-transform: none; }
+        button { cursor: pointer; background-image: none; }
+        select { appearance: auto; }
+        select option { background-color: #0F172A; color: #F1F5F9; }
+        ::placeholder { color: #64748b; opacity: 1; }
+        ::selection { background-color: rgba(99, 102, 241, 0.3); color: #c7d2fe; }
+        [hidden] { display: none; }
+
+        /* Layout & Display */
+        .block { display: block; }
+        .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
+        .grid { display: grid; }
+        .hidden { display: none; }
+
+        .relative { position: relative; }
+        .fixed { position: fixed; }
+        .sticky { position: sticky; }
+        .absolute { position: absolute; }
+        .inset-0 { inset: 0; }
+        .-inset-1 { inset: -0.25rem; }
+        .top-0 { top: 0; }
+        .-top-3 { top: -0.75rem; }
+        .-right-3 { right: -0.75rem; }
+        .bottom-5 { bottom: 1.25rem; }
+        .left-1\/2 { left: 50%; }
+        .-translate-x-1\/2 { transform: translateX(-50%); }
+        .z-30 { z-index: 30; }
+        .z-50 { z-index: 50; }
+
+        .flex-1 { flex: 1 1 0%; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .shrink-0 { flex-shrink: 0; }
+        .items-start { align-items: flex-start; }
+        .items-center { align-items: center; }
+        .items-stretch { align-items: stretch; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .col-span-full { grid-column: 1 / -1; }
+
+        .gap-1\.5 { gap: 0.375rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-2\.5 { gap: 0.625rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-5 { gap: 1.25rem; }
+        .gap-8 { gap: 2rem; }
+
+        .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+        .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+        .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+        .space-y-8 > :not([hidden]) ~ :not([hidden]) { margin-top: 2rem; }
+
+        /* Sizing */
+        .min-h-screen { min-height: 100vh; }
+        .min-w-0 { min-width: 0; }
+        .w-px { width: 1px; }
+        .w-4 { width: 1rem; }
+        .w-8 { width: 2rem; }
+        .w-24 { width: 6rem; }
+        .w-56 { width: 14rem; }
+        .w-full { width: 100%; }
+        .max-w-sm { max-width: 24rem; }
+        .max-w-xl { max-width: 36rem; }
+        .max-w-6xl { max-width: 72rem; }
+        .h-0\.5 { height: 0.125rem; }
+        .h-4 { height: 1rem; }
+        .h-6 { height: 1.5rem; }
+        .h-8 { height: 2rem; }
+        .h-11 { height: 2.75rem; }
+        .h-full { height: 100%; }
+
+        /* Spacing */
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .mt-0\.5 { margin-top: 0.125rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-2\.5 { margin-top: 0.625rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mt-5 { margin-top: 1.25rem; }
+        .mb-0\.5 { margin-bottom: 0.125rem; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-1\.5 { margin-bottom: 0.375rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-2\.5 { margin-bottom: 0.625rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-5 { margin-bottom: 1.25rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+
+        .p-1 { padding: 0.25rem; }
+        .p-4 { padding: 1rem; }
+        .p-5 { padding: 1.25rem; }
+        .p-6 { padding: 1.5rem; }
+        .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+        .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+        .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+        .pt-1 { padding-top: 0.25rem; }
+        .pt-2 { padding-top: 0.5rem; }
+        .pb-4 { padding-bottom: 1rem; }
+        .pb-5 { padding-bottom: 1.25rem; }
+        .pl-3\.5 { padding-left: 0.875rem; }
+        .pl-4 { padding-left: 1rem; }
+
+        /* Typography */
+        .font-sans { font-family: var(--font-sans); }
+        .font-serif { font-family: var(--font-serif); }
+        .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+        .text-\[11px\] { font-size: 0.6875rem; line-height: 1rem; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .italic { font-style: italic; }
+        .uppercase { text-transform: uppercase; }
+        .tracking-wider { letter-spacing: 0.05em; }
+        .tracking-widest { letter-spacing: 0.1em; }
+        .leading-tight { line-height: 1.25; }
+        .leading-snug { line-height: 1.375; }
+        .leading-relaxed { line-height: 1.625; }
+        .text-center { text-align: center; }
+        .whitespace-nowrap { white-space: nowrap; }
+        .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .list-disc { list-style-type: disc; }
+
+        /* Text Colors */
+        .text-white { color: #ffffff; }
+        .text-slate-50 { color: #f8fafc; }
+        .text-slate-100 { color: #f1f5f9; }
+        .text-slate-200 { color: #e2e8f0; }
+        .text-slate-300 { color: #cbd5e1; }
+        .text-slate-400 { color: #94a3b8; }
+        .text-slate-500 { color: #64748b; }
+        .text-indigo-300 { color: #a5b4fc; }
+        .text-indigo-400 { color: #818cf8; }
+        .text-amber-200\/90 { color: rgba(253, 230, 138, 0.9); }
+        .text-amber-300 { color: #fcd34d; }
+        .text-amber-400 { color: #fbbf24; }
+        .text-amber-400\/90 { color: rgba(251, 191, 36, 0.9); }
+
+        .marker\:text-indigo-400 li::marker, .marker\:text-indigo-400::marker { color: #818cf8; }
+        .marker\:text-amber-400 li::marker, .marker\:text-amber-400::marker { color: #fbbf24; }
+        .placeholder-slate-500::placeholder { color: #64748b; }
+
+        /* Backgrounds & Gradients */
+        .bg-\[\#0F172A\]\/90 { background-color: rgba(15, 23, 42, 0.9); }
+        .bg-slate-800 { background-color: #1e293b; }
+        .bg-slate-800\/90 { background-color: rgba(30, 41, 59, 0.9); }
+        .bg-slate-900 { background-color: #0f172a; }
+        .bg-slate-900\/75 { background-color: rgba(15, 23, 42, 0.75); }
+        .bg-slate-900\/90 { background-color: rgba(15, 23, 42, 0.9); }
+        .bg-slate-950\/60 { background-color: rgba(2, 6, 23, 0.6); }
+        .bg-slate-950\/70 { background-color: rgba(2, 6, 23, 0.7); }
+        .bg-slate-950\/85 { background-color: rgba(2, 6, 23, 0.85); }
+        .bg-indigo-500\/15 { background-color: rgba(99, 102, 241, 0.15); }
+        .bg-indigo-600 { background-color: #4f46e5; }
+        .bg-indigo-950\/35 { background-color: rgba(30, 27, 75, 0.35); }
+        .bg-amber-500\/10 { background-color: rgba(245, 158, 11, 0.1); }
+
+        .bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-gradient-stops)); }
+        .bg-gradient-to-tr { background-image: linear-gradient(to top right, var(--tw-gradient-stops)); }
+        .from-indigo-500 { --tw-gradient-from: #6366f1; --tw-gradient-to: rgba(99, 102, 241, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .from-indigo-500\/30 { --tw-gradient-from: rgba(99, 102, 241, 0.3); --tw-gradient-to: rgba(99, 102, 241, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .via-teal-500\/20 { --tw-gradient-to: rgba(20, 184, 166, 0); --tw-gradient-stops: var(--tw-gradient-from), rgba(20, 184, 166, 0.2), var(--tw-gradient-to); }
+        .to-amber-400 { --tw-gradient-to: #fbbf24; }
+        .to-amber-400\/30 { --tw-gradient-to: rgba(251, 191, 36, 0.3); }
+
+        /* Borders & Radii */
+        .border { border-width: 1px; }
+        .border-b { border-bottom-width: 1px; }
+        .border-l-2 { border-left-width: 2px; }
+        .border-slate-600 { border-color: #475569; }
+        .border-slate-700 { border-color: #334155; }
+        .border-slate-700\/70 { border-color: rgba(51, 65, 85, 0.7); }
+        .border-slate-700\/80 { border-color: rgba(51, 65, 85, 0.8); }
+        .border-slate-800 { border-color: #1e293b; }
+        .border-slate-800\/80 { border-color: rgba(30, 41, 59, 0.8); }
+        .border-slate-800\/90 { border-color: rgba(30, 41, 59, 0.9); }
+        .border-indigo-500\/30 { border-color: rgba(99, 102, 241, 0.3); }
+        .border-indigo-500\/70 { border-color: rgba(99, 102, 241, 0.7); }
+        .border-amber-500\/30 { border-color: rgba(245, 158, 11, 0.3); }
+
+        .rounded-md { border-radius: 0.375rem; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-full { border-radius: 9999px; }
+
+        /* Effects */
+        .overflow-hidden { overflow: hidden; }
+        .object-cover { object-fit: cover; }
+        .opacity-0 { opacity: 0; }
+        .opacity-70 { opacity: 0.7; }
+        .pointer-events-none { pointer-events: none; }
+        .cursor-pointer { cursor: pointer; }
+        .blur-md { filter: blur(12px); }
+        .backdrop-blur-sm { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+        .backdrop-blur-md { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+
+        .shadow-sm { box-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgba(0, 0, 0, 0.05)); }
+        .shadow-lg { box-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)); }
+        .shadow-xl { box-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)); }
+        .shadow-2xl { box-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgba(0, 0, 0, 0.25)); }
+        .shadow-black\/40 { --tw-shadow-color: rgba(0, 0, 0, 0.4); }
+        .shadow-black\/60 { --tw-shadow-color: rgba(0, 0, 0, 0.6); }
+        .shadow-indigo-950\/50 { --tw-shadow-color: rgba(30, 27, 75, 0.5); }
+
+        /* Transitions */
+        .transition {
+            transition-property: color, background-color, border-color, opacity, box-shadow, transform, filter;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-colors { transition-property: color, background-color, border-color; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-opacity { transition-property: opacity; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-transform { transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .duration-200 { transition-duration: 200ms; }
+        .duration-300 { transition-duration: 300ms; }
+
+        /* Interactive States */
+        .hover\:bg-slate-700:hover { background-color: #334155; }
+        .hover\:bg-slate-800:hover { background-color: #1e293b; }
+        .hover\:bg-indigo-500:hover { background-color: #6366f1; }
+        .hover\:bg-amber-500\/20:hover { background-color: rgba(245, 158, 11, 0.2); }
+        .hover\:text-slate-200:hover { color: #e2e8f0; }
+        .hover\:border-amber-400\/70:hover { border-color: rgba(251, 191, 36, 0.7); }
+        .hover\:border-indigo-500\/40:hover { border-color: rgba(99, 102, 241, 0.4); }
+        .hover\:border-amber-500\/40:hover { border-color: rgba(245, 158, 11, 0.4); }
+        .group:hover .group-hover\:scale-105 { transform: scale(1.05); }
+        .group:hover .group-hover\:opacity-100 { opacity: 1; }
+        .focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+        .focus\:ring-2:focus { box-shadow: 0 0 0 2px var(--tw-ring-color, rgba(99, 102, 241, 0.6)); }
+        .focus\:ring-indigo-500\/60:focus { --tw-ring-color: rgba(99, 102, 241, 0.6); }
+        button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid rgba(99, 102, 241, 0.7); outline-offset: 2px; }
+        .disabled\:opacity-35:disabled { opacity: 0.35; }
+        .disabled\:pointer-events-none:disabled { pointer-events: none; }
+
+        /* Light Mode Overrides (No localStorage — toggled purely in memory) */
+        html.light body { background-color: #f8fafc; color: #0f172a; }
+        html.light header { background-color: rgba(255, 255, 255, 0.92); border-bottom-color: #e2e8f0; }
+        html.light select option { background-color: #ffffff; color: #0f172a; }
+        html.light .bg-\[\#0F172A\]\/90 { background-color: rgba(255, 255, 255, 0.92); }
+        html.light .bg-slate-900 { background-color: #f1f5f9; }
+        html.light .bg-slate-900\/75 { background-color: #ffffff; }
+        html.light .bg-slate-900\/90 { background-color: #ffffff; }
+        html.light .bg-slate-950\/60 { background-color: #f8fafc; }
+        html.light .bg-slate-950\/70 { background-color: #f1f5f9; }
+        html.light .bg-slate-800 { background-color: #e2e8f0; }
+        html.light .bg-slate-800\/90 { background-color: #e2e8f0; }
+        html.light .bg-indigo-950\/35 { background-color: #eef2ff; }
+        html.light .bg-indigo-500\/15 { background-color: #e0e7ff; }
+        html.light .bg-amber-500\/10 { background-color: #fef3c7; }
+        html.light .border-slate-800,
+        html.light .border-slate-800\/80,
+        html.light .border-slate-800\/90 { border-color: #e2e8f0; }
+        html.light .border-slate-700,
+        html.light .border-slate-700\/70,
+        html.light .border-slate-700\/80 { border-color: #cbd5e1; }
+        html.light .border-indigo-500\/30 { border-color: #c7d2fe; }
+        html.light .border-amber-500\/30 { border-color: #fde68a; }
+        html.light .text-slate-50,
+        html.light .text-slate-100 { color: #0f172a; }
+        html.light .text-slate-200 { color: #1e293b; }
+        html.light .text-slate-300 { color: #334155; }
+        html.light .text-slate-400 { color: #475569; }
+        html.light .text-slate-500 { color: #64748b; }
+        html.light .text-indigo-300,
+        html.light .text-indigo-400 { color: #4338ca; }
+        html.light .text-amber-200\/90,
+        html.light .text-amber-300,
+        html.light .text-amber-400,
+        html.light .text-amber-400\/90 { color: #b45309; }
+        html.light .marker\:text-indigo-400 li::marker { color: #4338ca; }
+        html.light .marker\:text-amber-400 li::marker { color: #b45309; }
+        html.light .hover\:bg-slate-800:hover { background-color: #e2e8f0; }
+        html.light .hover\:bg-slate-700:hover { background-color: #cbd5e1; }
+        html.light .hover\:text-slate-200:hover { color: #0f172a; }
+        html.light .shadow-black\/40 { --tw-shadow-color: rgba(15, 23, 42, 0.08); }
+        html.light .shadow-black\/60 { --tw-shadow-color: rgba(15, 23, 42, 0.14); }
+        html.light ::-webkit-scrollbar-track { background: #f1f5f9; }
+        html.light ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+
+        /* Responsive Breakpoints */
+        @media (min-width: 640px) {
+            .sm\:block { display: block; }
+            .sm\:inline { display: inline; }
+            .sm\:inline-block { display: inline-block; }
+            .sm\:flex-initial { flex: 0 1 auto; }
+            .sm\:flex-row { flex-direction: row; }
+            .sm\:items-center { align-items: center; }
+            .sm\:justify-start { justify-content: flex-start; }
+            .sm\:gap-5 { gap: 1.25rem; }
+            .sm\:w-28 { width: 7rem; }
+            .sm\:w-64 { width: 16rem; }
+            .sm\:mt-6 { margin-top: 1.5rem; }
+            .sm\:p-5 { padding: 1.25rem; }
+            .sm\:p-6 { padding: 1.5rem; }
+            .sm\:p-8 { padding: 2rem; }
+            .sm\:p-10 { padding: 2.5rem; }
+            .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+            .sm\:py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+            .sm\:py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+            .sm\:text-left { text-align: left; }
+            .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+            .sm\:text-\[15px\] { font-size: 0.9375rem; line-height: 1.55rem; }
+            .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+            .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+            .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+            .sm\:rounded-3xl { border-radius: 1.5rem; }
+        }
+
+        @media (min-width: 768px) {
+            .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .md\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+            .md\:col-span-5 { grid-column: span 5 / span 5; }
+            .md\:col-span-7 { grid-column: span 7 / span 7; }
+            .md\:justify-start { justify-content: flex-start; }
+            .md\:w-72 { width: 18rem; }
+            .md\:mx-0 { margin-left: 0; margin-right: 0; }
+            .md\:text-left { text-align: left; }
+            .md\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+            .md\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+        }
+
+        /* Animations & Scrollbar */
+        .slide-enter { animation: slideFade 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes slideFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0F172A; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+
+        /* Print Styles */
+        @media print {
+            header, nav, .no-print { display: none !important; }
+            body { background: #ffffff !important; color: #0f172a !important; }
+            #slide-view { display: none !important; }
+            #deck-overview { display: block !important; }
+            #cheat-sheet-view { display: block !important; padding-top: 0 !important; }
+            .print-slide { break-inside: avoid; border: 1px solid #cbd5e1 !important; background: #ffffff !important; color: #0f172a !important; margin-bottom: 1.5rem !important; box-shadow: none !important; }
+            .print-box { border: 1px solid #e2e8f0 !important; background: #f8fafc !important; color: #1e293b !important; }
+            .print-slide h2, .print-slide p, .print-box li, .print-box strong, .print-box blockquote { color: #0f172a !important; }
+            .print-slide span { color: #475569 !important; }
+            .print-slide .text-indigo-400, .print-slide .text-indigo-300 { color: #3730a3 !important; }
+            .print-slide .text-amber-400, .print-slide .text-amber-400\/90, .print-slide .text-amber-200\/90 { color: #92400e !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+    <header class="sticky top-0 z-30 bg-[#0F172A]/90 backdrop-blur-md border-b border-slate-800/80 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0 flex-1 sm:flex-initial">
+                <button type="button" data-cover-only onclick="openCoverModal()" title="View full book cover"
+                    class="hidden shrink-0 group relative rounded-md overflow-hidden border border-slate-700/80 hover:border-amber-400/70 transition focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+                    <img data-book-cover alt="The Coach Trap Book Cover" class="w-8 h-11 object-cover block group-hover:scale-105 transition-transform duration-200">
+                </button>
+                <div class="hidden sm:block">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90 block">Greg Styan & Dan Williams</span>
+                    <h1 class="text-sm font-bold text-slate-100 leading-tight">The Coach Trap</h1>
+                </div>
+                <span class="hidden sm:inline-block h-6 w-px bg-slate-800"></span>
+                <select id="chapter-select" aria-label="Jump to slide" onchange="goToSlide(this.value)"
+                    class="w-full sm:w-64 md:w-72 bg-slate-900/90 border border-slate-700/80 text-slate-200 text-xs sm:text-sm font-medium rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 transition truncate">
+                </select>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+                <div id="layout-toggle-group" class="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-800" role="group" aria-label="Slide layout mode">
+                    <button type="button" id="btn-layout-grid" onclick="setLayoutMode('grid')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition">2×2 Grid</button>
+                    <button type="button" id="btn-layout-focus" onclick="setLayoutMode('focus')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition">Focused Box</button>
+                </div>
+                <button type="button" id="btn-view-mode" onclick="toggleOverview()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition">All Slides</button>
+                <button type="button" id="btn-cheat-sheet" onclick="toggleCheatSheet()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition">Cheat Sheet</button>
+                <button type="button" id="btn-theme-toggle" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light / dark mode"
+                    class="px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 inline-flex items-center justify-center transition">
+                    <svg id="icon-sun" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg id="icon-moon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button type="button" onclick="saveOfflineDeck()" class="px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-xs font-semibold text-amber-300 transition">Save</button>
+            </div>
+        </div>
+        <div class="w-full h-0.5 bg-slate-900">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-amber-400 transition-all duration-300" style="width: 8%;"></div>
+        </div>
+    </header>
+
+    <main id="slide-view" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8 flex flex-col justify-between">
+        <!-- Cover Slide (Slide 0, shown when BOOK_COVER is provided) -->
+        <section id="cover-slide" class="hidden slide-enter bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/40">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-5 flex justify-center">
+                    <div class="relative group cursor-pointer" onclick="openCoverModal()">
+                        <div class="absolute -inset-1 bg-gradient-to-tr from-indigo-500/30 via-teal-500/20 to-amber-400/30 rounded-2xl blur-md opacity-70 group-hover:opacity-100 transition"></div>
+                        <img data-book-cover alt="The Coach Trap Book Cover"
+                            class="relative w-56 sm:w-64 md:w-72 rounded-xl shadow-2xl shadow-black/60 border border-slate-700/70 block">
+                    </div>
+                </div>
+                <div class="md:col-span-7 space-y-5 text-center md:text-left">
+                    <div>
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-xs font-bold uppercase tracking-widest text-indigo-300">2×2 Study Slide Deck</span>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-amber-400/90 mb-1.5">Greg Styan & Dan Williams</p>
+                        <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-50 leading-tight">The Coach Trap</h2>
+                        <p id="cover-subtitle" class="text-sm sm:text-base text-slate-400 mt-1">Signing Great Clients in the AI Era</p>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto md:mx-0">A clutter-free, honest guide to escaping the 86% coaching failure cycle by replacing generic AI content and guru tactics with sharp positioning, resonance-based marketing, warm outreach, community-led trust, and sustainable systems.</p>
+                    <div id="cover-tags" class="hidden flex flex-wrap items-center justify-center md:justify-start gap-2"></div>
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 text-xs text-slate-400 pt-1">
+                        <span id="cover-chapter-count" class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800"></span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">4-Box Bento Schema</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">Recall Prompts &amp; Cheat Sheet</span>
+                    </div>
+                    <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                        <button type="button" onclick="goToSlide(1)"
+                            class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 transition">
+                            Start Deck →
+                        </button>
+                        <button type="button" onclick="toggleOverview()"
+                            class="px-5 py-3 rounded-xl bg-slate-950/70 hover:bg-slate-800 border border-slate-700/80 text-sm font-semibold text-slate-200 transition">
+                            Browse All Chapters
+                        </button>
+                        <button type="button" onclick="toggleCheatSheet()"
+                            class="px-5 py-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-sm font-semibold text-amber-300 transition">
+                            Master Cheat Sheet
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter Slide Canvas -->
+        <section id="slide-canvas" class="hidden slide-enter bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl shadow-black/40 flex flex-col justify-between">
+            <div class="pb-5 mb-6 border-b border-slate-800/90">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span id="slide-badge" class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter 01</span>
+                    <span class="text-xs text-slate-500 hidden sm:inline">Use ← → keys or swipe to navigate</span>
+                </div>
+                <h2 id="slide-title" class="font-serif text-xl sm:text-2xl md:text-3xl font-semibold text-slate-50 leading-snug"></h2>
+                <p id="slide-context" class="mt-2.5 text-sm sm:text-base text-amber-200/90 font-serif italic leading-relaxed"></p>
+            </div>
+
+            <div id="focus-tabs" class="hidden mb-5 flex flex-wrap gap-2">
+                <button type="button" onclick="selectFocusBox(0)" id="ftab-0" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">1. Chapter Learnings</button>
+                <button type="button" onclick="selectFocusBox(1)" id="ftab-1" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">2. Key Takeaways</button>
+                <button type="button" onclick="selectFocusBox(2)" id="ftab-2" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">3. Proverbs &amp; Sayings</button>
+                <button type="button" onclick="selectFocusBox(3)" id="ftab-3" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">4. Day-to-Day &amp; Work</button>
+            </div>
+
+            <div id="bento-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                <article id="box-0" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">1. Chapter Learnings</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Concept + Mechanism</span>
+                        </div>
+                        <ul id="box-learn" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400"></ul>
+                    </div>
+                </article>
+                <article id="box-1" class="bg-slate-950/60 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">2. Key Takeaways</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Core Insights</span>
+                        </div>
+                        <ul id="box-takeaways" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400"></ul>
+                    </div>
+                </article>
+                <article id="box-2" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">3. Proverbs &amp; Notable Sayings</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Memorable Wisdom</span>
+                        </div>
+                        <div id="box-proverbs" class="text-sm sm:text-[15px] leading-relaxed"></div>
+                    </div>
+                </article>
+                <article id="box-3" class="bg-slate-950/60 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">4. Day-to-Day &amp; Work Application</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Actionable Steps</span>
+                        </div>
+                        <ul id="box-application" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400"></ul>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Recall & Reflection Prompt -->
+            <div id="recall-container" class="hidden mt-5 bg-indigo-950/35 border border-indigo-500/30 rounded-2xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex-1">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300 block mb-1">Recall &amp; Reflection Prompt</span>
+                    <p id="slide-recall" class="text-sm sm:text-[15px] text-slate-100 font-serif italic leading-relaxed"></p>
+                </div>
+            </div>
+        </section>
+
+        <nav class="mt-5 sm:mt-6 flex items-center justify-between gap-3 no-print">
+            <button type="button" id="btn-prev" onclick="prevSlide()" class="px-4 sm:px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs sm:text-sm font-semibold text-slate-200 disabled:opacity-35 disabled:pointer-events-none transition">← Previous</button>
+            <div class="text-center"><span id="slide-counter" class="text-xs sm:text-sm font-semibold text-slate-300"></span></div>
+            <button type="button" id="btn-next" onclick="nextSlide()" class="px-4 sm:px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 disabled:opacity-35 disabled:pointer-events-none transition">Next →</button>
+        </nav>
+    </main>
+
+    <!-- All Slides Overview & Print View -->
+    <section id="deck-overview" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <div data-cover-only class="hidden print-slide mb-6 bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-5">
+            <img data-book-cover alt="The Coach Trap Book Cover" class="w-24 sm:w-28 rounded-lg shadow-lg border border-slate-700/70 shrink-0">
+            <div class="text-center sm:text-left">
+                <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90">Greg Styan & Dan Williams</span>
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-0.5">The Coach Trap</h2>
+                <p id="overview-subtitle" class="text-xs sm:text-sm text-slate-400 mt-1"></p>
+                <div id="overview-tags" class="hidden mt-2.5 flex flex-wrap justify-center sm:justify-start gap-1.5"></div>
+            </div>
+        </div>
+
+        <div class="mb-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 no-print">
+            <input type="text" id="search-input" oninput="renderOverview()" placeholder="Search across all slides..." class="flex-1 bg-slate-900 border border-slate-800 text-slate-200 placeholder-slate-500 text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+            <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 whitespace-nowrap transition">Print / Save PDF</button>
+        </div>
+        <div id="overview-container" class="space-y-8"></div>
+    </section>
+
+    <!-- Master Cheat Sheet View -->
+    <section id="cheat-sheet-view" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <div class="print-slide bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/40 space-y-8">
+            <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-800">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">One-Page Synthesis</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-slate-50 mt-1">Master Cheat Sheet</h2>
+                    <p class="text-sm text-slate-400 mt-1">The Coach Trap — Greg Styan & Dan Williams</p>
+                </div>
+                <button type="button" onclick="window.print()" class="no-print px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">Print Cheat Sheet</button>
+            </div>
+            <div id="cheat-sheet-content" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
+    </section>
+
+    <!-- Full-Size Cover Lightbox Modal -->
+    <div id="cover-modal" onclick="closeCoverModal()" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="relative max-w-sm w-full" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeCoverModal()" aria-label="Close cover preview"
+                class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm font-bold flex items-center justify-center shadow-lg transition">✕</button>
+            <img data-book-cover alt="The Coach Trap Book Cover" class="w-full rounded-xl shadow-2xl border border-slate-700/80 block">
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-800 border border-slate-700 text-slate-100 text-xs font-medium px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 no-print">Saved offline HTML deck</div>
+
+    <script>
+        const DOWNLOAD_FILENAME = "The-Coach-Trap-2x2-Study-Slides.html";
+        const BOOK_COVER = "data:image/webp;base64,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";
+        const BOOK_META = {
+  "title": "The Coach Trap",
+  "author": "Greg Styan & Dan Williams",
+  "subtitle": "Signing Great Clients in the AI Era",
+  "description": "A clutter-free, honest guide to escaping the 86% coaching failure cycle by replacing generic AI content and guru tactics with sharp positioning, resonance-based marketing, warm outreach, community-led trust, and sustainable systems.",
+  "slug": "The-Coach-Trap",
+  "tags": [
+    "Coaching Business",
+    "Client Acquisition",
+    "Personal Branding",
+    "AI Era Marketing",
+    "Community Building"
+  ],
+  "chapters": 18
+};
+        const BOOK_TAGS = [
+  "Coaching Business",
+  "Client Acquisition",
+  "Personal Branding",
+  "AI Era Marketing",
+  "Community Building"
+];
+        const MASTER_CHEAT_SHEET = {
+  "corePrinciples": [
+    "Resonance Formula (Skill + Usefulness + Resonance): Real expertise must solve an active, painful problem for a specific audience using the exact internal-monologue language they already speak — missing any pillar creates a hobby or a well-kept secret.",
+    "Specificity Over Reach: In an AI-flooded market, broad advice reaches spectators who never buy; hyper-specific messaging passes the 'Holiday Test' and makes the right buyer feel immediately recognized.",
+    "Trust Compounds Invisibly: Months 1–3 are the flat part of the compounding curve where recognition builds underwater; meaningful client traction typically surfaces in months 4–6 for coaches who stay consistent.",
+    "Humanity Is the AI Moat: AI commoditizes polished templates and structure, leaving lived experience, strong opinions, rough edges, and real relationships as the only durable competitive advantages.",
+    "Make the Client the Hero: Position yourself as the experienced guide (Gandalf/Yoda), not the protagonist — buyers hire coaches to transform their own story, not to applaud yours."
+  ],
+  "actionRules": [
+    "Pick One Platform, Post 100 Days Before Ads: Master one core channel matching your audience and strengths (LinkedIn for corporate, X for life/short-form, Instagram for visual) before expanding or paying for traffic.",
+    "Follow the 10/90 Rule (Content + Warm DMs): Treat content as a public CV (10% of acquisition) and direct messaging engaged followers with genuine curiosity (90%) as the engine that turns interest into calls.",
+    "Build a 4-Tier Dive Plan Ladder: Progress buyers from Free (community/newsletter) to Low Ticket ($10–$50) to Mid Ticket ($500–$2,000 group program) to High Ticket (1:1 VIP) so trust deepens before asking for big commitments.",
+    "Use AI to Do More, Not Less: Automate transcription, clipping, and admin (e.g., Otter AI, Opus Clips), extract raw patterns, and always write final posts and captions in your own human voice.",
+    "Run Discovery Calls as Navigation (5-10-15-10): Spend 5 min on current state/feelings, 10 min on goals, 15 min diagnosing the exact gap, and 10 min explaining the route — then ask one closing question and embrace the silence."
+  ],
+  "keyQuotes": [
+    "\"86% of coaches quit within their first two years. Not because the treasure isn't real... but because nobody told them the truth about the ocean before they launched.\" — Greg Styan",
+    "\"The goal isn't to appeal to everyone. The goal is to be undeniable to someone.\" — Greg Styan",
+    "\"Use AI to do more, not to do less — act like all text that comes from AI is cancer; use it for ideas, and you do the writing.\" — Dan Williams",
+    "\"1,000 people who trust you will build a better business than 100,000 who vaguely know your name. Go deep, not wide.\" — Greg Styan & Dan Williams"
+  ],
+  "commonTraps": [
+    "The 90-Day Trap: Pivoting or quitting between months 2 and 4 because visible ROI is low — abandoning the compounding curve right before recognition tips into inquiries.",
+    "Guru Shortcuts & Vanity Metrics: Chasing rented-Lambo promises, viral reach, or follower counts that attract spectator audiences instead of DMs, calls, and buyer trust.",
+    "Discounting to Fix Positioning: Lowering prices creates doubt about quality and attracts harder clients; price objections almost always signal weak trust or unclear positioning, not the number itself.",
+    "Building on Borrowed Land: Relying solely on social algorithms without moving warm followers into owned channels (WhatsApp groups, email lists, Skool communities) leaves your business fragile to account bans or reach drops."
+  ]
+};
+        const SLIDES = [
+  {
+    "number": 1,
+    "title": "Ch. 1: The Brutal Truth About Coaching and Online Business Today",
+    "context": "In an ocean flooded by AI sameness, the scarcest resource is a real human saying something true to a specific person.",
+    "chapterLearnings": [
+      "The AI Tsunami & Saturation: AI dropped the barrier to building polished websites and content to near zero — platforms now drown in technically fine, emotionally vacant posts ('AI slop'), making generic consistency invisible.",
+      "The 90-Day Trap: Between days 60 and 90, visible results are often minimal while recognition builds underwater — coaches who quit here turn the boat around right before month 4–6 traction typically begins.",
+      "Imitation Epidemic & Human Imperfection: Copying visible surface templates from top creators fails because you miss their years of relationship-building — rough edges, contradictions, and lived memories now stand out precisely because AI cannot mass-produce them.",
+      "Attention vs. Economic Value: Broad motivational content spreads easily to spectator audiences (vanity metrics), whereas specific content converts buyer audiences — the only metrics that matter are DMs started, calls booked, and clients signed."
+    ],
+    "keyTakeaways": [
+      "86% of coaches quit within their first two years, not from lack of talent, but from lacking positioning, systems, and patience.",
+      "Coaching businesses built solely on chasing money collapse during slow months; conviction and purpose sustain you through the quiet stretch.",
+      "Isolation makes coaches easy prey for predatory 'gurus' selling fake scarcity and shortcuts — real peer circles keep you grounded.",
+      "Passion is the fuel and systems are the engine; treating a business like a hobby produces hobby-level income."
+    ],
+    "proverbs": "“Likes aren't money... Broad content travels. Specific content converts.” — Greg Styan",
+    "application": [
+      "Daily Habit: Audit your last 10 posts and ask whether they sound lived-in and unmistakably yours or polished enough for 400 other coaches to have written.",
+      "Work: Track weekly DM conversations, discovery calls, and signed clients instead of refreshing impressions and likes."
+    ],
+    "recallPrompt": "Are you currently building a spectator audience that enjoys broad advice, or a buyer audience that feels specifically understood?"
+  },
+  {
+    "number": 2,
+    "title": "Ch. 2: Building a Coaching Business That Actually Works",
+    "context": "You cannot market your way out of a positioning problem — clarity about who you serve turns drifting into navigation.",
+    "chapterLearnings": [
+      "The Holiday Test for Specificity: Like hearing your exact hometown accent abroad, hyper-specific language creates an instant involuntary pull — if your niche statement fits more than a few thousand people, it is too broad to trigger recognition.",
+      "The Resonance Formula: Sustainable income equals Skill/Passion + Usefulness + Resonance — skill without usefulness is a hobby, and skill plus usefulness without resonance remains a well-kept secret.",
+      "Naming Your Common Enemy: Standing against a broken belief, system, or industry norm (rather than a person) instantly differentiates you, validates your audience's frustration, and builds shared identity faster than credentials.",
+      "The 117 Client Case Study (10/90 Rule): Content is only 10% of the job and relationship-building (warm DMs to engaged followers) is 90% — sustained daily over 52 weeks, this system turned interest into 117 1:1 clients without paid ads."
+    ],
+    "keyTakeaways": [
+      "Narrowing your focus does not close doors; the broad opportunities you fear losing were never open in the first place.",
+      "Collect raw, unfiltered client language from Reddit, comments, and forums instead of using polished clinical jargon.",
+      "Money is a by-product of value, not a strategy — desperation leads to discounting, bad-fit clients, and constant niche hopping.",
+      "Build a 4-tier offer ladder (Free → Low Ticket → Mid Ticket → High Ticket) anchored on 'free because you care' generosity."
+    ],
+    "proverbs": "“The goal isn't to appeal to everyone. The goal is to be undeniable to someone.” — Greg Styan",
+    "application": [
+      "Work: Rewrite your bio and next 5 posts around the single person whose life you could change most, naming the exact industry myth you fight against.",
+      "Daily Habit: Spend 20 minutes messaging people who liked 3+ posts or commented meaningfully, asking a curious non-pitch question."
+    ],
+    "recallPrompt": "Who is the one specific person you are most qualified to help, and what broken industry belief are you willing to call out openly?"
+  },
+  {
+    "number": 3,
+    "title": "Ch. 3: Scaling Up and Long-Term Success",
+    "context": "A business sells a service; a movement sells a belief — trust compounds when you build a fleet, not just a single ship.",
+    "chapterLearnings": [
+      "Compounding Trust & The Flat Curve: Unlike paid ads that vanish when spend stops, organic trust is an owned asset that accumulates invisibly in months 1–9 before accelerating sharply into inbound demand and referrals.",
+      "The Cult Strategy (Good Kind): Turn passive audiences into self-sustaining movements (like Harley-Davidson or CrossFit) using three elements — a clear Enemy, a distinct Tribe Identity, and a lived Belief System.",
+      "Systems Over Personality Dependency: A business that stops when you take two weeks off is just a job — documented processes, onboarding sequences, and reusable content libraries allow capacity to scale without breaking you.",
+      "One-to-Many Ladder Economics: Trading 1:1 hours caps revenue around ~$76k/year at full burnout; shifting the same 1,000-person audience through Free, Low ($50), Mid ($1,000 group), and High ($10k+ VIP) tiers removes the time ceiling."
+    ],
+    "keyTakeaways": [
+      "Move warm followers off borrowed social algorithms into owned belonging channels like WhatsApp communities where trust deepens without sales pressure.",
+      "Viral moments are mirages ('atolls') that flood your feed with non-buyers and distort your expectations.",
+      "Coaching burnout stems from doing too much of something you deeply care about — protect non-business routines and real boundaries early.",
+      "Delegation feels like loss at first, but you cannot scale what only you can do."
+    ],
+    "proverbs": "“A business sells a service. A movement sells a belief. Services can be replicated.” — Greg Styan",
+    "application": [
+      "Work: Identify one repeated task or framework you deliver 1:1 and document it as a repeatable process or future group module.",
+      "Everyday Life: Schedule one non-negotiable daily offline anchor (like Greg's morning walk with George) completely separate from content or client work."
+    ],
+    "recallPrompt": "If you stepped away from posting and calls for two full weeks, would your business keep moving through trust and systems alone?"
+  },
+  {
+    "number": 4,
+    "title": "Ch. 4: Crafting a Brand That Gets Noticed",
+    "context": "Stop posting into the void by framing problems and solutions inside lived stories that sound like you actually talk.",
+    "chapterLearnings": [
+      "The Three Resonance Essentials: Every memorable post combines (1) your real Story (humanizing ups and downs), (2) Why They Should Care (the urgent cost of inaction), and (3) a clear CTA telling warm readers what to do next.",
+      "The 3-Second Hook Rule: 80% of writing effort belongs in the first line — explicitly signal who the post is for, what problem it solves, and why it matters before the reader scrolls past.",
+      "Anti-Personality-Suppression: Draining your natural voice to sound 'professional' makes you indistinguishable from ChatGPT — write like you text a friend so prospects recognize the same human on discovery calls.",
+      "Polarization as a Filter: Part of resonating is not resonating — alienating 20% of readers with a clear point of view is the price of making the right 80% feel deeply understood."
+    ],
+    "keyTakeaways": [
+      "More views (e.g., 85,000 impressions) do not equal more clients unless the content actually resonates with your target buyer.",
+      "Most coaches teach endlessly without giving a clear next step — a specific CTA is guidance, not sleazy selling.",
+      "Hearing 'no' is normal data; ask politely for the reason so you separate bad timing from positioning gaps."
+    ],
+    "proverbs": "“Part of resonating is not resonating. One man's gold is another man's toilet paper.” — Dan Williams",
+    "application": [
+      "Work: Google your own name today — if the results don't clearly answer who you help and what problem you solve in 3 seconds, sharpen your positioning.",
+      "Daily Habit: Draft your next post as a voice note or text message to a friend, then tighten only the opening hook line."
+    ],
+    "recallPrompt": "Can you state what you stand for and what you stand against in one unmistakable sentence each?"
+  },
+  {
+    "number": 5,
+    "title": "Ch. 5: LinkedIn–Instagram–X–E-mail: The Blueprint",
+    "context": "One grenade blows through the prison wall; trying to post everywhere at once is digging with a spoon.",
+    "chapterLearnings": [
+      "Single-Platform Focus: Pick the overlap between where your ideal client hangs out and the format you enjoy enough to sustain — spreading thin across five platforms kills quality and momentum.",
+      "Platform Mechanics: LinkedIn favors structured stories, clear hooks, and corporate buyers (skip hashtags, comment on 10 posts); Instagram is a visual 'vibe/humanity' platform (Reels for reach, carousels for saves, zero AI captions); X rewards sharp, opinionated hooks and short-form frequency.",
+      "Owned Audience Conversion: Social accounts can be banned overnight without warning — aim to convert 10% of total followers into an owned channel (email list, Skool community, or WhatsApp direct line).",
+      "Community vs. Email Filter: Use a community if clients would proudly mention working with you to a gym receptionist; use private email if the niche involves sensitive, discreet struggles (e.g., grief or trauma)."
+    ],
+    "keyTakeaways": [
+      "Posting time optimization accounts for less than 10% difference — focus on hook quality and target time zones instead.",
+      "Never use ChatGPT captions on Instagram; readers spot generic 'empty words' immediately and lose trust.",
+      "Swapping a dead website AI chatbot for a direct WhatsApp button turns warm visitors into real conversations."
+    ],
+    "proverbs": "“Start out being a shark in a swimming pool rather than a tadpole in the ocean.” — Dan Williams",
+    "application": [
+      "Work: Commit to one primary platform for the next 30 days and add a single clear bio CTA leading to your email list, Skool group, or WhatsApp.",
+      "Daily Habit: On LinkedIn or X, leave 10 genuine, insightful comments on relevant posts each time you publish."
+    ],
+    "recallPrompt": "Which single platform gives you the best overlap between where your ideal buyers spend time and a format you actually enjoy creating?"
+  },
+  {
+    "number": 6,
+    "title": "Ch. 6: Content Systems: How to Never Run Out of Ideas",
+    "context": "Live what you post about, recycle your winners, and pair AI automation with warm human outreach to sign clients in under an hour a day.",
+    "chapterLearnings": [
+      "The 3 Core Rotating Formats: Never stare at a blank screen — rotate (1) 'Here's what I learned' (story/breakthrough), (2) 'Myth vs. Reality' (challenge an industry norm), and (3) 'Step-by-Step Tactical' (3–5 actionable steps).",
+      "Repurpose & Recycle System: Turn 2 daily X posts into top-4 weekly LinkedIn posts and top-2 community posts — then sort analytics by top performers and repost winners from 90+ days ago since most followers never saw or implemented them.",
+      "The AI Happy Medium: Use AI to automate menial work (Otter AI call transcripts, Claude pattern extraction, Opus Clips video cutting) so you have more time to write human posts yourself — outsourcing the writing erodes trust and reach.",
+      "Warm Outreach Engine (80/20): Inbound content alone delivers ~20% of potential clients; sending 10–20 genuine, curious DMs a day to people who liked or followed your content unlocks the remaining 80%."
+    ],
+    "keyTakeaways": [
+      "Your everyday life, trips, hobbies, and client questions are an infinite drafts folder that competitors cannot replicate.",
+      "Batching drafts prevents panic writing during dry spells and keeps output consistent in far less weekly time.",
+      "Expect most outreach messages to be ignored — keep a curious mindset where the person asking questions stays in control."
+    ],
+    "proverbs": "“There's a gap between people using AI to do more and people using it to do less, and it's only going to get bigger.” — Dan Williams",
+    "application": [
+      "Work: Feed five real things that happened to you this week into AI to brainstorm angles for your ideal client — then write every post yourself.",
+      "Daily Habit: Check who liked your latest post, filter for your target audience, and send 10 friendly, profile-specific conversation starters."
+    ],
+    "recallPrompt": "Where are you letting AI flatten your voice instead of freeing up your time to write and connect more deeply?"
+  },
+  {
+    "number": 7,
+    "title": "Ch. 7: Pricing, Offers, and the Honest Truth About Ads",
+    "context": "Pricing is a marketing signal, not a math problem — build a trusted organic dive plan for 100 days before turning on ads.",
+    "chapterLearnings": [
+      "Perception & Pain Relief Pricing: Buyers purchase pain relief and transformation, not hourly sessions — cheap pricing triggers skepticism ('Are they inexperienced?'), whereas higher pricing signals certainty and standards (2025 ICF average is $234/hr).",
+      "Pricing Psychology Levers: Use the Rule of 100 (show % off under $100, dollar amount over $100), the Decoy Effect (Basic / target Mid / anchor Premium options), and the Veblen Effect ('apply to join' exclusivity on high-ticket offers).",
+      "The 4-Step Dive Plan & Discovery Call: Move clients gradually through Free → Low ($10–$50) → Mid ($500–$2,000) → High Ticket; convert on calls using the 5-10-15-10 navigation structure (situation → goals → diagnosis → route).",
+      "Ads as a Magnifying Glass: Paid ads expose weak offers and messaging fast — post organically every day for 100 days first to collect real conversion data, then boost only proven organic posts once all 4 checklist criteria are met."
+    ],
+    "keyTakeaways": [
+      "A close rate below 40% is usually a positioning problem upstream, not a discovery call script issue.",
+      "Strong CTAs follow three rules: be specific, ask for one action only, and frame it around them — matching the ask to the trust level.",
+      "When running ads, ignore vanity metrics and track only Sales, Impressions (hook strength), and Engagement Rate."
+    ],
+    "proverbs": "“Cheap is a number. Expensive is a story. Your price is part of the story you're telling before you have said a single word.” — Dan Williams",
+    "application": [
+      "Work: Review your main offer page — replace feature/process lists with clear outcome statements and a 3-tier Decoy Effect option table.",
+      "Daily Habit: Before ending any value post, add one specific, trust-matched CTA instead of a vague 'let me know your thoughts.'"
+    ],
+    "recallPrompt": "Is your current pricing communicating the real value of the transformation you deliver, or signaling quiet uncertainty?"
+  },
+  {
+    "number": 8,
+    "title": "Ch. 8: Keeping the Crew: Client Retention, Referrals, and the Economics of Trust",
+    "context": "Acquiring a new client costs 5 to 25 times more than keeping one — retention turns a hamster wheel into compounding leverage.",
+    "chapterLearnings": [
+      "Retention as Economics, Not Just Satisfaction: Even satisfied clients leave when a relationship has a hard end built in — keeping clients longer eliminates constant acquisition costs in time, energy, and marketing.",
+      "Visible Progress & Named Milestones: Because people measure from their new normal, they often miss how far they have come — naming specific 'before vs. after' milestones keeps progress tangible and points naturally to the next stage.",
+      "Relationship Evolution & Tier Transitions: Lasting retention comes from caring about the whole person beyond the presenting problem and offering distinct value ladders (group → 1:1) rather than repeating the same material at a higher price.",
+      "Breakthrough-Timed Referral Engine: Ask for referrals right after a genuine client breakthrough — never awkwardly at the end of a contract — and avoid commissions that turn heartfelt recommendations into transactional pitches."
+    ],
+    "keyTakeaways": [
+      "Clients who stay feel seen (understood as whole people), not just served (handed deliverables).",
+      "Brief, genuine check-ins between sessions and remembering passing details build deeper loyalty than slick funnels.",
+      "Letting clients pause or leave gracefully preserves reputation and invites future returns and referrals."
+    ],
+    "proverbs": "“Ask for referrals after the breakthrough... Like a restaurant asking if dinner was amazing while you're still standing there paying.” — Greg Styan",
+    "application": [
+      "Work: Add a dedicated 'Before vs. After' milestone reflection to your midpoint client check-ins so progress becomes unmistakable.",
+      "Daily Habit: Watch for one client breakthrough moment this week and ask simply, 'Is there anyone in your world working through something similar?'"
+    ],
+    "recallPrompt": "Are your current coaching engagements designed to end smoothly after one contract, or evolve naturally into deeper support?"
+  },
+  {
+    "number": 9,
+    "title": "Ch. 9: What Your Clients Say When You Aren't in the Room: The Power of Genuine Testimonials",
+    "context": "Status screenshots trigger skepticism; ordinary, specific before-and-after stories build instant believability.",
+    "chapterLearnings": [
+      "Why Performance Proof Stopped Working: Fake Stripe screenshots, rented lifestyles, and AI-generated hype trained modern buyers to discount flashy claims — calm, grounded specificity now outperforms aggressive status marketing.",
+      "Resonance Testimonial Formula: Persuasive testimonials follow a 3-part narrative arc in the client's own words: (1) where I was, (2) how hard it felt internally, and (3) where I am now.",
+      "Gathering Without Pressure: Capture testimonials organically right after breakthrough messages by asking for 'a few sentences for my records' — removing endorsement pressure produces raw, honest phrasing.",
+      "Curated Context & Video Proof: Display 4–5 strong testimonials introduced with context rather than an unreadable slider of 47 quotes — unpolished 90-second smartphone video beats text screenshots because faces and pauses are hard to fake."
+    ],
+    "keyTakeaways": [
+      "Specific = believable, emotion = memorable, relatable = trusted — AI and scammers struggle to fake all three at once.",
+      "The best testimonials describe relatable breakthroughs ('I stopped panicking on sales calls'), not extreme revenue outliers.",
+      "Always ask explicit permission and respect client privacy details before publishing stories."
+    ],
+    "proverbs": "“You can fake copy pretty easily. Faces are harder.” — Greg Styan",
+    "application": [
+      "Work: Trim your website or profile to your 4–5 most relatable story-driven testimonials, each with a 1-sentence context intro.",
+      "Daily Habit: Next time a client shares an exciting win via message, ask if they'd record a quick 90-second unedited phone video sharing what shifted."
+    ],
+    "recallPrompt": "Do your current testimonials make a prospective buyer feel recognized in the struggle, or do they just try to impress them?"
+  },
+  {
+    "number": 10,
+    "title": "Ch. 10: The Questions You Are Actually Asking: A Frank Q&A",
+    "context": "Honest answers to the 11 p.m. doubts — permission, small niches, price pushback, impostor syndrome, and slow growth.",
+    "chapterLearnings": [
+      "Starting & Permission: Waiting for 'readiness' is really waiting for permission nobody will grant — messy starts beat waiting six months, and posting publicly gets easier once you see the imagined disaster rarely happens.",
+      "Price & Client Objections: 'Too expensive' almost always means 'I don't yet trust the value or fit' — hold your price, unpack the real concern honestly, and address non-performing clients early and without judgment.",
+      "Impostor Syndrome as a Quality Marker: Fearing you aren't good enough usually proves you care deeply about outcomes — real incompetence looks like overconfidence; cure doubt through supervision, mentors, and deliberate repetition.",
+      "Personality Suppression & Audience Debt: Trying to sound 'media trained' creates HR-document content nobody remembers — and if taking 10 days off posting triggers panic, you have built visibility dependency instead of reputation."
+    ],
+    "keyTakeaways": [
+      "Two months of silence isn't proof the strategy failed — check whether your niche is too broad before changing course.",
+      "Respond to public disagreement once, calmly and briefly; never argue in comment threads.",
+      "Quiet businesses built on referrals and repeat clients are often far healthier than loud, cropped social highlight reels."
+    ],
+    "proverbs": "“Most coaches don't have a content problem. They have a personality suppression problem.” — Greg Styan",
+    "application": [
+      "Work: Audit your next draft for any overly safe 'HR-speak' sentences and replace them with one sharp, honest observation you'd say privately.",
+      "Daily Habit: Next time a prospect objects on price, pause instead of discounting and ask, 'What would need to be true for this to feel worth the investment?'"
+    ],
+    "recallPrompt": "Which uncomfortable conversation or public step have you been avoiding while waiting to feel 'ready'?"
+  },
+  {
+    "number": 11,
+    "title": "Ch. 11: The Deep Mechanics of a Community-Led Coaching Business",
+    "context": "Build a room that doesn't feel fake — open quietly, build culture for 90 days, and monetize only after belonging exists.",
+    "chapterLearnings": [
+      "The Quiet Open Launch: Avoid hyped public announcements that fizzle — populate your community with real content first, personally invite 10–15 chosen people so they feel ownership, then mention it publicly once real conversations flow.",
+      "First 90 Days (Culture Over Features): You cannot automate culture — model vulnerability and post one genuine, open question per week that you do not have the answer to so members feel invited to contribute rather than lectured.",
+      "True Community Metrics: Ignore vanity totals (member count) and track (1) 30-day active participation (target 30%+), (2) unprompted member-to-member interactions, and (3) organic referral growth.",
+      "Timing Monetization & Protecting Culture: Charge only after members talk without you, refer others, and ask for more proximity — keep the free tier genuinely free, add paid access beside it (no second-class citizens), and guide culture with value-based guidelines."
+    ],
+    "keyTakeaways": [
+      "When a community goes quiet, check if your own energy dropped first — run an honest check-in post instead of artificial giveaways.",
+      "Facilitate rather than lecture: ask follow-up questions, tag experienced members into threads, and celebrate small learnings alongside big revenue wins.",
+      "Guard against off-topic creep by asking whether a discussion serves the specific person the community was built for."
+    ],
+    "proverbs": "“People can tolerate selling. What they hate is feeling managed.” — Greg Styan",
+    "application": [
+      "Work: Write 3 value-based welcome guidelines and an honest founder-story welcome post for your group or future community.",
+      "Daily Habit: Next time a member shares a problem, resist answering immediately — ask one reflective question or tag another member who lived through it."
+    ],
+    "recallPrompt": "If you disappeared from your community or group for three days, would members keep talking to each other without you?"
+  },
+  {
+    "number": 12,
+    "title": "Ch. 12: The Long Game: Mindset, Sustainability, and Building Something Worth Having",
+    "context": "How you relate to time determines whether you are still building in five years — stop digging up seeds to check if they are growing.",
+    "chapterLearnings": [
+      "The Compound Effect in Coaching: Small daily deposits (helpful posts, honest conversations, client wins) look flat for months before accelerating — lasting coaches keep showing up calmly in month 7 when growth is still invisible.",
+      "Productive vs. Identity Failure: Productive failure gives you free market data on what to adjust (positioning, offer, call structure); identity failure turns a bad strategy into a toxic verdict about your own worth ('maybe I'm not cut out for this').",
+      "Identity Stability (Clear in Public, Flexible in Private): Build your public identity around a commitment to solving a problem rather than always being right — that way your thinking can evolve without collapsing your brand.",
+      "Confidence Follows Competence & Consolidation: Real confidence comes from coaching repetition, not mindset tricks; alternate growth phases with consolidation phases to document and fix what would break at 2x capacity."
+    ],
+    "keyTakeaways": [
+      "Quitting a broken version of execution isn't quitting the vision — it is expensive research that makes your second attempt sharper.",
+      "Slow, boring growth forces you to fix operational cracks that fast viral growth masks.",
+      "Stop forcing timelines and compare yourself only to where you stood six months ago."
+    ],
+    "proverbs": "“People underestimate how much energy gets wasted constantly digging up seeds to check if they're growing.” — Greg Styan",
+    "application": [
+      "Work: Ask yourself, 'If my client load doubled tomorrow, what would break first?' and spend one hour this week documenting or simplifying that bottleneck.",
+      "Everyday Life: Reframe one recent setback by writing down 2 concrete pieces of market data it revealed instead of judging your capability."
+    ],
+    "recallPrompt": "Are you interpreting a slow stretch as useful market feedback (productive failure) or as evidence against yourself (identity failure)?"
+  },
+  {
+    "number": 13,
+    "title": "Ch. 13: From the Water: Real Stories of Coaches Who Escaped the Coach Trap",
+    "context": "Six real navigation maps showing how positioning, pre-launch research, patience, architecture, and honest language unlock growth.",
+    "chapterLearnings": [
+      "Anna (Niche Specificity): After 7 months of broad recipes and only 4 referral clients, focusing solely on burned-out women in their 40s failed by diet culture turned the same expertise into a 6-person waitlist in 90 days.",
+      "Marcus (Build Before Launching): Interviewing 20 target buyers and drafting 40 posts before announcing his career-coaching business eliminated guesswork, allowing a full roster and corporate exit by month 8.",
+      "Priya & Elena (Timeline + Human Voice): Priya stayed past month-4 silence and transitioned out of employment by month 12; Elena dropped clinical therapist jargon for plain human questions ('Do you apologize even when you're not wrong?') and saw inquiries surge.",
+      "James (Architecture Redesign): Fully booked at 50–60 hours/week with no leverage, James built a 12-week group program, low-ticket self-assessment, and client community — matching revenue while cutting working hours by a third."
+    ],
+    "keyTakeaways": [
+      "Same coach, same qualifications, same platform — changing specificity and human language completely changes results.",
+      "Talking to 20 real prospects before launching saves months of painful public repositioning.",
+      "Success in the wrong business architecture (pure 1:1 time-for-money) is just a high-paying job with a hard ceiling."
+    ],
+    "proverbs": "“People don't connect with polished. They connect with recognition. Big difference.” — Greg Styan",
+    "application": [
+      "Work: Schedule 3 brief curiosity interviews with past clients or ideal prospects to capture the exact plain-English words they use for their struggles.",
+      "Daily Habit: Rewrite one overly polished or clinical post into a single direct, human question your ideal client asks themselves at midnight."
+    ],
+    "recallPrompt": "Which case study mirrors your current bottleneck most closely — Anna's broad niche, Marcus's skipped research, Priya's impatience, James's architecture, or Elena's clinical tone?"
+  },
+  {
+    "number": 14,
+    "title": "Ch. 14: Mastering the Sales Conversation: From Inquiry to Enrolled Client",
+    "context": "A sales call is a clarity conversation, not a closing tactic — ask great questions, diagnose honestly, and respect the silence.",
+    "chapterLearnings": [
+      "Prequalification Filtering: Use a brief intake form (biggest challenge, past attempts, 6-month goal, approximate budget) before booking calls — fewer, better-prepared conversations save energy and protect trust.",
+      "State Before Situation: Open calls by asking 'How are you feeling about X right now?' instead of dry metrics — emotional texture surfaces the real problem immediately and differentiates your coaching from the first minute.",
+      "Collaborative Diagnosis (Not Free Advice): Spend 15–20 minutes naming the root obstacle precisely and checking 'Is that accurate?' — once they confirm you see their gap clearly, asking 'Would you like to hear how I'd address it?' invites your offer naturally.",
+      "One Question, Then Silence: Close with 'Does this feel like the right fit for where you're right now?' and stop talking — filling the 4-second pause with extra explanations signals anxiety and talks prospects out of buying."
+    ],
+    "keyTakeaways": [
+      "Handle the 3 classic objections calmly: timing (explore readiness), money (check value vs. genuine affordability; offer lower tier if needed), and comparison (focus back on what they still haven't found).",
+      "Send a 'value follow-up' within 24 hours referencing a specific insight or resource — never a needy 'ready to move forward?' chase.",
+      "Curiosity converts; pitching kills the moment a prospect feels managed."
+    ],
+    "proverbs": "“Most people lose the sale trying to escape the silence after the question.” — Greg Styan",
+    "application": [
+      "Work: Add 4 simple prequalification questions (including approximate budget) to your discovery call booking form.",
+      "Daily Habit: On your next discovery call, consciously count to four silently after stating the price and asking if it feels like the right fit."
+    ],
+    "recallPrompt": "During discovery calls, are you genuinely curious about whether you can help, or rushing past diagnosis because you're anxious about hearing 'yes'?"
+  },
+  {
+    "number": 15,
+    "title": "Ch. 15: The Year Two Challenge: Survival Mode Ends and Building Starts",
+    "context": "Year one proves the model works; Year two forces you to redesign it intentionally around the life and leverage you actually want.",
+    "chapterLearnings": [
+      "The Trap of the Working Model: Reactive year-one habits (inconsistent schedules, cobbled offers, pure 1:1 load) keep the lights on but break if you blindly scale them — year two requires a deliberate architectural pause.",
+      "The Four One-Year Audit Questions: Review (1) which 5 clients energized you most, (2) what offer structure produces your best work, (3) which weekly tasks only you can do vs. delegate, and (4) what concrete vision you are building toward.",
+      "Year Two Comparison Shift: In year one you doubt yourself without evidence; in year two you compare your path against peers who chose different models (high-ticket, cohorts, media) — anchor back to your own written 1-page vision.",
+      "Smart Reinvestment Over Lifestyle Creep: Keep personal expenses below what the business generates below full capacity — reinvest surplus into tools, supervision, and delegation that compound rather than expensive lifestyle baselines."
+    ],
+    "keyTakeaways": [
+      "Audit every weekly task under three labels: 'Only I can do,' 'Someone else could do better,' and 'Someone else could do adequately.'",
+      "Raising lifestyle overhead to match peak revenue turns every normal slow month into an emergency.",
+      "Design year-two positioning around your best, most energizing 5 clients — not the average year-one client."
+    ],
+    "proverbs": "“The year two challenge isn't survival. It's identity.” — Greg Styan",
+    "application": [
+      "Work: Write a 1-page description of what your ideal coaching week, client profile, and offer mix look like 2 years from now.",
+      "Daily Habit: Track all tasks for 5 days and flag the first 2 repetitive items you can hand off or automate next quarter."
+    ],
+    "recallPrompt": "If you were designing your coaching business from scratch today with everything you now know, what would you refuse to keep doing?"
+  },
+  {
+    "number": 16,
+    "title": "Ch. 16: Final Thoughts: Just Honesty",
+    "context": "The business should never cost you who you are — protect your energy, your humanity, and your offline self.",
+    "chapterLearnings": [
+      "Psychological Weight & Isolation: In coaching, you are the product — carrying clients' struggles while making solo decisions with long feedback loops creates a compounding exhaustion loop when rest is neglected.",
+      "The Comparison Trap & Viral Hangover: Social algorithms serve peers' highlight reels against your behind-the-scenes reality — viral spikes distort your expectations and flood your inbox with wrong-fit leads while reputation quietly pays longer.",
+      "Client as Protagonist: Reframe every story from 'look what I achieved' to 'look what they navigated' — positioning yourself as the trusted guide rather than the hero makes you far more compelling and useful.",
+      "The AI Authenticity Line: Use AI for speed, transcripts, and admin, never to replace your lived opinion or voice — experience, conviction, and real relationships are the only assets AI cannot commoditize."
+    ],
+    "keyTakeaways": [
+      "Tell the unfiltered truth to at least one trusted person outside your audience and surround yourself with peers who normalize the hard parts.",
+      "Build rest into your calendar before you crash, not after depletion sets in.",
+      "Congruence beats performance: align who you are online with who you are when the camera is off."
+    ],
+    "proverbs": "“The business shouldn't cost you who you are.” — Laura Styan",
+    "application": [
+      "Everyday Life: Identify one person you can speak honestly with about business stress without performing confidence, and check in with them this week.",
+      "Work: Audit one recent post or bio paragraph and flip the spotlight from your credentials onto the reader's lived struggle."
+    ],
+    "recallPrompt": "Who are you when the camera is off, the posts are scheduled, and no one is watching your metrics?"
+  },
+  {
+    "number": 17,
+    "title": "Ch. 17: Escape the Coach Trap: Turn Your Message into a Business",
+    "context": "Cut the noise, choose depth over reach, and build a business in service of your life — not the other way around.",
+    "chapterLearnings": [
+      "Courage to Cut (The 1997 Apple Lesson): Just as Steve Jobs saved Apple by cutting 350 products down to 10 around one bold belief ('Think Different'), escaping the Coach Trap requires narrowing bravely rather than playing safe for everyone.",
+      "Escaping Commoditization: Competing on websites, funnels, or content volume puts you in a race to the bottom against AI — your unique combination of lived experience, failure, recovery, and conviction cannot be copied.",
+      "Resonance Over Noise (Daily Practice): Replace 'What will perform well?' with 'What does my specific person need to hear right now?' — 1,000 people who trust you build a stronger business than 100,000 who vaguely know your name.",
+      "Designing Freedom, Not Just £10k Months: Revenue targets are outputs, not strategy — define the specific life, hours, location, and client relationships you want first, then architect the business to serve that life."
+    ],
+    "keyTakeaways": [
+      "You do not need to be the loudest or most polished voice — the market is starving for coaches who are honestly themselves.",
+      "Building something durable takes longer than gurus promise; longevity belongs to those who keep showing up.",
+      "Refuse all four traps: guru shortcuts, peer comparison, vanity reach, and performative personas."
+    ],
+    "proverbs": "“Build the business in service of the life. Not the life in service of the business.” — Greg Styan & Dan Williams",
+    "application": [
+      "Work: Make one bold simplifying cut this month — drop a stray offer, platform, or tactic that dilutes your core message.",
+      "Everyday Life: Write down three concrete descriptors of a 'good week' in the life you want your business to fund."
+    ],
+    "recallPrompt": "What single belief are you willing to say plainly this week — even if it puts off the wrong people?"
+  },
+  {
+    "number": 18,
+    "title": "Appendix: The First 30 Days — A Practical Starting Plan",
+    "context": "Stop second-guessing and build real foundations in four focused weeks — one clear step at a time.",
+    "chapterLearnings": [
+      "Week 1 — One Question (Do Not Post Yet): Study your top 3 best client results for shared internal struggles, past failures, and turning points (ignore surface demographics) to draft one razor-sharp niche sentence.",
+      "Week 2 — One Platform & First 7 Posts: Choose one platform you can sustain (LinkedIn, X, or Instagram) and batch 7 short, specific posts (~120 words each) at a steady 3-posts-per-week pace without forced engagement bait.",
+      "Week 3 — First 50 Conversations: Send 7–8 short, natural DMs a day (~20 minutes/day) asking 'What's been the hardest part of that for you?' — treat silence as normal and log which exact phrases spark replies.",
+      "Week 4 — Owned Free Tier & First Call: Set up one simple owned channel (WhatsApp, email, Substack, or Skool) stocked with immediate value (not a sales waiting room) and book one real discovery call purely to listen and learn."
+    ],
+    "keyTakeaways": [
+      "30 days won't build an empire, but it creates direction, momentum, and real market language so month 2 compounds.",
+      "A mediocre strategy repeated consistently beats a 'perfect' multi-platform plan abandoned after 11 days.",
+      "Nothing compounds when you keep resetting — commit to finishing all 4 weeks before judging results."
+    ],
+    "proverbs": "“A mediocre strategy repeated beats a perfect strategy you abandon after 11 days because it drains you.” — Greg Styan & Dan Williams",
+    "application": [
+      "Work: Block 20 minutes daily for Week 3 outreach and resist tweaking your niche again until all 50 messages are sent.",
+      "Daily Habit: Keep a simple note recording every recurring phrase prospects use on DMs and your first call — use their exact words in Month 2 content."
+    ],
+    "recallPrompt": "Which of the four weekly foundations (Clarity, 7 Batched Posts, 50 DMs, or Owned Free Tier + 1 Call) will you start this Monday morning?"
+  }
+];
+
+        const HAS_COVER = Boolean(BOOK_COVER && BOOK_COVER.startsWith('data:image/'));
+        // activeView: 'slide' | 'overview' | 'cheatsheet'
+        let currentIndex = 0, layoutMode = 'grid', focusedBoxIndex = 0, activeView = 'slide';
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatRichItem(raw) {
+            const text = String(raw ?? '');
+            const match = text.match(/^((?:\[[^\]]{1,24}\]\s*)?[^:\n—]{2,60}?)(:\s|\s—\s)([\s\S]+)$/);
+            if (match && match[1].trim().split(/\s+/).length <= 8) {
+                return `<strong class="font-semibold text-slate-100">${escapeHtml(match[1].trim())}${escapeHtml(match[2])}</strong>${escapeHtml(match[3])}`;
+            }
+            return escapeHtml(text);
+        }
+
+        function getLearnings(s) {
+            return Array.isArray(s.chapterLearnings) ? s.chapterLearnings : (Array.isArray(s.whatToLearn) ? s.whatToLearn : []);
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isLight = html.classList.toggle('light');
+            html.classList.toggle('dark', !isLight);
+            const sun = document.getElementById('icon-sun');
+            const moon = document.getElementById('icon-moon');
+            const btn = document.getElementById('btn-theme-toggle');
+            if (sun && moon) {
+                sun.classList.toggle('hidden', isLight);
+                moon.classList.toggle('hidden', !isLight);
+            }
+            if (btn) btn.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+        }
+
+        function init() {
+            const subtitleEl = document.getElementById('cover-subtitle');
+            if (subtitleEl && !subtitleEl.textContent.trim()) subtitleEl.classList.add('hidden');
+            const countEl = document.getElementById('cover-chapter-count');
+            if (countEl) countEl.textContent = `${SLIDES.length} Chapters`;
+            const overviewSub = document.getElementById('overview-subtitle');
+            if (overviewSub) overviewSub.textContent = `Complete ${SLIDES.length}-Chapter 2×2 Study Slide Deck`;
+
+            const tags = (Array.isArray(BOOK_TAGS) && BOOK_TAGS.length > 0)
+                ? BOOK_TAGS
+                : (BOOK_META && Array.isArray(BOOK_META.tags) ? BOOK_META.tags : []);
+            if (tags.length > 0) {
+                const tagHtml = tags.map(tag => `<span class="px-2.5 py-1 rounded-full bg-slate-950/70 border border-slate-700/80 text-[11px] font-medium text-indigo-300">${escapeHtml(tag)}</span>`).join('');
+                ['cover-tags', 'overview-tags'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) { el.innerHTML = tagHtml; el.classList.remove('hidden'); }
+                });
+            }
+
+            if (HAS_COVER) {
+                document.querySelectorAll('img[data-book-cover]').forEach(img => { img.src = BOOK_COVER; });
+                document.querySelectorAll('[data-cover-only]').forEach(el => { el.classList.remove('hidden'); });
+                const fav = document.getElementById('favicon');
+                if (fav) fav.href = BOOK_COVER;
+            }
+
+            const select = document.getElementById('chapter-select');
+            const coverTitle = (BOOK_META && BOOK_META.title) ? BOOK_META.title : 'The Coach Trap';
+            const coverOpt = HAS_COVER ? `<option value="0">Cover: ${escapeHtml(coverTitle)}</option>` : '';
+            const offset = HAS_COVER ? 1 : 0;
+            select.innerHTML = coverOpt +
+                SLIDES.map((s, i) => `<option value="${i + offset}">Slide ${String(s.number).padStart(2, '0')}: ${escapeHtml(s.title)}</option>`).join('');
+            renderSlide();
+            renderOverview();
+            renderCheatSheet();
+            setupTouchSwipe();
+        }
+
+        function totalPositions() { return HAS_COVER ? SLIDES.length + 1 : SLIDES.length; }
+
+        function renderSlide() {
+            const coverEl = document.getElementById('cover-slide');
+            const canvas = document.getElementById('slide-canvas');
+            const layoutGroup = document.getElementById('layout-toggle-group');
+            const total = totalPositions();
+
+            document.getElementById('chapter-select').value = currentIndex;
+            document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+            document.getElementById('btn-prev').disabled = currentIndex === 0;
+            document.getElementById('btn-next').disabled = currentIndex === total - 1;
+
+            if (HAS_COVER && currentIndex === 0) {
+                coverEl.classList.remove('hidden');
+                coverEl.classList.remove('slide-enter'); void coverEl.offsetWidth; coverEl.classList.add('slide-enter');
+                canvas.classList.add('hidden');
+                layoutGroup.classList.add('hidden');
+                document.getElementById('slide-counter').textContent = `Cover • ${SLIDES.length} Chapters`;
+                return;
+            }
+
+            coverEl.classList.add('hidden');
+            canvas.classList.remove('hidden');
+            if (activeView === 'slide') layoutGroup.classList.remove('hidden');
+
+            const s = SLIDES[HAS_COVER ? currentIndex - 1 : currentIndex];
+            canvas.classList.remove('slide-enter'); void canvas.offsetWidth; canvas.classList.add('slide-enter');
+            document.getElementById('slide-badge').textContent = `Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}`;
+            document.getElementById('slide-counter').textContent = `Slide ${s.number} of ${SLIDES.length}`;
+            document.getElementById('slide-title').textContent = s.title;
+            document.getElementById('slide-context').textContent = `"${s.context}"`;
+            document.getElementById('box-learn').innerHTML = getLearnings(s).map(item => `<li>${formatRichItem(item)}</li>`).join('');
+            document.getElementById('box-takeaways').innerHTML = s.keyTakeaways.map(item => `<li>${formatRichItem(item)}</li>`).join('');
+            const proverbsEl = document.getElementById('box-proverbs');
+            proverbsEl.innerHTML = s.proverbs === "None found in this chapter."
+                ? `<p class="italic text-slate-500">${escapeHtml(s.proverbs)}</p>`
+                : `<blockquote class="pl-3.5 border-l-2 border-indigo-500/70 font-serif italic text-slate-100">${escapeHtml(s.proverbs)}</blockquote>`;
+            document.getElementById('box-application').innerHTML = s.application.map(item => `<li>${formatRichItem(item)}</li>`).join('');
+
+            const recallWrap = document.getElementById('recall-container');
+            const recallEl = document.getElementById('slide-recall');
+            if (s.recallPrompt && s.recallPrompt.trim()) {
+                recallEl.textContent = s.recallPrompt;
+                recallWrap.classList.remove('hidden');
+            } else {
+                recallWrap.classList.add('hidden');
+            }
+            applyLayoutMode();
+        }
+
+        function setLayoutMode(mode) {
+            layoutMode = mode;
+            document.getElementById('btn-layout-grid').className = mode === 'grid' ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition" : "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+            document.getElementById('btn-layout-focus').className = mode === 'focus' ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition" : "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+            applyLayoutMode();
+        }
+        function selectFocusBox(boxIdx) { focusedBoxIndex = boxIdx; applyLayoutMode(); }
+        function applyLayoutMode() {
+            const grid = document.getElementById('bento-grid'), focusTabs = document.getElementById('focus-tabs');
+            if (layoutMode === 'grid') {
+                focusTabs.classList.add('hidden');
+                grid.className = "grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5";
+                for (let i = 0; i < 4; i++) {
+                    const box = document.getElementById(`box-${i}`);
+                    box.classList.remove('hidden', 'p-6', 'sm:p-8'); box.classList.add('p-5', 'sm:p-6');
+                }
+            } else {
+                focusTabs.classList.remove('hidden');
+                grid.className = "grid grid-cols-1 gap-4";
+                for (let i = 0; i < 4; i++) {
+                    const box = document.getElementById(`box-${i}`), tab = document.getElementById(`ftab-${i}`);
+                    if (i === focusedBoxIndex) {
+                        box.classList.remove('hidden', 'p-5', 'sm:p-6'); box.classList.add('p-6', 'sm:p-8');
+                        tab.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm transition";
+                    } else {
+                        box.classList.add('hidden');
+                        tab.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-400 hover:text-slate-200 transition";
+                    }
+                }
+            }
+        }
+
+        function setView(view) {
+            activeView = view;
+            document.getElementById('slide-view').classList.toggle('hidden', view !== 'slide');
+            document.getElementById('deck-overview').classList.toggle('hidden', view !== 'overview');
+            document.getElementById('cheat-sheet-view').classList.toggle('hidden', view !== 'cheatsheet');
+            document.getElementById('layout-toggle-group').classList.toggle('hidden', view !== 'slide' || (HAS_COVER && currentIndex === 0));
+
+            const btnOverview = document.getElementById('btn-view-mode');
+            btnOverview.textContent = view === 'overview' ? 'Slide View' : 'All Slides';
+            btnOverview.className = view === 'overview'
+                ? "px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition"
+                : "px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition";
+
+            const btnCheat = document.getElementById('btn-cheat-sheet');
+            btnCheat.className = view === 'cheatsheet'
+                ? "px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition"
+                : "px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition";
+        }
+        function toggleOverview() { setView(activeView === 'overview' ? 'slide' : 'overview'); }
+        function toggleCheatSheet() { setView(activeView === 'cheatsheet' ? 'slide' : 'cheatsheet'); }
+        function goToSlide(idx) { currentIndex = parseInt(idx, 10); if (activeView !== 'slide') setView('slide'); renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        function nextSlide() { if (currentIndex < totalPositions() - 1) { currentIndex++; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        function prevSlide() { if (currentIndex > 0) { currentIndex--; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        function openCoverModal() { if (HAS_COVER) document.getElementById('cover-modal').classList.remove('hidden'); }
+        function closeCoverModal() { document.getElementById('cover-modal').classList.add('hidden'); }
+
+        function renderOverview() {
+            const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+            const container = document.getElementById('overview-container');
+            const filtered = SLIDES.filter(s => !query || [s.title, s.context, s.proverbs, s.recallPrompt || '', ...getLearnings(s), ...s.keyTakeaways, ...s.application].join(' ').toLowerCase().includes(query));
+            const offset = HAS_COVER ? 0 : -1;
+            container.innerHTML = filtered.length ? filtered.map(s => `
+                <section class="print-slide bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-8 shadow-lg">
+                    <div class="pb-4 mb-5 border-b border-slate-800 flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}</span>
+                            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-1">${escapeHtml(s.title)}</h2>
+                            <p class="mt-2 text-sm text-amber-200/90 font-serif italic">"${escapeHtml(s.context)}"</p>
+                        </div>
+                        <button type="button" onclick="goToSlide(${s.number + offset})" class="no-print px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition">Open Slide</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">1. Chapter Learnings</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400">${getLearnings(s).map(i => `<li>${formatRichItem(i)}</li>`).join('')}</ul>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">2. Key Takeaways</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.keyTakeaways.map(i => `<li>${formatRichItem(i)}</li>`).join('')}</ul>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">3. Proverbs &amp; Notable Sayings</h3>
+                            <p class="text-sm leading-relaxed ${s.proverbs === 'None found in this chapter.' ? 'italic text-slate-500' : 'font-serif italic text-slate-100'}">${escapeHtml(s.proverbs)}</p>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">4. Day-to-Day &amp; Work Application</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.application.map(i => `<li>${formatRichItem(i)}</li>`).join('')}</ul>
+                        </div>
+                    </div>
+                    ${s.recallPrompt ? `<div class="print-box mt-4 bg-indigo-950/35 border border-indigo-500/30 rounded-xl px-4 py-3">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300 block mb-0.5">Recall &amp; Reflection Prompt</span>
+                        <p class="text-sm text-slate-100 font-serif italic">${escapeHtml(s.recallPrompt)}</p>
+                    </div>` : ''}
+                </section>`).join('') : `<p class="text-center text-sm text-slate-500 py-12">No slides match your search.</p>`;
+        }
+
+        function renderCheatSheet() {
+            const container = document.getElementById('cheat-sheet-content');
+            const cs = MASTER_CHEAT_SHEET || {};
+            const sections = [
+                { title: 'Core Mental Models & Principles', color: 'text-indigo-400', marker: 'marker:text-indigo-400', items: cs.corePrinciples || [] },
+                { title: 'Top Actionable Rules & Habits', color: 'text-amber-400', marker: 'marker:text-amber-400', items: cs.actionRules || [] },
+                { title: 'Signature Quotes & Frameworks', color: 'text-indigo-400', marker: 'marker:text-indigo-400', items: cs.keyQuotes || [] },
+                { title: 'Watch-Outs & Common Traps', color: 'text-amber-400', marker: 'marker:text-amber-400', items: cs.commonTraps || [] }
+            ].filter(sec => sec.items.length > 0);
+            container.innerHTML = sections.length
+                ? sections.map(sec => `
+                    <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-2xl p-5 sm:p-6">
+                        <h3 class="text-xs font-bold uppercase tracking-wider ${sec.color} mb-3">${escapeHtml(sec.title)}</h3>
+                        <ul class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 ${sec.marker}">
+                            ${sec.items.map(item => `<li>${formatRichItem(item)}</li>`).join('')}
+                        </ul>
+                    </div>`).join('')
+                : `<p class="text-sm text-slate-500 italic col-span-full">No master cheat sheet data provided for this deck.</p>`;
+        }
+
+        function saveOfflineDeck() {
+            const blob = new Blob(['<!DOCTYPE html>' + String.fromCharCode(10) + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob), link = document.createElement('a');
+            link.href = url; link.download = DOWNLOAD_FILENAME; document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(url);
+            const toast = document.getElementById('toast'); toast.classList.remove('opacity-0'); setTimeout(() => toast.classList.add('opacity-0'), 2200);
+        }
+        function setupTouchSwipe() {
+            let startX = 0; const target = document.getElementById('slide-view');
+            target.addEventListener('touchstart', e => { startX = e.changedTouches[0].screenX; }, { passive: true });
+            target.addEventListener('touchend', e => { const diff = startX - e.changedTouches[0].screenX; if (Math.abs(diff) > 55) diff > 0 ? nextSlide() : prevSlide(); }, { passive: true });
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { closeCoverModal(); return; }
+            if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName) || activeView !== 'slide') return;
+            if (e.key === 'ArrowRight') nextSlide();
+            else if (e.key === 'ArrowLeft') prevSlide();
+            else if ((!HAS_COVER || currentIndex > 0) && layoutMode === 'focus' && ['1', '2', '3', '4'].includes(e.key)) selectFocusBox(parseInt(e.key, 10) - 1);
+        });
+        window.onload = init;
+    </script>
+</body>
+</html>
