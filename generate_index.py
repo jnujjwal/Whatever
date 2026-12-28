@@ -1,7 +1,9 @@
 import html
+import json
 import re
 import subprocess
 import urllib.parse
+from collections import Counter
 from pathlib import Path
 
 # Folder containing your HTML study decks
@@ -24,12 +26,42 @@ def get_git_added_timestamp(file_path: Path) -> int:
             return int(ts)
     except Exception:
         pass
-    # Fallback to local file modification time if untracked or git is unavailable
     return int(file_path.stat().st_mtime)
+
+
+def extract_json_const(content: str, const_name: str):
+    """Safely extract a JSON object or array assigned to `const <const_name> = ...;`."""
+    match = re.search(rf"const\s+{re.escape(const_name)}\s*=\s*", content)
+    if not match:
+        return None
+    raw = content[match.end():].lstrip()
+    try:
+        obj, _ = json.JSONDecoder().raw_decode(raw)
+        return obj
+    except json.JSONDecodeError:
+        return None
 
 
 def extract_deck_metadata(file_path: Path) -> dict:
     content = file_path.read_text(encoding="utf-8", errors="ignore")
+
+    # 0. Structured metadata from BOOK_META & BOOK_TAGS (new template)
+    book_meta = extract_json_const(content, "BOOK_META")
+    if not isinstance(book_meta, dict):
+        book_meta = {}
+
+    book_tags = extract_json_const(content, "BOOK_TAGS")
+    if not isinstance(book_tags, list) or not book_tags:
+        book_tags = book_meta.get("tags", []) if isinstance(book_meta.get("tags"), list) else []
+
+    # Preserve order while deduplicating case-insensitively
+    seen_tags = set()
+    tags = []
+    for t in book_tags:
+        clean = str(t).strip()
+        if clean and clean.lower() not in seen_tags:
+            seen_tags.add(clean.lower())
+            tags.append(clean)
 
     # 1. Extract embedded Base64 cover from `const BOOK_COVER = "...";`
     cover_match = re.search(
@@ -38,41 +70,90 @@ def extract_deck_metadata(file_path: Path) -> dict:
     )
     cover = cover_match.group(1) if cover_match else ""
 
-    # 2. Extract Book Title (prefer <h1>, fallback to <title>)
-    title_match = re.search(r"<h1[^>]*>(.*?)</h1>", content, re.DOTALL | re.IGNORECASE)
-    if not title_match:
-        title_match = re.search(r"<title[^>]*>(.*?)</title>", content, re.DOTALL | re.IGNORECASE)
+    # 2. Extract Book Title (prefer BOOK_META.title, fallback to <h1> / <title>)
+    meta_title = str(book_meta.get("title") or "").strip()
+    if meta_title:
+        title = meta_title
+    else:
+        title_match = re.search(r"<h1[^>]*>(.*?)</h1>", content, re.DOTALL | re.IGNORECASE)
+        if not title_match:
+            title_match = re.search(r"<title[^>]*>(.*?)</title>", content, re.DOTALL | re.IGNORECASE)
+        raw_title = title_match.group(1) if title_match else file_path.stem.replace("-", " ")
+        title = html.unescape(re.sub(r"<[^>]+>", "", raw_title)).strip()
+        title = re.sub(r"\s*[—–\-|]\s*2[×x]2\s+Study\s+Slide\s+Deck\s*$", "", title, flags=re.IGNORECASE).strip()
 
-    raw_title = title_match.group(1) if title_match else file_path.stem.replace("-", " ")
-    title = html.unescape(re.sub(r"<[^>]+>", "", raw_title)).strip()
-    # Strip "— 2×2 Study Slide Deck" or similar suffixes
-    title = re.sub(r"\s*[—–\-|]\s*2[×x]2\s+Study\s+Slide\s+Deck\s*$", "", title, flags=re.IGNORECASE).strip()
+    # 3. Extract Author (prefer BOOK_META.author, fallback to header span)
+    meta_author = str(book_meta.get("author") or "").strip()
+    if meta_author:
+        author = meta_author
+    else:
+        author_match = re.search(
+            r'<header[\s\S]*?<span[^>]*text-amber-400/90[^>]*>(.*?)</span>',
+            content,
+            re.IGNORECASE,
+        )
+        author = (
+            html.unescape(re.sub(r"<[^>]+>", "", author_match.group(1))).strip()
+            if author_match
+            else ""
+        )
 
-    # 3. Extract Author (from the amber-400/90 span in <header>)
-    author_match = re.search(
-        r'<header[\s\S]*?<span[^>]*text-amber-400/90[^>]*>(.*?)</span>',
-        content,
-        re.IGNORECASE,
-    )
-    author = (
-        html.unescape(re.sub(r"<[^>]+>", "", author_match.group(1))).strip()
-        if author_match
-        else ""
-    )
-
+    chapters = book_meta.get("chapters")
     return {
         "href": file_path.as_posix(),
         "title": title,
         "author": author,
+        "tags": tags,
+        "chapters": int(chapters) if isinstance(chapters, (int, float)) else None,
         "cover": cover,
         "added_ts": get_git_added_timestamp(file_path),
     }
+
+
+def render_tag_pills(books: list[dict]) -> str:
+    """Build clickable tag filter pills sorted by frequency, then alphabetically."""
+    counts = Counter()
+    display_names = {}
+    for b in books:
+        for tag in b["tags"]:
+            key = tag.lower()
+            counts[key] += 1
+            display_names.setdefault(key, tag)
+
+    if not counts:
+        return ""
+
+    sorted_keys = sorted(counts.keys(), key=lambda k: (-counts[k], display_names[k].lower()))
+
+    pills = [
+        f'<button type="button" data-tag="" onclick="setActiveTag(\'\')" '
+        f'class="tag-pill shrink-0 px-3 py-1 rounded-full text-xs font-medium transition border '
+        f'bg-indigo-600 border-indigo-500 text-white">'
+        f'All <span class="opacity-75 ml-1">{len(books)}</span></button>'
+    ]
+    for key in sorted_keys:
+        label = html.escape(display_names[key])
+        attr_key = html.escape(key)
+        pills.append(
+            f'<button type="button" data-tag="{attr_key}" onclick="setActiveTag(this.dataset.tag)" '
+            f'class="tag-pill shrink-0 px-3 py-1 rounded-full text-xs font-medium transition border '
+            f'bg-slate-900 border-slate-800 text-slate-300 hover:border-indigo-500/50 hover:text-slate-100">'
+            f'{label} <span class="text-slate-500 ml-1">{counts[key]}</span></button>'
+        )
+
+    return (
+        '<div id="tag-bar" class="flex items-center gap-2 overflow-x-auto pb-1 mb-5 no-scrollbar" '
+        'role="group" aria-label="Filter books by tag">'
+        + "\n            ".join(pills)
+        + "\n        </div>"
+    )
 
 
 def render_card(book: dict) -> str:
     safe_title = html.escape(book["title"])
     safe_author = html.escape(book["author"])
     safe_href = urllib.parse.quote(book["href"], safe="/")
+    tags = book.get("tags", [])
 
     if book["cover"]:
         cover_html = (
@@ -81,7 +162,7 @@ def render_card(book: dict) -> str:
         )
     else:
         cover_html = (
-            '<div class="w-full h-full flex flex-col items-center justify-center p-3 text-center '
+            '<div class="fallback-cover w-full h-full flex flex-col items-center justify-center p-3 text-center '
             'bg-gradient-to-br from-slate-800 via-slate-900 to-indigo-950">'
             '<span class="text-[10px] font-bold uppercase tracking-widest text-indigo-400 mb-1.5">Study Deck</span>'
             f'<span class="font-serif text-xs sm:text-sm font-semibold text-slate-100 line-clamp-4">{safe_title}</span>'
@@ -94,15 +175,33 @@ def render_card(book: dict) -> str:
         else ""
     )
 
+    badges_html = ""
+    if tags:
+        badge_items = "".join(
+            f'<span class="tag-badge px-1.5 py-0.5 rounded bg-slate-950/80 border border-slate-800 text-[9px] font-medium text-indigo-300/90 truncate max-w-[100px]">{html.escape(t)}</span>'
+            for t in tags[:2]
+        )
+        badges_html = f'<div class="flex flex-wrap gap-1 pt-1">{badge_items}</div>'
+
+    search_blob = " ".join([book["title"], book["author"], *tags]).lower()
+    data_tags = "|".join(t.lower() for t in tags)
+
     return f"""
-        <a href="{safe_href}" data-search="{html.escape((book['title'] + ' ' + book['author']).lower())}"
+        <a href="{safe_href}"
+           data-search="{html.escape(search_blob)}"
+           data-tags="{html.escape(data_tags)}"
+           data-added="{book['added_ts']}"
+           data-title="{html.escape(book['title'].lower())}"
            class="book-card group bg-slate-900/75 border border-slate-800/90 hover:border-indigo-500/50 rounded-xl overflow-hidden shadow-md hover:shadow-indigo-950/40 transition flex flex-col">
-            <div class="aspect-[3/4] w-full bg-slate-950 overflow-hidden border-b border-slate-800/80">
+            <div class="card-cover-wrap aspect-[3/4] w-full bg-slate-950 overflow-hidden border-b border-slate-800/80">
                 {cover_html}
             </div>
             <div class="p-2.5 flex-1 flex flex-col justify-between gap-1">
-                {author_html}
-                <h2 class="font-serif text-xs sm:text-sm font-semibold text-slate-100 group-hover:text-indigo-300 leading-snug transition line-clamp-2">{safe_title}</h2>
+                <div>
+                    {author_html}
+                    <h2 class="font-serif text-xs sm:text-sm font-semibold text-slate-100 group-hover:text-indigo-300 leading-snug transition line-clamp-2">{safe_title}</h2>
+                </div>
+                {badges_html}
             </div>
         </a>"""
 
@@ -115,11 +214,12 @@ def build_index():
     )
     books = [extract_deck_metadata(p) for p in html_files]
 
-    # Sort by GitHub availability date (newest first).
-    # Change reverse=True to reverse=False if you prefer oldest first.
+    # Default initial order: GitHub availability date (newest first).
     books.sort(key=lambda b: (b["added_ts"], b["title"].lower()), reverse=True)
 
+    tag_pills_html = render_tag_pills(books)
     cards_html = "\n".join(render_card(b) for b in books)
+    count_label = f"{len(books)} Book{'s' if len(books) != 1 else ''}"
 
     index_html = f"""<!DOCTYPE html>
 <html lang="en" class="dark">
@@ -145,7 +245,43 @@ def build_index():
         }}
     </script>
     <style>
-        body {{ background-color: #0F172A; color: #F1F5F9; }}
+        :root {{ color-scheme: dark; }}
+        html.light {{ color-scheme: light; }}
+
+        body {{ background-color: #0F172A; color: #F1F5F9; transition: background-color 0.2s ease, color 0.2s ease; }}
+        .no-scrollbar::-webkit-scrollbar {{ display: none; }}
+        .no-scrollbar {{ -ms-overflow-style: none; scrollbar-width: none; }}
+
+        /* Light Mode Overrides (No localStorage — toggled purely in memory) */
+        html.light body {{ background-color: #f8fafc; color: #0f172a; }}
+        html.light header {{ background-color: rgba(255, 255, 255, 0.92); border-bottom-color: #e2e8f0; }}
+        html.light footer {{ border-top-color: #e2e8f0; }}
+        html.light h1,
+        html.light .book-card h2 {{ color: #0f172a; }}
+        html.light .book-card:hover h2 {{ color: #4338ca; }}
+        html.light #book-count {{ color: #475569; }}
+        html.light #search,
+        html.light #sort,
+        html.light #btn-theme-toggle {{ background-color: #ffffff; border-color: #cbd5e1; color: #0f172a; }}
+        html.light #search::placeholder {{ color: #64748b; }}
+        html.light #sort option {{ background-color: #ffffff; color: #0f172a; }}
+        html.light #btn-theme-toggle:hover {{ background-color: #f1f5f9; }}
+        html.light .tag-pill:not(.bg-indigo-600) {{ background-color: #ffffff; border-color: #cbd5e1; color: #334155; }}
+        html.light .tag-pill:not(.bg-indigo-600):hover {{ border-color: #6366f1; color: #0f172a; }}
+        html.light .book-card {{ background-color: #ffffff; border-color: #e2e8f0; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06); }}
+        html.light .book-card:hover {{ border-color: #6366f1; box-shadow: 0 6px 16px rgba(79, 70, 229, 0.12); }}
+        html.light .card-cover-wrap {{ background-color: #f1f5f9; border-bottom-color: #e2e8f0; }}
+        html.light .fallback-cover {{ background: linear-gradient(135deg, #e2e8f0, #f8fafc, #e0e7ff); }}
+        html.light .fallback-cover span:last-child {{ color: #0f172a; }}
+        html.light .book-card p.text-amber-400\/90 {{ color: #b45309; }}
+        html.light .tag-badge {{ background-color: #eef2ff; border-color: #c7d2fe; color: #4338ca; }}
+        html.light #disclaimer-btn {{ color: #475569; }}
+        html.light #disclaimer-btn:hover {{ color: #0f172a; }}
+        html.light #disclaimer-tooltip {{ background-color: #ffffff; border-color: #cbd5e1; color: #334155; }}
+        html.light #disclaimer-tooltip p,
+        html.light #disclaimer-tooltip span {{ color: #0f172a; }}
+        html.light #disclaimer-tooltip ul {{ color: #334155; }}
+        html.light #disclaimer-tooltip > div {{ border-top-color: #ffffff; }}
     </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased">
@@ -153,16 +289,33 @@ def build_index():
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
             <div>
                 <h1 class="font-serif text-lg sm:text-xl font-semibold text-slate-50">Uj Bookshelf</h1>
-                <p class="text-xs text-slate-400">{len(books)} Book{'s' if len(books) != 1 else ''}</p>
+                <p id="book-count" class="text-xs text-slate-400">{count_label}</p>
             </div>
-            <div class="ml-auto w-full sm:w-64">
-                <input type="text" id="search" oninput="filterBooks()" placeholder="Search by title or author..."
-                    class="w-full bg-slate-900 border border-slate-700/80 text-slate-200 placeholder-slate-500 text-xs sm:text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+            <div class="ml-auto w-full sm:w-auto flex items-center gap-2">
+                <input type="text" id="search" oninput="filterBooks()" placeholder="Search by title, author, or tag..."
+                    class="flex-1 sm:w-64 md:w-72 bg-slate-900 border border-slate-700/80 text-slate-200 placeholder-slate-500 text-xs sm:text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+                <select id="sort" onchange="sortBooks()" aria-label="Sort books"
+                    class="bg-slate-900 border border-slate-700/80 text-slate-200 text-xs sm:text-sm rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 cursor-pointer shrink-0">
+                    <option value="newest">Newest</option>
+                    <option value="oldest">Oldest</option>
+                    <option value="title">Title A–Z</option>
+                </select>
+                <button type="button" id="btn-theme-toggle" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light / dark mode"
+                    class="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-300 inline-flex items-center justify-center shrink-0 transition">
+                    <svg id="icon-sun" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg id="icon-moon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
             </div>
         </div>
     </header>
 
     <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5">
+        {tag_pills_html}
         <div id="grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3.5">
             {cards_html}
         </div>
@@ -194,15 +347,80 @@ def build_index():
     </footer>
 
     <script>
+        const TOTAL_BOOKS = {len(books)};
+        let activeTag = '';
+
+        function toggleTheme() {{
+            const html = document.documentElement;
+            const isLight = html.classList.toggle('light');
+            html.classList.toggle('dark', !isLight);
+            const sun = document.getElementById('icon-sun');
+            const moon = document.getElementById('icon-moon');
+            const btn = document.getElementById('btn-theme-toggle');
+            if (sun && moon) {{
+                sun.classList.toggle('hidden', isLight);
+                moon.classList.toggle('hidden', !isLight);
+            }}
+            if (btn) btn.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+        }}
+
+        function setActiveTag(tag) {{
+            activeTag = (tag && tag === activeTag) ? '' : (tag || '');
+
+            document.querySelectorAll('.tag-pill').forEach(pill => {{
+                const isSelected = (pill.dataset.tag || '') === activeTag;
+                pill.classList.toggle('bg-indigo-600', isSelected);
+                pill.classList.toggle('border-indigo-500', isSelected);
+                pill.classList.toggle('text-white', isSelected);
+                pill.classList.toggle('bg-slate-900', !isSelected);
+                pill.classList.toggle('border-slate-800', !isSelected);
+                pill.classList.toggle('text-slate-300', !isSelected);
+            }});
+
+            filterBooks();
+        }}
+
+        function sortBooks() {{
+            const mode = document.getElementById('sort').value;
+            const grid = document.getElementById('grid');
+            const cards = Array.from(grid.querySelectorAll('.book-card'));
+
+            cards.sort((a, b) => {{
+                const ta = Number(a.dataset.added || 0);
+                const tb = Number(b.dataset.added || 0);
+                const na = a.dataset.title || '';
+                const nb = b.dataset.title || '';
+
+                if (mode === 'oldest') return (ta - tb) || na.localeCompare(nb);
+                if (mode === 'title') return na.localeCompare(nb);
+                return (tb - ta) || na.localeCompare(nb); // newest
+            }});
+
+            cards.forEach(card => grid.appendChild(card));
+        }}
+
         function filterBooks() {{
             const q = document.getElementById('search').value.toLowerCase().trim();
             let visible = 0;
+
             document.querySelectorAll('.book-card').forEach(card => {{
-                const match = !q || card.dataset.search.includes(q);
-                card.classList.toggle('hidden', !match);
-                if (match) visible++;
+                const matchesSearch = !q || (card.dataset.search || '').includes(q);
+                const cardTags = card.dataset.tags ? card.dataset.tags.split('|') : [];
+                const matchesTag = !activeTag || cardTags.includes(activeTag);
+                const show = matchesSearch && matchesTag;
+
+                card.classList.toggle('hidden', !show);
+                if (show) visible++;
             }});
+
             document.getElementById('empty').classList.toggle('hidden', visible > 0);
+            const countEl = document.getElementById('book-count');
+            if (countEl) {{
+                const noun = visible === 1 ? 'Book' : 'Books';
+                countEl.textContent = (q || activeTag)
+                    ? `${{visible}} of ${{TOTAL_BOOKS}} ${{noun}}`
+                    : `${{TOTAL_BOOKS}} ${{TOTAL_BOOKS === 1 ? 'Book' : 'Books'}}`;
+            }}
         }}
 
         function toggleDisclaimer(event) {{
