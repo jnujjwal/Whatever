@@ -5,25 +5,321 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Start Lying to Yourself — 2×2 Study Slide Deck</title>
     <link id="favicon" rel="icon" type="image/webp" href="">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                        serif: ['Lora', 'Georgia', 'serif'],
-                    }
-                }
-            }
-        }
-    </script>
     <style>
-        body { background-color: #0F172A; color: #F1F5F9; }
+        :root {
+            color-scheme: dark;
+            --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-serif: "Lora", Georgia, Cambria, "Times New Roman", Times, serif;
+        }
+
+        /* Preflight Reset (Zero-Dependency Offline Base) */
+        *, *::before, *::after { box-sizing: border-box; }
+        html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: var(--font-sans); }
+        body { margin: 0; background-color: #0F172A; color: #F1F5F9; font-family: var(--font-sans); line-height: inherit; }
+        h1, h2, h3, h4, h5, h6, p, blockquote, figure, ul, ol { margin: 0; padding: 0; }
+        h1, h2, h3 { font-size: inherit; font-weight: inherit; }
+        ul, ol { list-style: none; }
+        img { display: block; max-width: 100%; height: auto; }
+        button, input, select, textarea {
+            font-family: inherit; font-size: 100%; font-weight: inherit; line-height: inherit;
+            color: inherit; margin: 0; padding: 0; background-color: transparent; border: 0 solid transparent;
+        }
+        button, select { text-transform: none; }
+        button { cursor: pointer; background-image: none; }
+        select { appearance: auto; }
+        select option { background-color: #0F172A; color: #F1F5F9; }
+        ::placeholder { color: #64748b; opacity: 1; }
+        ::selection { background-color: rgba(99, 102, 241, 0.3); color: #c7d2fe; }
+        [hidden] { display: none; }
+
+        /* Layout & Display */
+        .block { display: block; }
+        .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
+        .grid { display: grid; }
+        .hidden { display: none; }
+
+        .relative { position: relative; }
+        .fixed { position: fixed; }
+        .sticky { position: sticky; }
+        .absolute { position: absolute; }
+        .inset-0 { inset: 0; }
+        .-inset-1 { inset: -0.25rem; }
+        .top-0 { top: 0; }
+        .-top-3 { top: -0.75rem; }
+        .-right-3 { right: -0.75rem; }
+        .bottom-5 { bottom: 1.25rem; }
+        .left-1\/2 { left: 50%; }
+        .-translate-x-1\/2 { transform: translateX(-50%); }
+        .z-30 { z-index: 30; }
+        .z-50 { z-index: 50; }
+
+        .flex-1 { flex: 1 1 0%; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .shrink-0 { flex-shrink: 0; }
+        .items-start { align-items: flex-start; }
+        .items-center { align-items: center; }
+        .items-stretch { align-items: stretch; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .col-span-full { grid-column: 1 / -1; }
+
+        .gap-1\.5 { gap: 0.375rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-2\.5 { gap: 0.625rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-5 { gap: 1.25rem; }
+        .gap-8 { gap: 2rem; }
+
+        .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+        .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+        .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+        .space-y-8 > :not([hidden]) ~ :not([hidden]) { margin-top: 2rem; }
+
+        /* Sizing */
+        .min-h-screen { min-height: 100vh; }
+        .min-w-0 { min-width: 0; }
+        .w-px { width: 1px; }
+        .w-8 { width: 2rem; }
+        .w-24 { width: 6rem; }
+        .w-56 { width: 14rem; }
+        .w-full { width: 100%; }
+        .max-w-sm { max-width: 24rem; }
+        .max-w-xl { max-width: 36rem; }
+        .max-w-6xl { max-width: 72rem; }
+        .h-0\.5 { height: 0.125rem; }
+        .h-6 { height: 1.5rem; }
+        .h-8 { height: 2rem; }
+        .h-11 { height: 2.75rem; }
+        .h-full { height: 100%; }
+
+        /* Spacing */
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .mt-0\.5 { margin-top: 0.125rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-2\.5 { margin-top: 0.625rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mt-5 { margin-top: 1.25rem; }
+        .mb-0\.5 { margin-bottom: 0.125rem; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-1\.5 { margin-bottom: 0.375rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-2\.5 { margin-bottom: 0.625rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-5 { margin-bottom: 1.25rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+
+        .p-1 { padding: 0.25rem; }
+        .p-4 { padding: 1rem; }
+        .p-5 { padding: 1.25rem; }
+        .p-6 { padding: 1.5rem; }
+        .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+        .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+        .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+        .pt-1 { padding-top: 0.25rem; }
+        .pt-2 { padding-top: 0.5rem; }
+        .pb-4 { padding-bottom: 1rem; }
+        .pb-5 { padding-bottom: 1.25rem; }
+        .pl-3\.5 { padding-left: 0.875rem; }
+        .pl-4 { padding-left: 1rem; }
+
+        /* Typography */
+        .font-sans { font-family: var(--font-sans); }
+        .font-serif { font-family: var(--font-serif); }
+        .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+        .text-\[11px\] { font-size: 0.6875rem; line-height: 1rem; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .italic { font-style: italic; }
+        .uppercase { text-transform: uppercase; }
+        .tracking-wider { letter-spacing: 0.05em; }
+        .tracking-widest { letter-spacing: 0.1em; }
+        .leading-tight { line-height: 1.25; }
+        .leading-snug { line-height: 1.375; }
+        .leading-relaxed { line-height: 1.625; }
+        .text-center { text-align: center; }
+        .whitespace-nowrap { white-space: nowrap; }
+        .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .list-disc { list-style-type: disc; }
+
+        /* Text Colors */
+        .text-white { color: #ffffff; }
+        .text-slate-50 { color: #f8fafc; }
+        .text-slate-100 { color: #f1f5f9; }
+        .text-slate-200 { color: #e2e8f0; }
+        .text-slate-300 { color: #cbd5e1; }
+        .text-slate-400 { color: #94a3b8; }
+        .text-slate-500 { color: #64748b; }
+        .text-indigo-300 { color: #a5b4fc; }
+        .text-indigo-400 { color: #818cf8; }
+        .text-amber-200\/90 { color: rgba(253, 230, 138, 0.9); }
+        .text-amber-300 { color: #fcd34d; }
+        .text-amber-400 { color: #fbbf24; }
+        .text-amber-400\/90 { color: rgba(251, 191, 36, 0.9); }
+
+        .marker\:text-indigo-400 li::marker, .marker\:text-indigo-400::marker { color: #818cf8; }
+        .marker\:text-amber-400 li::marker, .marker\:text-amber-400::marker { color: #fbbf24; }
+        .placeholder-slate-500::placeholder { color: #64748b; }
+
+        /* Backgrounds & Gradients */
+        .bg-\[\#0F172A\]\/90 { background-color: rgba(15, 23, 42, 0.9); }
+        .bg-slate-800 { background-color: #1e293b; }
+        .bg-slate-800\/90 { background-color: rgba(30, 41, 59, 0.9); }
+        .bg-slate-900 { background-color: #0f172a; }
+        .bg-slate-900\/75 { background-color: rgba(15, 23, 42, 0.75); }
+        .bg-slate-900\/90 { background-color: rgba(15, 23, 42, 0.9); }
+        .bg-slate-950\/60 { background-color: rgba(2, 6, 23, 0.6); }
+        .bg-slate-950\/70 { background-color: rgba(2, 6, 23, 0.7); }
+        .bg-slate-950\/85 { background-color: rgba(2, 6, 23, 0.85); }
+        .bg-indigo-500\/15 { background-color: rgba(99, 102, 241, 0.15); }
+        .bg-indigo-600 { background-color: #4f46e5; }
+        .bg-indigo-950\/35 { background-color: rgba(30, 27, 75, 0.35); }
+        .bg-amber-500\/10 { background-color: rgba(245, 158, 11, 0.1); }
+
+        .bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-gradient-stops)); }
+        .bg-gradient-to-tr { background-image: linear-gradient(to top right, var(--tw-gradient-stops)); }
+        .from-indigo-500 { --tw-gradient-from: #6366f1; --tw-gradient-to: rgba(99, 102, 241, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .from-indigo-500\/30 { --tw-gradient-from: rgba(99, 102, 241, 0.3); --tw-gradient-to: rgba(99, 102, 241, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .via-teal-500\/20 { --tw-gradient-to: rgba(20, 184, 166, 0); --tw-gradient-stops: var(--tw-gradient-from), rgba(20, 184, 166, 0.2), var(--tw-gradient-to); }
+        .to-amber-400 { --tw-gradient-to: #fbbf24; }
+        .to-amber-400\/30 { --tw-gradient-to: rgba(251, 191, 36, 0.3); }
+
+        /* Borders & Radii */
+        .border { border-width: 1px; }
+        .border-b { border-bottom-width: 1px; }
+        .border-l-2 { border-left-width: 2px; }
+        .border-slate-600 { border-color: #475569; }
+        .border-slate-700 { border-color: #334155; }
+        .border-slate-700\/70 { border-color: rgba(51, 65, 85, 0.7); }
+        .border-slate-700\/80 { border-color: rgba(51, 65, 85, 0.8); }
+        .border-slate-800 { border-color: #1e293b; }
+        .border-slate-800\/80 { border-color: rgba(30, 41, 59, 0.8); }
+        .border-slate-800\/90 { border-color: rgba(30, 41, 59, 0.9); }
+        .border-indigo-500\/30 { border-color: rgba(99, 102, 241, 0.3); }
+        .border-indigo-500\/70 { border-color: rgba(99, 102, 241, 0.7); }
+        .border-amber-500\/30 { border-color: rgba(245, 158, 11, 0.3); }
+
+        .rounded-md { border-radius: 0.375rem; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-full { border-radius: 9999px; }
+
+        /* Effects */
+        .overflow-hidden { overflow: hidden; }
+        .object-cover { object-fit: cover; }
+        .opacity-0 { opacity: 0; }
+        .opacity-70 { opacity: 0.7; }
+        .pointer-events-none { pointer-events: none; }
+        .cursor-pointer { cursor: pointer; }
+        .blur-md { filter: blur(12px); }
+        .backdrop-blur-sm { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+        .backdrop-blur-md { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+
+        .shadow-sm { box-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgba(0, 0, 0, 0.05)); }
+        .shadow-lg { box-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)); }
+        .shadow-xl { box-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)); }
+        .shadow-2xl { box-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgba(0, 0, 0, 0.25)); }
+        .shadow-black\/40 { --tw-shadow-color: rgba(0, 0, 0, 0.4); }
+        .shadow-black\/60 { --tw-shadow-color: rgba(0, 0, 0, 0.6); }
+        .shadow-indigo-950\/50 { --tw-shadow-color: rgba(30, 27, 75, 0.5); }
+
+        /* Transitions */
+        .transition {
+            transition-property: color, background-color, border-color, opacity, box-shadow, transform, filter;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-colors { transition-property: color, background-color, border-color; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-opacity { transition-property: opacity; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-transform { transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .duration-200 { transition-duration: 200ms; }
+        .duration-300 { transition-duration: 300ms; }
+
+        /* Interactive States */
+        .hover\:bg-slate-700:hover { background-color: #334155; }
+        .hover\:bg-slate-800:hover { background-color: #1e293b; }
+        .hover\:bg-indigo-500:hover { background-color: #6366f1; }
+        .hover\:bg-amber-500\/20:hover { background-color: rgba(245, 158, 11, 0.2); }
+        .hover\:text-slate-200:hover { color: #e2e8f0; }
+        .hover\:border-amber-400\/70:hover { border-color: rgba(251, 191, 36, 0.7); }
+        .hover\:border-indigo-500\/40:hover { border-color: rgba(99, 102, 241, 0.4); }
+        .hover\:border-amber-500\/40:hover { border-color: rgba(245, 158, 11, 0.4); }
+        .group:hover .group-hover\:scale-105 { transform: scale(1.05); }
+        .group:hover .group-hover\:opacity-100 { opacity: 1; }
+        .focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+        .focus\:ring-2:focus { box-shadow: 0 0 0 2px var(--tw-ring-color, rgba(99, 102, 241, 0.6)); }
+        .focus\:ring-indigo-500\/60:focus { --tw-ring-color: rgba(99, 102, 241, 0.6); }
+        button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid rgba(99, 102, 241, 0.7); outline-offset: 2px; }
+        .disabled\:opacity-35:disabled { opacity: 0.35; }
+        .disabled\:pointer-events-none:disabled { pointer-events: none; }
+
+        /* Responsive Breakpoints */
+        @media (min-width: 640px) {
+            .sm\:block { display: block; }
+            .sm\:inline { display: inline; }
+            .sm\:inline-block { display: inline-block; }
+            .sm\:flex-initial { flex: 0 1 auto; }
+            .sm\:flex-row { flex-direction: row; }
+            .sm\:items-center { align-items: center; }
+            .sm\:justify-start { justify-content: flex-start; }
+            .sm\:gap-5 { gap: 1.25rem; }
+            .sm\:w-28 { width: 7rem; }
+            .sm\:w-64 { width: 16rem; }
+            .sm\:mt-6 { margin-top: 1.5rem; }
+            .sm\:p-5 { padding: 1.25rem; }
+            .sm\:p-6 { padding: 1.5rem; }
+            .sm\:p-8 { padding: 2rem; }
+            .sm\:p-10 { padding: 2.5rem; }
+            .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+            .sm\:py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+            .sm\:py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+            .sm\:text-left { text-align: left; }
+            .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+            .sm\:text-\[15px\] { font-size: 0.9375rem; line-height: 1.55rem; }
+            .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+            .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+            .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+            .sm\:rounded-3xl { border-radius: 1.5rem; }
+        }
+
+        @media (min-width: 768px) {
+            .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .md\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+            .md\:col-span-5 { grid-column: span 5 / span 5; }
+            .md\:col-span-7 { grid-column: span 7 / span 7; }
+            .md\:justify-start { justify-content: flex-start; }
+            .md\:w-72 { width: 18rem; }
+            .md\:mx-0 { margin-left: 0; margin-right: 0; }
+            .md\:text-left { text-align: left; }
+            .md\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+            .md\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+        }
+
+        /* Animations & Scrollbar */
         .slide-enter { animation: slideFade 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
         @keyframes slideFade {
             from { opacity: 0; transform: translateY(6px); }
@@ -32,13 +328,20 @@
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #0F172A; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+
+        /* Print Styles */
         @media print {
             header, nav, .no-print { display: none !important; }
             body { background: #ffffff !important; color: #0f172a !important; }
             #slide-view { display: none !important; }
             #deck-overview { display: block !important; }
-            .print-slide { break-inside: avoid; border: 1px solid #cbd5e1 !important; background: #ffffff !important; color: #0f172a !important; margin-bottom: 1.5rem !important; }
+            #cheat-sheet-view { display: block !important; padding-top: 0 !important; }
+            .print-slide { break-inside: avoid; border: 1px solid #cbd5e1 !important; background: #ffffff !important; color: #0f172a !important; margin-bottom: 1.5rem !important; box-shadow: none !important; }
             .print-box { border: 1px solid #e2e8f0 !important; background: #f8fafc !important; color: #1e293b !important; }
+            .print-slide h2, .print-slide p, .print-box li, .print-box strong, .print-box blockquote { color: #0f172a !important; }
+            .print-slide span { color: #475569 !important; }
+            .print-slide .text-indigo-400, .print-slide .text-indigo-300 { color: #3730a3 !important; }
+            .print-slide .text-amber-400, .print-slide .text-amber-400\/90, .print-slide .text-amber-200\/90 { color: #92400e !important; }
         }
     </style>
 </head>
@@ -56,15 +359,16 @@
                 </div>
                 <span class="hidden sm:inline-block h-6 w-px bg-slate-800"></span>
                 <select id="chapter-select" aria-label="Jump to slide" onchange="goToSlide(this.value)"
-                    class="w-full sm:w-72 md:w-80 bg-slate-900/90 border border-slate-700/80 text-slate-200 text-xs sm:text-sm font-medium rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 transition truncate">
+                    class="w-full sm:w-64 md:w-72 bg-slate-900/90 border border-slate-700/80 text-slate-200 text-xs sm:text-sm font-medium rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 transition truncate">
                 </select>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
                 <div id="layout-toggle-group" class="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-800" role="group" aria-label="Slide layout mode">
                     <button type="button" id="btn-layout-grid" onclick="setLayoutMode('grid')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition">2×2 Grid</button>
                     <button type="button" id="btn-layout-focus" onclick="setLayoutMode('focus')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition">Focused Box</button>
                 </div>
                 <button type="button" id="btn-view-mode" onclick="toggleOverview()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition">All Slides</button>
+                <button type="button" id="btn-cheat-sheet" onclick="toggleCheatSheet()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition">Cheat Sheet</button>
                 <button type="button" onclick="saveOfflineDeck()" class="px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-xs font-semibold text-amber-300 transition">Save</button>
             </div>
         </div>
@@ -91,13 +395,14 @@
                     <div>
                         <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-amber-400/90 mb-1.5">Simon Gilham</p>
                         <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-50 leading-tight">Start Lying to Yourself</h2>
-                        <p id="cover-subtitle" class="text-sm sm:text-base text-slate-400 mt-1">20 Truths to Manifest the Life You Want</p>
+                        <p id="cover-subtitle" class="text-sm sm:text-base text-slate-400 mt-1">New Truths to Manifest the Life You Want</p>
                     </div>
-                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto md:mx-0">A three-stage guide to self-reprogramming through empowering lies—helping you wake up from autopilot, break inherited programming, and step into your future self using the As If principle and the LIE Method.</p>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto md:mx-0">A three-stage self-reprogramming guide built around 20 empowering lies, the LIE Method (Label, Install, Embody), and the psychological 'As If' principle—helping you dismantle inherited scripts, stop shrinking, and live as your future self before external proof arrives.</p>
+                    <div id="cover-tags" class="hidden flex flex-wrap items-center justify-center md:justify-start gap-2"></div>
                     <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 text-xs text-slate-400 pt-1">
                         <span id="cover-chapter-count" class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800"></span>
                         <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">4-Box Bento Schema</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">Offline &amp; Print Ready</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">Recall Prompts &amp; Cheat Sheet</span>
                     </div>
                     <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
                         <button type="button" onclick="goToSlide(1)"
@@ -107,6 +412,10 @@
                         <button type="button" onclick="toggleOverview()"
                             class="px-5 py-3 rounded-xl bg-slate-950/70 hover:bg-slate-800 border border-slate-700/80 text-sm font-semibold text-slate-200 transition">
                             Browse All Chapters
+                        </button>
+                        <button type="button" onclick="toggleCheatSheet()"
+                            class="px-5 py-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-sm font-semibold text-amber-300 transition">
+                            Master Cheat Sheet
                         </button>
                     </div>
                 </div>
@@ -125,7 +434,7 @@
             </div>
 
             <div id="focus-tabs" class="hidden mb-5 flex flex-wrap gap-2">
-                <button type="button" onclick="selectFocusBox(0)" id="ftab-0" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">1. What to Learn</button>
+                <button type="button" onclick="selectFocusBox(0)" id="ftab-0" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">1. Chapter Learnings</button>
                 <button type="button" onclick="selectFocusBox(1)" id="ftab-1" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">2. Key Takeaways</button>
                 <button type="button" onclick="selectFocusBox(2)" id="ftab-2" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">3. Proverbs &amp; Sayings</button>
                 <button type="button" onclick="selectFocusBox(3)" id="ftab-3" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">4. Day-to-Day &amp; Work</button>
@@ -135,8 +444,8 @@
                 <article id="box-0" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-3">
-                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">1. What to Learn</h3>
-                            <span class="text-[11px] font-medium text-slate-500">Core Concepts</span>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">1. Chapter Learnings</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Concept + Mechanism</span>
                         </div>
                         <ul id="box-learn" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400"></ul>
                     </div>
@@ -169,6 +478,14 @@
                     </div>
                 </article>
             </div>
+
+            <!-- Recall & Reflection Prompt -->
+            <div id="recall-container" class="hidden mt-5 bg-indigo-950/35 border border-indigo-500/30 rounded-2xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex-1">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300 block mb-1">Recall &amp; Reflection Prompt</span>
+                    <p id="slide-recall" class="text-sm sm:text-[15px] text-slate-100 font-serif italic leading-relaxed"></p>
+                </div>
+            </div>
         </section>
 
         <nav class="mt-5 sm:mt-6 flex items-center justify-between gap-3 no-print">
@@ -178,14 +495,15 @@
         </nav>
     </main>
 
+    <!-- All Slides Overview & Print View -->
     <section id="deck-overview" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
-        <!-- Overview & Print Cover Banner (shown when BOOK_COVER is provided) -->
         <div data-cover-only class="hidden print-slide mb-6 bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-5">
             <img data-book-cover alt="Start Lying to Yourself Book Cover" class="w-24 sm:w-28 rounded-lg shadow-lg border border-slate-700/70 shrink-0">
             <div class="text-center sm:text-left">
                 <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90">Simon Gilham</span>
                 <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-0.5">Start Lying to Yourself</h2>
                 <p id="overview-subtitle" class="text-xs sm:text-sm text-slate-400 mt-1"></p>
+                <div id="overview-tags" class="hidden mt-2.5 flex flex-wrap justify-center sm:justify-start gap-1.5"></div>
             </div>
         </div>
 
@@ -194,6 +512,21 @@
             <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 whitespace-nowrap transition">Print / Save PDF</button>
         </div>
         <div id="overview-container" class="space-y-8"></div>
+    </section>
+
+    <!-- Master Cheat Sheet View -->
+    <section id="cheat-sheet-view" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <div class="print-slide bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/40 space-y-8">
+            <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-800">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">One-Page Synthesis</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-slate-50 mt-1">Master Cheat Sheet</h2>
+                    <p class="text-sm text-slate-400 mt-1">Start Lying to Yourself — Simon Gilham</p>
+                </div>
+                <button type="button" onclick="window.print()" class="no-print px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">Print Cheat Sheet</button>
+            </div>
+            <div id="cheat-sheet-content" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
     </section>
 
     <!-- Full-Size Cover Lightbox Modal -->
@@ -209,288 +542,604 @@
 
     <script>
         const DOWNLOAD_FILENAME = "Start-Lying-to-Yourself-2x2-Study-Slides.html";
-        const BOOK_COVER = "data:image/webp;base64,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";
+        const BOOK_COVER = "data:image/webp;base64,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";
+        const BOOK_TAGS = [
+  "Self-Help",
+  "Mindset & Identity",
+  "Personal Growth",
+  "Resilience",
+  "Self-Compassion",
+  "Boundaries"
+];
+        const MASTER_CHEAT_SHEET = {
+  "corePrinciples": [
+    "The 'As If' Principle: Your brain acts like a GPS—it navigates toward the destination you program in through posture, speech, and action rather than waiting for proof before updating your identity.",
+    "Familiarity Beats Truth: Your mind does not filter for accuracy; it trusts whatever story is rehearsed most often—making deliberate empowering lies an operating-system update rather than denial.",
+    "The LIE Method (Label, Install, Embody): Naming a limiting script separates it from fact, planting an empowering replacement interrupts autopilot, and taking action before feeling ready rewires habit into identity.",
+    "Worth Is Present, Not Pending: Unconditional self-worth is the ground you stand on today, not a prize earned by usefulness, staying low-maintenance, or waiting for external permission.",
+    "Resistance Signals Expansion: Discomfort, guilt, and awkwardness during change are side effects of outgrowing survival armor—not red flags proving you chose the wrong path.",
+    "You Adapted, You Were Not Broken: People-pleasing, perfectionism, and shrinking began as intelligent survival strategies; thanking and retiring them turns shame into self-respect."
+  ],
+  "actionRules": [
+    "Run the 90-Second & 24-Hour Tests: Spend 90 seconds sitting, breathing, and speaking as if your target future already happened; pick one empowering lie and live it intentionally for 24 hours to test the micro-shift.",
+    "Redirect Your Mental Search Bar: Replace 'What if this fails?' with 'What if it works out?'—directing the reticular activating system (RAS) to scan for allies, openings, and workable next steps.",
+    "Use Two-Column Clarity Audits: Separate 'Inherited Normal' from 'Chosen Normal' and 'What's Mine' from 'What's Not' so you drop emotional burdens and outdated rules that belong to others.",
+    "Close the Gap With Embodied Micro-Actions: Roll your shoulders back, accept compliments with a plain 'Thank you,' take a 10-minute guilt-free rest, and speak up before feeling 100% ready.",
+    "Put Old Beliefs in a Museum: Honor past roles and stories behind glass for getting you here—then write a new permission slip ('I don't need to want what I used to want') and act on today's truth.",
+    "Build a Daily Future-Self Anchor: Ask 'What would the me I'm becoming do right now?' and take one small, messy step—compound interest lives in invisible victories no one applauds."
+  ],
+  "keyQuotes": [
+    "On Inner Narratives: “The most dangerous lies aren’t the ones you tell others—they’re the ones you tell yourself.” — Simon Gilham",
+    "On Neural Rehearsal: “Your mind doesn’t care if something’s true; it cares if it’s familiar.” — Simon Gilham",
+    "On Self-Worth: “You don’t have to earn your worth. You get to express it.” — Simon Gilham",
+    "On Identity & Action: “The car didn’t create the identity. The identity created the car.” — Simon Gilham",
+    "On Timing & Courage: “Waiting doesn’t make you ready. It only delays your becoming.” — Simon Gilham"
+  ],
+  "commonTraps": [
+    "Stalling Disguised as Wisdom: Waiting for the full plan, perfect timing, or certainty guarantees nothing changes—'stuck' means no options, whereas 'stalling' is fear wearing logic's clothes.",
+    "Confusing Attention With Admiration: Buying status symbols or curating a highlight reel to impress others turns you into a supporting actor chasing hollow applause instead of inner fulfillment.",
+    "Martyrdom Masquerading as Love: Carrying everyone else's moods, rushing to fix their discomfort, and silencing your needs breeds quiet resentment and calls self-abandonment 'kindness.'",
+    "Shrinking to Fit Old Rooms: Mistaking politeness, modesty, or 'realism' for virtue trims your dreams down to fit other people's comfort zones and keeps inherited cages locked by habit.",
+    "Mistaking Invisibility for Failure: Abandoning a habit or boundary in the quiet gap between effort and evidence—forgetting that roots grow underground long before any breakthrough shows."
+  ]
+};
         const SLIDES = [
   {
     "number": 1,
-    "title": "Introduction: The As If Principle & Self-Reprogramming",
-    "context": "Stop believing the lies that limit you and begin telling yourself the ones that set you free.",
-    "whatToLearn": [
-      "Empowering lies complement Stop Lying to Yourself by replacing dismantled limiting stories with a deliberate new blueprint.",
-      "The three-stage journey: Stage I (Wake Up and Reclaim Your Life), Stage II (Break the Old Programming), and Stage III (Become Your Future Self).",
-      "The As If principle treats your brain like a GPS that follows the destination you program in, not the route you are used to.",
-      "Micro-shifts matter: acting and speaking for 90 seconds as if a desired future already happened creates immediate posture and mindset shifts."
+    "title": "Introduction: The As If Principle & Rewriting Your Story",
+    "context": "Dismantling destructive lies clears the lot; empowering lies provide the blueprint to build your next chapter on purpose.",
+    "chapterLearnings": [
+      "Completion, Not Contradiction: Moving from Stop Lying to Yourself to Start Lying to Yourself pairs demolition with construction — tearing down limiting scripts ('I'm not good enough') leaves an empty lot that only intentional, better stories can fill.",
+      "The As If Principle & Brain GPS: Act, think, and speak as though your future self already exists — your brain behaves like a GPS that steers toward whatever destination you program in, rather than faithfully replaying your familiar route.",
+      "Three-Stage Transformation Arc: Stage I wakes you up to act 'as if,' Stage II breaks inherited programming and survival scripts, and Stage III turns rehearsed identity into daily reality — separating awareness, unlearning, and embodiment so change sticks.",
+      "Fear Is a Terrible Architect: Simon draws on early fatherhood, three marriages, and rebuilding from scratch to show why staying in quiet resignation hurts deeper than honest change — resilience is movement out of limbo, not passive endurance.",
+      "Attention vs. Admiration: Chasing flashy milestones (watches, cars, status) proves nothing to strangers busy with their own lives — decoupling external validation from genuine family presence redirects ambition toward fulfillment instead of ego."
     ],
     "keyTakeaways": [
-      "This book is not about denying reality; it is about reshaping it through purposeful self-reprogramming.",
-      "Staying stuck is the real lie; resilience is movement and refusing to remain in limbo.",
-      "You do not need external evidence or readiness before choosing who you want to become next.",
-      "The stories you tell yourself either trap you or transform you—rehearsing a better story writes your next chapter."
+      "You are not broken or behind—you are unfinished and standing at a rewrite point.",
+      "If your mind invents stories anyway, write better ones deliberately and back them with action.",
+      "Nobody is coming to rescue you; taking full ownership feels heavy at first, yet it unlocks real power.",
+      "Choosing yourself may destabilize old expectations and cast you as the villain in someone else's story—growth is still worth it.",
+      "The book works nonlinearly: read cover to cover or jump directly to the lie you need most."
     ],
-    "proverbs": "Because sometimes the right story can save your life. — Simon Gilham",
+    "proverbs": "“Fear is a terrible architect. It builds small, suffocating lives.” — Simon Gilham<br><br>“Don’t ever confuse attention with admiration. One is shallow, the other is sacred.” — Simon Gilham<br><br>“Because the belief you build becomes the life you lead.” — Simon Gilham",
     "application": [
-      "Daily Reset: Pick one empowering lie and live it on purpose for the next 24 hours to test what shifts.",
-      "90-Second Rehearsal: Before an important conversation, sit, breathe, and speak as if the best outcome has already happened.",
-      "Work & Leadership: Shift from waiting for proof of readiness to modeling the posture of your future role today."
-    ]
+      "90-Second Proof of Concept: Sit, breathe, and speak for 90 seconds as if your favorite future scenario already happened, noticing immediate shifts in posture, mood, and perceived options.",
+      "24-Hour Empowering Lie Test: Pick one bold lie today and act inside it for a full day; treat even a millimeter of shift as evidence worth building on.",
+      "Values Check: Audit one recent purchase or goal—ask whether it lights you up personally or was chosen to impress an audience that rarely cares."
+    ],
+    "recallPrompt": "What single inherited story feels like 'limbo' right now, and what happens to your posture during a 90-second rehearsal of your future self?"
   },
   {
     "number": 2,
-    "title": "Stage I: Empowering Lies & The LIE Method (Lies 1–2)",
-    "context": "Your mind does not care if something is true; it cares if it is familiar.",
-    "whatToLearn": [
-      "Lie 1 ('I empower myself by lying'): Reframe lying like fire or a surgeon's knife—destructive when reckless, healing and constructive when purposeful.",
-      "The change algorithm: Thought → Rehearsal → Identity → Action → Outcome.",
-      "Lie 2 ('I can handle anything that comes my way'): Use past survivals as proof of resilience rather than letting old scars dictate your identity.",
-      "The 3-step LIE Method: Label the limiting belief, Install the empowering lie, and Embody it through action."
+    "title": "Stage I — Lie 1: “I Empower Myself by Lying”",
+    "context": "Your brain does not filter for objective truth—it treats whatever you rehearse most often as reality, making chosen lies an OS upgrade.",
+    "chapterLearnings": [
+      "Constructive Lies (Fire & Surgeon's Knife): Like fire that warms or burns and a knife that heals or wounds, lying is defined by intent — white lies protect others, so empowering lies turn that same protective tool inward to give yourself breathing room to act.",
+      "Familiarity Over Truth: Neural wiring strengthens repetition rather than factual accuracy — rehearsing 'I'm not confident' manifests limitation automatically, whereas repeating 'I belong here' installs a new groove until action closes the gap.",
+      "The Change Algorithm: Transformation flows through Thought → Rehearsal → Identity → Action → Outcome — unlike passive manifestation that waits for the universe to deliver, you generate new evidence by changing the rehearsed script and moving.",
+      "Operating System Update Model: Beliefs act like childhood-installed phone apps ('I'm not good enough') that crash new ambitions — empowering lies operate as deliberate software updates rather than malware corrupting your sense of reality.",
+      "Autopilot vs. Conscious Choice: Comfort and routine can disguise stagnation as 'stability' — waking to someone else's urgency numbs fulfillment until a deliberate micro-interruption reminds you that you hold the brush."
     ],
     "keyTakeaways": [
-      "Limiting lies whisper until familiarity hardens them into perceived facts; empowering lies interrupt that autopilot loop.",
-      "Break overwhelming challenges down into smaller handles: the next ten minutes, this conversation, or one small choice right now.",
-      "Practice resilience in calm moments so it becomes muscle memory before a crisis arrives.",
-      "Worth is present, not pending—you do not have to earn rest, praise, or belonging like a reward."
+      "Limiting lies rarely shout; they whisper quietly and erase your future one hesitation at a time.",
+      "When Simon moved from text-only TikTok posts to showing his real face and voice, hesitation stemmed from imagined judgment—not lack of value.",
+      "Self-talk audits (mistakes, opportunities, compliments, self-finish sentences) quickly expose whether you operate in A (empowering), B (transitional), or C (autopilot) mode.",
+      "Interrupting autopilot requires awareness, not a life crisis or anyone else's permission."
     ],
-    "proverbs": "You don't have to earn your worth. You get to express it. — Simon Gilham",
+    "proverbs": "“The most dangerous lies aren’t the ones you tell others—they’re the ones you tell yourself.” — Simon Gilham<br><br>“Your mind doesn’t care if something’s true; it cares if it’s familiar.” — Simon Gilham<br><br>“Your life is a masterpiece in motion and you are the one holding the brush.” — Simon Gilham",
     "application": [
-      "Self-Talk Audit: Catch autopilot reactions to mistakes and replace 'Why do I always do this?' with 'I'm human. Let's move on.'",
-      "Accepting Offers: When complimented, say 'Thank you' and let it stand; take a 10-minute rest without guilt.",
-      "Work: Write down three hard situations you survived and keep them visible as evidence when facing a new risk."
-    ]
+      "Self-Talk Audit: Notice your reflexive thought after your next mistake, opportunity, or compliment—replace 'Why do I always do this?' with 'I'm human. Let's move on.'",
+      "Break One Autopilot Loop: Drink your morning tea without screens, walk a different route, or voice one opinion you normally swallow.",
+      "Work / Visibility: Before posting work or speaking in a meeting, replace 'Who do I think I am?' with 'I'm supposed to be here' and hit send anyway."
+    ],
+    "recallPrompt": "Where in your daily routine are you confusing numbing inertia with 'stability,' and which one C-level thought shows up most often?"
   },
   {
     "number": 3,
-    "title": "Stage I: Identity-First Living & Belief Before Proof (Lies 3–4)",
-    "context": "Identity sticks when behavior agrees, and belief often has to precede evidence.",
-    "whatToLearn": [
-      "Lie 3 ('I already am who I want to become'): Practice Living As If and Talking As If—claim your identity before the bank account, CV, or applause agrees.",
-      "Shrinking disguises itself as humility, politeness, or being easy-going, keeping you safe at the cost of selfhood.",
-      "Lie 4 ('This is going to work'): Understand the Reticular Activating System (RAS) as your brain's search engine that filters for threat or possibility.",
-      "Flip 'What if I fail?' into 'What if it works out?' to train your mind to spot options instead of worst-case scenarios."
+    "title": "Stage I — Lie 2: “I Can Handle Anything That Comes My Way”",
+    "context": "You have already survived storms that once felt unlivable; the LIE Method turns passive endurance into repeatable resilience.",
+    "chapterLearnings": [
+      "The LIE Method (Label, Install, Embody): Name the limiting belief to strip away its disguise as fact, install a bolder replacement even while it feels awkward, and embody it through action before confidence arrives — repetition turns rehearsal into muscle memory.",
+      "Fear Disguised as Logic: Checking an emotional weather forecast to guarantee clear skies shrinks your world until you cancel yourself — stepping out with an umbrella replaces the demand for safety with trust in your capacity to adapt.",
+      "Micro-Horizon Scaling: Shrink 'I can handle anything' down to the next ten minutes or one small choice — narrowing the time frame lowers nervous-system overwhelm so action becomes doable during a crisis.",
+      "Worth Is Present, Not Pending: Drawing on his dog Nelly waiting for a cue to earn a treat, Simon shows how childhood approval conditioned humans to treat love like wages and rest like a prize — expressing worth ends the exhausting 'earn it' loop.",
+      "Six Words of Belonging: Inviting bullied schoolmate Darren ('Walk with us to the rec') opened a doorway when Darren had planned not to be alive on Friday — unconditional inclusion acts as a life-altering nervous-system regulator."
     ],
     "keyTakeaways": [
-      "The car did not create the identity; the identity created the car—transformation starts with a decision, not proof.",
-      "Taking up space is not arrogance; it is honest alignment with who you are becoming.",
-      "Realism rarely builds anything remarkable; hope with its sleeves rolled up creates momentum in the absence of certainty.",
-      "Your 'normal' does not have to be the default you inherited—you can consciously design a chosen normal."
+      "Strength is not about never falling or crying in the shower—it is about rising again and reaching another morning.",
+      "Practice resilience during calm moments, not solely during emergencies, so it becomes automatic habit.",
+      "Usefulness often gets confused with worthiness in homes where being low-maintenance earned safety.",
+      "You do not need a perfect speech to support someone struggling; consistent, simple kindness matters most (and involve others if they are at risk)."
     ],
-    "proverbs": "Your normal doesn't have to be the default you were handed—it can be the life you consciously design. — Simon Gilham",
+    "proverbs": "“Strength isn’t about never falling; it’s about rising again.” — Simon Gilham<br><br>“You are not the storm—you’re the one walking through it, step by unsteady step.” — Simon Gilham<br><br>“You don’t have to earn your worth. You get to express it.” — Simon Gilham",
     "application": [
-      "Communication: Speak in meetings as if your value is nonnegotiable and ask, 'What would the me I'm becoming do right now?'",
-      "Mental Search Filter: Each morning this week, say 'This is going to work' aloud and take one small action toward it.",
-      "Life Design: Make two columns—'Inherited Normal' and 'Chosen Normal'—and question every draining pattern."
-    ]
+      "Survival Evidence List: Write down three crises you once thought would break you—hospital waits, financial fear, heartbreak—and feed that proof back to your nervous system.",
+      "Three Daily Reversals: Answer one compliment with a plain 'Thank you,' rest 10 minutes phone-away without earning it, and accept help without immediately repaying.",
+      "Social Leadership: Notice anyone standing at the edge of a group—use their name warmly, offer a plain invitation, and repeat it tomorrow."
+    ],
+    "recallPrompt": "What 'earn it' bargain are you currently running with your own nervous system, and how can you express your worth once today without performing for it?"
   },
   {
     "number": 4,
-    "title": "Stage I: Invisible Motion & Action Over Certainty (Lies 5–6)",
-    "context": "Confidence is not a prerequisite for taking risks; it is the result of taking risks.",
-    "whatToLearn": [
-      "Lie 5 ('Everything is already changing'): Like a seed splitting underground, the hardest transformation happens before visible shoots appear.",
-      "Micro-victories—honest conversations, pauses before old reactions, keeping quiet promises—compound into major breakthroughs.",
-      "Lie 6 ('I know what I'm doing'): Most capable people improvise; driving at night only requires headlights showing a few meters ahead.",
-      "Separate what is truly yours to carry from invisible emotional labor taken on to keep others comfortable."
+    "title": "Stage I — Lie 3: “I Already Am Who I Want to Become”",
+    "context": "Transformation begins with an identity decision before external proof arrives—the car, career, and respect follow the person you rehearse.",
+    "chapterLearnings": [
+      "Identity-First Living: Claim the identity before external proof exists, just as 1990s Apple ran 'Think Different' while struggling — acting like a leader beforehand shifts your posture and choices until reality catches up.",
+      "The Identity-Creates-Outcome Loop: Simon promised himself a Porsche at 11 and held quiet hope for the girl he met at 15 — rehearsing a future identity steers decades of small choices that eventually manufacture the outcome.",
+      "Rehearsal vs. Deception: Treat 'fake it till you make it' like learning to drive a manual car — clumsy stalling gives way to effortless shifting because repetition converts practice into embodied identity.",
+      "Talking As If: Nobody sees silent intentions; people read your voice and boundaries — narrating struggles as stepping stones and articulating standards unapologetically feeds your mind a new script and teaches others how to treat you.",
+      "Why We Shrink: Society rewards dimming yourself as 'politeness,' 'humility,' or being a 'team player' (as Simon felt beside polished graduates) — shrinking promises safety but quietly breeds invisibility and stagnation."
     ],
     "keyTakeaways": [
-      "Authenticity does not destroy—it frees; avoiding a quiet inner truth only makes it heavier over time.",
-      "When you say 'I don't know what I'm doing,' you often mean 'I don't feel like I belong here.'",
-      "Clarity and confidence arrive after you act, not before.",
-      "Responsibility was never about carrying more, but about carrying only what is truly yours."
+      "Becoming is not one cinematic leap; it is a thousand uncertain decisions inside ordinary life.",
+      "Your brain stays loyal to what is familiar longer than to what is true—wait for proof and you will wait forever.",
+      "Every contraction ('don't be too much') trades authenticity for someone else's comfort.",
+      "The real lie is not claiming your future identity early; it is believing you are not allowed to act like it yet."
     ],
-    "proverbs": "Responsibility was never about carrying more, but about carrying only what's truly yours. — Simon Gilham",
+    "proverbs": "“The car didn’t create the identity. The identity created the car.” — Simon Gilham<br><br>“Identity isn’t found—it’s claimed.” — Simon Gilham<br><br>“Don’t wait for life to give you a permission slip. Sign your own.” — Simon Gilham<br><br>“It’s safe to take up space.” — Simon Gilham",
     "application": [
-      "Daily Log: Write down three invisible micro-victories at the end of the day to prove motion is already happening.",
-      "Work Boundaries: Draw a line down a page—'What's Mine' vs. 'What's Not'—and stop rescuing others from their own choices.",
-      "Facing Uncertainty: Pick one task where you feel unqualified and take the next small step as if you trust yourself."
-    ]
+      "Future-Self Decision Filter: In one stalled area this week, ask 'What would the me I'm becoming do right now?' and execute one small matching action immediately.",
+      "Work Meetings: Speak up before your idea is over-polished and stop diluting points with disclaimers—let voice match belonging.",
+      "Language Edit: Swap apologetic self-descriptions for steady identity statements; write down your future traits and repeat, 'That's already me.'"
+    ],
+    "recallPrompt": "Where did you trim your edges this week to seem 'palatable' or 'easy-going,' and who actually benefits when you shrink?"
   },
   {
     "number": 5,
-    "title": "Stage II: Claiming Belonging & Permission to Want More (Lies 7–8)",
-    "context": "Growth itself triggers imposter syndrome; wanting more is not greed, it is evolution.",
-    "whatToLearn": [
-      "Lie 7 ('I'm supposed to be here'): Imposter syndrome interrogates your right to exist rather than your actual ability.",
-      "Belonging is a posture—like taking an assigned airplane seat without asking permission from the flight attendant.",
-      "Ask 'Who taught you that?' to trace inherited fears back to their source and separate their truth from yours.",
-      "Lie 8 ('It's safe to want more'): Desire and gratitude are dance partners; you can love your life and still build an extension."
+    "title": "Stage I — Lie 4: “This Is Going to Work”",
+    "context": "Between bold effort and visible proof lies a silent gap—guiding your attention toward possibility keeps motion alive long enough for pieces to lock.",
+    "chapterLearnings": [
+      "Jigsaw Without the Box Picture: Building a new life resembles sorting 1,000 scattered puzzle pieces with no lid image — patterns only become obvious in hindsight, so quitting during the silent middle guarantees you never see the whole picture.",
+      "Reticular Activating System (RAS) Search Engine: Your brain's attentional filter surfaces whatever query you type in — scanning habitually for threat multiplies evidence to stop, whereas training it to scan for possibility reveals overlooked allies, tools, and options.",
+      "Question Flip ('What If It Works Out?'): Moving from disaster-planning to creative defiance does not create fantasy — it turns optimism into 'hope with its sleeves rolled up' that keeps you acting through uncertainty.",
+      "Inherited vs. Chosen Normal: Witnessing a calm mother set a gentle supermarket boundary ('Maybe next time') exposed how Simon had mistaken tension and shame for universal rules — questioning 'normal' separates survival conditioning from chosen values."
     ],
     "keyTakeaways": [
-      "Fitting in is about blending in; belonging is about showing up whole.",
-      "The cage of old beliefs was never locked—it was just familiar.",
-      "Reasonable dreams trimmed to fit others' comfort zones will never set you on fire.",
-      "Your wants are signals from your future self pointing toward your next chapter."
+      "'Realism' often serves as wisdom-branded fear; bracing for disappointment rarely builds anything remarkable.",
+      "The world rarely applauds or validates your early changes—keeping motion without applause is where most people turn back.",
+      "Time passes whether you build toward your future or circle your doubts.",
+      "Chaos is not closeness, exhaustion is not ambition, and self-abandonment is not compromise."
     ],
-    "proverbs": "Your dream was never supposed to fit inside someone else's comfort zone. — Simon Gilham",
+    "proverbs": "“Sometimes belief itself is the evidence.” — Simon Gilham<br><br>“Normal isn’t always healthy; often, it’s dysfunction dressed as virtue.” — Simon Gilham<br><br>“Your normal doesn’t have to be the default you were handed—it can be the life you consciously design.” — Simon Gilham",
     "application": [
-      "Posture Shift: For one week, roll your shoulders back, make eye contact, and silently say 'I'm supposed to be here' when entering any room.",
-      "Reframe Desire: Name one bold desire you have been downsizing, say it aloud, and take one tiny step toward it.",
-      "Mindset Check: When guilt arises over wanting more, ask whose scarcity story you are repeating."
-    ]
+      "Morning LIE Practice: Name one area where you are waiting for proof, say 'This is going to work' aloud every morning for a week, and take one matching daily step.",
+      "Worst-Case Interrupt: Each time your brain spirals on 'What if I fail?', deliberately run a second query: 'What if it works out—what would I notice first?'",
+      "Two-Column Normal Audit: Split a page into 'Inherited Normal' and 'Chosen Normal'; circle supportive habits and mark draining cultural/family rules for revision."
+    ],
+    "recallPrompt": "What draining pattern have you been calling 'just how things are' that you witnessed someone else handle with far more gentleness?"
   },
   {
     "number": 6,
-    "title": "Stage II: Letting Go & Trusting Beyond the 'How' (Lies 9–10)",
-    "context": "The bridge to your new life builds itself under your feet, one small act of courage at a time.",
-    "whatToLearn": [
-      "Lie 9 ('I'm happy to let go'): Releasing others' expectations ends the exhaustion of constant self-editing and auditioning.",
-      "Acknowledge invisible losses—estrangement, faded friendships, and relationships that never lived up to what you hoped.",
-      "Lie 10 ('The how doesn't matter'): Control is a seductive illusion; waiting for a complete map keeps you stuck in planning mode.",
-      "Recognize signs you have outgrown something: you have to shrink to fit, replay the past, or feel relief imagining walking away."
+    "title": "Stage I — Lie 5: “Everything Is Already Changing”",
+    "context": "Real change rarely arrives with fireworks—it compounds silently underground through invisible choices and unspoken truths finally named.",
+    "chapterLearnings": [
+      "Subterranean Seed Growth: Recognize that roots anchor underground long before a visible shoot breaks the surface — quiet persistence on ordinary days builds the hidden structure behind sudden-looking breakthroughs.",
+      "Invisible Micro-Victories: Waiting for dramatic milestones makes steady growth feel invisible — honoring humble wins (drinking water instead of numbing, silencing a phone to listen, not reacting on an old trigger) proves compounding motion is already underway.",
+      "Cost of Polite Avoidance: Staying busy, cracking jokes, and saying 'Everything's fine' while tension sits in your chest temporarily postpones discomfort — yet the hidden truth grows heavier underground until honest acknowledgment brings immediate relief."
     ],
     "keyTakeaways": [
-      "Protecting your peace is not a betrayal of anyone; it is a commitment to reality.",
-      "You did not lose people because you were not enough; you lost them because they were not capable of seeing you.",
-      "Clarity is earned in the walking, not in the waiting—momentum reveals unexpected resources and allies.",
-      "Outgrowing an old life does not mean it was wasted; it taught you what you needed to reach this chapter."
+      "You are not stuck at the starting line waiting for a magical fresh start; you are already mid-race.",
+      "Change is seldom cinematic—progress hides inside uncelebrated routines, boundaries, and choosing not to quit on quiet Sundays.",
+      "You do not need to dismantle your entire life today just to admit a private truth to yourself.",
+      "Avoiding an unspoken truth rarely protects you; it only leaves you lonelier inside your own company."
     ],
-    "proverbs": "The life you've outgrown was not wasted. — Simon Gilham",
+    "proverbs": "“Change is seldom cinematic.” — Simon Gilham<br><br>“Motion is miraculous, even if you’re the only one who knows it.” — Simon Gilham<br><br>“Authenticity doesn’t destroy—it frees.” — Simon Gilham",
     "application": [
-      "Closure Practice: Write an unsent letter pouring out everything left unsaid to validate and release invisible grief.",
-      "Action Over Planning: Write down a goal as if it is already true, add 'The how doesn't matter,' and take one step today.",
-      "Audit: List one habit, role, or commitment that belongs to an older version of you and loosen your grip on it."
-    ]
+      "Micro-Victory Log: End the day by listing three invisible wins—a paused reaction, a hard message sent, or a promise kept to yourself.",
+      "Private Truth Prompt: Finish the sentence 'The truth I'm afraid to say is...' on paper without forcing any immediate dramatic action; note what you fear vs. what honesty unlocks.",
+      "Daily Anchor: Whisper 'Everything is already changing' on days when external results appear frozen."
+    ],
+    "recallPrompt": "What quiet truth have you been distracting yourself from with busyness or humor—and what relief opens if you simply name it to yourself today?"
   },
   {
     "number": 7,
-    "title": "Stage II: Dropping Apologies & Old Survival Strategies (Lies 11–12)",
-    "context": "The self you needed then is not the self you need now.",
-    "whatToLearn": [
-      "Lie 11 ('I'm not sorry'): Stop dragging an invisible suitcase chained to your wrist filled with other people's expectations.",
-      "Examine the first version of love you learned—whether walking on eggshells, self-sacrifice, or earning affection.",
-      "Lie 12 ('I don't need the old survival strategies anymore'): Roles like people-pleaser, perfectionist, or avoider kept you safe, but now restrict growth.",
-      "Nostalgia for your old self does not mean you are meant to return; missing something is not the same as needing it."
+    "title": "Stage I — Lie 6: “I Know What I’m Doing”",
+    "context": "No one mails you a certificate to run your own life; clarity follows headlights-length motion, and peace comes from dropping what isn't yours.",
+    "chapterLearnings": [
+      "Headlights-Length Navigation: Driving a winding country road at night reveals only a few meters ahead — trusting the next stretch to appear as you drive replaces paralysis from demanding a fully lit route before moving.",
+      "Confidence Follows Action: Waiting to feel qualified guarantees delay because no credential exists for first-time life chapters — acting with trembling hands produces the very mistakes and reps that turn awkwardness into real competence.",
+      "Invisible Labor & Over-Responsibility: Growing up reading household moods like weather forecasts turns care into compulsive fixing and exhaustion — mistaking someone else's comfort for your job description quietly erases your own needs.",
+      "Boundary Clarity (Mine vs. Not Mine): Separating your healing, boundaries, and dreams from others' reactions frees you from martyrdom — letting adults meet the consequences of their own choices is clarity, not cruelty."
     ],
     "keyTakeaways": [
-      "You do not owe the world your smallness; your presence, needs, and truth do not require disclaimers.",
-      "Love makes room—you can choose a new definition of love that does not ask you to shrink or apologize.",
-      "Integrity is honoring who you are now, not staying loyal to a former survival role.",
-      "Thank your younger self for keeping you afloat, then release the heavy armor."
+      "Most people who look effortlessly confident are improvising more consistently than those who freeze.",
+      "Saying 'I don't know what I'm doing' often masks 'I don't feel like I belong here'—growth is supposed to feel awkward.",
+      "Compare your full behind-the-scenes honestly rather than measuring it against everyone else's highlight reel.",
+      "You are not here to be the constant buffer or emotional fixer; others need you whole, not depleted."
     ],
-    "proverbs": "The self you needed then is not the self you need now. — Simon Gilham",
+    "proverbs": "“Confidence, it turns out, isn’t a prerequisite for taking risks. It’s the result of taking risks.” — Simon Gilham<br><br>“Responsibility was never about carrying more, but about carrying only what’s truly yours.” — Simon Gilham<br><br>“Love doesn’t require martyrdom.” — Simon Gilham",
     "application": [
-      "Work Communication: Remove softening qualifiers like 'just my two cents' or 'ignore me' when sharing clear ideas.",
-      "Two-Line Rewrite: Write an old survival habit alongside your new rule (e.g., 'Old me explained; new me decides').",
-      "Boundary Practice: Decline one draining invitation this week with a polite 'no' and no elaborate apology."
-    ]
+      "Past-Improvisation Log: Write three past situations where you moved forward without knowing the full plan and note what confidence emerged afterward.",
+      "Two-Column Responsibility Split: Draw a center line labeled 'What's Mine' and 'What's Not'; list every stressor weighing on you and practice mentally setting down items on the right.",
+      "Daily Hand-Back: Identify one mood, delay, or conflict you rush to fix for someone else and let it sit unrescued for 24 hours."
+    ],
+    "recallPrompt": "Whose emotional weather are you still trying to forecast and fix, and what single burden on the 'Not Mine' side can you hand back today?"
   },
   {
     "number": 8,
-    "title": "Stage II: Choosing Presence Over Applause (Lie 13)",
-    "context": "True power is never found in a spotlight—it is in the quiet, steady presence of someone who is real.",
-    "whatToLearn": [
-      "Lie 13 ('I don't want applause—I'm doing this for myself'): Stop curating your life for an invisible audience.",
-      "Micro-performances—toning down enthusiasm, forcing smiles, hiding messy details—bury the real you beneath a mask.",
-      "Trade performance for presence by allowing yourself to be seen honestly rather than perfectly polished.",
-      "Transitioning into Stage III means shifting allegiance from the past to the future you."
+    "title": "Stage II — Lie 7: “I’m Supposed to Be Here”",
+    "context": "Imposter syndrome interrogates your right to exist in rooms you earned—claim your assigned seat through posture before tracing who taught you to doubt it.",
+    "chapterLearnings": [
+      "The Imposter Syndrome Paradox: Moving into bigger roles and relationships triggers self-doubt precisely because you are stretching — questioning whether you belong measures expansion rather than unworthiness.",
+      "Airplane Seat Belonging: Walk into earned rooms the way you take your assigned plane seat without asking permission — closing the gap between external arrival and internal entitlement stops you from hustling to justify your presence.",
+      "Body-Led Presence: Posture feeds self-concept — entering a room with shoulders back, grounded feet, eye contact, and calm voice signals both to your nervous system and observers that you came to participate, not blend into the wallpaper.",
+      "Inherited Maps ('Who Taught You That?'): Early tones, sighs, and offhand comments ('People like us don't...') hand you someone else's fear-driven map — attributing that voice to its original owner breaks the spell so you stop living inside an unlocked cage."
     ],
     "keyTakeaways": [
-      "You do not need to be impressive to be powerful; choose depth over decoration and substance over show.",
-      "If nobody ever witnessed a goal or milestone, ask whether it would still matter to you.",
-      "Honesty is more magnetic than perfection—lowering the wall invites real belonging.",
-      "The deepest loyalty you can show is to the future version of yourself."
+      "Imposter syndrome attacks your right to be present even more deeply than it attacks your skills.",
+      "Fitting in means blending in by muting your history; belonging means showing up whole, even if your voice trembles.",
+      "Those who handed you limiting beliefs were navigating their own fears—not forecasting your limits.",
+      "Naming the origin of a belief lets you honor their effort while choosing a new map without betrayal."
     ],
-    "proverbs": "It's safe to be seen—exactly as you are. — Simon Gilham",
+    "proverbs": "“You don’t hustle for a seat with your name already on it.” — Simon Gilham<br><br>“Fitting in is about blending in; belonging is about showing up whole.” — Simon Gilham<br><br>“You’re not lost—you’re just following a map that wasn’t drawn for you.” — Simon Gilham<br><br>“That was their truth. It doesn’t have to be mine.” — Simon Gilham",
     "application": [
-      "Decision Filter: Before chasing a new goal, ask 'Who is this truly for?'",
-      "Daily Authenticity: Admit you are tired, ask for help, or share an unpolished idea in one conversation this week.",
-      "Energy Check: Notice which rooms trigger your rehearsed persona and practice dropping the act slightly."
-    ]
+      "7-Day Room-Entry Protocol: Each time you enter a meeting, social event, or living room this week, roll shoulders back, breathe deeply, sit closer to the front, and silently state 'I'm supposed to be here.'",
+      "Source Audit: Catch the next wave of self-doubt and ask 'Whose voice is that?'—journal or write a reassuring note to the younger version who first absorbed it.",
+      "Contribute, Don't Perform: Share one honest, unpolished idea in a group setting this week rather than waiting until it feels bulletproof."
+    ],
+    "recallPrompt": "When you hesitate to speak up in a new room, whose voice or disappointment are you actually hearing—and is that cage really locked?"
   },
   {
     "number": 9,
-    "title": "Stage III: Claiming Freedom & The Future You (Lies 14–15)",
-    "context": "Real freedom isn't granted. It's claimed.",
-    "whatToLearn": [
-      "Lie 14 ('I'm already free'): Most cages are closed by habit rather than iron—stop waiting for external permission to turn the handle.",
-      "Step out of lingering roles (the fixer, strong friend, overachiever, quiet one) that now feel like straitjackets.",
-      "Lie 15 ('I'm doing this for the future me'): Treat daily discipline, boundaries, and rest as compounding investments in your future self.",
-      "Question inherited timelines: no one ever truly feels 'on time,' and comparison creates an illusion of being behind."
+    "title": "Stage II — Lie 8: “It’s Safe to Want More”",
+    "context": "Desire is not ingratitude or greed—it is a compass from your future self signaling you have outgrown an old house and need room to build bigger.",
+    "chapterLearnings": [
+      "Desire Amplifies Gratitude: Cultural warnings ('be content,' 'others have it worse') falsely pit gratitude against ambition — loving the shelter you built while building an extension treats gratitude as the foundation and desire as natural evolution.",
+      "Nervous-System Threat Association: Feeling guilt when wanting more stems from early conditioning linking hunger to disapproval or danger — naming desires aloud retrains your nervous system to treat wanting as curiosity rather than threat.",
+      "Triggering Others' Scarcity: Expressing bold goals unsettles people still playing small because it mirrors their suppressed dreams — resisting the urge to justify your appetite protects your vision from shrinking back to fit their comfort.",
+      "Reasonable vs. Untested Dreams: Trimming ambitions to stay polite and 'realistic' strips away the energy that wakes you excited — dreams dismissed as unreasonable are often simply untested paths awaiting a pioneer."
     ],
     "keyTakeaways": [
-      "You do not owe the world a consistent performance; you owe yourself a truthful life.",
-      "Your future self is the only audience that truly matters when today's effort feels invisible.",
-      "You are not late—you are moving at your own pace and right on time for the life that fits you.",
-      "Every hard choice made today sends a signal forward: 'I believe you are worth it.'"
+      "Wanting deeper meaning, love, or aliveness does not erase appreciation for what already exists.",
+      "The victory lies in admitting the desire and making the ask—even when the external answer is 'no.'",
+      "History and progress belong to people willing to look audacious before their path is proven.",
+      "Stop asking permission from the past version of you that felt safer wanting less."
     ],
-    "proverbs": "No one ever really feels on time. We're all pretending. We're all making it up as we go along. — Simon Gilham",
+    "proverbs": "“Desire doesn’t undermine gratitude, it amplifies it.” — Simon Gilham<br><br>“Your soul isn’t greedy—it’s growing.” — Simon Gilham<br><br>“Your dream was never supposed to fit inside someone else’s comfort zone.” — Simon Gilham<br><br>“Wanting more isn’t greed—it’s growth.” — Simon Gilham",
     "application": [
-      "Role Reset: Finish two sentences in a journal—'I'm tired of being the one who...' and 'What I really want is to be the one who...'",
-      "Future-Self Anchor: When temptation to quit hits, picture yourself one year from now living inside today's disciplined choices.",
-      "Timeline Check: Whenever you feel behind, ask 'Behind compared to whom? Who made them the standard?'"
-    ]
+      "LIE Method — Name One Bold Want: Write down one desire you talked yourself out of ('unreasonable'), say it aloud, and take one step—book the solo trip, enroll, or express the need.",
+      "Guilt Interrupter: Whenever 'Shouldn't I just be grateful?' surfaces, pair it with 'I love what I have, and it's safe to want more.'",
+      "Undiluted Vision Test: Rewrite one watered-down goal without shrinking it for realism; replace caution with 'I'm not here to be realistic. I'm here to change things.'"
+    ],
+    "recallPrompt": "What ambition have you been trimming down to sound sensible, and what small ask this week would let your future self know you heard it?"
   },
   {
     "number": 10,
-    "title": "Stage III: Trusting Hard Work & Self-Acceptance (Lies 16–17)",
-    "context": "You are not falling apart. You are falling into place.",
-    "whatToLearn": [
-      "Lie 16 ('The harder the work is, the more I trust it'): Resistance is not a red flag—just like strength training, growth requires pushing past comfort.",
-      "Build a museum for old beliefs: honor them behind glass for how they helped you survive, but stop living inside them.",
-      "Lie 17 ('There's nothing wrong with me'): The belief that you are broken is inherited dust covering an intact diamond.",
-      "Reframe your past with compassion rather than trying to edit or fix what already happened."
+    "title": "Stage II — Lie 9: “I’m Happy to Let Go”",
+    "context": "Outgrowing one-sided roles brings real grief over invisible losses—yet releasing what cannot meet you opens space for peace without performance.",
+    "chapterLearnings": [
+      "Fractures & One-Sided Carrying: Exhaustion sets in slowly when you edit yourself to audition for approval — pausing efforts to force conversations exposes whether mutual investment exists or if only your self-erasure held the dynamic together.",
+      "Estrangement & Accountability: Stepping back from family or close ties usually follows years of circling conversations, not whim — titles like 'parent' or 'sibling' describe roles, not immunity from accountability, so asking what made staying impossible matters more than judging the exit.",
+      "Dual Grief of Invisible Losses: You can mourn someone still alive and unreachable—grieving both the relationship that ended and the closeness you kept waiting for yet never had — validating unacknowledged pain begins genuine healing.",
+      "Cycle-Breaking Legacy: Setting firm boundaries and releasing unreciprocated roles halts generational habits of shrinking and fixing — choosing peace without defending yourself models healthy self-respect for those watching you."
     ],
     "keyTakeaways": [
-      "Ask 'Is it hard because it's wrong, or hard because it matters?' and 'Am I tired because I'm lost, or because I'm climbing?'",
-      "You are not bound to the beliefs or mistakes that built you; growth now comes from desire rather than shame.",
-      "You are not a problem to be solved—you are a person to be understood.",
-      "Radical self-acceptance means holding space for your needs without treating yourself as a never-ending repair project."
+      "Silence after setting a boundary feels heavy at first, yet it gradually turns into relief from no longer contorting yourself.",
+      "You can hold love and still refuse harm; honoring history never obliges you to keep reliving it.",
+      "Letting someone notice 'You've changed' without rushing to defend yourself signals genuine arrival.",
+      "Peace in your own company and effortless 'no's are quieter—but stronger—evidence of growth than applause."
     ],
-    "proverbs": "You are not bound to the beliefs or mistakes that built you. — Simon Gilham",
+    "proverbs": "“Protecting your peace is not a betrayal of anyone. It’s a commitment to reality.” — Simon Gilham<br><br>“Accountability doesn’t expire with closeness.” — Simon Gilham<br><br>“You didn’t lose them because you weren’t enough. You lost them because they weren’t capable of seeing you.” — Simon Gilham<br><br>“Sometimes the greatest gift is not reconciliation, but release.” — Simon Gilham",
     "application": [
-      "Reframing Struggles: Replace 'I always mess up' with 'That was a mistake, not a flaw' or 'I'm learning, not broken.'",
-      "Past Closure: When shame surfaces, reply 'That was me then. This is me now.'",
-      "Growth Mindset: Write one old limiting belief alongside a bolder replacement designed for your future self."
-    ]
+      "Unsent Letter Ritual: Write a raw, unfiltered letter to a living-yet-absent parent, sibling, friend, or ex naming everything unsaid; keep, burn, or bury it to validate invisible grief.",
+      "Effort Pause: Notice one relationship where you always initiate or fill awkward silence—step back once and observe honestly what arrives from the other side.",
+      "Somatic Grounding: When grief surfaces, place a hand over your heart and say 'I am allowed to grieve what was missing. My pain is real.'"
+    ],
+    "recallPrompt": "Which invisible loss—a closeness that never arrived or a role that finally broke—still waits for you to name it without defending yourself?"
   },
   {
     "number": 11,
-    "title": "Stage III: Permission to Pivot & Refusing to Quit (Lies 18–19)",
-    "context": "Growth isn't about carrying more. It's about carrying only what matters.",
-    "whatToLearn": [
-      "Lie 18 ('Changing my mind is OK'): You are a garden, not a monument—pruning, replanting, and pivoting reflect life, not fickleness.",
-      "Surprise is the opposite of autopilot; doing unexpected things keeps you curious about who you can become.",
-      "Lie 19 ('I don't want to quit'): Like a tree in winter storing energy underground, progress is often invisible right before a breakthrough.",
-      "Sweating the small stuff is simply information pointing to older stories that still need attention."
+    "title": "Stage II — Lie 10: “The ‘How’ Doesn’t Matter”",
+    "context": "Obsessing over every step before starting paralyzes change; the bridge builds itself beneath your feet only after you leap into motion.",
+    "chapterLearnings": [
+      "Control as a Seductive Illusion: Spreadsheets, backup plans, and premature 'how' questions often act as fear disguised as logic — waiting for total certainty guarantees inaction because real transformation cannot be choreographed before you enter it.",
+      "Cold Pool Leap Effect: Dipping toes endlessly never warms the water; only jumping delivers clarity and courage — similarly, stepping forward while doubting shifts progress measurement from immediate results to faithful movement.",
+      "Momentum Creates Resources: Acting with commitment rearranges what you notice and invite — unexpected allies, skills, and practical steps reveal themselves in motion as you lay stones one courageous act at a time.",
+      "Recognizing Outgrown Fits (Pinching Shoes): Like shoes that suddenly pinch, silent shifts in taste and tolerance flag when a job, role, or habit belongs to a former chapter — honoring its past role lets you step out without calling history wasted."
     ],
     "keyTakeaways": [
-      "Loyalty to yesterday's choices at the expense of today's truth is not commitment—it is self-abandonment.",
-      "You do not have to see the roots; you just have to keep watering through gray, quiet seasons.",
-      "Carry only what aligns with who you are becoming—peace, values, and relationships that feel like home.",
-      "Sometimes becoming your future self means standing calmly in who you are rather than fighting to change someone's mind."
+      "Clarity is earned in the walking, not in the waiting; resolve beats knowing every step upfront.",
+      "Four signs you have outgrown something: shrinking to fit, replaying the past more than imagining the future, feeling relief at leaving, and no longer recognizing yourself in the role.",
+      "Hindsight makes the 'how' look inevitable only because someone refused to stop walking.",
+      "Faith is not the absence of doubt—it is taking the next step while doubt is still loud."
     ],
-    "proverbs": "Growth isn't about carrying more. It's about carrying only what matters. — Simon Gilham",
+    "proverbs": "“Control is a seductive illusion.” — Simon Gilham<br><br>“Clarity is earned in the walking, not in the waiting.” — Simon Gilham<br><br>“The life you’ve outgrown was not wasted.” — Simon Gilham",
     "application": [
-      "Permission Slip: Write 'I don't need to want what I used to want' and take one shaky step toward a needed pivot.",
-      "Break Autopilot: List five things you never did because you are 'not that kind of person,' and try one.",
-      "Persistence Check: On a discouraging day, ask 'If this were working and guaranteed, how would I act today?' and do that."
-    ]
+      "LIE Method — Release the Map: Describe a dream as already true, write 'The how doesn't matter' underneath, and take one tiny step today without planning steps 2 through 10.",
+      "Outgrown Inventory: List one job habit, friendship dynamic, or family role showing pinching-shoe signs; decide whether to adjust it or let it quietly expire.",
+      "Daily Momentum Metric: Score your day by whether you moved forward on one uncertain step rather than whether the full outcome appeared."
+    ],
+    "recallPrompt": "What 'how' question is masquerading as practical planning right now—and what single toe-off-the-edge step would replace waiting with momentum?"
   },
   {
     "number": 12,
-    "title": "Stage III: Not Waiting Anymore & Grounding Truths (Lie 20)",
-    "context": "Waiting doesn't make you ready. It only delays your becoming.",
-    "whatToLearn": [
-      "Lie 20 ('I'm not waiting anymore'): Readiness is not a prize at the end of the patience line—it is a muscle built in motion.",
-      "Distinguish 'stuck' (having no options) from 'stalling' (a choice disguised as waiting for the right time).",
-      "Write a personal oath (a to-be list, not a to-do list), practice a daily As If ritual, and forgive your old self.",
-      "Anchor in the 10 Grounding Truths: outgrowing is survival, leaving can be graduating, and success is how you feel rather than what you own."
+    "title": "Stage II — Lie 11: “I’m Not Sorry”",
+    "context": "Dropping the reflex to apologize for your needs and space frees you from carrying someone else's suitcase—and lets you choose a love that makes room.",
+    "chapterLearnings": [
+      "The Chained Suitcase Metaphor: Apologizing reflexively ('just my two cents,' 'sorry to let you down') drags a suitcase packed with others' criticisms everywhere you go — dropping it breaks old rules designed by people who felt safer when you stayed small.",
+      "Energy-Level Apologies: Shrinking goes beyond the word 'sorry' into hiding wins, softening boundaries, and explaining rest — noticing both verbal and energetic disclaimers restores rooted, unapologetic presence without arrogance.",
+      "First Blueprint of Love: Early household tones teach unspoken rules about affection—whether walking on eggshells or earning love via self-sacrifice — confusing familiar intensity (drama, jealousy, control) with devotion traps adults in repetition.",
+      "Love Makes Room (Nan's Story): When rain soaked Simon at a county fair, his nan dressed him in her oversized slacks tucked into wellies and marched right back out — modeling strong gentleness that adapts to messiness instead of canceling joy or demanding perfection."
     ],
     "keyTakeaways": [
-      "Life is not a rehearsal—today is for living, and some doors only open as you walk toward them.",
-      "The only guarantee waiting gives you is the regret of never having tried.",
-      "You did not become someone new; you remembered who you were before inherited scripts made you smaller.",
-      "The happiest people are not those who got it right the first time—they are the ones who kept trying."
+      "You do not owe the world your smallness; your presence is not an inconvenience needing disclaimers.",
+      "We often pursue love that feels familiar rather than love that feels nourishing until we inspect our first blueprint.",
+      "Naming the love you first witnessed breaks autopilot repetition without requiring blame.",
+      "Choosing a spacious, gentle love starts with treating yourself without shame or apology."
     ],
-    "proverbs": "The most powerful lie you'll ever live is the one you choose for yourself. — Simon Gilham",
+    "proverbs": "“You don’t owe the world your smallness.” — Simon Gilham<br><br>“Sometimes, we pursue the love we never got, not because it feels good, but because it feels familiar.” — Simon Gilham<br><br>“You get to rewrite what love looks like—and you don’t need permission to start.” — Simon Gilham",
     "application": [
-      "Break the Wait: Name one thing you have postponed, declare 'I'm not waiting anymore,' and take one messy action today.",
-      "Personal Declaration: Complete the sentence 'The empowering lie I choose to live is...' and act on it every morning.",
-      "Presence Over Possessions: Measure success this week by how peaceful and alive you feel rather than external milestones."
-    ]
+      "One-Hour No-Sorry Reset: Track and delete filler apologies at work and in texts ('just my two cents,' 'ignore me,' apologizing for declining an invite while resting).",
+      "Love Blueprint Rewrite: Complete 'The first version of love I saw taught me that love was...' and underneath write a concrete new standard built around space and safety.",
+      "Everyday Kindness Test: The next time plans go sideways with a partner, kid, or yourself, practice the 'oversized slacks' response—adapt playfully and keep going."
+    ],
+    "recallPrompt": "What habitual disclaimer did you attach to an opinion or boundary recently, and does your current standard of love 'make room' for your messy, real self?"
+  },
+  {
+    "number": 13,
+    "title": "Stage II — Lie 12: “I Don’t Need the Old Survival Strategies Anymore”",
+    "context": "Old armor—people-pleasing, perfectionism, avoidance—earned your gratitude by keeping you afloat, not a lifetime lease on your future.",
+    "chapterLearnings": [
+      "Gratitude Without Lifetime Tenancy: People-pleasing kept you included, perfectionism kept you safe, and avoidance blocked pain — honoring those strategies as useful chapters rather than your permanent identity prevents old survival armor from crushing new growth.",
+      "Guilt as a Standards Indicator: Shedding leaves like a tree feels unnatural to humans who grieve familiar dynamics — bittersweet guilt when setting boundaries reflects rising standards and others' discomfort mirroring back, not cruelty or betrayal.",
+      "Nostalgia vs. Need: Missing easy compliance or friendships built around your smaller self tricks you into thinking you belong back there — separating warm nostalgia from genuine alignment keeps you moving forward.",
+      "Thanking the Younger Protector: Caution often lingers long after danger ends (triple-checking texts, hiding opinions) — explicitly thanking the vigilant child who kept you safe releases them from guard duty so your adult self can lead unguarded."
+    ],
+    "keyTakeaways": [
+      "Integrity means being honest about who you are now, not staying consistent with who you used to be.",
+      "Discomfort during change signals reprogramming in action, not that your boundaries are too harsh.",
+      "Those who genuinely care will cheer your evolution; those who cling to your smaller version reveal misalignment.",
+      "You start your next chapter from wisdom, not from scratch."
+    ],
+    "proverbs": "“Growth is not betrayal.” — Simon Gilham<br><br>“Missing something isn’t the same as needing it again.” — Simon Gilham<br><br>“The self you needed then is not the self you need now.” — Simon Gilham<br><br>“You don’t owe consistency to a version of yourself who didn’t know what you know now.” — Simon Gilham",
+    "application": [
+      "Two-Line Before / After Script: Write one old survival line and one replacement line (e.g., 'Old me explained; new me decides') and practice living line two this week.",
+      "Release Note to Younger Self: Write 'Thank you for everything you did to keep me safe. Now I choose to move forward unshielded, unhidden, free' to retire an outdated armor role.",
+      "Energy Boundary: Leave one draining event early or let one message wait until morning without crafting a paragraph of justification."
+    ],
+    "recallPrompt": "Which heroic survival strategy (pleasing, perfecting, avoiding) kept your younger self safe back then—and how is it shrinking your room to live today?"
+  },
+  {
+    "number": 14,
+    "title": "Stage II — Lie 13: “I Don’t Want Applause—I’m Doing This for Myself”",
+    "context": "Curating a life that looks impressive turns you into a supporting actor in your own story; trading performance for presence reclaims authorship.",
+    "chapterLearnings": [
+      "Looking Successful vs. Feeling Fulfilled: Chasing invisible audiences through curated feeds, safe titles, or highlight-reel relationships builds decoration without depth — the louder external applause grows, the fainter your inner sense of belonging becomes.",
+      "The Unwitnessed Litmus Test: Asking 'If nobody ever witnessed this, would it still matter to you?' exposes borrowed goals immediately — redirecting loyalty away from applause restores energy for choices built from the inside out.",
+      "Performance as Protection (First-Date Mask): Just as first dates trigger careful outfits, rehearsed tales, and self-editing to seem impressive, daily micro-performances bury authenticity — dropping the mask admits nerves and exhaustion, inviting magnetic, honest connection.",
+      "Pivot Into Stage III: Once old programming and performance habits loosen, your core driver flips — shifting loyalty from pleasing onlookers to serving the future self waiting on the other side makes discipline sustainable."
+    ],
+    "keyTakeaways": [
+      "True power resides in calm, real presence—never in external spotlights or filtered perfection.",
+      "Micro-performances (forced smiles, muting wins, agreeing to keep peace) accumulate until you feel lonely even in company.",
+      "Presence over polish lowers the wall between you and others, proving you are lovable unedited.",
+      "Your deepest loyalty belongs to the future you who will inherit today's quiet investments."
+    ],
+    "proverbs": "“You don’t need to be impressive to be powerful.” — Simon Gilham<br><br>“The more you perform, the less you belong to your own story.” — Simon Gilham<br><br>“It’s safe to be seen—exactly as you are.” — Simon Gilham",
+    "application": [
+      "Unwitnessed Audit: Review your top three current goals and cut or revise any pursuit that loses meaning if no one on social media or at work ever knew about it.",
+      "One Unedited Moment: In one conversation today, skip the highlight reel—admit you feel tired, unsure, or excited without toning yourself down.",
+      "Audience Shift: Post, speak, or build one thing purely for your own joy and standards this week."
+    ],
+    "recallPrompt": "If zero people ever applauded or posted about your current path, which part would you drop—and which part would feel even more alive?"
+  },
+  {
+    "number": 15,
+    "title": "Stage III — Lie 14: “I’m Already Free”",
+    "context": "External permission never arrives; the cage door was never locked—step out of exhausted legacy roles and claim honesty as your own authority.",
+    "chapterLearnings": [
+      "The External Permission Trap: Waiting for parents, partners, or peers to understand before acting outsources your freedom — disguising self-abandonment as 'politeness' and fear of shining as 'humility' leaves your life perpetually on hold.",
+      "Unlocked Door Realization: Standing frozen waiting for a key misses the reality that habit and belief—not iron bars—keep the door shut — simply trying the handle proves real freedom is claimed, never granted from outside.",
+      "Mask Fatigue (Lingering Roles): Playing the 'good child,' 'strong friend,' 'overachiever,' 'provider,' or 'quiet one' produces bone-deep fatigue rest cannot fix — nobody checks in on someone who rehearses never needing support."
+    ],
+    "keyTakeaways": [
+      "You are not here to be universally understood; you are here to be honest and free in your own skin.",
+      "Most cages are not locked—they are simply familiar.",
+      "Stepping out of an expected role (crying, saying no, letting the mask drop) is truthfulness, not betrayal.",
+      "Permission claimed once must be practiced repeatedly when guilt urges you back into old lines."
+    ],
+    "proverbs": "“Real freedom isn’t granted. It’s claimed.” — Simon Gilham<br><br>“Most cages aren’t locked—they’re just familiar.” — Simon Gilham<br><br>“You do not owe the world a consistent performance. You owe yourself a truthful life.” — Simon Gilham",
+    "application": [
+      "Two-Sentence Unmasking: Finish 'I'm tired of being the one who...' and immediately write 'What I really want is to be the one who...' as a compass for one shift this week.",
+      "Try the Handle: Pick one decision where you are waiting for someone else's nod—grant yourself permission and take the first honest step anyway.",
+      "Let Others Wonder: Practice letting one minor misunderstanding sit unresolved instead of over-explaining yourself back into compliance."
+    ],
+    "recallPrompt": "Which legacy role ('the strong one,' 'the fixer,' 'the quiet one') leaves you tired in a way sleep cannot cure—and what happens if you set it down for one evening?"
+  },
+  {
+    "number": 16,
+    "title": "Stage III — Lie 15: “I’m Doing This for the Future Me”",
+    "context": "Unglamorous daily discipline is compound interest sent forward in time—drop borrowed timelines and stay loyal to the real person you are building.",
+    "chapterLearnings": [
+      "Compound Interest of Quiet Choices: Skipping scrolling to journal, choosing sleep, eating well, or holding a shaking boundary wins zero applause today — yet each choice compounds silently as an investment inherited by your 1-year and 5-year future self.",
+      "Rooting in Your 'Why' During Lonely Seasons: When effort feels invisible and progress moves slowly, shifting your audience from critics to your future self restores stamina — today's discomfort is service and loyalty, not punishment.",
+      "Illusion of Borrowed Timelines: Comparing your chapter against curated engagements, promotions, and trips triggers panic that you are late — recognizing that everyone improvises their pace strips arbitrary cultural clocks of their power."
+    ],
+    "keyTakeaways": [
+      "Your future self is already living the result of choices you made months or years ago—keep sending signals forward.",
+      "The future you is a real, steadier human—not an airbrushed superhero.",
+      "No one genuinely feels 'on time'; social comparison steals presence from the life you actually inhabit.",
+      "Release urgency to catch up so you can breathe, rest deeply, and choose boldly on your own clock."
+    ],
+    "proverbs": "“The sacrifices you make now aren’t punishment. They’re an investment.” — Simon Gilham<br><br>“No one ever really feels on time. We’re all pretending. We’re all making it up as we go along.” — Simon Gilham<br><br>“You’re not late. You’re right on time for the life that truly fits you.” — Simon Gilham",
+    "application": [
+      "1-Year / 5-Year Check-In: Picture a calmer, less reactive you one year out and five years out; pick one unglamorous habit today strictly as a gift to that person.",
+      "Comparison Interrupt: When scrolling sparks 'I'm behind,' immediately ask 'Behind compared to whom—and who made them the standard?' then close the app.",
+      "Loyal Promise: Speak aloud to your future self when tempted to bail: 'I'm not giving up on you; I'm loyal to you even when it's hard.'"
+    ],
+    "recallPrompt": "What single unglamorous choice today acts as a direct down payment on the peace of your future self one year from now?"
+  },
+  {
+    "number": 17,
+    "title": "Stage III — Lie 16: “The Harder the Work Is, the More I Trust It”",
+    "context": "Idolizing effortless flow misreads struggle as failure; like strength training, friction is the exact rite of passage forging your next level.",
+    "chapterLearnings": [
+      "Resistance as Hypertrophy (Gym Analogy): Easy reps never grow muscle; the final burning, shaky lifts trigger breakdown and stronger rebuilding — applying that lens reframes emotional friction and hard boundaries as proof of growth rather than wrong turns.",
+      "Alignment Can Feel Like Friction: Contrary to feel-good myths that 'meant to be' feels smooth, outgrowing your past pulls hard at your ankles — evaluating paths by meaning and depth instead of ease keeps you climbing instead of retreating.",
+      "Diagnostic Reframe Questions: Replace 'Why is this so hard?' with 'Am I tired because I'm lost or because I'm climbing?' — targeted questions convert overwhelm into clarity about what the struggle is building.",
+      "Museum for Old Beliefs: Treating old inherited beliefs ('I'm bad with money,' 'I'll always be anxious') like artifacts behind glass lets you visit them with gratitude without living inside them — replanting roots builds beliefs fit for your current size."
+    ],
+    "keyTakeaways": [
+      "Fairytales end where struggle ends; real breakthroughs arrive right beside exhaustion and doubt.",
+      "The inner voice shouting 'This is too much!' is often loud conditioning, not an accurate compass.",
+      "Friction is not failure and delay is not disaster—you are falling into place, not falling apart.",
+      "Outgrowing an old belief feels temporarily cold, like removing a tight coat before the new one warms up."
+    ],
+    "proverbs": "“Friction isn’t failure. Delay isn’t disaster.” — Simon Gilham<br><br>“You’re not falling apart. You’re falling into place.” — Simon Gilham<br><br>“Beliefs are just thoughts with roots—you’re allowed to replant them, whenever you choose.” — Simon Gilham<br><br>“You are not bound to the beliefs that built you.” — Simon Gilham",
+    "application": [
+      "Hardness Check: Next time you consider quitting a worthwhile goal, write down: 'Is it hard because it's wrong, or hard because it matters?' and name one skill the resistance is training.",
+      "Museum Card Exercise: Pick one cramped belief, put it 'behind glass' ('That helped me survive, it doesn't serve me now'), and write one bolder replacement to rehearse daily.",
+      "Daily Filter: Ask 'Is this doubt coming from who I am now, or who I used to be?'"
+    ],
+    "recallPrompt": "In the hardest season you are facing right now, are you tired because you're lost—or tired because you're climbing toward something that matters?"
+  },
+  {
+    "number": 18,
+    "title": "Stage III — Lie 17: “There’s Nothing Wrong with Me”",
+    "context": "Stop treating yourself as a defect to fix—radical self-acceptance wipes dust off a diamond that was whole all along, reframing the past without shame.",
+    "chapterLearnings": [
+      "Growth From Desire vs. Shame: Hunting flaws ('What's wrong with me?') fuels perfectionism, tolerating disrespect, and endless self-improvement — shifting to wholeness lets you keep evolving from alignment and self-respect instead of self-rejection.",
+      "Diamond Under Dust Metaphor: Criticism, hurt, and conditioning coat you like debris without ever cracking the core — wiping dust away recovers inherent shine rather than manufacturing worth from scratch.",
+      "Mistake vs. Identity Defect: Separate a rough moment, like a stumbled job interview, from permanent self-worth — labeling the behavior rather than calling yourself broken interrupts shame spirals and keeps you in the game.",
+      "Reframing Without Erasing the Past: You cannot airbrush history, yet you do not need to endlessly fix it — adding current-voice context and compassion finishes the story with 'That was me then. This is me now.'"
+    ],
+    "keyTakeaways": [
+      "You did not need mending—you needed protecting; learned adaptations can always be unlearned.",
+      "You are allowed to be healing and whole simultaneously.",
+      "Calling yourself 'stupid' or 'awkward' turns single setbacks into lifelong verdicts.",
+      "Your past is a chapter, never the entire book, and the pen sits in your hand now."
+    ],
+    "proverbs": "“You are not a problem to be solved. You are a person to be understood.” — Simon Gilham<br><br>“You didn’t need mending—you needed protecting.” — Simon Gilham<br><br>“You are not bound to the beliefs or mistakes that built you.” — Simon Gilham",
+    "application": [
+      "Shame Script Interrupt: Replace harsh labels ('I always mess up') with factual, kind frames ('That was a mistake, not a flaw; I'm learning, not broken').",
+      "Past Chapter Rewrite: Write one lingering regret in full detail, then append a second paragraph in today's wiser, compassionate voice adding context and closure.",
+      "Post-Setback Protocol: After your next stumble, state aloud three neutral facts—what happened, what you learned, and why your worth stayed intact."
+    ],
+    "recallPrompt": "What harsh label from a past mistake still makes you feel 'broken'—and how does that sentence sound when rewritten with 'That was me then. This is me now'?"
+  },
+  {
+    "number": 19,
+    "title": "Stage III — Lie 18: “Changing My Mind Is OK”",
+    "context": "You are a living garden, not a monument—loyalty to yesterday's choices at the expense of today's truth is self-abandonment, not integrity.",
+    "chapterLearnings": [
+      "Garden vs. Monument Mindset: Culture rewards stubborn consistency with past degrees, careers, or personas — treating yourself as a garden requiring seasonal pruning and replanting reframes pivots as natural aliveness rather than fickleness or failure.",
+      "Past Contract Release: Decisions made years ago lacked today's insight and longing — honoring past choices with gratitude without signing a lifetime contract frees you to update friendships, routines, or definitions of success.",
+      "Nervous-System Flexibility: Treat every pivot, even starting over as a beginner in midlife, as deliberate exposure — repeated course corrections train your nervous system to read adaptation as safety rather than chaos.",
+      "Surprise as Anti-Autopilot: Comfort masquerades as 'knowing yourself' when it merely replays familiar loops — trying something outside your rigid self-label reopens the cage door and introduces unlived versions of you."
+    ],
+    "keyTakeaways": [
+      "True integrity honors what is true for you today, even if others stay temporarily confused.",
+      "You are a living, breathing story—not a brand slogan frozen in time.",
+      "Nothing from past false starts or revisions is wasted; every pivot belongs to your becoming.",
+      "If you never surprise yourself anymore, check whether you are living or just repeating."
+    ],
+    "proverbs": "“You are not meant to be a monument to your past. You are a garden—always in a state of becoming.” — Simon Gilham<br><br>“Loyalty to yesterday’s choices at the expense of today’s truth is not commitment—it’s self-abandonment.” — Simon Gilham<br><br>“Surprise is the opposite of autopilot.” — Simon Gilham",
+    "application": [
+      "Permission Slip Ritual: Ask 'What do I need now—not then?', write 'I don't need to want what I used to want,' and take one quiet step toward the new direction.",
+      "Five-Surprise List: Write five things you skipped because 'I'm not that kind of person'—choose one harmless experiment this week strictly for curiosity.",
+      "Clean Pivot Script: When questioned on a change, skip lengthy defense and use: 'That was my path then. I've changed.'"
+    ],
+    "recallPrompt": "Which commitment or dream belongs more to an older contract than to today's truth—and what harmless surprise could wake you back up this week?"
+  },
+  {
+    "number": 20,
+    "title": "Stage III — Lie 19: “I Don’t Want to Quit”",
+    "context": "When numbers stall and nothing looks different, progress deepens underground like winter roots—keep watering and carry only what truly matters.",
+    "chapterLearnings": [
+      "Winter Tree & Kiln Effect: Bare winter branches appear lifeless while roots store energy beneath frozen soil — likewise, the silent gap between effort and evidence is the kiln firing your new identity, making early quitting the costliest mistake.",
+      "Guaranteed-Outcome Question: Asking 'If this were working, how would I act today?' breaks despair spirals immediately — returning you to the steady habit, boundary, or call rather than treating growth like a fragile experiment.",
+      "Patient Presence Over Forcing: During two years when his young son refused to speak to him, Simon stayed steady instead of arguing — refusing to force perception lets time clear misunderstanding and deepens trust organically.",
+      "Pack of Bricks & Small Stuff as Data: Inspired by a park-bench widower's reminder not to wait until moments vanish, sort your pack to carry only peace, values, and home-like ties — and treat stinging 'small stuff' as diagnostic pointers to unhealed beliefs rather than fragility."
+    ],
+    "keyTakeaways": [
+      "Invisible progress—pausing before snapping, recovering faster, choosing water, holding a boundary—remakes your life quietly.",
+      "You cannot always convince others to see you accurately; standing steady lets truth speak when they are ready.",
+      "Growth means carrying only what matters, not loading more weight onto your back.",
+      "Caring deeply about little things proves you are paying attention, not that you failed to grow."
+    ],
+    "proverbs": "“You don’t have to see the roots. You just have to keep watering.” — Simon Gilham<br><br>“The gap between effort and evidence isn’t a flaw. It’s the kiln where your new identity is fired.” — Simon Gilham<br><br>“Growth isn’t about carrying more. It’s about carrying only what matters.” — Simon Gilham<br><br>“Make sure you don’t wait until it’s gone to realize how much it mattered.” — Stranger on the park bench",
+    "application": [
+      "Stall-Day Protocol: On days results look flat, repeat 'I don't want to quit,' answer 'If this were working, how would I act today?', and finish one core rep.",
+      "Trail-Pack Sort: List what currently drains your pack (roles, obligations, old resentments); thank each brick and set aside one that doesn't align with where you're hiking.",
+      "Trigger Curiosity: Next time a small remark stings for days, ask 'Which older story did that brush against?' instead of judging yourself for feeling it."
+    ],
+    "recallPrompt": "Where are you tempted to quit strictly because the roots are invisible right now—and what one presence-filled moment today deserves your full attention?"
+  },
+  {
+    "number": 21,
+    "title": "Stage III — Lie 20: “I’m Not Waiting Anymore”",
+    "context": "Perfect timing is a mirage and readiness is built only by starting—cross the threshold from stalling to living and author your own lie.",
+    "chapterLearnings": [
+      "Myth of Perfect Timing: Waiting for zero fear, ideal weight, full savings, or outside belief turns readiness into a mirage — readiness is a muscle built after stepping forward unsteadily, not before.",
+      "Stuck vs. Stalling Distinction: 'Stuck' means genuinely having no options; 'stalling' is choosing hesitation dressed up as caution — recognizing stalling restores agency so any small, messy step breaks inertia immediately.",
+      "Cost of Life on Pause: Opportunities pass and desires quiet from disuse while you hesitate; the sole guarantee waiting delivers is regret — treating today as living rather than dress rehearsal shifts hope into embodiment.",
+      "Full-Circle Threshold Integration: Across all 20 lies, what felt like make-believe turns out to be buried truth waiting for permission — you never invent a stranger; you recover who you were before old scripts shrank you."
+    ],
+    "keyTakeaways": [
+      "Nobody you admire felt 100% ready at the start; confidence met them along the road.",
+      "Disrupting 'not yet' does not require reckless self-destruction—small, trembling actions compound quickly.",
+      "You are simultaneously the writer, narrator, director, and lead of your own story.",
+      "Living your chosen lie until the world catches up turns theory into a permanent operating system."
+    ],
+    "proverbs": "“Waiting doesn’t make you ready. It only delays your becoming.” — Simon Gilham<br><br>“Stuck means you have no options. Stalling is a choice, often masked as wisdom.” — Simon Gilham<br><br>“You didn’t become someone new. You just remembered who you were before.” — Simon Gilham<br><br>“The most powerful lie you’ll ever live is the one you choose for yourself.” — Simon Gilham",
+    "application": [
+      "LIE Method — Act Before Ready: Name the specific task you have postponed, call out whether waiting is wisdom or fear, say 'I'm not waiting anymore,' and take one imperfect step today.",
+      "Five-Part Threshold Ritual: Write your own custom empowering lie, draft a 'to-be' oath, start a daily morning As If routine, speak your truth aloud to one trusted person, and forgive your old self.",
+      "Signature Declaration: Complete 'The empowering lie I choose to live is...' and pin it where you see it before morning habits begin."
+    ],
+    "recallPrompt": "If you had to tell the truth about one goal on hold, are you truly stuck—or stalling—and what messy first step can happen before the day ends?"
+  },
+  {
+    "number": 22,
+    "title": "Epilogue: 20 Empowering Lies & 10 Hard-Won Truths",
+    "context": "Tie the entire deck together with Simon's closing reference list and ten grounding truths for living lightly, honestly, and on purpose.",
+    "chapterLearnings": [
+      "Integrated Three-Stage Arc: Lies 1–6 ignite momentum, Lies 7–13 dismantle conditioning and performance, and Lies 14–20 anchor permanent self-trust — pairing all three stages prevents early energy from collapsing back into old habits.",
+      "Outgrowing as Graduation: Leaving roles, places, or dynamics that keep you small is graduating rather than quitting — recognizing that right-then does not mean right-forever separates healthy evolution from selfish abandonment.",
+      "Short-Term Fallout vs. Long-Term Truth: Honesty can temporarily wreck comfortable illusions and invite judgment — yet tolerating judgment for changing beats being pitied for staying trapped inside a polite prison of 'shoulds.'",
+      "Presence Over Possessions & Imperfect Starts: Lasting fulfillment cannot be faked, and happiness belongs to people who keep trying, loving, and healing rather than getting life right on attempt one — measuring success by how you feel shifts life toward presence."
+    ],
+    "keyTakeaways": [
+      "Return to whichever of the 20 empowering lies answers today's specific resistance—none of them expire.",
+      "You do not need a spotless past to construct a powerful future; willingness starting today is enough.",
+      "Sometimes walking away calmly is the kindest act available for both sides.",
+      "Own less, feel more—inner peace outlasts external applause and status markers."
+    ],
+    "proverbs": "“It’s better to be judged for changing than pitied for staying the same.” — Simon Gilham<br><br>“Leaving something that doesn’t serve you isn’t quitting—it’s graduating.” — Simon Gilham<br><br>“The truth will set you free, but first it might wreck everything.” — Simon Gilham<br><br>“Own less, feel more. Celebrate presence over possessions.” — Simon Gilham",
+    "application": [
+      "Pick Your Seasonal Lie: Select 1–2 lies from the Master 20 list as your weekly anchor; revisit Stage I when stalled, Stage II when guilty/performing, and Stage III when fatigued.",
+      "Quarterly Graduation Check: Review commitments, subscriptions, habits, and friendships—ask 'Am I staying out of alignment, or fear in disguise?'",
+      "Daily Presence Metric: Measure at least one evening moment by how deeply you felt present with people you love rather than what you acquired or crossed off."
+    ],
+    "recallPrompt": "Out of all 20 empowering lies and 10 hard-won truths, which single sentence feels sharpest right now—and what changes when you treat it as already true for 30 days?"
   }
 ];
 
         const HAS_COVER = Boolean(BOOK_COVER && BOOK_COVER.startsWith('data:image/'));
-        let currentIndex = 0, layoutMode = 'grid', focusedBoxIndex = 0, isOverview = false;
+        // activeView: 'slide' | 'overview' | 'cheatsheet'
+        let currentIndex = 0, layoutMode = 'grid', focusedBoxIndex = 0, activeView = 'slide';
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        function formatRichItem(raw) {
+            const text = String(raw ?? '');
+            if (/<[a-z!/][\s\S]*>/i.test(text)) return text;
+            const match = text.match(/^((?:\[[^\]]{1,24}\]\s*)?[^:\n—]{2,60}?)(:\s|\s—\s)([\s\S]+)$/);
+            if (match && match[1].trim().split(/\s+/).length <= 8) {
+                return `<strong class="font-semibold text-slate-100">${escapeHtml(match[1].trim())}${escapeHtml(match[2])}</strong>${escapeHtml(match[3])}`;
+            }
+            return escapeHtml(text);
+        }
+
+        function getLearnings(s) {
+            return Array.isArray(s.chapterLearnings) ? s.chapterLearnings : (Array.isArray(s.whatToLearn) ? s.whatToLearn : []);
+        }
 
         function init() {
             const subtitleEl = document.getElementById('cover-subtitle');
@@ -499,6 +1148,14 @@
             if (countEl) countEl.textContent = `${SLIDES.length} Chapters`;
             const overviewSub = document.getElementById('overview-subtitle');
             if (overviewSub) overviewSub.textContent = `Complete ${SLIDES.length}-Chapter 2×2 Study Slide Deck`;
+
+            if (Array.isArray(BOOK_TAGS) && BOOK_TAGS.length > 0) {
+                const tagHtml = BOOK_TAGS.map(tag => `<span class="px-2.5 py-1 rounded-full bg-slate-950/70 border border-slate-700/80 text-[11px] font-medium text-indigo-300">${escapeHtml(tag)}</span>`).join('');
+                ['cover-tags', 'overview-tags'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) { el.innerHTML = tagHtml; el.classList.remove('hidden'); }
+                });
+            }
 
             if (HAS_COVER) {
                 document.querySelectorAll('img[data-book-cover]').forEach(img => { img.src = BOOK_COVER; });
@@ -511,8 +1168,11 @@
             const coverOpt = HAS_COVER ? `<option value="0">Cover: Start Lying to Yourself</option>` : '';
             const offset = HAS_COVER ? 1 : 0;
             select.innerHTML = coverOpt +
-                SLIDES.map((s, i) => `<option value="${i + offset}">Slide ${String(s.number).padStart(2, '0')}: ${s.title}</option>`).join('');
-            renderSlide(); renderOverview(); setupTouchSwipe();
+                SLIDES.map((s, i) => `<option value="${i + offset}">Slide ${String(s.number).padStart(2, '0')}: ${escapeHtml(s.title)}</option>`).join('');
+            renderSlide();
+            renderOverview();
+            renderCheatSheet();
+            setupTouchSwipe();
         }
 
         function totalPositions() { return HAS_COVER ? SLIDES.length + 1 : SLIDES.length; }
@@ -539,7 +1199,7 @@
 
             coverEl.classList.add('hidden');
             canvas.classList.remove('hidden');
-            if (!isOverview) layoutGroup.classList.remove('hidden');
+            if (activeView === 'slide') layoutGroup.classList.remove('hidden');
 
             const s = SLIDES[HAS_COVER ? currentIndex - 1 : currentIndex];
             canvas.classList.remove('slide-enter'); void canvas.offsetWidth; canvas.classList.add('slide-enter');
@@ -547,13 +1207,22 @@
             document.getElementById('slide-counter').textContent = `Slide ${s.number} of ${SLIDES.length}`;
             document.getElementById('slide-title').textContent = s.title;
             document.getElementById('slide-context').textContent = `"${s.context}"`;
-            document.getElementById('box-learn').innerHTML = s.whatToLearn.map(item => `<li>${item}</li>`).join('');
-            document.getElementById('box-takeaways').innerHTML = s.keyTakeaways.map(item => `<li>${item}</li>`).join('');
+            document.getElementById('box-learn').innerHTML = getLearnings(s).map(item => `<li>${formatRichItem(item)}</li>`).join('');
+            document.getElementById('box-takeaways').innerHTML = s.keyTakeaways.map(item => `<li>${formatRichItem(item)}</li>`).join('');
             const proverbsEl = document.getElementById('box-proverbs');
             proverbsEl.innerHTML = s.proverbs === "None found in this chapter."
                 ? `<p class="italic text-slate-500">${s.proverbs}</p>`
                 : `<blockquote class="pl-3.5 border-l-2 border-indigo-500/70 font-serif italic text-slate-100">${s.proverbs}</blockquote>`;
-            document.getElementById('box-application').innerHTML = s.application.map(item => `<li>${item}</li>`).join('');
+            document.getElementById('box-application').innerHTML = s.application.map(item => `<li>${formatRichItem(item)}</li>`).join('');
+
+            const recallWrap = document.getElementById('recall-container');
+            const recallEl = document.getElementById('slide-recall');
+            if (s.recallPrompt && s.recallPrompt.trim()) {
+                recallEl.textContent = s.recallPrompt;
+                recallWrap.classList.remove('hidden');
+            } else {
+                recallWrap.classList.add('hidden');
+            }
             applyLayoutMode();
         }
 
@@ -588,43 +1257,56 @@
                 }
             }
         }
-        function goToSlide(idx) { currentIndex = parseInt(idx, 10); if (isOverview) toggleOverview(); renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+        function setView(view) {
+            activeView = view;
+            document.getElementById('slide-view').classList.toggle('hidden', view !== 'slide');
+            document.getElementById('deck-overview').classList.toggle('hidden', view !== 'overview');
+            document.getElementById('cheat-sheet-view').classList.toggle('hidden', view !== 'cheatsheet');
+            document.getElementById('layout-toggle-group').classList.toggle('hidden', view !== 'slide' || (HAS_COVER && currentIndex === 0));
+
+            const btnOverview = document.getElementById('btn-view-mode');
+            btnOverview.textContent = view === 'overview' ? 'Slide View' : 'All Slides';
+            btnOverview.className = view === 'overview'
+                ? "px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition"
+                : "px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition";
+
+            const btnCheat = document.getElementById('btn-cheat-sheet');
+            btnCheat.className = view === 'cheatsheet'
+                ? "px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition"
+                : "px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition";
+        }
+        function toggleOverview() { setView(activeView === 'overview' ? 'slide' : 'overview'); }
+        function toggleCheatSheet() { setView(activeView === 'cheatsheet' ? 'slide' : 'cheatsheet'); }
+        function goToSlide(idx) { currentIndex = parseInt(idx, 10); if (activeView !== 'slide') setView('slide'); renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
         function nextSlide() { if (currentIndex < totalPositions() - 1) { currentIndex++; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
         function prevSlide() { if (currentIndex > 0) { currentIndex--; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
-        function toggleOverview() {
-            isOverview = !isOverview;
-            document.getElementById('slide-view').classList.toggle('hidden', isOverview);
-            document.getElementById('deck-overview').classList.toggle('hidden', !isOverview);
-            document.getElementById('layout-toggle-group').classList.toggle('hidden', isOverview || (HAS_COVER && currentIndex === 0));
-            const btn = document.getElementById('btn-view-mode');
-            btn.textContent = isOverview ? 'Slide View' : 'All Slides';
-            btn.className = isOverview ? "px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition" : "px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition";
-        }
         function openCoverModal() { if (HAS_COVER) document.getElementById('cover-modal').classList.remove('hidden'); }
         function closeCoverModal() { document.getElementById('cover-modal').classList.add('hidden'); }
+
         function renderOverview() {
             const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
             const container = document.getElementById('overview-container');
-            const filtered = SLIDES.filter(s => !query || [s.title, s.context, s.proverbs, ...s.whatToLearn, ...s.keyTakeaways, ...s.application].join(' ').toLowerCase().includes(query));
+            const filtered = SLIDES.filter(s => !query || [s.title, s.context, s.proverbs, s.recallPrompt || '', ...getLearnings(s), ...s.keyTakeaways, ...s.application].join(' ').toLowerCase().includes(query));
             const offset = HAS_COVER ? 0 : -1;
             container.innerHTML = filtered.length ? filtered.map(s => `
                 <section class="print-slide bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-8 shadow-lg">
                     <div class="pb-4 mb-5 border-b border-slate-800 flex flex-wrap items-start justify-between gap-3">
                         <div>
                             <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}</span>
-                            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-1">${s.title}</h2>
-                            <p class="mt-2 text-sm text-amber-200/90 font-serif italic">"${s.context}"</p>
+                            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-1">${escapeHtml(s.title)}</h2>
+                            <p class="mt-2 text-sm text-amber-200/90 font-serif italic">"${escapeHtml(s.context)}"</p>
                         </div>
                         <button type="button" onclick="goToSlide(${s.number + offset})" class="no-print px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition">Open Slide</button>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
-                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">1. What to Learn</h3>
-                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400">${s.whatToLearn.map(i => `<li>${i}</li>`).join('')}</ul>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">1. Chapter Learnings</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400">${getLearnings(s).map(i => `<li>${formatRichItem(i)}</li>`).join('')}</ul>
                         </div>
                         <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
                             <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">2. Key Takeaways</h3>
-                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.keyTakeaways.map(i => `<li>${i}</li>`).join('')}</ul>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.keyTakeaways.map(i => `<li>${formatRichItem(i)}</li>`).join('')}</ul>
                         </div>
                         <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
                             <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">3. Proverbs &amp; Notable Sayings</h3>
@@ -632,11 +1314,36 @@
                         </div>
                         <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
                             <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">4. Day-to-Day &amp; Work Application</h3>
-                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.application.map(i => `<li>${i}</li>`).join('')}</ul>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.application.map(i => `<li>${formatRichItem(i)}</li>`).join('')}</ul>
                         </div>
                     </div>
+                    ${s.recallPrompt ? `<div class="print-box mt-4 bg-indigo-950/35 border border-indigo-500/30 rounded-xl px-4 py-3">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300 block mb-0.5">Recall &amp; Reflection Prompt</span>
+                        <p class="text-sm text-slate-100 font-serif italic">${escapeHtml(s.recallPrompt)}</p>
+                    </div>` : ''}
                 </section>`).join('') : `<p class="text-center text-sm text-slate-500 py-12">No slides match your search.</p>`;
         }
+
+        function renderCheatSheet() {
+            const container = document.getElementById('cheat-sheet-content');
+            const cs = MASTER_CHEAT_SHEET || {};
+            const sections = [
+                { title: 'Core Mental Models & Principles', color: 'text-indigo-400', marker: 'marker:text-indigo-400', items: cs.corePrinciples || [] },
+                { title: 'Top Actionable Rules & Habits', color: 'text-amber-400', marker: 'marker:text-amber-400', items: cs.actionRules || [] },
+                { title: 'Signature Quotes & Frameworks', color: 'text-indigo-400', marker: 'marker:text-indigo-400', items: cs.keyQuotes || [] },
+                { title: 'Watch-Outs & Common Traps', color: 'text-amber-400', marker: 'marker:text-amber-400', items: cs.commonTraps || [] }
+            ].filter(sec => sec.items.length > 0);
+            container.innerHTML = sections.length
+                ? sections.map(sec => `
+                    <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-2xl p-5 sm:p-6">
+                        <h3 class="text-xs font-bold uppercase tracking-wider ${sec.color} mb-3">${sec.title}</h3>
+                        <ul class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 ${sec.marker}">
+                            ${sec.items.map(item => `<li>${formatRichItem(item)}</li>`).join('')}
+                        </ul>
+                    </div>`).join('')
+                : `<p class="text-sm text-slate-500 italic col-span-full">No master cheat sheet data provided for this deck.</p>`;
+        }
+
         function saveOfflineDeck() {
             const blob = new Blob(['<!DOCTYPE html>' + String.fromCharCode(10) + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
             const url = URL.createObjectURL(blob), link = document.createElement('a');
@@ -650,7 +1357,7 @@
         }
         document.addEventListener('keydown', e => {
             if (e.key === 'Escape') { closeCoverModal(); return; }
-            if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName) || isOverview) return;
+            if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName) || activeView !== 'slide') return;
             if (e.key === 'ArrowRight') nextSlide();
             else if (e.key === 'ArrowLeft') prevSlide();
             else if ((!HAS_COVER || currentIndex > 0) && layoutMode === 'focus' && ['1', '2', '3', '4'].includes(e.key)) selectFocusBox(parseInt(e.key, 10) - 1);
