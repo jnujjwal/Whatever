@@ -6,7 +6,7 @@ on:
       - main
     paths:
       - "book-summary/*.html"
-      - "build_index.py"
+      - "generate_index.py"
       - ".github/workflows/build-index.yml"
   workflow_dispatch:
 
@@ -33,7 +33,7 @@ jobs:
           python-version: "3.12"
 
       - name: Generate index.html
-        run: python build_index.py
+        run: python generate_index.py
 
       - name: Commit and push updated index.html
         run: |
