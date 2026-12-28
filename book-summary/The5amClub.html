@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 5 AM Club — 2×2 Study Slide Deck</title>
+    <link id="favicon" rel="icon" type="image/webp" href="">
+    <style>
+        :root {
+            color-scheme: dark;
+            --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-serif: "Lora", Georgia, Cambria, "Times New Roman", Times, serif;
+        }
+
+        /* Preflight Reset (Zero-Dependency Offline Base) */
+        *, *::before, *::after { box-sizing: border-box; }
+        html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: var(--font-sans); }
+        body { margin: 0; background-color: #0F172A; color: #F1F5F9; font-family: var(--font-sans); line-height: inherit; }
+        h1, h2, h3, h4, h5, h6, p, blockquote, figure, ul, ol { margin: 0; padding: 0; }
+        h1, h2, h3 { font-size: inherit; font-weight: inherit; }
+        ul, ol { list-style: none; }
+        img { display: block; max-width: 100%; height: auto; }
+        button, input, select, textarea {
+            font-family: inherit; font-size: 100%; font-weight: inherit; line-height: inherit;
+            color: inherit; margin: 0; padding: 0; background-color: transparent; border: 0 solid transparent;
+        }
+        button, select { text-transform: none; }
+        button { cursor: pointer; background-image: none; }
+        select { appearance: auto; }
+        select option { background-color: #0F172A; color: #F1F5F9; }
+        ::placeholder { color: #64748b; opacity: 1; }
+        ::selection { background-color: rgba(99, 102, 241, 0.3); color: #c7d2fe; }
+        [hidden] { display: none; }
+
+        /* Layout & Display */
+        .block { display: block; }
+        .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
+        .grid { display: grid; }
+        .hidden { display: none; }
+
+        .relative { position: relative; }
+        .fixed { position: fixed; }
+        .sticky { position: sticky; }
+        .absolute { position: absolute; }
+        .inset-0 { inset: 0; }
+        .-inset-1 { inset: -0.25rem; }
+        .top-0 { top: 0; }
+        .-top-3 { top: -0.75rem; }
+        .-right-3 { right: -0.75rem; }
+        .bottom-5 { bottom: 1.25rem; }
+        .left-1\/2 { left: 50%; }
+        .-translate-x-1\/2 { transform: translateX(-50%); }
+        .z-30 { z-index: 30; }
+        .z-50 { z-index: 50; }
+
+        .flex-1 { flex: 1 1 0%; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .shrink-0 { flex-shrink: 0; }
+        .items-start { align-items: flex-start; }
+        .items-center { align-items: center; }
+        .items-stretch { align-items: stretch; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .col-span-full { grid-column: 1 / -1; }
+
+        .gap-1\.5 { gap: 0.375rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-2\.5 { gap: 0.625rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-5 { gap: 1.25rem; }
+        .gap-8 { gap: 2rem; }
+
+        .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+        .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+        .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+        .space-y-8 > :not([hidden]) ~ :not([hidden]) { margin-top: 2rem; }
+
+        /* Sizing */
+        .min-h-screen { min-height: 100vh; }
+        .min-w-0 { min-width: 0; }
+        .w-px { width: 1px; }
+        .w-8 { width: 2rem; }
+        .w-24 { width: 6rem; }
+        .w-56 { width: 14rem; }
+        .w-full { width: 100%; }
+        .max-w-sm { max-width: 24rem; }
+        .max-w-xl { max-width: 36rem; }
+        .max-w-6xl { max-width: 72rem; }
+        .h-0\.5 { height: 0.125rem; }
+        .h-6 { height: 1.5rem; }
+        .h-8 { height: 2rem; }
+        .h-11 { height: 2.75rem; }
+        .h-full { height: 100%; }
+
+        /* Spacing */
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .mt-0\.5 { margin-top: 0.125rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-2\.5 { margin-top: 0.625rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mt-5 { margin-top: 1.25rem; }
+        .mb-0\.5 { margin-bottom: 0.125rem; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-1\.5 { margin-bottom: 0.375rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-2\.5 { margin-bottom: 0.625rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-5 { margin-bottom: 1.25rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+
+        .p-1 { padding: 0.25rem; }
+        .p-4 { padding: 1rem; }
+        .p-5 { padding: 1.25rem; }
+        .p-6 { padding: 1.5rem; }
+        .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+        .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+        .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+        .pt-1 { padding-top: 0.25rem; }
+        .pt-2 { padding-top: 0.5rem; }
+        .pb-4 { padding-bottom: 1rem; }
+        .pb-5 { padding-bottom: 1.25rem; }
+        .pl-3\.5 { padding-left: 0.875rem; }
+        .pl-4 { padding-left: 1rem; }
+
+        /* Typography */
+        .font-sans { font-family: var(--font-sans); }
+        .font-serif { font-family: var(--font-serif); }
+        .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+        .text-\[11px\] { font-size: 0.6875rem; line-height: 1rem; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .italic { font-style: italic; }
+        .uppercase { text-transform: uppercase; }
+        .tracking-wider { letter-spacing: 0.05em; }
+        .tracking-widest { letter-spacing: 0.1em; }
+        .leading-tight { line-height: 1.25; }
+        .leading-snug { line-height: 1.375; }
+        .leading-relaxed { line-height: 1.625; }
+        .text-center { text-align: center; }
+        .whitespace-nowrap { white-space: nowrap; }
+        .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .list-disc { list-style-type: disc; }
+
+        /* Text Colors */
+        .text-white { color: #ffffff; }
+        .text-slate-50 { color: #f8fafc; }
+        .text-slate-100 { color: #f1f5f9; }
+        .text-slate-200 { color: #e2e8f0; }
+        .text-slate-300 { color: #cbd5e1; }
+        .text-slate-400 { color: #94a3b8; }
+        .text-slate-500 { color: #64748b; }
+        .text-indigo-300 { color: #a5b4fc; }
+        .text-indigo-400 { color: #818cf8; }
+        .text-amber-200\/90 { color: rgba(253, 230, 138, 0.9); }
+        .text-amber-300 { color: #fcd34d; }
+        .text-amber-400 { color: #fbbf24; }
+        .text-amber-400\/90 { color: rgba(251, 191, 36, 0.9); }
+
+        .marker\:text-indigo-400 li::marker, .marker\:text-indigo-400::marker { color: #818cf8; }
+        .marker\:text-amber-400 li::marker, .marker\:text-amber-400::marker { color: #fbbf24; }
+        .placeholder-slate-500::placeholder { color: #64748b; }
+
+        /* Backgrounds & Gradients */
+        .bg-\[\#0F172A\]\/90 { background-color: rgba(15, 23, 42, 0.9); }
+        .bg-slate-800 { background-color: #1e293b; }
+        .bg-slate-800\/90 { background-color: rgba(30, 41, 59, 0.9); }
+        .bg-slate-900 { background-color: #0f172a; }
+        .bg-slate-900\/75 { background-color: rgba(15, 23, 42, 0.75); }
+        .bg-slate-900\/90 { background-color: rgba(15, 23, 42, 0.9); }
+        .bg-slate-950\/60 { background-color: rgba(2, 6, 23, 0.6); }
+        .bg-slate-950\/70 { background-color: rgba(2, 6, 23, 0.7); }
+        .bg-slate-950\/85 { background-color: rgba(2, 6, 23, 0.85); }
+        .bg-indigo-500\/15 { background-color: rgba(99, 102, 241, 0.15); }
+        .bg-indigo-600 { background-color: #4f46e5; }
+        .bg-indigo-950\/35 { background-color: rgba(30, 27, 75, 0.35); }
+        .bg-amber-500\/10 { background-color: rgba(245, 158, 11, 0.1); }
+
+        .bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-gradient-stops)); }
+        .bg-gradient-to-tr { background-image: linear-gradient(to top right, var(--tw-gradient-stops)); }
+        .from-indigo-500 { --tw-gradient-from: #6366f1; --tw-gradient-to: rgba(99, 102, 241, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .from-indigo-500\/30 { --tw-gradient-from: rgba(99, 102, 241, 0.3); --tw-gradient-to: rgba(99, 102, 241, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .via-teal-500\/20 { --tw-gradient-to: rgba(20, 184, 166, 0); --tw-gradient-stops: var(--tw-gradient-from), rgba(20, 184, 166, 0.2), var(--tw-gradient-to); }
+        .to-amber-400 { --tw-gradient-to: #fbbf24; }
+        .to-amber-400\/30 { --tw-gradient-to: rgba(251, 191, 36, 0.3); }
+
+        /* Borders & Radii */
+        .border { border-width: 1px; }
+        .border-b { border-bottom-width: 1px; }
+        .border-l-2 { border-left-width: 2px; }
+        .border-slate-600 { border-color: #475569; }
+        .border-slate-700 { border-color: #334155; }
+        .border-slate-700\/70 { border-color: rgba(51, 65, 85, 0.7); }
+        .border-slate-700\/80 { border-color: rgba(51, 65, 85, 0.8); }
+        .border-slate-800 { border-color: #1e293b; }
+        .border-slate-800\/80 { border-color: rgba(30, 41, 59, 0.8); }
+        .border-slate-800\/90 { border-color: rgba(30, 41, 59, 0.9); }
+        .border-indigo-500\/30 { border-color: rgba(99, 102, 241, 0.3); }
+        .border-indigo-500\/70 { border-color: rgba(99, 102, 241, 0.7); }
+        .border-amber-500\/30 { border-color: rgba(245, 158, 11, 0.3); }
+
+        .rounded-md { border-radius: 0.375rem; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-full { border-radius: 9999px; }
+
+        /* Effects */
+        .overflow-hidden { overflow: hidden; }
+        .object-cover { object-fit: cover; }
+        .opacity-0 { opacity: 0; }
+        .opacity-70 { opacity: 0.7; }
+        .pointer-events-none { pointer-events: none; }
+        .cursor-pointer { cursor: pointer; }
+        .blur-md { filter: blur(12px); }
+        .backdrop-blur-sm { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+        .backdrop-blur-md { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+
+        .shadow-sm { box-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgba(0, 0, 0, 0.05)); }
+        .shadow-lg { box-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)); }
+        .shadow-xl { box-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)); }
+        .shadow-2xl { box-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgba(0, 0, 0, 0.25)); }
+        .shadow-black\/40 { --tw-shadow-color: rgba(0, 0, 0, 0.4); }
+        .shadow-black\/60 { --tw-shadow-color: rgba(0, 0, 0, 0.6); }
+        .shadow-indigo-950\/50 { --tw-shadow-color: rgba(30, 27, 75, 0.5); }
+
+        /* Transitions */
+        .transition {
+            transition-property: color, background-color, border-color, opacity, box-shadow, transform, filter;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-colors { transition-property: color, background-color, border-color; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-opacity { transition-property: opacity; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-transform { transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .duration-200 { transition-duration: 200ms; }
+        .duration-300 { transition-duration: 300ms; }
+
+        /* Interactive States */
+        .hover\:bg-slate-700:hover { background-color: #334155; }
+        .hover\:bg-slate-800:hover { background-color: #1e293b; }
+        .hover\:bg-indigo-500:hover { background-color: #6366f1; }
+        .hover\:bg-amber-500\/20:hover { background-color: rgba(245, 158, 11, 0.2); }
+        .hover\:text-slate-200:hover { color: #e2e8f0; }
+        .hover\:border-amber-400\/70:hover { border-color: rgba(251, 191, 36, 0.7); }
+        .hover\:border-indigo-500\/40:hover { border-color: rgba(99, 102, 241, 0.4); }
+        .hover\:border-amber-500\/40:hover { border-color: rgba(245, 158, 11, 0.4); }
+        .group:hover .group-hover\:scale-105 { transform: scale(1.05); }
+        .group:hover .group-hover\:opacity-100 { opacity: 1; }
+        .focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+        .focus\:ring-2:focus { box-shadow: 0 0 0 2px var(--tw-ring-color, rgba(99, 102, 241, 0.6)); }
+        .focus\:ring-indigo-500\/60:focus { --tw-ring-color: rgba(99, 102, 241, 0.6); }
+        button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid rgba(99, 102, 241, 0.7); outline-offset: 2px; }
+        .disabled\:opacity-35:disabled { opacity: 0.35; }
+        .disabled\:pointer-events-none:disabled { pointer-events: none; }
+
+        /* Responsive Breakpoints */
+        @media (min-width: 640px) {
+            .sm\:block { display: block; }
+            .sm\:inline { display: inline; }
+            .sm\:inline-block { display: inline-block; }
+            .sm\:flex-initial { flex: 0 1 auto; }
+            .sm\:flex-row { flex-direction: row; }
+            .sm\:items-center { align-items: center; }
+            .sm\:justify-start { justify-content: flex-start; }
+            .sm\:gap-5 { gap: 1.25rem; }
+            .sm\:w-28 { width: 7rem; }
+            .sm\:w-64 { width: 16rem; }
+            .sm\:mt-6 { margin-top: 1.5rem; }
+            .sm\:p-5 { padding: 1.25rem; }
+            .sm\:p-6 { padding: 1.5rem; }
+            .sm\:p-8 { padding: 2rem; }
+            .sm\:p-10 { padding: 2.5rem; }
+            .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+            .sm\:py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+            .sm\:py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+            .sm\:text-left { text-align: left; }
+            .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+            .sm\:text-\[15px\] { font-size: 0.9375rem; line-height: 1.55rem; }
+            .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+            .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+            .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+            .sm\:rounded-3xl { border-radius: 1.5rem; }
+        }
+
+        @media (min-width: 768px) {
+            .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .md\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+            .md\:col-span-5 { grid-column: span 5 / span 5; }
+            .md\:col-span-7 { grid-column: span 7 / span 7; }
+            .md\:justify-start { justify-content: flex-start; }
+            .md\:w-72 { width: 18rem; }
+            .md\:mx-0 { margin-left: 0; margin-right: 0; }
+            .md\:text-left { text-align: left; }
+            .md\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+            .md\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+        }
+
+        /* Animations & Scrollbar */
+        .slide-enter { animation: slideFade 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes slideFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0F172A; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+
+        /* Print Styles */
+        @media print {
+            header, nav, .no-print { display: none !important; }
+            body { background: #ffffff !important; color: #0f172a !important; }
+            #slide-view { display: none !important; }
+            #deck-overview { display: block !important; }
+            #cheat-sheet-view { display: block !important; padding-top: 0 !important; }
+            .print-slide { break-inside: avoid; border: 1px solid #cbd5e1 !important; background: #ffffff !important; color: #0f172a !important; margin-bottom: 1.5rem !important; box-shadow: none !important; }
+            .print-box { border: 1px solid #e2e8f0 !important; background: #f8fafc !important; color: #1e293b !important; }
+            .print-slide h2, .print-slide p, .print-box li, .print-box strong, .print-box blockquote { color: #0f172a !important; }
+            .print-slide span { color: #475569 !important; }
+            .print-slide .text-indigo-400, .print-slide .text-indigo-300 { color: #3730a3 !important; }
+            .print-slide .text-amber-400, .print-slide .text-amber-400\/90, .print-slide .text-amber-200\/90 { color: #92400e !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+    <header class="sticky top-0 z-30 bg-[#0F172A]/90 backdrop-blur-md border-b border-slate-800/80 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0 flex-1 sm:flex-initial">
+                <button type="button" data-cover-only onclick="openCoverModal()" title="View full book cover"
+                    class="hidden shrink-0 group relative rounded-md overflow-hidden border border-slate-700/80 hover:border-amber-400/70 transition focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+                    <img data-book-cover alt="The 5 AM Club Book Cover" class="w-8 h-11 object-cover block group-hover:scale-105 transition-transform duration-200">
+                </button>
+                <div class="hidden sm:block">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90 block">Robin Sharma</span>
+                    <h1 class="text-sm font-bold text-slate-100 leading-tight">The 5 AM Club</h1>
+                </div>
+                <span class="hidden sm:inline-block h-6 w-px bg-slate-800"></span>
+                <select id="chapter-select" aria-label="Jump to slide" onchange="goToSlide(this.value)"
+                    class="w-full sm:w-64 md:w-72 bg-slate-900/90 border border-slate-700/80 text-slate-200 text-xs sm:text-sm font-medium rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 transition truncate">
+                </select>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+                <div id="layout-toggle-group" class="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-800" role="group" aria-label="Slide layout mode">
+                    <button type="button" id="btn-layout-grid" onclick="setLayoutMode('grid')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition">2×2 Grid</button>
+                    <button type="button" id="btn-layout-focus" onclick="setLayoutMode('focus')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition">Focused Box</button>
+                </div>
+                <button type="button" id="btn-view-mode" onclick="toggleOverview()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition">All Slides</button>
+                <button type="button" id="btn-cheat-sheet" onclick="toggleCheatSheet()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition">Cheat Sheet</button>
+                <button type="button" onclick="saveOfflineDeck()" class="px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-xs font-semibold text-amber-300 transition">Save</button>
+            </div>
+        </div>
+        <div class="w-full h-0.5 bg-slate-900">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-amber-400 transition-all duration-300" style="width: 8%;"></div>
+        </div>
+    </header>
+
+    <main id="slide-view" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8 flex flex-col justify-between">
+        <!-- Cover Slide (Slide 0, shown when BOOK_COVER is provided) -->
+        <section id="cover-slide" class="hidden slide-enter bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/40">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-5 flex justify-center">
+                    <div class="relative group cursor-pointer" onclick="openCoverModal()">
+                        <div class="absolute -inset-1 bg-gradient-to-tr from-indigo-500/30 via-teal-500/20 to-amber-400/30 rounded-2xl blur-md opacity-70 group-hover:opacity-100 transition"></div>
+                        <img data-book-cover alt="The 5 AM Club Book Cover"
+                            class="relative w-56 sm:w-64 md:w-72 rounded-xl shadow-2xl shadow-black/60 border border-slate-700/70 block">
+                    </div>
+                </div>
+                <div class="md:col-span-7 space-y-5 text-center md:text-left">
+                    <div>
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-xs font-bold uppercase tracking-widest text-indigo-300">2×2 Study Slide Deck</span>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-amber-400/90 mb-1.5">Robin Sharma</p>
+                        <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-50 leading-tight">The 5 AM Club</h2>
+                        <p id="cover-subtitle" class="text-sm sm:text-base text-slate-400 mt-1">Own Your Morning. Elevate Your Life.</p>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto md:mx-0">A parable-driven guide to peak productivity, morning mastery, and personal transformation. Through the teachings of The Spellbinder and eccentric billionaire Stone Riley, it unpacks the 20/20/20 Formula, Habit Installation Protocol, 4 Interior Empires, and 10 Tactics of Lifelong Genius.</p>
+                    <div id="cover-tags" class="hidden flex flex-wrap items-center justify-center md:justify-start gap-2"></div>
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 text-xs text-slate-400 pt-1">
+                        <span id="cover-chapter-count" class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800"></span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">4-Box Bento Schema</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">Recall Prompts &amp; Cheat Sheet</span>
+                    </div>
+                    <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                        <button type="button" onclick="goToSlide(1)"
+                            class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 transition">
+                            Start Deck →
+                        </button>
+                        <button type="button" onclick="toggleOverview()"
+                            class="px-5 py-3 rounded-xl bg-slate-950/70 hover:bg-slate-800 border border-slate-700/80 text-sm font-semibold text-slate-200 transition">
+                            Browse All Chapters
+                        </button>
+                        <button type="button" onclick="toggleCheatSheet()"
+                            class="px-5 py-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-sm font-semibold text-amber-300 transition">
+                            Master Cheat Sheet
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter Slide Canvas -->
+        <section id="slide-canvas" class="hidden slide-enter bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl shadow-black/40 flex flex-col justify-between">
+            <div class="pb-5 mb-6 border-b border-slate-800/90">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span id="slide-badge" class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter 01</span>
+                    <span class="text-xs text-slate-500 hidden sm:inline">Use ← → keys or swipe to navigate</span>
+                </div>
+                <h2 id="slide-title" class="font-serif text-xl sm:text-2xl md:text-3xl font-semibold text-slate-50 leading-snug"></h2>
+                <p id="slide-context" class="mt-2.5 text-sm sm:text-base text-amber-200/90 font-serif italic leading-relaxed"></p>
+            </div>
+
+            <div id="focus-tabs" class="hidden mb-5 flex flex-wrap gap-2">
+                <button type="button" onclick="selectFocusBox(0)" id="ftab-0" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">1. Chapter Learnings</button>
+                <button type="button" onclick="selectFocusBox(1)" id="ftab-1" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">2. Key Takeaways</button>
+                <button type="button" onclick="selectFocusBox(2)" id="ftab-2" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">3. Proverbs &amp; Sayings</button>
+                <button type="button" onclick="selectFocusBox(3)" id="ftab-3" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">4. Day-to-Day &amp; Work</button>
+            </div>
+
+            <div id="bento-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                <article id="box-0" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">1. Chapter Learnings</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Concept + Mechanism</span>
+                        </div>
+                        <ul id="box-learn" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400"></ul>
+                    </div>
+                </article>
+                <article id="box-1" class="bg-slate-950/60 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">2. Key Takeaways</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Core Insights</span>
+                        </div>
+                        <ul id="box-takeaways" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400"></ul>
+                    </div>
+                </article>
+                <article id="box-2" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">3. Proverbs &amp; Notable Sayings</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Memorable Wisdom</span>
+                        </div>
+                        <div id="box-proverbs" class="text-sm sm:text-[15px] leading-relaxed"></div>
+                    </div>
+                </article>
+                <article id="box-3" class="bg-slate-950/60 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">4. Day-to-Day &amp; Work Application</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Actionable Steps</span>
+                        </div>
+                        <ul id="box-application" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400"></ul>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Recall & Reflection Prompt -->
+            <div id="recall-container" class="hidden mt-5 bg-indigo-950/35 border border-indigo-500/30 rounded-2xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex-1">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300 block mb-1">Recall &amp; Reflection Prompt</span>
+                    <p id="slide-recall" class="text-sm sm:text-[15px] text-slate-100 font-serif italic leading-relaxed"></p>
+                </div>
+            </div>
+        </section>
+
+        <nav class="mt-5 sm:mt-6 flex items-center justify-between gap-3 no-print">
+            <button type="button" id="btn-prev" onclick="prevSlide()" class="px-4 sm:px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs sm:text-sm font-semibold text-slate-200 disabled:opacity-35 disabled:pointer-events-none transition">← Previous</button>
+            <div class="text-center"><span id="slide-counter" class="text-xs sm:text-sm font-semibold text-slate-300"></span></div>
+            <button type="button" id="btn-next" onclick="nextSlide()" class="px-4 sm:px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 disabled:opacity-35 disabled:pointer-events-none transition">Next →</button>
+        </nav>
+    </main>
+
+    <!-- All Slides Overview & Print View -->
+    <section id="deck-overview" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <div data-cover-only class="hidden print-slide mb-6 bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-5">
+            <img data-book-cover alt="The 5 AM Club Book Cover" class="w-24 sm:w-28 rounded-lg shadow-lg border border-slate-700/70 shrink-0">
+            <div class="text-center sm:text-left">
+                <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90">Robin Sharma</span>
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-0.5">The 5 AM Club</h2>
+                <p id="overview-subtitle" class="text-xs sm:text-sm text-slate-400 mt-1"></p>
+                <div id="overview-tags" class="hidden mt-2.5 flex flex-wrap justify-center sm:justify-start gap-1.5"></div>
+            </div>
+        </div>
+
+        <div class="mb-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 no-print">
+            <input type="text" id="search-input" oninput="renderOverview()" placeholder="Search across all slides..." class="flex-1 bg-slate-900 border border-slate-800 text-slate-200 placeholder-slate-500 text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+            <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 whitespace-nowrap transition">Print / Save PDF</button>
+        </div>
+        <div id="overview-container" class="space-y-8"></div>
+    </section>
+
+    <!-- Master Cheat Sheet View -->
+    <section id="cheat-sheet-view" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <div class="print-slide bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/40 space-y-8">
+            <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-800">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">One-Page Synthesis</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-slate-50 mt-1">Master Cheat Sheet</h2>
+                    <p class="text-sm text-slate-400 mt-1">The 5 AM Club — Robin Sharma</p>
+                </div>
+                <button type="button" onclick="window.print()" class="no-print px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">Print Cheat Sheet</button>
+            </div>
+            <div id="cheat-sheet-content" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
+    </section>
+
+    <!-- Full-Size Cover Lightbox Modal -->
+    <div id="cover-modal" onclick="closeCoverModal()" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="relative max-w-sm w-full" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeCoverModal()" aria-label="Close cover preview"
+                class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm font-bold flex items-center justify-center shadow-lg transition">✕</button>
+            <img data-book-cover alt="The 5 AM Club Book Cover" class="w-full rounded-xl shadow-2xl border border-slate-700/80 block">
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-800 border border-slate-700 text-slate-100 text-xs font-medium px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 no-print">Saved offline HTML deck</div>
+
+    <script>
+        const DOWNLOAD_FILENAME = "The-5-AM-Club-2x2-Study-Slides.html";
+        const BOOK_COVER = "data:image/webp;base64,UklGRkhXAABXRUJQVlA4IDxXAAAwGAGdASqQAQMCPmEsk0ckIqQhJLHLGIAMCU3fiFsr5zP0wBf6/X7yb5S/Xf4b91/8V7wPGvbB76+9f5T/i+13qk7c81PnX/t/4b2U/7H/t/3T/C/CT9Pf+D8//oB/WP9mv837bHrM/wv/p9QX9P/z37re7d/m/2V90392/5X7af7v5AP7L/sf///2/fH/7f/////wLf5n/tf//3CP57/m//57P//h/d/4Rf7H/yf3p+CH9wP///0fcA/+/tjfwD/9dYP2B/tv9y/Y7wh/vf9o/aH0P/F/n37F/d/71/pP6/7cugv03+r/2/od/H/sr+W/uf7hf4b95vuz+5/6j/AfuX/hvR/41f235nfAL+NfyX/Df3D91v7r+8Hu07PHVf9t/y/8V7AXr79I/3f93/en/Hej5/UehX12/1X5s/QB/NP6X/pf79+9H+h///1n/xvB9+7/8T9r/gA/mX9e/5v+O/1P7IfTH/Sf+T/R/7T9z/a/+ff5f/xf57/W/tP9hH8w/r//K/wX+m/P/6y///7lv3e///ux/tT//yxSOv3Maqzrzi6X7mNVVMWgH9Iq/m68CCethxoqY6GTDvKIrmhVmoItqnByxcHYkPy1J1XBPLaS+LW2zt7SoCvjPsI+DgoFGn/qiptAvFrAFS/3HxX/lPNuPBHuxiBmat/XsRBST/sDVxsLlWO1+J/bh/xnnLkQ7nXpN39QK+Tj6k87qaKsKpFtku+lfOgqMXLrknaUPUTRAU8YUoufCKDwZbc6D6gb8lUKLiOsivqg8eQZabFJSDW/CY9rcFB7rrFP8TROIp64Z7NlsI6tvk91n7VbGHqTP6Xm++hLFdxQj0LVhtB7OIO5L1c7/bh221CIlSKXcnNQjsqpnB+KECb2hFkjk1d6LOZJouEIGcEWddF4FJz5Mgm0Omp4KbPOWc2n7MPtpGGZ3cX4WvDrcSTRCDRYtZtPFpMXOZdDcDHIJ8jQmiQr7btDOh9zlfpxtUNHn8DbG6oecpu10rLrYSMzp8KGe2Ew44O1hi+94GcajHqnS69JXLGm5mOp1CtR4wX+pUQNi/acmRXm86Z3K1QSjtIN0DmyEiXM5t9CIyIoaONefJT4mh1/ceq/nO60Mp0EosifYgulZQbFUAwlHGagcmYuuGr8glTPcW28sI5z/GbMviEmKb9Ue5XOHByRcTKmNfpypDzeAFulBpoa9UcEZK1bCRIkN1GjRlWiz0iQ3UaMrOLpfuLCP+9+I6jPs/vlfEQXJmD7RB3qJQ6U7jDAxSvNaFZ15tlJyMqmdXH/uaZdRp0H1ZNowIH6Ov88+xPyux4B6JzQful+5jM5MiteOdx9lysMcc5KkyRDVGJ1VKzaxNC1gUcLVoEHtN8YODOLpfuYfZsEQAjLFinWB6SougQZZkF5AzkenT5Ly+8hES0c7Iq3ZGMSWl7FgJxh16ZsmTH4CiQ51rteNw34AamqpldsxX3WLZc9OIvL+INn3Pts3zwkpkgOitfuY1QD7o2JCIz86q0PnCE+NNAMhC0jwPFKyVNG+gGIqC38SINs7qoqFsxVDgOreEUDVDV5eHK81mwfg1x4pnd25Cfb5gOxWMLMkRKkJTHVh+Qcvqsm9YDipvM+wpsOn2LpzlGPn3+HlJPFFQ47d/gjfqIhvEm9v0zdg4w69IASjSXkf2XhhKZwoyax4Q+KEvUnkMyVj+mPuOdxyY1zzFAR5pZQVGy65wiMIhMMFrvcxqhIjB/G9FHLeb4lVFV0c/GaT7/iEuePSAE7+o8tT1rOMP/vfA8XQzPqhGcwDW48U88E3LTmzmUANb5as5UOLCOqq+4nqzoI0hFL5gezzi4M6NUNJU0Mvvo2pgCKOrKUSIeEQlMLQfQ70QCy+JPXcqgu9VErWtdV5rQqpzfc+oQV4qI0vT0R3s3ZoCb0Es5uuScWFEmOIgXsKs1q8Y46meQbI5S4MIKpLtc1PZC6j630oGliMvBVL9NJphx15xeL3+F+Jn8ygcDQ62P1dRl5gWu3euLNjAwPPgNJfOcodwLgiHSrrHbOUM8+5V1+5jVVvUCwYD6u4H2IX7ol4VM5N8vlNo3VDRgGWhi+DF4mXrJLfkFAGl1XRZl4we4EOZanni/snnF0v3MC3EKFoSXuly769g4Uaj44IXZl88EgKop1lnfIND+V3DAtrJvET8efOjFqA0g872OTh4w6/cxqrOrrvL2SotrhsdJMJ7bN1zD/W+vf7oBQ2fp3hYM0HXueVVuQluY1VnXnF0v1FNSK6tIXVFOM/8hoS8FrvGrWWPaeeFkUrzWhWdecXS8p0Mmzy+EDZFK81oVnUB3nT77/UdRbDpysj1AnTSq4du/uXIwyAkDxqJL9QS0nawsriC/mJa0efunQBKxZSmZiM9EgD7AwKS3XrflBDWYZASBtFy0WeKQ3dIunaAwNPEErCNTlcMqQdXPga/CQj/001/4jS8WARUTSI6scpHqgm7H/qSOq/oyznZGIKt2n5ePOOWUqIOXYxEnDuuInSJrLKxSyv3FlKLfOcro2gHKC3pysitug95d5WuJBGIVEoW01kTV4IwaveotDy9aTunr/yTeu6EOV043ptvIiygcSpD1MLH6p7WQJW6NSNLUGbo+Z9ECs675YFG/2ZGTTc1S7MaY8LPz7ZX9s9bXzX9q9NVIy6R4cha6huH79DkQJxh1+5j1Wpv6s684usoT+KqfKfuJBJcnp5cl9EK6oL2r5kyafaL8GBxc40YlKh0OMvEJmBKJDeTKs6vBUl44n793Ss1maiHbdBPO9CjPBnJ8jSF2PjlldeuURzIAmSdpzmfd1nW+bO1xqzYfF7wcsOF26qGG0q+XMrI8OM0MarAgJ2l6xxpTQbQN6vP7RgBY8JQZUJxqlQzHQkE6SR8j4++WXgcPpCe8Np5sMe24aFX16+NdkSg2YyNXif00Mh5dVYjtWizvZY6N7AiZ744jWhWdee0MkaawvCKJS60Kzrzi6X7mNVZ15xdL9zAAA/v+o0AAI2nqp/TvS4B5iskq3MPRUnHfFFH/p5caop2SCw9kHTfEzJoq6ackGyYnhmBjMhGNyJnzT5gX3ncBMbkyui3CNLWEJirE3/Th9qlI2w5VJmgKAZidR8EIiBeBDypxsv/FBpmt9/HBcnyw6J6AKIT9xqoQrbPhPVRbKfgxW98nyRLj6V+Y0YI/w1hhLgWwjsrJm9/9R+JQkrCRvrU6XieuFVMt5cvXVLYVwJIreCyNozOCOgtyv8GqLf6D9kptOfMSvmlsd91gE/yPpZGZMzH8zZnZyPK6JdcUxnVmWxfSe0QtR/ewjpKI0rnKsjeY/tXy0ZhI0Bcd9iLbyYxPoZSixgYHmsfGr8enAVg+7l46qeMOJiXABJ3guu9X6GeC5K9qsgBPhgSloQfsa3GkuYwb6tclLh2WV5Ls6G9NgdUk53mHKRA9UCojkNXhaYTY/XGiBAB/MTx3soNIfpIc5W172mOXLN6Jm8OwupTAD4+3Grm1vH5CvJs46hnm41SfmHG1QJ1o+pZyNcujWYIOxD0hu/PbYSa0yEdTDHh1wu+aNSN8xNqZXuEdwKUrC5IVsqsNQyeG/JSh6PAFriqB0hvO1jzxwxrU+Wym+zI1lMJgclu6jHpwA7qLgWQqzR0LZB2Y012Py6eyQEEvlKJ1TyChWTdBu+Q40CBteQKLH+J6cfB4kAa/xu18j40XdD0vKjY3QT2Jc1nSThBhsl+zWBuUuw1KnBH7q90ov5y+aWZsDq0jI3/OJfOCgSHoB3TMkO8F/xieI0gF66kesdg1cYYKT14YGbzGsJOULUNztPdoJxtrFUe/bn1HN2FeT5h8p13osm7/goEVI8lbAAZTDYmrcNNLk3FL/UKLxsGS4q45PixCWfm2RuToonYJJEdGWnWQRVAGJtPx9nAndOFkU+dZa8NDOBEteZeTVj/cWNoI0WrVDr7aGExS4/F9vl00/+mMOQb9O34OddKPgs5IJEhNF4WktIwnHV0FmNhCq333Pbjl9EE/r6VPsCKtSCO1lYUNJhUW1MyaURJDgog+SrX8iP+XzkBmYRUvvO7jFY1WoUKOjK1/EgDTie3AGP5jwjGyjSu/K/sW4Le2/yze9fZ28Oq5LjrHdi8YeVaVP6Yzifp5gssHJW/GiopF5x9xN0srtfZdkpSoET9JGjz9Ym/IOFcTy6Ckdf2UaqZ/5ceAzX35mzH8FmTKJUukdFflnIIWYeuv5rByfybWyDFoz1UwFSIVGzLqhRuHzMxvv06puJnOMl1Xce7kHtn8RNT1J6MRMxBjyMC2Pi1/R6qU72s4tabUC0lBGioUb1MqybmLHuiNbbC8TEMgAGrcRvHh1Ca4K5xB79mAQ3RmdZlZ5CauSq1g19WOr3VjprL7ZSrjzPwij6uHwajVL+dhZUUSaG4+ajRYlXKfU/LEMN0p/X8i2JKAal7Q9+GNUa0GZ+8/g1prah5oG0bwIl4m37vTLpWJo4WSsmes4FjcfommIb0nDnwzZs0BMJnnBmzb35uYzAQ8fajS352TwTKC3ZNV56wbRmjllto1kR1jfDPlf8t7YLtQvI6ckrXx7k4+qaeCHFQtUEIX6ne8ecC55WzPH+CfoRzMitO5cn+lBA/HW24Xiqq+m9fTND2iDrcltBYH/LNGvdz9F9ua+0raLylwEl/o0mfZ87hj+JHdvVxyq/sUpZjBjvjiX2Aongd1HY6znCuSdJoWktfmjDgj1Dps1HYILf4CXid1ULJS5iQpziH7hu8slmhIWPV8voHZqOzzcfFoAMS7QKPpLu5RvhhV1hp6QMwDJc8pAYCY4gyLzMX3+tEERZCjuCHITunJO6Meybfevl82s9sN19S2e2/fyle2J1tJq6X2xY2FyrupUf/Nt9K+Y6qe1zA2uO+3sh5TdeO4rOdeQakuS/Hh3GGP3tCnLyJ8GTgMGCsbEj3qdTdmjbOZ81gbs9A6tsrJk3mb+L0ZNxJdq57me8S8VUdewvwCt2N9dfMxT64cLKjkTTE6h8urKSMQJNin0t0Xc7I7gDmKPH3n/iE4sKFRRjQxurep869gIZ/rS39K9/xlvPgzA510+oHHOYXl9Hd8AY+/h+bBzRnuVSt7nFT/6bYvphp9VqaekGa7nVvhSx1ljghh46vJMh2RzW4pa521jH38H76JWfMVixQiRkyO9O5Ab4dqcV0BdcqcA/cE/pPLNKtXybdOheEpkd68av8PzYOaM9ss5jGyChJfVtyRkTdJn0RfZcEUF+rb7jHXaurzc9sSTnNK6X5Z7DX+coUKPB+w1kIT/rFdEz6RiCMhxjqgCMzYr7v39hwmWF83KFsL+K605BHeRX9ZK0oHjzkDnGuTxwf1puPAJEfJCuGLJupYwlipyz96MPyyMeS/wv0TInVJjsIyAWAAxRzimfdnzRw3kqh30O8gG2Q+qzKA0C/oAkRB2TqEJvc8fqRpHKS7SsTyceX4nhbzT/vyrFHKgohkup5Q6jM7Y61ohz4PWl3kvnP16meFXRlUmqUVy5TtW4aaLuWzfMuIyh48KZntFRx2kO5JrXmj87GSueYks57TKpEWpyA5s5CxUf5O/t3uSUfPIND68iBtP8vHREpbR5lxGLMjHejtON+q9pMY43MI2eVRHWhcKwMZiesZiU+lK5oiOz2rv0mzsNo3Jko5ohz+J4crtHHamj32B9D0pANT/ziaziYb36/5lqKjweTTrnOhMydZOzwhlpHnnd9fL2q5/BEDxEZdAU851XzbL2H1UDgX553to3B3vqtWDfvoXlLepR9OklDgkvyBiU9/6SodtQHkIiaQ23LcAS86BVnHseSCJeqxxZQ3yr1EYIEf+z71W6f43cKErBJHjgUyuwKACN49R282+BDFkaXewZuoj6W2E/Og4cx2+WoDurpJ6fx/ih3NP5JvekrrkdZ7UKIPbocZ6RATgTx6f63YwSxxXYIxzD1cezLIbhhOxGSX42dtR1NEtwle7g1PhB6tfSJ9zSsvaVJ9oYCDGaTu3kKv32YKIqmGlqHsQnmW6Z6lL+ALYzoYlBw9rosRU8CvD8xcKwHeiQCOC/F+vwMzGTw/dfNkRKm+Z65QiAhAbnoyWzilaBjPEnN+bzrWuFKrk3BfXBwBsfm1n2Rm3xYrAgvV0ERzYSssQq42MA5cLVT9lwxdfoypZnfyc/W73gjklWufdZCB43fqQxZh9HGn96uQVSmNLXc0OGGMRIm2iViwU02wimCNNKhHQZvXgtkYa0EYnLtjzR7NxxqQVwPjpw5aC2+mGl5BG3oLhzHz1FV0T6xMxaikgU158aTxb5IP/t63/5jeVgymogpIecbC8YSiU0ZqC9RDi0ilck2fgwoLyKvBvw0/J02dJpESZteE0dXGKvXFu7Y2wdrIfBtFp/smIxicCMZuQShdb/U35VJ3MJjE8b5efNcNOpz+V46sJWUK+txPxah389sOuvW6flCytqzcJT69rRi81C8f6SxB8V/0hsciLrKxjqHtWGrn8u+z1WNkYPUlEGqODUHhmhYoqnVUkkTBYbIyOYA+XFBzl/BcsIz+CVYEYO15dcU0CdLNuzNgft0Elwr+qSdj0bLVgpGSeHYVB/VIMwheb8zFl4s8Ra92HpxO8bzTnaBM4zgt9XbEYZ0FM2RaRrNSqDPZ08HV8J7X66kZSHZtkXOazFcprMwxxQnL6L4PFZHxdDHvTjMijjekviCIUge2E3tkS6q/OyIcf0SYEPcULOTM/N0v75xwn6phk2gFDstaxL/EuMiQJQqa8NPG63taRwys+EKSiw8t8yHxSTQdtwmQ0MO/fDvOwa6hH+VkkHPsX2mCeFVOUNWwLZwsI3ywIyx9no0oE/+NHhvQwQ9NkURaTKqw/L/RszchpxzNqsJjNhscS3/3J2e6aX3pj/E+0nrC9FoNl63IbL20gU1JI4ZFwic2wQxcqnkmwZvnPmWRDqkrlwYyNdLhUl1duw2sBD144Vzsk07jVXfCbLQWE3gSNXk38eqTPUuIRmh7je64eWn+sXqpSG0Dld2mg4nq1x+xv+QpbUPkXhQ0NbXxMV1+fdyqP0mI3D5CJyGIOpUrtBl3gyjKDOp5aA0Uy348PoKHiR0HtOcngPJddgnVxpkVX/jxOoWn7IS4eVuYdKjCHkzVG48GHACfbu8SKHc0bhJluwlDD8KSk8Idg2j2zNwgFUlw1oTDXBrhnx9C2KBI5phPMEoC0DeKKxuXz1cfNFl2Gnf1u48Y8V5lQ1tYT/m0Fx5cebvoZFDWiT65Ng/7Z7K2YKYXg+htqTSYd14/rjDp+GG9xRgaAtq/IZhNrtiKXflhQ1GbdPPnTfS1xusP0zrnXLYFzKu/+gdVadIpg19eFrs3qjM7Jl+NK00eg7KdZScsaVDdpg0VAD7TdxQTFQfbEq16Vu0Hx1YpgE1k9rP7rx0qi2D5ABkkB9X3YabySpZfJBg4hStXoIAaLj8AVfsntS/J0LZTyfYasNZbAsJeodx7Q2HXbFReUtnSvGc/TpWJRGyzIpM+v1EMvvm/AAoYaNoGkRFx6jWFj+NKu6k02ext6o1/skXBwfMXp7jQ4Oht+ySv7PeW6afPXCKMenxL/3geiotLnBZTDsOoQw5+umT+kd2AaCCCW0ETBBdgdGCv5AjDgpmzEbVhBaWvblL47lucCIcmLNWxrmKVfV1UmEj3AYICYOuFFqRVYG3IhRpGHboB9zKKL5VontqTQcXSpl4CdIvjh8AY8rJl7ypgessj7l4RwgIPem5wYoEgFBlHT5PWEzfYFhnzdisl4qJH1xtZ9lsfSix7u7rMLs+FeglKi0rJa0ESv+CEC6nOiCSuC6V/6FT4KPdT6LUDkZtnPjEnvjSG2U42X1fYTGHSPUhZYOxRHjj+SaHgM8SWUXjVrNuUFLv/YUOXCYKzmSxMTU9+X3pbvR4vtXEC1HPp4L2Hp3p9LD9kLLNXwrGrwAAkjHa1eCGXWiQoV3sLxRP/e50Ec/VuyjVYc3KXPZvjbLAOsCnFoszZinbhg4Iird7sv0As2SCk+sxXHFqEw+D8PoJtTwF/t6jY+JnhAvo1Rlh1E+8DC2dSiqhhXGXgWhzbMskOFXChdOLUzRPxcqLKWy15gVF1U369SaKZbTbXQ1/6uDRuBYIU3qIkVS0jSNebmoz9ceh1nqk9a05501iqmBlU1LX+UnU/rKbXngLdlw240g2q0d65LSBhHySFVOcwpa24Yp4/yrXgWUtZI2Ellu8XHluWvknGVnB4vkQmJv1X++zbJtaAfIyHL9HQyYiqPlp+pvty+bfO3gLscNnrdrE8P47hmwkbjyvHxqQDpKR4QhGU0OlMngcgf53IAhg+xtfn/s8y+q/FO3jz2ETqmg1qxe+7u6KByTLGiWyEeGlAGeTuVZyoVIQJCf7EcQ24cxklj+pdB5ool1no8+eUupfsTqq3HDmQWE72r+UUMRe3/GROdAxGTF69d/HEA+7SntfSp5Di5UK5iaGHTSWljZsOeMjLCWBjnfEM6YMVyfPTjFsYIp49YrndOUCV+GVdEeuLsssCSgWCcnG+33RgO8CxLHKwHF3T4j+4Nxr5vuCtBSyZkP2XDHJXs/wB+D2oZS0YkdavgxNC40H/edTF29i1hsYyX85t9tXpJCqstvVK5dbwoTYTNgIhv2bsj0/GtJte4XJPcJYTg3cOU1rbkc60wFNs6k5RuOnRzjhyUFYaWqADDpvfSTVgZFhFX3gjXkqqOb/1U7T4GSJkRiFcOafITvnLs9qoSNggqBzEu6ZODB1YDRjGWMMK9y1/oC3r67nhXDT686af17Pod5kyWIxtIauJ+50GfVxWKnj5wM6deLi1soWLvCuV1Lmu2xwz1KTfk+EqSJ0U9ssPqGUjWXwAibXTuGNDCvCRf0PqTDDYGQalSxE3cRQ5YGO1b1ay+jqGFfeBjqZ8QTTSrOc8By5wFNTsaWATGHBdN7N26MkgoPx4FWJSwBnd+gkQH6nEmHtcM/V30ITPRJUzvzlUhdUeAcfJh9GWqFRrZqE5/7yBDNyHtrRFg6JFIo71RCwKhiqxedhg7LsOAK23GoTFNtidTm4Q96bjMbj/3GcrAvIY1a6XCgm08B/QfyQvat8ZSRuWuAKFuIw1ZSzHHl3pQ8zcoZ/FF4OUrqtWwXUWdSZlf2dJp4+W97DzBrts4lyw1+QXUJfsggnxcgd2sHDfToDAN8AuFe9wVML+wdpCk/9IQfbsAB9abEUtG1Wee0X7CNhYQ1MD0bF47yHOFSCAerqbVjk5tnMvdcWVQJWnYXfxaYU08e8+fp4RwKRmroxDBRJmUG30EckAbQ4oQEbgYDGhO2dPr0qw7u4tXbyrCgd4g7zChHtWLbLo1EWiRUr8obUEWJ5hsaJkgp+Md9N1jPUoFJjNitj4gR3WM23DaIqta/z62Y20rOdAf+r2VzrGUibnNLnoAxxijRjPbQ74V7QAFuOTtzX3RLQ1ABSxUal9w9ZGKgcfVjL++rPhNZrZtNCU2Zg8aRZjPq17eGtgkM/XE2iiOgnDUdH4mj3ckQ3M/ODUwNLSM7rRrNw3sg8vC2vitQ9naWQoj10O/s8vKt12FRF4Absj23SAiEh86eSo40XEWuAgL4Wy/eeNSG+GX25Ihz2yTkUwjQmqb42qNKK2KHlSHUUXb4tL1bQteR52c2Swn6ggQxBx/ThU2vxLoMSsHeN0YAOyjv2ma871hu7RfQoomAmwqyZEcADLPlqjg8CmNpq+3HAbzR32M7a7uMn65dv/IXmq4ripFcUi2mb4zObQMCk9qF6UcGuAIJtOKKpOEqpXy9vMUe4ael1B67NvibNCvnIlLWHMkv4HOB9qTPGb/awXumY8yeGOT69ojFzWFCcSJ3ERqwnuTqQp/6YzSkUrFPImoHKWJQlJfPgENUc8ZSCmKeOI0vOcAxaHYdkozr4uFIamqfjG5cjjWuiRivmF8FzHcSjyjuf8RbFb7BkOVrU86vy4nKZHtepMyvT3X9UzU2fKFtbQVwEl9YhUbiHJ6QGqMrANI0jmAieBN/3+N2Fn1BHHPZenVe/yvB45pzdlr5+kDW4pbbwUEmPv8dcMeBkDQKqvEmm7fDG9tZm+/Qca43d+4SoIXfchQ0P979p13KBqOzrJdG3RWNohZmCnLvXIZC4je7abiO0272Ufw8XiBbdBMY3lft+CFiE+lzeP9q8pN8QmoJCSY+Dq2OYF0gznUbuivvmwOcgnKoxY2HkSHIzuJtlm5DiHDp5bCICSQk4T5u5fd+9Y9EZrnN7XSehRP2U01LXDf1P2GWbHuqEmRALaoWqimPjGSXgAxfRE7IwavmZ21qczlZwhJhTYLV+lKxdqww63nA7hp5x1Dxoam3ysjSdB5CGsPczwTF8Y6Vbym533nNNwkOa2Izh0e1XKQ4io3+lUN/1JMFIXpIGwfFPIv+W1YmrYMol4/sHNayaiJDTMOo4GuRFoAAXNXsoQks/U6V1+2XfB9jr1sGEpcbbtUkINWifzzJeIg9q/fckoCyqKA5VkKXn2d2UEy3x/5xPAH9t9TKDv4IoF4mahY+hHkKtovvNuatqRamC+TyX5YJ4C2XgBnLm3i3s4YOnTd0pc42z7hTOdWtOnPwDpZhykoJ912IHQSOyU9uYgbXLFu7ZDzSxUDj9teQ4j9JIKJnuHdPEOjwkrZVzwBhZ2WHW3QGJDX5sJyR94jX/cQe7+it6YsfpnOXjl+KJPUZh05IW4Gl+mu7YkOWcBBaVGXNNXxS4kAVJtvPgi+9L7KvRqP865+nV1FCqjUdrXOi5y5MgF1mjmk6dfvSvW4FC37tLtPAHsa1pdfojlhTH7r9W7YwaCX4PeHnN3503dcibMH3nyY8VwQakhq4lm2Mp9EyJcY8SbopWX61ooKbgi71WCw7pOiW92dmfGoeS0FvN/tm2EnQURjvaRZxa72/I1Qxk2getAJT28gF8NhrciAMguN662p19ZgnJ2hYIAAAAAAAAAAAAAAAAAAAAAF6Jf/WPnkZPPR2h1CQDZLGSxy54+Wv2l99ovelb+cUisgDzN3lGhMBzXHAsPQWon2XAo77+Es3nf33KCl/kKzurDNHj+iJBwmL9nlGY1Rurhy3LoxqcricTi7R5Cpk22GLtiFHI4N2pEQ9KdpUc57J67iIK/6ibYL71SLSo13w+rYjOsUC2qSkvOPKasTZuiKXDDBQiaNJwI6D3Sl4OgU5x8rey/uNe1i+h8DiDfRflfG925qHSYIM9fN+oZhk+kkJbskdySHrF+MdjLGLNNg5mJF9us/7MqMKoS0mZ6J3FGd0JdWrBRjxLp/TEOAyWUHeLDe9nbIRPUtnEO6AFBGKnKtOc4iTUwNo+1CVsq6mNAN7DxE864P01UlBFcBu+z0tAONcz1+u4JBeTl7zIfRmnP3o+aCnRmBdz6iMygE7qR1+8XfBVS7mBtZQD9VTbYAs8aup07e9spD2+Bg4NB4XZKh8gATul+CX6fds5fimFQW8RAoxT1gLnX+aLDemSUy3A0bOfJG3AySsIlN/YIWyO0rJ2LCToa5PtCsYouiLar4DPPQkNCCZ3ZIv8xFrheftk3j5CsV+8ryOGe1lfx6zi7s4+672gIY6yP7Pgc3kiF/GNNcKAB6gDoAdrDMU6hcXxmL8q9oOrofycuq2GN2+SPICeAie30tT8SikGlMXen1IhxTtpBvLQ5dwn6Y9zzTqi87Da5Xt0xHBwyPkvxVb5VfXzuB17hWovoPBDBLYXeFEPgX2q6HXSWBtr6fuYkoltt8dvGAOHn+G+y3JiIGvhXGrT9Z94Rmb/BQp+U9QTI9gaL30rHHjQrQh/ZcqIz5DY6Ph5YJGsXaLIxEe2gfkYEhxHFp8AKHkwwxagw+NDEcHPF/ljWHMI5VBmU/JJkXW6gdb/yK7LT3clzFgQAfBOhTPtRXIEULhTQvA6T44vD5oJgITD7+00LG3NQB8Ikrg03IFXjO87X9pwkhULL9UquE/ObH9GdT7i4UrczbbR6s6G3mMhegOaCjEcuPRwWK7kfj+YkCfkEi0vttguK9K6C/dNEziwsRwwLOh+ZXfqT094rrIoxkiVJtLvNKayHO2Cf2gnWnNQkSXT9g1hwCg3elpLDRy/94yM6FTfHH9DmBUBr8QOQPZkgdkgqQ9mydtUNQ99FyzG/zhyxn8uE//I1T/xs6A235UFhrrTutmC2XJ4eLoQuXElCKgDNbaIJUDwwHrEp1F75iRefgkEJV5xcwb7QY+aFreGulO0seuBnqgf4vhAj8f1ShCKnoahVpuaFoa+bIQw6w92C9Wg2DTDitx7kZhAPtkH6nZLVQiyKQsbJnVFIovM8rXo4QV20i5RnvyMrXEkJHIqA8U9bPVtNXFoSF+vNelf4acSEl0auhkbOejH9ElqruhrKorEXKDKXZp6M2GzMRrsDT6JKg0lCvsPPUa+c3htZxPDHSO4b4dJywX/BTNcfTFdUpzEq/cZV7BGyPK04dLKK31MxwvhaiHE5s/bKeLn5PIij1mOcqcD75DALTxYG8M14oxdVh0S/XFgQJmf31AbJx2pCaSUw4ocUFXZ5I11QsDRrpYGCM95JIOhGL8lK0zUMMgl6sH6W80p+FPSZG2Xlfnyv9dHUfwDUAlIG9PS5GKd5iwzak6k+JoLtiPS4s+8+ttswXSEzCRHUE3d++jbiUk1dzlEhrkUQOZP2iPZ1X2xbq4l377yEkIAsOqKse2QdNVd0OyYBjjgGng3+wLaqTBjZnTPTIuwHI84CpPBpUYAZbm/Eip1gu6F9o0DDHCS62iP/T26h1Z6hBkCSu91Z3qbIfaed+f+t5lBlgyXHE4VYPWZwCvcD8AIhhztkMeBLUhdLezJyPzx2crnXgNeA/RODz9wGGC6dXt++zRx2YXRrh0TDKAbSOcFyiVFZ6bePkfpeu/eMR2cBPi9RJitaZMqaDCAk+ytQoQyv/ngTG55PWAlp3nlhOIxn4tp/zMPzP/PoI7aLG4TvGX4zPRxVDDpoAiQOXHD9MYN60Sbhx5v/EjPtMDFRMKlSzT3sN+m7i2Is2KMh9JrfrRe+F+MzZI6efwD2btHVVwBJvKc/IvAdoZ9G3l5fz+PsMzbdyiupvSFYehiPNCgjXdLe890E8cPgwsZiBVdl5NMV9nasVFGqKwCJSZ/nPHr5Ydl3Qg2OtZVZpmzxbWormbbNyp7xTUN0d0I7dlCQlOvHGEbU7QEyRXS+1ZL37Zzw1JMRiF8sKw+zBQrNIBvUt7prIg3DJYP3bFAD6fgSVMxVg2J4EvgAyig9ds2c1YRC6PN+8DPVTSdQOUVh7WHe189bNjgxCDQ9nGOwBNVRmCHIAqNczdkC/N+bhC1o6pFbxyXGPuoyVw46JgO7jpofyFmF211NZDohhROKBujVFNDCgm2IxirX1K6IAFKvmahLFQdBvuyAmZ/QZ1BpNqr1MQNplpmCILbI7BdL4OouNTXe+xz9JzkprPP3b4boK/oe+nQlxLS2z3xmRpFJwXwjJxAyAOO2y5ygCG6JHHdhK4/9OKy73fUIV9UUcDZIlR6H6HrDGXS72eDgBcrAYqyN4sR78TOBCZeA8Mz54o8WmsT5Iu0YTDgcdTpFdHAqwqvpJVPOiIohYKKhIWNGheflZn20/p4m3p1++1f6Jh6hCP3B4swJV/htDTq0QFrt/LOkJkbNmqzm3mRAVLj7cpjpLUaFytUIfQ4puqoMTG1lspNDoJn4kH4B/eQobl9oBqHnnlJgbB3nauufymKKVytuU0RjKa38exFlGXFo58xkNZwVR6DpRJI0p+QxJKNbYZdXLDewEsDNXSmZL0fHNafsOO4tx+95JfTjhJmn4B+fKdqlSquwAXCXbtGD+F7uelTnevqjDRmvfa11hkJZ+W4ycQGvzFCZ8h488LhFN8ffyI5SiKXG+xLIf+QTHj6tplLfpwtf9UZfozOnIUjbi5+kAAIs7AGjLXXSnSnuKSr0vgvE/REgQe5whuEAOZLVwawKh+aep7p5tI1aBRFAIzUOyzus+GAcAsHlBAMPRSo6QV1XB4+OSdCsyJ8CPNPpy0zl2ObFG7UZRKETql2nIYySkg3p78YXqhz+gl7h9LON45ecMr9A27EBKge+GqMOYkv7K8yJ9V9vTfr3jQMKjzt98SEGvT1lNsvR+aKYdJvog+hCMWaZvxGg6VZG6NWVWQsvIFXW7naOUyB8ngerzqqOwustnCsEie6PWtwU+FUpZ1tctWqATflQIJBlQtqBFwBL/LWzoATE+tY+hCkKsI3CyjQJOfh6BZho5RskY/BziCeZ/UmRYFnJyQ+l2B9+l0O4WIiRmg6EjnjJ/FPLhjtpS2FhR2gbZ/R1Z4WoVwbc3oybqzNq0Jv7n3MklhcB+vmjlJYJaBVYdH3uw/7jyKtSYQbgt1I0XTZtWD76BmEuXKOeVFr+ZYlW7bGt1I/0PJaKipKzSr1q8ZqbOWRH9WvnmI0y4VhQf2ZtB47l0z9DV4tzatVtwkNhhEIbSJ/oL80avGn0wL6nq7+bl1AY/ArEP4rjAwRtZVEH13kLw0cOP9bI5BjYIaspcM/To+JZhrGovagc6qO39V+Yp3pL9DBALLjmAR0wvd/iQ/Tg14XCrdigbMm6szIoAInwzK4eAeL/9FW1c0Z9ndq2fzBRku/MzIluOeoAL2j5oZEaK0OT3SK6iTOczErhAvUTblsd4j9VfXmuJ8+bPLmiks1U5yuymn1zKUkcqzlFHn0IP8fOa0HymXNLreVHCybDU/ryo877LAitufV9s7h1QyAHSkefouW4XaJS/9gGaNApdGDdRB4hgVqqxi3jfapNcihjYTFDBXiL0XSufGPonXdeXZ9t8G9WB1SJ+j683Um9ojQvlsvtYy7BHsq1iZn0okfFwaiD1i2NKMlwNUHgrU2t0CgcpKpjQPf942jQRTf5pckFgFvxx5Jtnwaqlqj67urWgEaoEfJgaEQK9x8r6c9DgqsDSGvM/x8DDjY4sKvyzcKLqUQaPr8kd/3UX3GwbMBcWzS0zDAvNjfUNwTndYn6oYlw6SPjXMNkjYWv4eVZahsIGmNKEhrYC1jeKbE+7KAHLr9g1Zkk8PzisCY+085DHx0scrLE7Ic8eME5KGk/GPQ1XxOtaCA1rD19A3JjWY1c5KH1N1dsET9o7AKkRD6M9BVJQw5yw6SglCqemDVi14d65eoA4P8nnKXICms8dVyYF1BaAnrOlPB9xMCBGEL/iQWEGVYHa2Y0ZG1mIzrpg5Prv05hW8q/G+3aN6ow/Cd2upVUNEH9q8MSRCHgcI5+xRWt3+4MPWTQ7ySk7duN3+Aep3e0jWnWCDVAeF5sbZ55PlPqES5Tp2wYauQVcNlIqnDpkVd4RgzgpP294nIoAmDXivXSovuTIqWV4GnKCWO4smXaf374+HFKYLflvpqdC0KMadHiMj0OyqrihEySAEWV2+X6Ql+0SlgB9DSKDMCRL3mp2ZNo7IB8g33oAhaGIeg+vsK/trDvZgTkr2/kvR6eAqXGPg4vyiy8p7p0SgeBQ3pzhViBu2x8UNe7kpzBTw4+rqUKGH8yBcTCaOwHGG+Ilr5P0fVTCrlpdCrWn3+u6G5LdJuTlylfd7Ubnt/Te1LvyGBrRzhUSZCK9xuQ641oGca6lFB3KtYlK2Oc3xSRdDlIMRUfFqrFoWl607T90MwXAnxhGl5Wp5hNTEKFPnUffTHklYqz96A6ed3Oas9rPEBjsLDtggNRTOqMG+muail9L2UBbSfxQFlURMv6apZdo4CVSx8lLQeLGNprYLA+OsKpF2nXw0uMShL+x6uQSK9Q3JDPQvs+xy/NhlTGI/mAYk3i7QMW6C7vGujtFBzjYuO2U/EsdtSlbgT66isaXoYNxPd4kupKLb3T1fCgB3P/BA/5UQPXkZJD64kfG28Fmbk2hC7abQxx8l4FxhVjQCn6ffwDJZguulQQD/MPSbilA6OYehIB9ySQZUH+noslmqV5EGfiiOPjREuJ7rh1IE5qL3hILutTO5eSiUXgE13NkktRl5v1X7XyP1D6lrhhv9hPlHlfpaAZTQvmEFnnlxLudKUqVs2dQw+C2a4P8GykSEvYCkju85LUsq8v8Kb38prhfEVb7/OfK8QNvxgGWAqjjMsc4Co673ExWpKXyoL+ab5Ta0rx3piIRt4KO3rMVPiuenijsF/LsKrr3ai+UDhAlTsz5876KVgxlYNSJsMwG3KTNdWSDR2b+ujqqPhdxEBCsK/1FV/SvYL7UR96Q1ArjZ+oIACQdHjHEZCyuhE8HJHvzTzMLNw+kaOn6jRgF/6Su20FbP3XFGMowCVIqw6tl35bBDYuq/5ezrY10P1ee3v6TeAE15dtLA2bchDuX/wUp5K5o5FaA7oU68v0HyusetadB8h8JPa7B03Y8hrnuUYTLNwTPzy/MnK12FRaYgBLmm8chJw77aNrjevt82zzOnLoDUXKD7XmwBSWnJHPLKwLx6aruIeGlXV41Oi2cUuWLCvg0KUYOEESB0GygXxkoD6F9tBMd0s3Ug1is8hz/el8yBpktTxD9/1xi4KaAcRkHQ583QNUaKrv9gfjkNGURg5wNC9vtaEsI4iEUSZXm87X34fOFyiRrXgWtxDKJqtyaewMa9iqY7sYIWzCLmujbFWYtD5ZwS9a+DB5w9p9naSrUQbjETcduYn6/RqcPbqSk+1Hr6kUE9ZjxAmwV8M4g/QpRNgANe81tjzKJtoy7LuqIPSutcRm05l/CUy74p3gXkFKpYXz7A0ErtK2lcs/h3DCXVsZIBDe8eoxRkT/C/VisZZcqZ1C5kE4mmO3GnBzbYQfMlp9tL5TeVZiqwlhKQVr87i1Jtoy4IuiHc67YVZlO28vj4PDFD5Tc7PgiN00IOYw+sPwfLrtCtaZfDV90O5DGlbJ28DzgyIMUdBX68zrvtnZcWTiVehCOHXY/SwmMRILreQAMZ9kA5zd1I2inn5UVb6ncet/PoOJEcNt+k5EdhYmGvO+iQ43Gfc4DT/lHjNyb++UpaFs7Z0GCGWkFmictmrYWhea25TDfPnDQjg87f1q9yh3SI2OIdu+md0nkelfBg/kusESW1dbyy42RSJCKgtYeifFWnVwXQMzAGs7TKXnFJKPwHq+cNjnZodxq8bu6agBKTszPJr8p3c+U9gvb5KO0HEa8NqFVVkiu2TL62lmJTFBm7b4YMgHnegJxkCeXDRBCOpnuoxhDcwMk/cgqDO1pEG/dWHi//8LbkDZRZ6ageMKurj6Y0LuBMhHmJPrpV3CAEitRCw/U0BYx0XAe/bTye4jMWnLCWp5qopevx4gmrVqkgI7YEC/AGLnA3Gt2VB2HWHQHNUO38m74fNLVtHNhR128DZlnnf2ycWRCSKIHm9xAIA0Am+DQQYuUJVTxI+8vkvEoFUEa8dn3/mQDs2owcKPy61qfwxHuhkWGZWxASN+wu76K2Y/AzhR/KSv0ZRoRTQ7XhqttVZdESxiuBwbnqaUukuR9hLmnsd5P/LDl0HLoRMKMtYbUg0ZN4e+gktDr5qbit2fDUUZzW+vxacCZEll0ZJjxdOXDWn7ES4Cz52NQGTnEqpDimE/yek/s/3cuTsWSDosz+A7CGMeG1MbEl37O0KX8Cmyby+Piwg/PiDSO9CzxMOwr/D2AeIUNLO+2fZesQT7VXSMO3GkhmAXsInxqHfLN6xsrsMoLj14fUdbJixFMwXfwNgCbEecqj8UZ2Cb3tmDcoVzjssnpvZJJngVjw/OmG5HMe7gkpC84+moiYYD55wIWF24gVxUC8LIMe0jTD7wJVp4E2DP64z/CrkCNM8kS+ZfPJmUEFN8YFAaJi2W12RSUFs1JVxDufDb98lUyO3cJRAGHZAb8OD7aWiC5UCQLikJGWPk+DAoC8VLVgUqiP9yucljUarVc5IBFIhaD2qOeOefAIzm5QzJameG/vclGDuXMnD/Vqb7S71Xrt5SYFzquumZBGXg1W8n2craouLIpV8Wsp2lM3KPvgcE31GiiX/3v8LNkkTpba4hDBkvKKCTQL8/DyFpeZ7wuhocXCJjAI2QNr9EIEeicc1RvBbYErBEuwibJJBT2BZdXeBb7HKqnyfb3dRz6AT+y545CsFODzcSwczRPVPVtluq1AyZgLfwG2DemBTyyhczD0cf65ewf5Y1LP3JRdC+6ZDf+0YWpBcuxLsuY4H50SbYLzj3PdNnMEp9iTTIKH6TSqFL+dyb7Ln1FTXTc5AgUaynHLGsYmd9IjxtlqgQ1X7vIMXQQv8yuSX8x7z5AnMFwpOuyeZeVOLt393XRMFN7R+hrH0RYl3o7a1DiaNYk8L4jkapRhZOmS7hrUqOkgZusxxHsnvd1lz4azmg5UBkBg5TC/ypmymju60FqHHlJhsngZXUeNKvuUFmJiGX1ywfP40NN2qU+EQbaKkAEKrjmQAGYLDdXEBt8pgBrXeEo8yK3PuK25CVP1/TfyGIpEjsplCgvZ5NlzZKxgDyrChF9kejDPDnmVUizYwwx3nK84g5NVfvKZ94I0McEEi5mNpUoJ1eKe6z67AP8/wF1lsSa2QAPNZeA58f6ivTfW7791qsQo9FXBqAdZYilyuuMODhN170ZYZmka2bFylKmoDB2cbRurQ7MVp7HUV2nchHMX+J7YwWRyOhjeR4bhFh6RVddZxaOSd88p8hb37CyknAOVbVCffLVezUEIoUvRm0ErCo9G3VYY5/40lsaK5LD6Ep+X0PRsrGyiA5PASHHV+WLAG0rwTI3BxbgZN0JcOBbOx5nbTh/ph2P8ORl7UN0SL6zqpXD6ZtJMsum8QgfFpQ6kx3X2yY+KUodHfmO0BrExP/4yRuYo0axqL64M2JkWMHwiFh1wRGQf9/iwfI9ULeDoKGEAyNWk3NuAUfGnAiE8ge+2/9QrNcNvZsiWCoeMhqHP7eYPseLGRvohBig6VBGk2nfMdzsdIcYT7H4tNLkeHi8PGDKg9Kfsg1HHh5XhTkAwvrLzT74feMH0+wMxAidwAaMhwknwghZRKf+UbLVqwP6WHpaKrB5ZpKeVLmDtpGyURNaMss153HWxWgNMR2sD26K7u26bXjw5QalXAb5IrPniRuopWwlCqndlShPeV2AGQNmyW+Jxes7GrHdoFpNHgIlHMO67ovjnvPPLkXLl3b1qFoa7tPtmXplZaNV47X/JpsJ9fnzviE+uxTMuq74mj9YhnuXHYSjVrbck+7Opq0+w2gMzmxdNNikxQFYZaYs0uN+ZeJwMuVfW+p48uuAkQEIzLN5mTT7y59g1SYemfAhn7KqQkMXJ9nAURcTPQnijg4f4ASH0yT2ZDS24Evk1j512AnNArInjzGr7gBjx7t3+0QJWWxam17Rgf3VRC0COx+EVVS6HshXeVBDcrdO2HUiq1FVEUqAViS3CgQL5W5MRn0lkp3TAnuQHref6DOZucNNouSuIjbP7Znx3wAAHUelXx+9rjWjzMT8fsMcbu4Lh6pYCfV3Z/E6aOzFuYmJDQKxmQfAlY+pXUuApsH95thUtEAgfurnUBuKG0aqIDUa+bT9WTnThH4ti7CdLLFFkOSUUbnWH/wqEN5HXsguvZhXkDnFmB4T98h16+CJ+s1Xu0qrqilppYKUFuScBPkxuCoC0ZkthgDFhM4qVZsyalS2Pm/wuwjjBJCAxy8mO8XWLmxvJl8vKTxPH+f/FsxL8P7S9JJ5T3pU3VrHA5ywnxOqS1QMBjSffO09BMsXYWEc6mOHcVNu41ey8IpkBwIZmZTVPKdl4VoTe8ZsPk1xW0Y4Em0wBFetMqLOUV11ZSRyXxWjaGqpaNbBn2qBmLy6MpDKIQijd3ds+EPN0FBlB0meoHIC5+8lj9sWdyaQEyld6fPWWZOMjAcv39w+706C7R8AEZ8k+CeUQKSv6N5LBfhXyvrrxAbYmhiPs1vB8MNItO5MQ75kZqueIIUpBzLkiU1FQ5c6hEsirVrEjDUDjo4/XpE+AOMfD8waRayPpuDLQwjFiwBGmUlG6R7DJOCDrTSEIOHGAAzcD2/fPnn2OGLyZF+CdPJWeltm3pn3JeKeXQ7z2yt7/QcamC1PvKMKpZ6dBrPAtx22uawMcBSrzsTfw4uON0cp+F7Rs0+C3pJXPTMiw2znL+AGNCnBWUJwDARTawYrdwCrNjlqFuKTSDziRio3y59+kauKIGwyoKH/nyV8SYf448lw7zGpkJ4nebMZi+A6LVvxDI4MMj2puTvP3xdwD3CTk0mWk25uAhFrW27Wl8aNR287p6M7GE0MWI2+XSQ7mvO1Sn5bJ0UfLDx7Ng89cPJ+oCEE5hLW3CxyWcFr81lfNYHddcl2/ZQ0NxpSpU3TapdKm4ohWWxKF6A6UMwAg7OxZYBaUTNQtVm5/aKlUaGO9xEIppoOOabRZZnxE/ENB2ckVicbRsB88GSlLovS1wHo/vf+LClCJwxzGHrW4O55FKrRbtZvf5TudD2+iyrAT6mxZzH7F7fDzcrE9po4foMhnX1QeWBDIYJXk6TlTAwVh8dIQYftC3y1fovfEjmOPEmU5wb0mF/f6PBOzzaj02AZ8IE8lnRkriz0f/xbtYitsP0K7T7imMCyQCtqOfZoSM03tgds3Jk4rh2nbW9KOh5ICjyFC+pM/rPo+BtICFvRZQRrXTeiqTHcA16GbZBgqFRf93DUWLXb5SBecR3tn0rCK3VvK+O6K6N93Dhhhqi45wTtvonv89RtK+GoyhC3JxU+QKk63s3asQW0aJRe7fWB/l3LbiHxfP7APeZIJiG/8yNeuPH2mFCvBgTR45AJf62btSJdcgFu/vA8ZxZFXz0igMPRBW/1p9ndrBxde+S0lE40TJYHBTk1/99ug4UmJnkY1bRAUBLc2t/OHhr3C1OT+8CPTmTeRdvaero1pj+G593MBMoAMRgKS+/IX+p2Y5UutCLf4TNo5nimEkGza3p972AAAAXF9B/32r7gHk2rijc+DnuPaSY/ja6fSRiKWraHG46BsYsKGUBaT4hAm1Cru1j8l6uvv0ULyrUJt/+6kBTkd8OHUmk7L3ImiX8lBXqBwCdJgdqPmIuxp1zX+Gz8QFK72IqgT4YmFV1tHtxjnLV/qk+TvIsWaxsOWRkOqTpWXtwckFHRXL3U9+a4tCRotSBARLXYkrn2dIdAbL/BSPU3TXcPg5KzLPRqvgHtuHu82TqMgBu+sVqmv5eba9ntEuR8HiWc+vhM9DTBrPal+B1fvI2RlQ2fhw3ezMG0+z9kwqsZWlsO2Hx3DwVDOYoNVLxZMRZpIiHPSliuuGH1OgugbRTdrCK2YVr6WffeD/ECSOrpOr7krzWNTdSepDI3jHAL1cgCvhqENft52aI/ZTm6mn31OSF11HPAs6X1Iw5i5k/viuOUAYdFsza4T+kxgA5vI+burIpF/Glsb9+gTthb6sq+cBoAAAAA+2mwxSaYlGXm91PNZnD05KgLsAJcJ0sfOkwTqcsrba3P4R7aKdAAADkEFKC544AmWfv7VtizWjQjTOtI+A/aMQEcfTWi506qhW+E/Bz55lKrPH+tcbdWFkRJwGbDYgYIcKoZ7KTzHxTxRlOpHi5F0uQqYpl/7d9JFWtbBEihpohKQzj9415hJqAKTJmwTyjTbviX5skIXXL1rHLRobBgLdu4H9/SMICM6Km09sUVyD8p+eLHmBuI8mhipA3iJ4kYKTrD9h17ITh0DeqmlpDa1W+xNsG7MmFVwcr1xuqs838NdVi/OmFUHlFjYmJsAo9Ibx1wQjqy7yrbRbMkHHehQInHCNg3bP8DWfe0XW0oPuuBRu/J6ZNfRvALRb8HVhWD6g58kdfg4x23yZvpNE1g/7QcgSJxLuzsBIP0mqVtRp/PCIfkBgD10Fs3JVGcw98W3nWzV0vNgHTrDG1qfFXRrJ6DDpoLVLTUzBvKh/24CY2WxgodoT3xAty2rq1YZ9YmMOgGzQB5bxmpAoa18X3DDqX9IEv30vdG85hpGmdgHnvs4SPukuMFXF1tIdFQjaHePnuvDzAWvZwpwTqpv8Jn4IhE+MpQkDfCwQFGGVA1m1MfcaEBTnWkTrDZ4ZNi5fMPO0zwAI/6DCTsTsRKU3nRxD3hIYWn8qyaiqxY+N8qbP9XNbXY+8twnYkJdJghzYq/U8zVWivXmE8bSz+XMRE6MM0KUSx3OO+wTOy1t4/fPh5qw6XEoA1pZdMpwW5nIj8uhr+YE+CSwcmkrHdMlmSTgYkOlAY+b/KB/CvhHbGw6K7veRGcGOOOgHRz9G4crFwgtzSR5ir8tAqcRDwaZKzcIk6mem+DPlKK03p1Tq9OLCuF8uGcHxblxS1FtR6IckEvV642RsMPN89uEYPfpHJCC9VEl88ZzpgToMGyKjUxaXoiQbmhOJ4K+g4/14Nf7YNPrcumMQpCmaImRK19BzSPmGu0SKp/Lnk81i9aW6uymHs5QOX6gY/DUeTCpKwageb5vsH3Fonu7SQnGULEWLCvyBKXDrN5zagLDyNkXRDPq4TJvRPMjV3rohSYxvVHrRgVKMrTsTmrPTGycT+WrApibKnvSyTCwdkoKxMMH9jI6mXoWmZ6hfjolI8M2F6/h3fg8o2dxu0zFfTrZSO7r9fw5E0EqEz3mo1bkcvhQR6ygb96VfrS3paSVjo1qaFSkZlnYOu2bNWYwbSKIBUzrW0xS6ufu14JTEmv+9U+Q+P0SgNFPI0oe2OCwYprv1K5yCgDEEnmAne3m0NY+wo2Cp4hg2+syex6Nz8Y0/12hoLeqy02XZoprtsSpPV/H5d9aNh8TM/rCOiIpwbz2ijfWYIU5EzbbzqGm40tok6q/POdDqvfGM8jUuULJdnp/Bx8eFALctLV4OU87pdGXanve7WywtGEizp/cCg5D78qHENXxl1NiJARvGngRU+ncOieftoWnYdTB94heHGg3KU+qwiH3NwcvDmVVApF5Hlkf4XPB8y6FSW2LTNsHM7wpuK2DGQ18dAgN3lRvbvIBDfmhVSTLLCCWBg7tqy3+eUEJgq/FjG9q+P+/L+LmlaJtnFlmKVZD0BaH+sv4jQdHUXTimgOrk5hDZ4bRwl5JVTKL9BwQLg0b//H5PVigW2uw23nQmzSo2w3jYrMGvxOJKUNr1clJi06O2XznVuyhqyovk8UTuf6nJcvqhRMoZxpFpPTpiRh4eOPDIScH5hs3k/7+PH2oCf9QB78f9kZgQiXe5bUQe95c+FAsbMZXYioPYN9B04LhUF1p9fD3NOSI2MITUuLmnQNYus3odCDce/Jw0SkPT0/y2umQ6ES7d8RqURinKgSgMopyd40T1o8ieJBjkquSA/9NY5XzKS16yqI+2s5VcLXYcvHMPXtk02JIbSa9vyxEvKUObsNxuajOpTIRoXo9Gml8ch7pxWXwm+jvjPEb66dGgt2jp02QtzNKfwYaUqz8Phaf88xq5usmvJRkof3RRj+zNXpi/iOC4chMQeg0RFemwayKeIl7cxv0B8n09+1BR18Qg4l3bDMg+twJD1ob0RafX7sDw1dhcOHUKNPog7JdIiln2/zc+AvIoZe+iUJkPkMAnUtKMIAB6mHGyAIKAQqTBlg/Ib5vGHLi1bGsUfRzLIYdSLUaZdYqplmnazJKB7Sac20Hei97kTURyeI+cebakXH+iY9PlTDn092Yp0lUqvgo8VeT8aVpfvy2xJOv/PgvB5UxPsIONlRkYSNFxcNKyaI6jCcyDk/HoKwWPYBzJlhde2FDdC9MdOhyuLSN/NtIJMTKMw4RVdk8n0Be+vSmTRjpUHyT9KpVmPRYtipOvHNOOgaeGN61qa/mvS3YJ7sor8QBQ4Z0rNxYBzsR6N1Cg3/STR9aHwcpblmjmnbkxcnBtwNYMINBSnSszyVxQ3LkS0Q1fhA1BGx4k/zhmd1vtfqRVlm26zfVj3OZkYqf8aRfk0A9RJ1tH0DKAESNaSw8FpEioyIzNwxbvnqG0x+KLaTTnqt/Rv0ym7ZzoNwDSqEdJCx2C4ASGteRyEfVvu47Oxr8FFVCocwF2khKUkXn8Oyz6mbUL7Cyzv3E1btajd92GDjea5W8g6Pqw/fIBJOGgxVOjRZeTU3vOwifNZqZPVoTDlqPbKRjAJ4eJt2lgjOFnfVCHimCsWn4G/T594cBNC+wyb9ZOvePeK1MLFK3yOcUAwt/zECZX8ap8HNci55Qp0K/fvZK7RN8v2sPz/uoQDXHYTN6jkstjvkBjliREQ7v50hsSp4MHMoLEF9DHmbdptH6ItuEeKrIo0nNLGO4WLPc1J7eOnidlnhqUbSf/bBywPqjqL17puadwiw+podlARflRGprcjARzCGKgJLGGVVNqLN3s5p59Fm48nHEOHV3vGvHZE+gxfXbPFRTW6y1TIu7QBjqG6sq0ypBOre73R/P/duOKhq+A9+3qUXPjb4diI/cSPZhCH1KBbghkcBzQEMM18fDjz+V2og2LpynSKDB99Jj1jLcVSjBl22CB76BrMrsjcULgDioSVXdyIXhJkyXcKPCX1N0n2K2VEqfLf4bCKBvcNHVbiW/5O+OMSiYLcOq/GjIfVLulHvmpb48IhRQMaish7jf1D2UC2AY33MjfcsLJm5nV4rxkzltil2+7+8jBUc/B8CKIq3Hqh3+w5Oen1Ybwi4aerFSvkun0mHRuy4OD7/eHSQwwiTFq9dwsquAH8PfboZESVuU08HNbU0T+e+qkTYE+VPd57gOJNcl9Wjtari81tIYzc24DudFpPgInNOy2Y/7saV4KKrOHJKji847QuKQBJhRPtta7luM0PoWt5Exn2mZW7aNCjuwrUPOT3kOUBRxSEQvb6IbrwySuCbkLhwFTOWFfhGc3R9vV3IB0BfTYdWkQS6zwQEVEcPRHYW4PJU4TFua6PPxQZzk0LOyoUAbGAesWW95WuI7BIUfAmFF+toWGXcQ8DvnBsPxKMA4ecIlZIqUNB6ZNXBANmvt0a3znar7kEnttz8nUZSnlUFmfYqE/fxUpoGKu7ZvQj8T6G54dDNfRw6FgOWms2tuSqT7+y4g8OjREOaqYBHvCRAg5WlABcRuVKHWQh8auAVbF0LRkaBeNp+eLn4NIqF9Z9DrgLsaQwEek8cLc7YLoc8DN5SUvfNM03sGHLRie9WmJSgvXytqPnLtUDjFUtneXeElp6TJ5gs0wUFJ4/Vf1NROfcD3P+De1ruMG1G5nfTTrMEEhsXGIBGOxHYUqzD7TVaCG6SkutZCYnCFn4Gy38h3fYhTWM/+XYxN3FDqTXHK4DB6Vwa2G1CC7wbOWF6QRJ1VoN8bs4nQ2gvZt2m0foi59H9nJQUqRRNJrOKedPua3KbZzas66lSY6Fcp8ruMYCI+FHNhsS4ALx7atEEYAQ21c+J6z84T0KMFIJgOylW7irYqlNrW5Llzrzf2tuoYNCG/OyBUjB49i85EiCwkBykdnQDjYVvupAt2pHK+ai1xvcqdgb/FS7eHoh7tlbeDQOyPK0fSfFiD1qQTAdlKt0UNLmf+LuAACuG9y3zl9ubp/3WqZJwq51CkuUXsSEx89NmVrMTuWcDdjtg8rHCI1ff5Y/h7etwnlpVB1AZY/vs9RKtT3hNQxxLMyd4WaPAQZS2PYJExSTJiNqiD1dMKxwQwLrIqymTylAFbiBtFzo1C1+km5m2OkemvhWKIumvRPkJPZZzaKvb5DYXFVbE54zkiE/+3ahnBvKEoM2CRjvSrNSacEdWTiXYH+FCVSHQ6btDl0/DPh8iE0v2m8g8X8kWRBr0a/Ol6Q3LwtY/cr54EAEWNZn5yKsaHVroTR5siNjrSifSEjfmg1iL00phuT8h8fm0OzCE77nBo78WgLMviDCxty5IBb9YuettHqNXyf84q6WArzDozumrQv7VrHcLO3e1Mc8fcTS3k7zefe9cuk63+h9mZiHDaFtx1sLsAcc2eKWQMYpVnqOLsFA9oKVpf7gDeLN3d1lnBnFdLwVbw9BKL3sbo128BlPMrq6dRvDtNazFDlRqs0WMN3PyqqEqLlicEHqjhYbJptue+OIACDfNMtduSlggz6uZqmeftbgLNo988zRKT4mpkl4KnIGaBsBwpEHQarh8sXlvnTH/RAaBH1Ozb0t+wQTioNULD8GnwqjfoIN0f6SowpaLwDhU3RgAAAAAAFK3gfweiyyHmZSDSyG0HsqDLCQSwsA45RHntxGs0uup8G1/80LsaPju3XftWH4YCcetM6xcbWAb7h4u8pQojYsoTIQyzrN+/lo23SZT9IPTnrI+Bq4oc7zxBUTy1rzPADkSmRFZZGVyw0HUEuH7UiGKJKEXYzZ7sxN15NQ2LDN7zkIuG39o31s+FOAiPvpX/6J2AKgsNKSZReTjephHMAUKlAL/bVeAE2FJIPPYfxvjnc+MvVqPgenXfcU8WRiOtXAMZ1F2YzvMzcBNpqIZbrfjvgPvZZ9jez7AVm3C2YEEPZib6P5cHIluJfWoidxx5F+/oDseomWSxq1Jqs9QqQFtub9hbhco5Be9Me2kqLA0ZwDY5xvruRCPjA2nry6sJVMJsY6pUqVtpo6pIDs1O69YOo5e5k+HSCoBSMqXs/F/+4i/Zq20dK9iAoI6/XeXxvU49uydQ8vQlpxOFz1o0UsQtgXKhOwfFxdTovVgdU/9gChgpaC/i6//lDCqs1lCLKGBMOBfcwsnNOnjRF6y3rrABh9uzexabfmU67Kt689AsOrPOwtG9UkxRyXjZ/6yYhNwFrrSwBG08eW9P1hhCmjECw0Mij9N6nO1VsuejbFbgtNcrYStTg5K1BEIAFUBHN9VEzOOiuBugz3PUr0X/ygc8Gozy/ZCJH6zWFqTE5M3LZGn6CrnLeW5QaKBp23W4TwlE/hbs/lkT5C2jOehV9Lrf1w0sArgev0INkYCysX8VTyQRxmdXP7N+/KDrPAdeESvD8Ng/LWLB1W3dYwxzQ+TREfHMIN+GwKejiJ7hUx679X2TploulnHaDBGRL1Grhi2Vs0gj1wcqHNSLK7qr9kMBm93eh7a56e4YOisltYafBR6zcLOYAWOLgROWhPFrFB8yJmzsT55s0fH8maH+GhDlJ9kuqfz3vnpHx7ZygyvG0Id/V39MbwO4cQdpF0/7C4g+OMdm6C3wWvE3Ss/V+9VElVbWLtP6A/WDT3rykjEYvkH2Lzq0zLELptqSrSqpM81J03y3WygH8Hmrf6YRZ1zC5sM3LGgNiL+veCxF18+k86JgvJpJfFG1fVRdM7SLLm68+UlFn4VIl/s4bspH6Jw0XJrDKUbIbLdZCETesLnRoX8wlfIPsZqbKCANuikS24n911jfIDrSZyf3sg7NgrgeNSkcYBJLQzYFgnB879HuEXbKBp0MouBPVoSSigAMqm1eDkA3dyKzJNvykSOaQE8nSR6xzeniPWg1P+rpZs7u/hw85cI4MiRfRTGlYLrRW4UiK6dhb4zp7SP78s/qNOe2/F7LI7fLEAmesDWqJO+yoAqQ+n0xDT60dTVRj1P53IiPAf0nYcJhmp5OJgw5NX8jtZdB9NuetkYWVjWvoA2r8khirHZzGdiBRFocAUS0w/vNCU9rY6sKJVT3tdhshmzTMWjdek/i3dewVa/XPr2dWPsjwe3YgFK/ajY2WbKVUbwD6+O3Jskdtgv6MQ6MENLI48CHiS9JI0SlHvHK360m0UZ4pyDx3F8LLMCgppR8XD5DJO9bypOSGG7q2WkvtRVgrEDbP+DG/w64srf3m/v0d8PYw1PeVllCQgsIn8rDNQoW4WTWLv6YOB8cTt4FbmjmXk8julCWEXLVb4FPy/OOraydnUbba1sxHb85fz7fMsqoW8NBCifMOXNTdvzhMyWnvzxHO6mpk7jzN0Lsjk9IE2KxOtY9SL0Gu6imEJ/WNcA3KplSrmXbxpt7TJLM99F3ApDqQDeLt0eq/qBJcOI+ea4D7hKzYcs3VsoGi6/+0vKSHGgrubzaYGfR/d9TPNHb8PkqZrFg9V5iKmE+i6nREb9346PFvtm0qncOt/iP8Q4/vKrlvuNR/YPL6lj5+5gb/oubZ9bh95yYUs42839cDDlm4j3DM7/+BUatT8PKx6b1M5YhmmkGfpA1uvyp1GUwH7DduD3B2UhKDkXMFMqKYRTudvW2sY9MMwQSzDV0IN3UWG1Kq7dPu3wQZpING78hm/RF0CsAGNyUNaRB+XS3yuWnMavQVI5UC6Lm6Ev/rIRWJqE4oi0MzxYPhOviUsnPRwp2oA2gP1qtsJ6IHSFo7yxdIQP4qDRk6d8nQ9yypbUThSfdv3t2lJiPs0XjZ1arUB2i351v3r7rTi/oBoHos2dll12FGl7fMo+Uc5rEamR4FO87EeE5SfuQksyzHemlVhhGrnOYSg7hL4ABlxwI/Q6bhg7OrSE5dVvikceQfqgwVfz4ynU3n8CRlEPYWuZ4kLpxISkeFLMeAL1t+fcsl6kT9mXH5pBy4didvc8X3RgbzQlFUANinnoASFETvfg4aUInNHczAP7D1ffJIOzkjOT60KtiWHg//SHRG3E33i22i+uYnlnW+4pr5phA0Ff2nGntFb4g1PWQ6p1ifC3wW9ScGJz7CjTV9mXXKVaJiPiGEILKOP1AwG7INUAg+h4zCQWCeW60hI+e57HaZyu4sieJ1JlchQbApT7DbW/OlDSCpA2s8qLgWpduBCkZS6l0m6dOWbMjcKsF/qwrKLTZmbAXh3GwvI6q9qWZarAj1RAcq4/+V3uNrcIPgzoql9EzZtOHhJxph7r3EAURIz1VuhNwp9u0gumaEViTg/58wktr3b23Ycxnphg+5yGz4Djpw4Q8gg63/grQwPS7sSRPlXsWbIN2YC7KxmSNisAOOz33yomc7cmvIx0M9bs11LXUCJnxytaKO/a/EFecXsqmb0INOGNgdBhCANr9wJvZaWEkd3/vDxxU4h9bkQBoI77r0bf0bIYWGaFxl0clqtGHFDFP6FTnDP9Rw0mYbleHlUYBTe3B63bATjWtHoGOfnLH83nICN60fV2PG3+U49Cxby1RkffrRP+/XCvcCUFSlKAWaaa0aA8QdevL0eSXUtZGWW0XAqWm87BNETUe3K0Nc1MHJYEcsNIjFkiD8nmIJvsp1nv0EIk54oLG8WyySqcGv5/YYelqS9dnAWJFGiWZhOh2sS203knhTYno+tZQGzexvrQsjsWbMpsoIvcB5inHO6Cp8ftfcYsuMLOLyS6ciRSRILCF1SdDb5dazNRsO1YrhazrH/2P1KjGwzwKbYI7r/Y5n60L+8hTvlMwl40D6QYXxTBuqsnTEILn7BF7KwGnTpi+s70XJ6rih6Bh7OJABkqQIKTwwnmnlOQ6tmMRN8i+KwHkKN9inolx9Ad9+5rbaX0YXGIWkXglrHWjR6NQ8wezgXl0IqV5iL2Xh2kg0q4afkd0nA+P5UaOr9EBIWa3yUgVYcNzswtWbWY3Z/IgsoXWvyfAmpYl1ra1wuPNGICZT8Wflzgwdl5q7lzIoepRkbjx/jRfRmw7sOyCwGx/tqDFWXEejOhmKjevJJCdsoQmkXNwrcMCP+9HKOs1ZNlCWwCVowVxdau9U4h/Bq1SM7vHFsA/CYymgMTTHGLWvNMvay+70V39C4yewQfq8AMo2831lp3hL5v8e9ifKPaN7Fhhsh4tzQtvnO5baZlS+te3FaNWFNdqstx2VcPxD2/4119AMe0U8hCQOpoTJu2H3foRZTaP712lY5ZwTceZ1y+f+C5OX5O9fXHyLOCMTLafUbpMe97Y8FfcYXMvtzDux1Yrat+Re7EElGi619b1DsQmyA+4MR0FGHNkl9hQq4ZFYDQAAAAAAAAAAAAAAAAAAA=";
+        const BOOK_TAGS = [
+  "Morning Routine",
+  "Productivity",
+  "Habit Formation",
+  "Self-Mastery",
+  "Leadership",
+  "Peak Performance"
+];
+        const MASTER_CHEAT_SHEET = {
+  "corePrinciples": [
+    "The 20/20/20 Formula: Divide the 5:00–6:00 AM Victory Hour into 20 min Move (sweaty exercise to lower cortisol and trigger BDNF/dopamine), 20 min Reflect (journaling, meditation, prayer, planning), and 20 min Grow (reading, podcasts, learning) — fortifying Mindset, Heartset, Healthset, and Soulset before the world wakes up.",
+    "The 4 Interior Empires: Outer success (income, impact, influence) is always an expression of four inner dimensions — Mindset (psychology, 25%), Heartset (emotionality, 25%), Healthset (physiology, 25%), and Soulset (spirituality, 25%).",
+    "The Habit Installation Protocol (66-Day Minimum): Every lasting habit passes through three ~22-day phases — Destruction (hard at first), Installation (messy in the middle), and Integration (gorgeous at the end) — until reaching the Automaticity Point.",
+    "The 3-Step Success Formula: Better Awareness (granularity over superficiality) leads to Better Choices, which consistently compound into Better Results.",
+    "Twin Cycles of Elite Performance: Sustainable mastery alternates High Excellence Cycles (intense deep work) with Deep Refueling Cycles (sleep, rest, nature, Zero Device Days) to trigger supercompensation rather than burnout."
+  ],
+  "actionRules": [
+    "Wake at 5 AM Daily (The Victory Hour): Protect the first 60 minutes from devices, news, and notifications while cognitive bandwidth is full and the prefrontal cortex is quiet.",
+    "Run the 90/90/1 Rule: For the next 90 days, spend the first 90 minutes of your workday on your single most important project before checking email or messages.",
+    "Work in 60/10 Sprints: Focus intensely for 60 minutes inside a Tight Bubble of Total Focus, then refuel for 10 minutes with movement, hydration, or fresh air.",
+    "Engineer Pre-Sleep Rituals for 7.5 Hours of Sleep: Turn off screens before bed to protect melatonin production and complete five 90-minute sleep cycles for glymphatic brain clearing and HGH release.",
+    "Stack Micro-Wins (1% Daily): Commit to small, seemingly insignificant daily improvements; 1% per day compounds into massive long-term gains in skill, health, and impact.",
+    "Schedule Weekly Design & 2nd Wind Workouts: Plan your week in advance and add a gentle late-day activity (walk, yoga, swim) to reset willpower and sleep quality."
+  ],
+  "keyQuotes": [
+    "Own your morning. Elevate your life. — Robin Sharma",
+    "All change is hard at first, messy in the middle and gorgeous at the end. — Robin Sharma",
+    "An addiction to distraction is the death of your creative production. — Robin Sharma",
+    "Your excuses are seducers, your fears are liars and your doubts are thieves. — The Spellbinder",
+    "Small, daily, seemingly insignificant improvements, when done consistently over time, yield staggering results. — Stone Riley"
+  ],
+  "commonTraps": [
+    "Working Only on Mindset: Positive thinking fails when repressed emotions (Heartset), poor health (Healthset), or disconnected values (Soulset) sabotage execution.",
+    "Quitting During the Messy Middle: Abandoning a new 5 AM routine during days 23–44 because neural rewiring feels exhausting and chaotic before reaching the Automaticity Point at day 66.",
+    "Mistaking Busyness for Productivity: Checking notifications, multitasking, and chasing artificial work fragments cognitive bandwidth and creates attention residue.",
+    "Ignoring Recovery (Ego Depletion): Treating rest as a luxury depletes willpower, increases cortisol, and causes burnout or foolish evening decisions.",
+    "Installing Habits in Isolation: Trying to sustain an early-rising habit alone without peer accountability, mentorship, or teaching others makes relapse far more likely."
+  ]
+};
+        const SLIDES = [
+  {
+    "number": 1,
+    "title": "The Dangerous Deed",
+    "context": "Rock bottom can become the turning point that forces a closed mind open to radical transformation.",
+    "chapterLearnings": [
+      "Crisis as Catalyst: Extreme personal betrayal and sudden loss of identity can strip away cynicism — when familiar defenses stop working, individuals become willing to explore solutions they previously dismissed as 'broken winged.'",
+      "Identity Over-Attachment: Tying total self-worth exclusively to a company or external role creates catastrophic fragility — a corporate coup threatens not just livelihood, but the will to continue.",
+      "Hidden Vulnerability: An icy, high-achieving exterior often conceals deep sensitivity and emotional pain — acknowledging that pain is the necessary first step before seeking a breakthrough."
+    ],
+    "keyTakeaways": [
+      "Even celebrated industry titans face devastating setbacks and private despair.",
+      "Dismissing personal growth as weak can blind high performers when they need help most.",
+      "A single unexpected invitation—like a conference ticket—can redirect a life in crisis."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Everyday Life: When facing overwhelming adversity, pause and ask what small, unfamiliar step could restore hope before retreating into isolation.",
+      "Work: Never tether 100% of your personal identity to one job title, equity stake, or company outcome."
+    ],
+    "recallPrompt": "Have you ever dismissed a potentially helpful tool or idea simply because it conflicted with your tough exterior?"
+  },
+  {
+    "number": 2,
+    "title": "A Daily Philosophy on Becoming Legendary",
+    "context": "Life is too short to play small with your talents; greatness begins where your comfort zone ends.",
+    "chapterLearnings": [
+      "Excuse-Fear-Doubt Triad: Internal excuses, fears, and doubts distort perception into a false story of limitation — recognizing excuses as seducers, fears as liars, and doubts as thieves weakens their hold on daily behavior.",
+      "Application Over Intention: Ideas carry zero value unless translated into disciplined execution — the smallest real implementation compounds into more transformation than grand, unacted-upon intentions.",
+      "Discomfort as Opportunity: Society conditions people to equate hardship with being on the wrong path, yet leaning into fear and difficulty expands creative capacity, resilience, and self-respect."
+    ],
+    "keyTakeaways": [
+      "Protect your humanity from becoming a 'cyber-zombie' enslaved to digital distraction.",
+      "True greatness serves others; givers leave lasting legacies, whereas hoarders chase illusions.",
+      "Historical icons (Davis, Michelangelo, Parks, Darwin, King) endured immense friction to realize their gifts."
+    ],
+    "proverbs": "\"Do not allow your fire to go out, spark by irreplaceable spark...\" — Ayn Rand; \"Your excuses are seducers, your fears are liars and your doubts are thieves.\" — The Spellbinder; \"The smallest of implementations is always worth more than the grandest of intentions.\" — The Spellbinder",
+    "application": [
+      "Work: Identify the single project that makes you most uncomfortable this week and take one concrete step on it first thing.",
+      "Daily Habit: Audit your screen time and cut one mindless digital loop to reclaim focus for heroic, original work."
+    ],
+    "recallPrompt": "Where in your life are you settling for 'ordinary' because you mistake discomfort for a sign to stop?"
+  },
+  {
+    "number": 3,
+    "title": "An Unexpected Encounter with a Surprising Stranger",
+    "context": "Appearances can deceive, and breakthroughs often arrive disguised as unlikely messengers.",
+    "chapterLearnings": [
+      "Time as Supreme Commodity: High performers guard their hours relentlessly because time cannot be replenished — investing in time optimization beats investing purely in money.",
+      "Rule-Breaking Authenticity: Fitting in with the crowd often demands sacrificing originality — learning the fundamentals thoroughly allows you to break conventional rules creatively rather than blindly conforming.",
+      "Pain as Preparation: Reframing betrayal and struggle as training for a higher level of mastery shifts a person from despair into forward momentum."
+    ],
+    "keyTakeaways": [
+      "Do not judge people's wisdom or resources solely by their outward appearance.",
+      "The moment you most want to quit is frequently the threshold of a breakthrough.",
+      "Curiosity and openness invite mentors and serendipitous opportunities into your path."
+    ],
+    "proverbs": "\"Do not live as if you have ten thousand years left... strive to become a genuinely great person.\" — Marcus Aurelius; \"The rich invest in time. The poor invest in money.\" — Warren Buffett; \"You can fit in. Or you can change the world. You don't get to do both.\" — The Spellbinder",
+    "application": [
+      "Everyday Life: Stay open-minded in conversations with strangers; valuable insights rarely arrive wrapped in prestige.",
+      "Work: Protect your calendar by saying no to low-value meetings and treating your attention like a scarce asset."
+    ],
+    "recallPrompt": "What unlikely mentor, setback, or moment in your past ended up preparing you for who you are today?"
+  },
+  {
+    "number": 4,
+    "title": "Letting Go of Mediocrity and All That's Ordinary",
+    "context": "Surrounding yourself with excellence and owning your morning rewires your standards and impact.",
+    "chapterLearnings": [
+      "Environmental Contagion: Your peer group, reading material, art, and workspace directly calibrate your standards — surrounding yourself with top players and beauty elevates your Mindset, Heartset, Healthset, and Soulset.",
+      "Habits Over Genetics: World-class results stem far more from daily automated habits (especially morning rituals) than inherited DNA — consistent repetition transforms amateurs into masters.",
+      "Legitimacy to Legacy Shift: The first half of life often chases social approval and material status to fill inner voids, while maturity pivots toward service, simplicity, gratitude, and leaving a meaningful legacy."
+    ],
+    "keyTakeaways": [
+      "Commerce's real purpose is serving society; money and prestige are natural by-products.",
+      "Adults are 'deteriorated children' who can reclaim awe, boldness, and curiosity.",
+      "Never be a 'drama mama' infected by victimitis and excusitis—take ownership instead."
+    ],
+    "proverbs": "\"Why, sometimes I've believed as many as six impossible things before breakfast.\" — Lewis Carroll; \"All change is hard at first, messy in the middle and gorgeous at the end.\" — Stone Riley; \"To live in hearts we leave behind is not to die.\" — Thomas Campbell",
+    "application": [
+      "Everyday Life: Audit your top five associations and media inputs; reduce exposure to cynical, complaining voices.",
+      "Work: Replace passive morning phone scrolling with 30–60 minutes of quiet preparation before opening your inbox."
+    ],
+    "recallPrompt": "Which habit or environment in your life is quietly pulling your standards down toward mediocrity?"
+  },
+  {
+    "number": 5,
+    "title": "A Bizarre Adventure into Morning Mastery",
+    "context": "Real transformation demands work, voluntary discomfort, and saying yes when opportunity knocks.",
+    "chapterLearnings": [
+      "Standard Operating Procedures (SOPs): Elite performers run repeatable daily routines (like morning visualization) to lock in confidence and prime their brain — rehearsing a successful day mentally prepares flawless execution.",
+      "Epigenetics & Neurobiology: Your DNA is not your destiny — daily habits, mindset, and environment actively switch genes on or off, reshaping energy, focus, and longevity over time.",
+      "Service as Elevation: Lifting others raises your own emotional state and sense of significance — moving from scarcity to generosity shifts focus from fleeting status to enduring fulfillment."
+    ],
+    "keyTakeaways": [
+      "Nothing works for those who refuse to do the work; victims love entertainment while victors adore education.",
+      "Solitude away from daily noise helps you hear your intuition and reconnect with your true goals.",
+      "True transformation is data-backed and behavioral, not temporary emotional motivation."
+    ],
+    "proverbs": "\"Everyone holds his fortune in his own hands, like a sculptor the raw material...\" — Goethe; \"Everybody can be great because anybody can serve.\" — Martin Luther King, Jr.; \"Victims love entertainment. Victors adore education.\" — Stone Riley",
+    "application": [
+      "Daily Habit: Spend 3 minutes each morning visualizing your ideal day and how you will handle challenges with poise.",
+      "Everyday Life: Replace one hour of passive entertainment this week with reading, learning, or mentoring someone else."
+    ],
+    "recallPrompt": "What single 'trust walk' or bold opportunity are you hesitating to take right now out of fear or cynicism?"
+  },
+  {
+    "number": 6,
+    "title": "A Flight to Peak Productivity, Virtuosity and Undefeatability",
+    "context": "Voluntary discomfort keeps character sharp, while five golden rules anchor early-morning mastery.",
+    "chapterLearnings": [
+      "Voluntary Discomfort: Deliberately practicing small hardships (like fasting, minimalist living, or cold exposure) prevents complacency and entitlement — it strengthens self-discipline and keeps priorities clear.",
+      "The Five Rules of Morning Mastery: (1) Addiction to distraction kills creativity, (2) Excuses breed no genius, (3) All change is hard at first, messy in the middle, gorgeous at the end, (4) Top 5% do what 95% won't, and (5) Continue when you feel like surrendering.",
+      "Early-Morning Clarity: Waking before sunrise grants rare silence where distractions are absent — this allows deeper reflection, sharper strategic thinking, and a calmer launch into the day."
+    ],
+    "keyTakeaways": [
+      "Appearances and clothing do not define a person's character, wealth, or integrity.",
+      "Being labeled eccentric or a 'freak' by the majority is often the price of extraordinary results.",
+      "Keep your promises—honoring your word builds trust with others and respect for yourself."
+    ],
+    "proverbs": "\"Your time is limited, so don't waste it living someone else's life.\" — Steve Jobs; \"All change is hard at first, messy in the middle and gorgeous at the end.\" — Rule #3; \"When you feel like surrendering, continue. Triumph loves the relentless.\" — Rule #5",
+    "application": [
+      "Daily Habit: Pick one small voluntary discomfort this week (e.g., cold shower or phone-free morning) to train discipline.",
+      "Work: Write down your 5 non-negotiable standards for deep work and keep them visible at your desk."
+    ],
+    "recallPrompt": "Which of the 5 Rules of Morning Mastery challenges your current daily habits the most?"
+  },
+  {
+    "number": 7,
+    "title": "Preparation for a Transformation Begins in Paradise",
+    "context": "Real power is an inside job, and exponential growth requires triple investment in yourself.",
+    "chapterLearnings": [
+      "Fake Power vs. Real Power: Titles, net worth, and applause are fragile external substitutes that vanish if lost — real power springs from character, self-discipline, courage, empathy, and expressing your original gifts.",
+      "The 2x3x Mindset: To double your income and impact, triple your investment in two core areas — personal mastery (inner growth) and professional capability (craft excellence).",
+      "Rest as Necessity: Elite output without intentional recovery causes systemic depletion and collapse — rest and isolation refuel creative reservoirs so genius can emerge."
+    ],
+    "keyTakeaways": [
+      "The flow of life rewards action and punishes hesitation; never wait for perfect conditions to start.",
+      "A bad day for the ego is often a great day for the soul.",
+      "Greatness demands world-class coaching, mentorship, and ongoing self-education."
+    ],
+    "proverbs": "\"A child has no trouble believing the unbelievable, nor does the genius or the madman.\" — Steven Pressfield; \"Give up the drop, become the ocean.\" — Rumi; \"Health is the crown on the well person's head that only the ill person can see.\" — Proverb",
+    "application": [
+      "Work: Invest in one course, book, or mentor this quarter that directly upgrades your core craft.",
+      "Everyday Life: Schedule intentional recovery blocks in your calendar so you recharge before hitting exhaustion."
+    ],
+    "recallPrompt": "Are you currently chasing fake power (external validation) or cultivating real power (character and skill)?"
+  },
+  {
+    "number": 8,
+    "title": "The 5 AM Method: The Morning Routine of World-Builders",
+    "context": "Rising at 5 AM is a keystone habit that multiplies focus, energy, and Flow while the world sleeps.",
+    "chapterLearnings": [
+      "Keystone Habit Effect: Installing a single foundational habit—waking at 5 AM—triggers positive ripple effects across fitness, focus, mood, and productivity — reducing morning rush frees mental energy for high-leverage work.",
+      "The Flow State Activation: Eliminating notifications and interruptions during pre-dawn solitude lets the brain lock onto a single pursuit — heightened perception and processing power triple output and creativity.",
+      "Past as Teacher, Not Home: Traumatic memories and societal conditioning shrink childhood audacity into adult conformity — reclaiming your inner 'giant and pirate' means refusing to postpone living boldly."
+    ],
+    "keyTakeaways": [
+      "Uninterrupted concentration is a superpower in an age of fragmented attention.",
+      "Success doesn't change who you are; it simply amplifies your existing character.",
+      "A calm, proactive morning insulates you against chaos and unexpected crises later in the day."
+    ],
+    "proverbs": "\"It is well to be up before daybreak, for such habits contribute to health, wealth and wisdom.\" — Aristotle; \"If you do not rise early you can make progress in nothing!\" — William Pitt; \"No idea works until you do the work.\" — Stone Riley",
+    "application": [
+      "Daily Habit: Set an old-school alarm for 5:00 AM (or 1 hour earlier than usual) and step out of bed immediately.",
+      "Work: Protect the first hour after waking from email and news to enjoy distraction-free clarity."
+    ],
+    "recallPrompt": "What childhood boldness or creative spark did you dim in order to fit in—and how can you reclaim it?"
+  },
+  {
+    "number": 9,
+    "title": "A Framework for the Expression of Greatness",
+    "context": "Granularity beats superficiality: better daily awareness creates better choices and better results.",
+    "chapterLearnings": [
+      "The 3-Step Success Formula: Transformation begins with better awareness (learning/growing), which enables better choices (implementation/execution), which inevitably produce better results (income/impact).",
+      "Granularity vs. Superficiality: Average performers take the path of least resistance and rush through details — elite performers obsess over calibration and finishing touches (like deseeding lemon wedges or vacuuming an F1 pit bay).",
+      "Gargantuan Competitive Advantage (GCA): Because society suffers from collective de-professionalization and distraction, simply showing up with rigor, presence, and excellence eliminates almost all competition.",
+      "The Dark Side of Genius: Extreme focus, high standards, and solitude drive world-class craft but can strain relationships — awareness helps manage perfectionism and balance home life."
+    ],
+    "keyTakeaways": [
+      "There is massive competition at ordinary, but virtually none at extraordinary.",
+      "Greatness is built through incremental daily evolution, not sudden overnight revolution.",
+      "Your work carries your personal signature and reflects your level of self-respect."
+    ],
+    "proverbs": "\"The men who are great live with that which is substantial...\" — Lao Tzu; \"The further a society drifts from the truth, the more it will hate those that speak it.\" — George Orwell; \"Gamble everything for love... Half-heartedness doesn't reach into majesty.\" — Rumi",
+    "application": [
+      "Work: Choose one routine deliverable this week and 'deseed the lemon'—polish a subtle detail no one else bothers to refine.",
+      "Everyday Life: Slow down when communicating; give people clear, precise instructions and full presence."
+    ],
+    "recallPrompt": "Where in your work are you operating on 'superficiality' instead of applying elite granularity?"
+  },
+  {
+    "number": 10,
+    "title": "The 4 Focuses of History-Makers",
+    "context": "Icons maximize potential, banish distraction, master four inner empires, and stack great days.",
+    "chapterLearnings": [
+      "Capitalization IQ & Self-Fulfilling Prophecy: Greatness depends less on innate talent and more on how much potential you actually capitalize — limiting stories shrink action, while courageous choices rewrite self-identity.",
+      "Ancient Brain vs. Mastery Brain: When you step outside your comfort zone, the amygdala (ancient brain) triggers cortisol and fight-or-flight fear to keep you safe — recognizing this neurobiology lets you push through self-sabotage and distraction.",
+      "Transient Hypofrontality: Pre-dawn solitude, silence, and stillness temporarily quiet the prefrontal cortex (stopping worry and overthinking), shift brainwaves from beta to alpha/theta, and release dopamine and serotonin to induce Flow.",
+      "The 4 Interior Empires: Outer empires require inner mastery across Mindset (psychology), Heartset (emotional healing & gratitude), Healthset (physical vitality & longevity), and Soulset (spirituality & purpose) — each representing 25% of the equation.",
+      "Day Stacking Foundation: Treating each day as your life in miniature means 1% daily micro-wins compound into 30% monthly and 365%+ yearly elevation."
+    ],
+    "keyTakeaways": [
+      "Remembering mortality clarifies priorities and stops you from wasting hours on trivia.",
+      "Unexpressed potential quietly turns into pain, numbed through digital or lifestyle addictions.",
+      "Focus management beats time management; avoid 'attention residue' from multitasking."
+    ],
+    "proverbs": "\"The life given us, by nature is short, but the memory of a well-spent life is eternal.\" — Cicero; \"Comparison is the thief of joy.\" — Theodore Roosevelt; \"An addiction to distraction is the death of your creative production.\" — Stone Riley",
+    "application": [
+      "Daily Habit: Rate your 4 Interior Empires (Mindset, Heartset, Healthset, Soulset) from 1–10 and invest 15 minutes in the lowest one tomorrow morning.",
+      "Work: Batch communications and work on one high-value project at a time to eliminate attention residue."
+    ],
+    "recallPrompt": "Which of the 4 Interior Empires—Mindset, Heartset, Healthset, or Soulset—have you been neglecting most?"
+  },
+  {
+    "number": 11,
+    "title": "Navigating the Tides of Life",
+    "context": "Stop postponing joy while chasing future horizons; measure success by aliveness and peace.",
+    "chapterLearnings": [
+      "Redefining Success Metrics: Beyond money and titles, true success includes inner peace, connection to authenticity, physical vitality, and daily joy — balancing external achievement with internal harmony.",
+      "Present-Moment Gratitude: Postponing happiness until a future milestone robs life of its beauty — savoring simple roses blooming today prevents regret and fuels resilience during adversity.",
+      "Adversity as Character Refiner: Betrayal and conflict serve as teachers revealing who you refuse to become — choosing kindness and courage over bitterness transforms wounds into wisdom."
+    ],
+    "keyTakeaways": [
+      "Stepping away from learning and work to enjoy nature, love, and rest refreshes the creative spirit.",
+      "A richly lived life is marked by scars that build empathy, depth, and authenticity.",
+      "Do not wait for a mythical future garden to start enjoying your life today."
+    ],
+    "proverbs": "\"The best and most beautiful things in this world cannot be seen or even heard, but must be felt with the heart.\" — Helen Keller; \"One of the most tragic things I know about human nature is that all of us tend to put off living.\" — Dale Carnegie",
+    "application": [
+      "Everyday Life: Schedule one screen-free afternoon this weekend dedicated purely to nature, connection, or a forgotten joy.",
+      "Work: Pause to celebrate a small milestone with your team before immediately jumping to the next target."
+    ],
+    "recallPrompt": "What simple joy or passion have you postponed while waiting for life or work to 'settle down'?"
+  },
+  {
+    "number": 12,
+    "title": "The 5 AM Club Discovers The Habit Installation Protocol",
+    "context": "Lasting habits require ~66 days of consistent repetition across Destruction, Installation, and Integration.",
+    "chapterLearnings": [
+      "Neuroplasticity & Willpower Muscle: Repeatedly doing hard, important things physically rewires the brain ('neurons that fire together, wire together') — self-control is a trainable muscle built through voluntary discomfort, not an inborn gift.",
+      "The Lifetime Habit Arc: Every enduring habit follows four steps — Trigger (alarm clock), Ritual (getting straight out of bed), Reward (dark chocolate, nap, book), and Repetition (consistent daily execution).",
+      "The 66-Day Minimum: Lasting automation requires ~22 days of Destruction (breaking old patterns, hardest phase), ~22 days of Installation (messy middle, high cortisol and fatigue), and ~22 days of Integration (gorgeous end) until reaching the Automaticity Point.",
+      "Ego Depletion & Decision Fatigue: Willpower starts full at 5 AM and drains throughout the day with every decision — automating trivial choices and tackling key habits early prevents evening relapse."
+    ],
+    "keyTakeaways": [
+      "Never install a habit alone; group accountability and teaching others lock in commitment.",
+      "The 5-3-1 Creed: 5 scientific truths, 3 heroic values, and 1 Spartan theory govern self-discipline.",
+      "Once a habit hits the Automaticity Point, willpower is freed up to install the next winning habit."
+    ],
+    "proverbs": "\"I hated every minute of training. But I said, 'Don't quit. Suffer now and live the rest of your life as a champion.'\" — Muhammad Ali; \"I am the master of my fate, I am the captain of my soul.\" — William Ernest Henley; \"The common denominator of success... they formed the habit of doing things that failures don't like to do.\" — Albert E.N. Gray",
+    "application": [
+      "Daily Habit: Track a 66-day calendar for your 5 AM wake-up and design a small, healthy reward for each morning you succeed.",
+      "Everyday Life: Recruit an accountability partner to check in with during days 1–44 when quitting feels most tempting."
+    ],
+    "recallPrompt": "What habit did you previously quit during the 'messy middle'—and how would knowing about the 66-day arc change your approach?"
+  },
+  {
+    "number": 13,
+    "title": "The 5 AM Club Learns The 20/20/20 Formula",
+    "context": "How you spend the 60 minutes from 5:00 to 6:00 AM determines the focus, energy, and greatness of your day.",
+    "chapterLearnings": [
+      "Pocket 1 — Move (5:00–5:20 AM): Vigorous sweaty exercise immediately upon waking lowers morning cortisol (which peaks early) — simultaneously releasing BDNF (brain-derived neurotrophic factor), dopamine, and serotonin to supercharge focus and energy.",
+      "Pocket 2 — Reflect (5:20–5:40 AM): Twenty minutes of journaling (Daily Diary), meditation, prayer, or contemplation clears lingering emotional baggage from the past — elevating self-awareness, gratitude, and inner calm.",
+      "Pocket 3 — Grow (5:40–6:00 AM): Investing twenty minutes in reading, audiobooks, or studying craft biographies compounds expertise daily — turning ordinary mornings into a competitive edge over a lifetime."
+    ],
+    "keyTakeaways": [
+      "A wishbone without a backbone accomplishes nothing; execute all three 20-minute pockets daily.",
+      "Use the Daily Diary to process anger, release yesterday's hurts, and anchor daily gratitude.",
+      "You can expand or customize the pockets (e.g., longer workouts), as long as you honor all three pillars."
+    ],
+    "proverbs": "\"Early in the morning, when you are reluctant in your laziness to get up, let this thought be at hand: 'I am rising to do the work of a human being.'\" — Marcus Aurelius; \"Each day acquire something that will fortify you against poverty, against death, indeed against other misfortunes...\" — Seneca",
+    "application": [
+      "Daily Habit: Tomorrow at 5:00 AM, do 20 minutes of brisk exercise (sweat!), 20 minutes of journaling/meditation, and 20 minutes of reading.",
+      "Everyday Life: Keep a dedicated journal and book ready the night before so zero friction blocks your 20/20/20 flow."
+    ],
+    "recallPrompt": "Which of the three pockets—Move, Reflect, or Grow—will have the biggest immediate impact on your mornings?"
+  },
+  {
+    "number": 14,
+    "title": "The 5 AM Club Grasps the Essentialness of Sleep",
+    "context": "Elite performance at 5 AM is built the night before through screen-free rest and five full sleep cycles.",
+    "chapterLearnings": [
+      "Circadian Rhythm & Blue Light: Evening device screens trigger intrinsically photosensitive retinal ganglion cells that suppress melatonin production — protecting the final hour before bed preserves deep, restorative sleep.",
+      "Five 90-Minute Sleep Cycles (7.5 Hours): During deep sleep, the brain clears metabolic toxins and produces ~75% of daily Human Growth Hormone (HGH) — completing five full 90-minute cycles optimizes creativity, vitality, and longevity.",
+      "Technology-Free Bedroom: Removing phones and screens from the bedroom eliminates late-night dopamine scrolling and morning distractions — pairing an analog alarm with dark, cool rest guarantees a clean 5 AM launch."
+    ],
+    "keyTakeaways": [
+      "Sleep deprivation destroys cognitive sharpness, willpower, and emotional regulation.",
+      "A world-class morning routine actually begins with a world-class pre-sleep ritual.",
+      "Aim for consistent bedtime windows (around 9:30–10:00 PM) to wake naturally energized at 5 AM."
+    ],
+    "proverbs": "\"You cannot imagine the craving for rest I feel—a hunger and thirst.\" — Quoted in Ch. 14",
+    "application": [
+      "Daily Habit: Place your phone outside the bedroom 60 minutes before bed and use a basic analog alarm clock for 5:00 AM.",
+      "Everyday Life: Count backward 7.5 hours from your wake-up time to lock in a non-negotiable bedtime."
+    ],
+    "recallPrompt": "What single evening habit (like late-night scrolling or TV) is sabotaging your energy at 5 AM?"
+  },
+  {
+    "number": 15,
+    "title": "The 5 AM Club Is Mentored on The 10 Tactics of Lifelong Genius",
+    "context": "Ten battle-tested daily systems translate morning mastery into unstoppable career and life execution.",
+    "chapterLearnings": [
+      "Focus & Deep-Work Tactics (#1–#3): Tight Bubble of Total Focus (block toxic inputs), 90/90/1 Rule (first 90 min of work for 90 days on 1 priority), and 60/10 Method (60 min sprint, 10 min refuel) — insulating cognitive bandwidth yields legendary output.",
+      "Planning & Energy Tactics (#4–#6): Daily 5 Concept (5 tiny targets each day), 2nd Wind Workout (evening walk/yoga to reset energy), and 2 Massage Protocol (twice-weekly therapy to lower cortisol and boost mood).",
+      "Growth & Environment Tactics (#7–#10): Traffic University (turn commutes into learning), Dream Team Technique (delegate to experts), Weekly Design System (30-min Sunday blueprint), and 60 Minute Student (study daily)."
+    ],
+    "keyTakeaways": [
+      "Consistent execution of one core project beats diluting energy across ten mediocre tasks.",
+      "A Weekly Design System gives every week clarity, priorities, and protected recovery blocks.",
+      "Average commutes waste over three years of life—turn them into audio classrooms."
+    ],
+    "proverbs": "\"If you knew how much work went into it, you would not call it genius.\" — Michelangelo; \"In every walk with nature one receives far more than he seeks.\" — John Muir",
+    "application": [
+      "Work: Block the first 90 minutes of tomorrow's workday exclusively for your #1 project—no email, no Slack, no meetings.",
+      "Daily Habit: Spend 20–30 minutes every Sunday evening writing out your Weekly Design System and Daily 5 priorities."
+    ],
+    "recallPrompt": "Which two of the 10 Tactics of Lifelong Genius can you implement immediately starting tomorrow?"
+  },
+  {
+    "number": 16,
+    "title": "The 5 AM Club Embraces The Twin Cycles of Elite Performance",
+    "context": "Greatness thrives on supercompensation: alternate intense creative sprints with deep, guilt-free recovery.",
+    "chapterLearnings": [
+      "Supercompensation Principle: Just as muscles tear during training and actually grow during rest, creative genius expands when High Excellence Cycles (HEC) are deliberately paired with Deep Refueling Cycles (DRC).",
+      "The Fallow Season Metaphor: Farmers rest soil between harvests so nutrients replenish — downtime looks unproductive on the surface, yet it is precisely when breakthrough ideas and vitality regenerate.",
+      "Zero Device Days & Boundaries: Scheduling at least two technology-free recovery days per week and quarterly retreats prevents burnout — avoiding toxic, unhealed people protects inner peace and creative energy."
+    ],
+    "keyTakeaways": [
+      "Winning without enjoying life is a hollow defeat; balance drive with soulful living.",
+      "Chronic grinding without rest destroys the five assets of genius: focus, energy, willpower, talent, and time.",
+      "Protect your peace fiercely by stepping away from draining relationships and constant connectivity."
+    ],
+    "proverbs": "\"With freedom, books, flowers, and the moon, who could not be happy?\" — Oscar Wilde; \"Being successful without feeling soulful is the highest of defeats.\" — Stone Riley",
+    "application": [
+      "Everyday Life: Schedule at least one 'Zero Device Day' this month to recharge completely with nature, books, and loved ones.",
+      "Work: After finishing a major project sprint, take a deliberate recovery window before launching the next big push."
+    ],
+    "recallPrompt": "Do you treat recovery as a strategic growth engine—or as something you only take after burning out?"
+  },
+  {
+    "number": 17,
+    "title": "The 5 AM Club Members Become Heroes of Their Lives",
+    "context": "True leadership transcends ego and circumstance; forgive, serve, and live as a main character.",
+    "chapterLearnings": [
+      "Leadership in Captivity (Nelson Mandela): Even in Robben Island's brutal conditions, Mandela kept learning, teaching others ('Each one, teach one'), and forgiving his captors — proving real power belongs to those who master their inner world.",
+      "Heroic Responsibility: Living as a main character means refusing to let past wounds, haters, or unfair obstacles dictate your character — every challenge becomes a stage for dignity, excellence, and service.",
+      "Paying It Forward: True mastery culminates in teaching and uplifting others — sharing the wisdom you have lived deepens your own growth and spreads light across the world."
+    ],
+    "keyTakeaways": [
+      "Forgiveness liberates you from the prison of resentment and restores forward energy.",
+      "Every person you meet deserves the encouragement to remember the hero sleeping inside them.",
+      "Live each day by the question: 'Are you learning?'"
+    ],
+    "proverbs": "\"Live like a hero. That's what the classics teach us. Be a main character. Otherwise what is life for?\" — J.M. Coetzee; \"To lead is to be of use.\" — Stone Riley; \"Each one, teach one.\" — Nelson Mandela",
+    "application": [
+      "Everyday Life: Forgive one person (or yourself) for a past mistake today so that emotional weight stops draining your morning energy.",
+      "Work: Mentor or teach one key lesson from this book to a colleague or friend this week."
+    ],
+    "recallPrompt": "What single act of courage or forgiveness would step you fully into the role of hero in your own life?"
+  },
+  {
+    "number": 18,
+    "title": "Epilogue: Five Years Later",
+    "context": "Consistent morning mastery leaves an enduring legacy of joy, mastery, health, and service.",
+    "chapterLearnings": [
+      "Compounding Transformation: Five years of daily 5 AM practice turns once-fragile, cynical, or procrastinating individuals into peaceful masters of their crafts — proving habits quietly rebuild an entire destiny.",
+      "Detachment & Fulfillment: Reaching peak success while no longer obsessing over fame, fortune, or status reveals the ultimate payoff of the 5 AM Club — deep love, vitality, creativity, and service.",
+      "Legacy Through Others: Though Stone Riley passes away peacefully, his teachings live on exponentially through the entrepreneur, the artist, and everyone they uplift."
+    ],
+    "keyTakeaways": [
+      "A well-lived life leaves behind inspired hearts, masterpieces, and acts of kindness.",
+      "Procrastination and despair are not permanent traits; they dissolve under consistent daily rituals.",
+      "Start tomorrow at 5 AM—your future self five years from now will thank you."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Everyday Life: Write a brief 1-paragraph vision describing who you want to become five years from today by owning your mornings.",
+      "Daily Habit: Commit to your first 66 days starting tomorrow at 5:00 AM."
+    ],
+    "recallPrompt": "If you stay committed to owning your morning for the next five years, what will your life look like?"
+  }
+];
+
+        const HAS_COVER = Boolean(BOOK_COVER && BOOK_COVER.startsWith('data:image/'));
+        // activeView: 'slide' | 'overview' | 'cheatsheet'
+        let currentIndex = 0, layoutMode = 'grid', focusedBoxIndex = 0, activeView = 'slide';
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        function formatRichItem(raw) {
+            const text = String(raw ?? '');
+            if (/<[a-z!/][\s\S]*>/i.test(text)) return text;
+            const match = text.match(/^((?:\[[^\]]{1,24}\]\s*)?[^:\n—]{2,60}?)(:\s|\s—\s)([\s\S]+)$/);
+            if (match && match[1].trim().split(/\s+/).length <= 8) {
+                return `<strong class="font-semibold text-slate-100">${escapeHtml(match[1].trim())}${escapeHtml(match[2])}</strong>${escapeHtml(match[3])}`;
+            }
+            return escapeHtml(text);
+        }
+
+        function getLearnings(s) {
+            return Array.isArray(s.chapterLearnings) ? s.chapterLearnings : (Array.isArray(s.whatToLearn) ? s.whatToLearn : []);
+        }
+
+        function init() {
+            const subtitleEl = document.getElementById('cover-subtitle');
+            if (subtitleEl && !subtitleEl.textContent.trim()) subtitleEl.classList.add('hidden');
+            const countEl = document.getElementById('cover-chapter-count');
+            if (countEl) countEl.textContent = `${SLIDES.length} Chapters`;
+            const overviewSub = document.getElementById('overview-subtitle');
+            if (overviewSub) overviewSub.textContent = `Complete ${SLIDES.length}-Chapter 2×2 Study Slide Deck`;
+
+            if (Array.isArray(BOOK_TAGS) && BOOK_TAGS.length > 0) {
+                const tagHtml = BOOK_TAGS.map(tag => `<span class="px-2.5 py-1 rounded-full bg-slate-950/70 border border-slate-700/80 text-[11px] font-medium text-indigo-300">${escapeHtml(tag)}</span>`).join('');
+                ['cover-tags', 'overview-tags'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) { el.innerHTML = tagHtml; el.classList.remove('hidden'); }
+                });
+            }
+
+            if (HAS_COVER) {
+                document.querySelectorAll('img[data-book-cover]').forEach(img => { img.src = BOOK_COVER; });
+                document.querySelectorAll('[data-cover-only]').forEach(el => { el.classList.remove('hidden'); });
+                const fav = document.getElementById('favicon');
+                if (fav) fav.href = BOOK_COVER;
+            }
+
+            const select = document.getElementById('chapter-select');
+            const coverOpt = HAS_COVER ? `<option value="0">Cover: The 5 AM Club</option>` : '';
+            const offset = HAS_COVER ? 1 : 0;
+            select.innerHTML = coverOpt +
+                SLIDES.map((s, i) => `<option value="${i + offset}">Slide ${String(s.number).padStart(2, '0')}: ${escapeHtml(s.title)}</option>`).join('');
+            renderSlide();
+            renderOverview();
+            renderCheatSheet();
+            setupTouchSwipe();
+        }
+
+        function totalPositions() { return HAS_COVER ? SLIDES.length + 1 : SLIDES.length; }
+
+        function renderSlide() {
+            const coverEl = document.getElementById('cover-slide');
+            const canvas = document.getElementById('slide-canvas');
+            const layoutGroup = document.getElementById('layout-toggle-group');
+            const total = totalPositions();
+
+            document.getElementById('chapter-select').value = currentIndex;
+            document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+            document.getElementById('btn-prev').disabled = currentIndex === 0;
+            document.getElementById('btn-next').disabled = currentIndex === total - 1;
+
+            if (HAS_COVER && currentIndex === 0) {
+                coverEl.classList.remove('hidden');
+                coverEl.classList.remove('slide-enter'); void coverEl.offsetWidth; coverEl.classList.add('slide-enter');
+                canvas.classList.add('hidden');
+                layoutGroup.classList.add('hidden');
+                document.getElementById('slide-counter').textContent = `Cover • ${SLIDES.length} Chapters`;
+                return;
+            }
+
+            coverEl.classList.add('hidden');
+            canvas.classList.remove('hidden');
+            if (activeView === 'slide') layoutGroup.classList.remove('hidden');
+
+            const s = SLIDES[HAS_COVER ? currentIndex - 1 : currentIndex];
+            canvas.classList.remove('slide-enter'); void canvas.offsetWidth; canvas.classList.add('slide-enter');
+            document.getElementById('slide-badge').textContent = `Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}`;
+            document.getElementById('slide-counter').textContent = `Slide ${s.number} of ${SLIDES.length}`;
+            document.getElementById('slide-title').textContent = s.title;
+            document.getElementById('slide-context').textContent = `"${s.context}"`;
+            document.getElementById('box-learn').innerHTML = getLearnings(s).map(item => `<li>${formatRichItem(item)}</li>`).join('');
+            document.getElementById('box-takeaways').innerHTML = s.keyTakeaways.map(item => `<li>${formatRichItem(item)}</li>`).join('');
+            const proverbsEl = document.getElementById('box-proverbs');
+            proverbsEl.innerHTML = s.proverbs === "None found in this chapter."
+                ? `<p class="italic text-slate-500">${s.proverbs}</p>`
+                : `<blockquote class="pl-3.5 border-l-2 border-indigo-500/70 font-serif italic text-slate-100">${s.proverbs}</blockquote>`;
+            document.getElementById('box-application').innerHTML = s.application.map(item => `<li>${formatRichItem(item)}</li>`).join('');
+
+            const recallWrap = document.getElementById('recall-container');
+            const recallEl = document.getElementById('slide-recall');
+            if (s.recallPrompt && s.recallPrompt.trim()) {
+                recallEl.textContent = s.recallPrompt;
+                recallWrap.classList.remove('hidden');
+            } else {
+                recallWrap.classList.add('hidden');
+            }
+            applyLayoutMode();
+        }
+
+        function setLayoutMode(mode) {
+            layoutMode = mode;
+            document.getElementById('btn-layout-grid').className = mode === 'grid' ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition" : "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+            document.getElementById('btn-layout-focus').className = mode === 'focus' ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition" : "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+            applyLayoutMode();
+        }
+        function selectFocusBox(boxIdx) { focusedBoxIndex = boxIdx; applyLayoutMode(); }
+        function applyLayoutMode() {
+            const grid = document.getElementById('bento-grid'), focusTabs = document.getElementById('focus-tabs');
+            if (layoutMode === 'grid') {
+                focusTabs.classList.add('hidden');
+                grid.className = "grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5";
+                for (let i = 0; i < 4; i++) {
+                    const box = document.getElementById(`box-${i}`);
+                    box.classList.remove('hidden', 'p-6', 'sm:p-8'); box.classList.add('p-5', 'sm:p-6');
+                }
+            } else {
+                focusTabs.classList.remove('hidden');
+                grid.className = "grid grid-cols-1 gap-4";
+                for (let i = 0; i < 4; i++) {
+                    const box = document.getElementById(`box-${i}`), tab = document.getElementById(`ftab-${i}`);
+                    if (i === focusedBoxIndex) {
+                        box.classList.remove('hidden', 'p-5', 'sm:p-6'); box.classList.add('p-6', 'sm:p-8');
+                        tab.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm transition";
+                    } else {
+                        box.classList.add('hidden');
+                        tab.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-400 hover:text-slate-200 transition";
+                    }
+                }
+            }
+        }
+
+        function setView(view) {
+            activeView = view;
+            document.getElementById('slide-view').classList.toggle('hidden', view !== 'slide');
+            document.getElementById('deck-overview').classList.toggle('hidden', view !== 'overview');
+            document.getElementById('cheat-sheet-view').classList.toggle('hidden', view !== 'cheatsheet');
+            document.getElementById('layout-toggle-group').classList.toggle('hidden', view !== 'slide' || (HAS_COVER && currentIndex === 0));
+
+            const btnOverview = document.getElementById('btn-view-mode');
+            btnOverview.textContent = view === 'overview' ? 'Slide View' : 'All Slides';
+            btnOverview.className = view === 'overview'
+                ? "px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition"
+                : "px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition";
+
+            const btnCheat = document.getElementById('btn-cheat-sheet');
+            btnCheat.className = view === 'cheatsheet'
+                ? "px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition"
+                : "px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition";
+        }
+        function toggleOverview() { setView(activeView === 'overview' ? 'slide' : 'overview'); }
+        function toggleCheatSheet() { setView(activeView === 'cheatsheet' ? 'slide' : 'cheatsheet'); }
+        function goToSlide(idx) { currentIndex = parseInt(idx, 10); if (activeView !== 'slide') setView('slide'); renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        function nextSlide() { if (currentIndex < totalPositions() - 1) { currentIndex++; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        function prevSlide() { if (currentIndex > 0) { currentIndex--; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        function openCoverModal() { if (HAS_COVER) document.getElementById('cover-modal').classList.remove('hidden'); }
+        function closeCoverModal() { document.getElementById('cover-modal').classList.add('hidden'); }
+
+        function renderOverview() {
+            const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+            const container = document.getElementById('overview-container');
+            const filtered = SLIDES.filter(s => !query || [s.title, s.context, s.proverbs, s.recallPrompt || '', ...getLearnings(s), ...s.keyTakeaways, ...s.application].join(' ').toLowerCase().includes(query));
+            const offset = HAS_COVER ? 0 : -1;
+            container.innerHTML = filtered.length ? filtered.map(s => `
+                <section class="print-slide bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-8 shadow-lg">
+                    <div class="pb-4 mb-5 border-b border-slate-800 flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}</span>
+                            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-1">${escapeHtml(s.title)}</h2>
+                            <p class="mt-2 text-sm text-amber-200/90 font-serif italic">"${escapeHtml(s.context)}"</p>
+                        </div>
+                        <button type="button" onclick="goToSlide(${s.number + offset})" class="no-print px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition">Open Slide</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">1. Chapter Learnings</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400">${getLearnings(s).map(i => `<li>${formatRichItem(i)}</li>`).join('')}</ul>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">2. Key Takeaways</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.keyTakeaways.map(i => `<li>${formatRichItem(i)}</li>`).join('')}</ul>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">3. Proverbs &amp; Notable Sayings</h3>
+                            <p class="text-sm leading-relaxed ${s.proverbs === 'None found in this chapter.' ? 'italic text-slate-500' : 'font-serif italic text-slate-100'}">${s.proverbs}</p>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">4. Day-to-Day &amp; Work Application</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.application.map(i => `<li>${formatRichItem(i)}</li>`).join('')}</ul>
+                        </div>
+                    </div>
+                    ${s.recallPrompt ? `<div class="print-box mt-4 bg-indigo-950/35 border border-indigo-500/30 rounded-xl px-4 py-3">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300 block mb-0.5">Recall &amp; Reflection Prompt</span>
+                        <p class="text-sm text-slate-100 font-serif italic">${escapeHtml(s.recallPrompt)}</p>
+                    </div>` : ''}
+                </section>`).join('') : `<p class="text-center text-sm text-slate-500 py-12">No slides match your search.</p>`;
+        }
+
+        function renderCheatSheet() {
+            const container = document.getElementById('cheat-sheet-content');
+            const cs = MASTER_CHEAT_SHEET || {};
+            const sections = [
+                { title: 'Core Mental Models & Principles', color: 'text-indigo-400', marker: 'marker:text-indigo-400', items: cs.corePrinciples || [] },
+                { title: 'Top Actionable Rules & Habits', color: 'text-amber-400', marker: 'marker:text-amber-400', items: cs.actionRules || [] },
+                { title: 'Signature Quotes & Frameworks', color: 'text-indigo-400', marker: 'marker:text-indigo-400', items: cs.keyQuotes || [] },
+                { title: 'Watch-Outs & Common Traps', color: 'text-amber-400', marker: 'marker:text-amber-400', items: cs.commonTraps || [] }
+            ].filter(sec => sec.items.length > 0);
+            container.innerHTML = sections.length
+                ? sections.map(sec => `
+                    <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-2xl p-5 sm:p-6">
+                        <h3 class="text-xs font-bold uppercase tracking-wider ${sec.color} mb-3">${sec.title}</h3>
+                        <ul class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 ${sec.marker}">
+                            ${sec.items.map(item => `<li>${formatRichItem(item)}</li>`).join('')}
+                        </ul>
+                    </div>`).join('')
+                : `<p class="text-sm text-slate-500 italic col-span-full">No master cheat sheet data provided for this deck.</p>`;
+        }
+
+        function saveOfflineDeck() {
+            const blob = new Blob(['<!DOCTYPE html>' + String.fromCharCode(10) + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob), link = document.createElement('a');
+            link.href = url; link.download = DOWNLOAD_FILENAME; document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(url);
+            const toast = document.getElementById('toast'); toast.classList.remove('opacity-0'); setTimeout(() => toast.classList.add('opacity-0'), 2200);
+        }
+        function setupTouchSwipe() {
+            let startX = 0; const target = document.getElementById('slide-view');
+            target.addEventListener('touchstart', e => { startX = e.changedTouches[0].screenX; }, { passive: true });
+            target.addEventListener('touchend', e => { const diff = startX - e.changedTouches[0].screenX; if (Math.abs(diff) > 55) diff > 0 ? nextSlide() : prevSlide(); }, { passive: true });
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { closeCoverModal(); return; }
+            if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName) || activeView !== 'slide') return;
+            if (e.key === 'ArrowRight') nextSlide();
+            else if (e.key === 'ArrowLeft') prevSlide();
+            else if ((!HAS_COVER || currentIndex > 0) && layoutMode === 'focus' && ['1', '2', '3', '4'].includes(e.key)) selectFocusBox(parseInt(e.key, 10) - 1);
+        });
+        window.onload = init;
+    </script>
+</body>
+</html>
