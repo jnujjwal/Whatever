@@ -110,8 +110,8 @@ def extract_deck_metadata(file_path: Path) -> dict:
     }
 
 
-def render_tag_pills(books: list[dict]) -> str:
-    """Build clickable tag filter pills sorted by frequency, then alphabetically."""
+def render_tag_datalist(books: list[dict]) -> str:
+    """Build an HTML <datalist> of unique tags for search-bar autocomplete."""
     counts = Counter()
     display_names = {}
     for b in books:
@@ -121,31 +121,20 @@ def render_tag_pills(books: list[dict]) -> str:
             display_names.setdefault(key, tag)
 
     if not counts:
-        return ""
+        return '<datalist id="tag-suggestions"></datalist>'
 
     sorted_keys = sorted(counts.keys(), key=lambda k: (-counts[k], display_names[k].lower()))
-
-    pills = [
-        f'<button type="button" data-tag="" onclick="setActiveTag(\'\')" '
-        f'class="tag-pill shrink-0 px-3 py-1 rounded-full text-xs font-medium transition border '
-        f'bg-indigo-600 border-indigo-500 text-white">'
-        f'All <span class="opacity-75 ml-1">{len(books)}</span></button>'
-    ]
+    options = []
     for key in sorted_keys:
         label = html.escape(display_names[key])
-        attr_key = html.escape(key)
-        pills.append(
-            f'<button type="button" data-tag="{attr_key}" onclick="setActiveTag(this.dataset.tag)" '
-            f'class="tag-pill shrink-0 px-3 py-1 rounded-full text-xs font-medium transition border '
-            f'bg-slate-900 border-slate-800 text-slate-300 hover:border-indigo-500/50 hover:text-slate-100">'
-            f'{label} <span class="text-slate-500 ml-1">{counts[key]}</span></button>'
-        )
+        count = counts[key]
+        noun = "book" if count == 1 else "books"
+        options.append(f'<option value="tag:{label}">{count} {noun}</option>')
 
     return (
-        '<div id="tag-bar" class="flex items-center gap-2 overflow-x-auto pb-1 mb-5 no-scrollbar" '
-        'role="group" aria-label="Filter books by tag">'
-        + "\n            ".join(pills)
-        + "\n        </div>"
+        '<datalist id="tag-suggestions">\n            '
+        + "\n            ".join(options)
+        + "\n        </datalist>"
     )
 
 
@@ -175,14 +164,6 @@ def render_card(book: dict) -> str:
         else ""
     )
 
-    badges_html = ""
-    if tags:
-        badge_items = "".join(
-            f'<span class="tag-badge px-1.5 py-0.5 rounded bg-slate-950/80 border border-slate-800 text-[9px] font-medium text-indigo-300/90 truncate max-w-[100px]">{html.escape(t)}</span>'
-            for t in tags[:2]
-        )
-        badges_html = f'<div class="flex flex-wrap gap-1 pt-1">{badge_items}</div>'
-
     search_blob = " ".join([book["title"], book["author"], *tags]).lower()
     data_tags = "|".join(t.lower() for t in tags)
 
@@ -197,11 +178,8 @@ def render_card(book: dict) -> str:
                 {cover_html}
             </div>
             <div class="p-2.5 flex-1 flex flex-col justify-between gap-1">
-                <div>
-                    {author_html}
-                    <h2 class="font-serif text-xs sm:text-sm font-semibold text-slate-100 group-hover:text-indigo-300 leading-snug transition line-clamp-2">{safe_title}</h2>
-                </div>
-                {badges_html}
+                {author_html}
+                <h2 class="font-serif text-xs sm:text-sm font-semibold text-slate-100 group-hover:text-indigo-300 leading-snug transition line-clamp-2">{safe_title}</h2>
             </div>
         </a>"""
 
@@ -217,7 +195,7 @@ def build_index():
     # Default initial order: GitHub availability date (newest first).
     books.sort(key=lambda b: (b["added_ts"], b["title"].lower()), reverse=True)
 
-    tag_pills_html = render_tag_pills(books)
+    datalist_html = render_tag_datalist(books)
     cards_html = "\n".join(render_card(b) for b in books)
     count_label = f"{len(books)} Book{'s' if len(books) != 1 else ''}"
 
@@ -249,8 +227,6 @@ def build_index():
         html.light {{ color-scheme: light; }}
 
         body {{ background-color: #0F172A; color: #F1F5F9; transition: background-color 0.2s ease, color 0.2s ease; }}
-        .no-scrollbar::-webkit-scrollbar {{ display: none; }}
-        .no-scrollbar {{ -ms-overflow-style: none; scrollbar-width: none; }}
 
         /* Light Mode Overrides (No localStorage — toggled purely in memory) */
         html.light body {{ background-color: #f8fafc; color: #0f172a; }}
@@ -266,15 +242,12 @@ def build_index():
         html.light #search::placeholder {{ color: #64748b; }}
         html.light #sort option {{ background-color: #ffffff; color: #0f172a; }}
         html.light #btn-theme-toggle:hover {{ background-color: #f1f5f9; }}
-        html.light .tag-pill:not(.bg-indigo-600) {{ background-color: #ffffff; border-color: #cbd5e1; color: #334155; }}
-        html.light .tag-pill:not(.bg-indigo-600):hover {{ border-color: #6366f1; color: #0f172a; }}
         html.light .book-card {{ background-color: #ffffff; border-color: #e2e8f0; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06); }}
         html.light .book-card:hover {{ border-color: #6366f1; box-shadow: 0 6px 16px rgba(79, 70, 229, 0.12); }}
         html.light .card-cover-wrap {{ background-color: #f1f5f9; border-bottom-color: #e2e8f0; }}
         html.light .fallback-cover {{ background: linear-gradient(135deg, #e2e8f0, #f8fafc, #e0e7ff); }}
         html.light .fallback-cover span:last-child {{ color: #0f172a; }}
         html.light .book-card p.text-amber-400\/90 {{ color: #b45309; }}
-        html.light .tag-badge {{ background-color: #eef2ff; border-color: #c7d2fe; color: #4338ca; }}
         html.light #disclaimer-btn {{ color: #475569; }}
         html.light #disclaimer-btn:hover {{ color: #0f172a; }}
         html.light #disclaimer-tooltip {{ background-color: #ffffff; border-color: #cbd5e1; color: #334155; }}
@@ -292,8 +265,9 @@ def build_index():
                 <p id="book-count" class="text-xs text-slate-400">{count_label}</p>
             </div>
             <div class="ml-auto w-full sm:w-auto flex items-center gap-2">
-                <input type="text" id="search" oninput="filterBooks()" placeholder="Search by title, author, or tag..."
+                <input type="text" id="search" list="tag-suggestions" oninput="filterBooks()" placeholder="Search title, author, or tag:..."
                     class="flex-1 sm:w-64 md:w-72 bg-slate-900 border border-slate-700/80 text-slate-200 placeholder-slate-500 text-xs sm:text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+                {datalist_html}
                 <select id="sort" onchange="sortBooks()" aria-label="Sort books"
                     class="bg-slate-900 border border-slate-700/80 text-slate-200 text-xs sm:text-sm rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 cursor-pointer shrink-0">
                     <option value="newest">Newest</option>
@@ -315,7 +289,6 @@ def build_index():
     </header>
 
     <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5">
-        {tag_pills_html}
         <div id="grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3.5">
             {cards_html}
         </div>
@@ -348,7 +321,6 @@ def build_index():
 
     <script>
         const TOTAL_BOOKS = {len(books)};
-        let activeTag = '';
 
         function toggleTheme() {{
             const html = document.documentElement;
@@ -362,22 +334,6 @@ def build_index():
                 moon.classList.toggle('hidden', !isLight);
             }}
             if (btn) btn.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
-        }}
-
-        function setActiveTag(tag) {{
-            activeTag = (tag && tag === activeTag) ? '' : (tag || '');
-
-            document.querySelectorAll('.tag-pill').forEach(pill => {{
-                const isSelected = (pill.dataset.tag || '') === activeTag;
-                pill.classList.toggle('bg-indigo-600', isSelected);
-                pill.classList.toggle('border-indigo-500', isSelected);
-                pill.classList.toggle('text-white', isSelected);
-                pill.classList.toggle('bg-slate-900', !isSelected);
-                pill.classList.toggle('border-slate-800', !isSelected);
-                pill.classList.toggle('text-slate-300', !isSelected);
-            }});
-
-            filterBooks();
         }}
 
         function sortBooks() {{
@@ -401,13 +357,18 @@ def build_index():
 
         function filterBooks() {{
             const q = document.getElementById('search').value.toLowerCase().trim();
+            const isTagQuery = q.startsWith('tag:');
+            const tagTerm = isTagQuery ? q.slice(4).trim() : '';
             let visible = 0;
 
             document.querySelectorAll('.book-card').forEach(card => {{
-                const matchesSearch = !q || (card.dataset.search || '').includes(q);
-                const cardTags = card.dataset.tags ? card.dataset.tags.split('|') : [];
-                const matchesTag = !activeTag || cardTags.includes(activeTag);
-                const show = matchesSearch && matchesTag;
+                let show = true;
+                if (isTagQuery) {{
+                    const cardTags = card.dataset.tags ? card.dataset.tags.split('|') : [];
+                    show = !tagTerm || cardTags.some(t => t.includes(tagTerm));
+                }} else if (q) {{
+                    show = (card.dataset.search || '').includes(q);
+                }}
 
                 card.classList.toggle('hidden', !show);
                 if (show) visible++;
@@ -417,7 +378,7 @@ def build_index():
             const countEl = document.getElementById('book-count');
             if (countEl) {{
                 const noun = visible === 1 ? 'Book' : 'Books';
-                countEl.textContent = (q || activeTag)
+                countEl.textContent = q
                     ? `${{visible}} of ${{TOTAL_BOOKS}} ${{noun}}`
                     : `${{TOTAL_BOOKS}} ${{TOTAL_BOOKS === 1 ? 'Book' : 'Books'}}`;
             }}
