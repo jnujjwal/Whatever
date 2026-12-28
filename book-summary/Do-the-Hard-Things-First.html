@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Scott Allan">
+    <meta name="description" content="A practical 4-part system for dismantling fear-driven task avoidance, mastering 22 anti-procrastination strategies, rewiring negative conditioning, and taking decisive action across health, home, work, relationships, and finances.">
+    <meta name="keywords" content="Productivity, Procrastination, Habit Building, Self-Discipline, Mindset">
+    <title>Do the Hard Things First — 2×2 Study Slide Deck</title>
+    <link id="favicon" rel="icon" type="image/webp" href="">
+    <style>
+        :root {
+            color-scheme: dark;
+            --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-serif: "Lora", Georgia, Cambria, "Times New Roman", Times, serif;
+        }
+        html.light {
+            color-scheme: light;
+        }
+
+        /* Preflight Reset (Zero-Dependency Offline Base) */
+        *, *::before, *::after { box-sizing: border-box; }
+        html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: var(--font-sans); }
+        body { margin: 0; background-color: #0F172A; color: #F1F5F9; font-family: var(--font-sans); line-height: inherit; transition: background-color 0.2s ease, color 0.2s ease; }
+        h1, h2, h3, h4, h5, h6, p, blockquote, figure, ul, ol { margin: 0; padding: 0; }
+        h1, h2, h3 { font-size: inherit; font-weight: inherit; }
+        ul, ol { list-style: none; }
+        img { display: block; max-width: 100%; height: auto; }
+        button, input, select, textarea {
+            font-family: inherit; font-size: 100%; font-weight: inherit; line-height: inherit;
+            color: inherit; margin: 0; padding: 0; background-color: transparent; border: 0 solid transparent;
+        }
+        button, select { text-transform: none; }
+        button { cursor: pointer; background-image: none; }
+        select { appearance: auto; }
+        select option { background-color: #0F172A; color: #F1F5F9; }
+        ::placeholder { color: #64748b; opacity: 1; }
+        ::selection { background-color: rgba(99, 102, 241, 0.3); color: #c7d2fe; }
+        [hidden] { display: none; }
+
+        /* Layout & Display */
+        .block { display: block; }
+        .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
+        .grid { display: grid; }
+        .hidden { display: none; }
+
+        .relative { position: relative; }
+        .fixed { position: fixed; }
+        .sticky { position: sticky; }
+        .absolute { position: absolute; }
+        .inset-0 { inset: 0; }
+        .-inset-1 { inset: -0.25rem; }
+        .top-0 { top: 0; }
+        .-top-3 { top: -0.75rem; }
+        .-right-3 { right: -0.75rem; }
+        .bottom-5 { bottom: 1.25rem; }
+        .left-1\/2 { left: 50%; }
+        .-translate-x-1\/2 { transform: translateX(-50%); }
+        .z-30 { z-index: 30; }
+        .z-50 { z-index: 50; }
+
+        .flex-1 { flex: 1 1 0%; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .shrink-0 { flex-shrink: 0; }
+        .items-start { align-items: flex-start; }
+        .items-center { align-items: center; }
+        .items-stretch { align-items: stretch; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .col-span-full { grid-column: 1 / -1; }
+
+        .gap-1\.5 { gap: 0.375rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-2\.5 { gap: 0.625rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-5 { gap: 1.25rem; }
+        .gap-8 { gap: 2rem; }
+
+        .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+        .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+        .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+        .space-y-8 > :not([hidden]) ~ :not([hidden]) { margin-top: 2rem; }
+
+        /* Sizing */
+        .min-h-screen { min-height: 100vh; }
+        .min-w-0 { min-width: 0; }
+        .w-px { width: 1px; }
+        .w-4 { width: 1rem; }
+        .w-8 { width: 2rem; }
+        .w-24 { width: 6rem; }
+        .w-56 { width: 14rem; }
+        .w-full { width: 100%; }
+        .max-w-sm { max-width: 24rem; }
+        .max-w-xl { max-width: 36rem; }
+        .max-w-6xl { max-width: 72rem; }
+        .h-0\.5 { height: 0.125rem; }
+        .h-4 { height: 1rem; }
+        .h-6 { height: 1.5rem; }
+        .h-8 { height: 2rem; }
+        .h-11 { height: 2.75rem; }
+        .h-full { height: 100%; }
+
+        /* Spacing */
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .mt-0\.5 { margin-top: 0.125rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-2\.5 { margin-top: 0.625rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mt-5 { margin-top: 1.25rem; }
+        .mb-0\.5 { margin-bottom: 0.125rem; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-1\.5 { margin-bottom: 0.375rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-2\.5 { margin-bottom: 0.625rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-5 { margin-bottom: 1.25rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+
+        .p-1 { padding: 0.25rem; }
+        .p-4 { padding: 1rem; }
+        .p-5 { padding: 1.25rem; }
+        .p-6 { padding: 1.5rem; }
+        .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+        .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+        .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+        .pt-1 { padding-top: 0.25rem; }
+        .pt-2 { padding-top: 0.5rem; }
+        .pb-4 { padding-bottom: 1rem; }
+        .pb-5 { padding-bottom: 1.25rem; }
+        .pl-3\.5 { padding-left: 0.875rem; }
+        .pl-4 { padding-left: 1rem; }
+
+        /* Typography */
+        .font-sans { font-family: var(--font-sans); }
+        .font-serif { font-family: var(--font-serif); }
+        .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+        .text-\[11px\] { font-size: 0.6875rem; line-height: 1rem; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .italic { font-style: italic; }
+        .uppercase { text-transform: uppercase; }
+        .tracking-wider { letter-spacing: 0.05em; }
+        .tracking-widest { letter-spacing: 0.1em; }
+        .leading-tight { line-height: 1.25; }
+        .leading-snug { line-height: 1.375; }
+        .leading-relaxed { line-height: 1.625; }
+        .text-center { text-align: center; }
+        .whitespace-nowrap { white-space: nowrap; }
+        .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .list-disc { list-style-type: disc; }
+
+        /* Text Colors */
+        .text-white { color: #ffffff; }
+        .text-slate-50 { color: #f8fafc; }
+        .text-slate-100 { color: #f1f5f9; }
+        .text-slate-200 { color: #e2e8f0; }
+        .text-slate-300 { color: #cbd5e1; }
+        .text-slate-400 { color: #94a3b8; }
+        .text-slate-500 { color: #64748b; }
+        .text-indigo-300 { color: #a5b4fc; }
+        .text-indigo-400 { color: #818cf8; }
+        .text-amber-200\/90 { color: rgba(253, 230, 138, 0.9); }
+        .text-amber-300 { color: #fcd34d; }
+        .text-amber-400 { color: #fbbf24; }
+        .text-amber-400\/90 { color: rgba(251, 191, 36, 0.9); }
+
+        .marker\:text-indigo-400 li::marker, .marker\:text-indigo-400::marker { color: #818cf8; }
+        .marker\:text-amber-400 li::marker, .marker\:text-amber-400::marker { color: #fbbf24; }
+        .placeholder-slate-500::placeholder { color: #64748b; }
+
+        /* Backgrounds & Gradients */
+        .bg-\[\#0F172A\]\/90 { background-color: rgba(15, 23, 42, 0.9); }
+        .bg-slate-800 { background-color: #1e293b; }
+        .bg-slate-800\/90 { background-color: rgba(30, 41, 59, 0.9); }
+        .bg-slate-900 { background-color: #0f172a; }
+        .bg-slate-900\/75 { background-color: rgba(15, 23, 42, 0.75); }
+        .bg-slate-900\/90 { background-color: rgba(15, 23, 42, 0.9); }
+        .bg-slate-950\/60 { background-color: rgba(2, 6, 23, 0.6); }
+        .bg-slate-950\/70 { background-color: rgba(2, 6, 23, 0.7); }
+        .bg-slate-950\/85 { background-color: rgba(2, 6, 23, 0.85); }
+        .bg-indigo-500\/15 { background-color: rgba(99, 102, 241, 0.15); }
+        .bg-indigo-600 { background-color: #4f46e5; }
+        .bg-indigo-950\/35 { background-color: rgba(30, 27, 75, 0.35); }
+        .bg-amber-500\/10 { background-color: rgba(245, 158, 11, 0.1); }
+
+        .bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-gradient-stops)); }
+        .bg-gradient-to-tr { background-image: linear-gradient(to top right, var(--tw-gradient-stops)); }
+        .from-indigo-500 { --tw-gradient-from: #6366f1; --tw-gradient-to: rgba(99, 102, 241, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .from-indigo-500\/30 { --tw-gradient-from: rgba(99, 102, 241, 0.3); --tw-gradient-to: rgba(99, 102, 241, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .via-teal-500\/20 { --tw-gradient-to: rgba(20, 184, 166, 0); --tw-gradient-stops: var(--tw-gradient-from), rgba(20, 184, 166, 0.2), var(--tw-gradient-to); }
+        .to-amber-400 { --tw-gradient-to: #fbbf24; }
+        .to-amber-400\/30 { --tw-gradient-to: rgba(251, 191, 36, 0.3); }
+
+        /* Borders & Radii */
+        .border { border-width: 1px; }
+        .border-b { border-bottom-width: 1px; }
+        .border-l-2 { border-left-width: 2px; }
+        .border-slate-600 { border-color: #475569; }
+        .border-slate-700 { border-color: #334155; }
+        .border-slate-700\/70 { border-color: rgba(51, 65, 85, 0.7); }
+        .border-slate-700\/80 { border-color: rgba(51, 65, 85, 0.8); }
+        .border-slate-800 { border-color: #1e293b; }
+        .border-slate-800\/80 { border-color: rgba(30, 41, 59, 0.8); }
+        .border-slate-800\/90 { border-color: rgba(30, 41, 59, 0.9); }
+        .border-indigo-500\/30 { border-color: rgba(99, 102, 241, 0.3); }
+        .border-indigo-500\/70 { border-color: rgba(99, 102, 241, 0.7); }
+        .border-amber-500\/30 { border-color: rgba(245, 158, 11, 0.3); }
+
+        .rounded-md { border-radius: 0.375rem; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-full { border-radius: 9999px; }
+
+        /* Effects */
+        .overflow-hidden { overflow: hidden; }
+        .object-cover { object-fit: cover; }
+        .opacity-0 { opacity: 0; }
+        .opacity-70 { opacity: 0.7; }
+        .pointer-events-none { pointer-events: none; }
+        .cursor-pointer { cursor: pointer; }
+        .blur-md { filter: blur(12px); }
+        .backdrop-blur-sm { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+        .backdrop-blur-md { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+
+        .shadow-sm { box-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgba(0, 0, 0, 0.05)); }
+        .shadow-lg { box-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)); }
+        .shadow-xl { box-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)); }
+        .shadow-2xl { box-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgba(0, 0, 0, 0.25)); }
+        .shadow-black\/40 { --tw-shadow-color: rgba(0, 0, 0, 0.4); }
+        .shadow-black\/60 { --tw-shadow-color: rgba(0, 0, 0, 0.6); }
+        .shadow-indigo-950\/50 { --tw-shadow-color: rgba(30, 27, 75, 0.5); }
+
+        /* Transitions */
+        .transition {
+            transition-property: color, background-color, border-color, opacity, box-shadow, transform, filter;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-colors { transition-property: color, background-color, border-color; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-opacity { transition-property: opacity; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-transform { transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .duration-200 { transition-duration: 200ms; }
+        .duration-300 { transition-duration: 300ms; }
+
+        /* Interactive States */
+        .hover\:bg-slate-700:hover { background-color: #334155; }
+        .hover\:bg-slate-800:hover { background-color: #1e293b; }
+        .hover\:bg-indigo-500:hover { background-color: #6366f1; }
+        .hover\:bg-amber-500\/20:hover { background-color: rgba(245, 158, 11, 0.2); }
+        .hover\:text-slate-200:hover { color: #e2e8f0; }
+        .hover\:border-amber-400\/70:hover { border-color: rgba(251, 191, 36, 0.7); }
+        .hover\:border-indigo-500\/40:hover { border-color: rgba(99, 102, 241, 0.4); }
+        .hover\:border-amber-500\/40:hover { border-color: rgba(245, 158, 11, 0.4); }
+        .group:hover .group-hover\:scale-105 { transform: scale(1.05); }
+        .group:hover .group-hover\:opacity-100 { opacity: 1; }
+        .focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+        .focus\:ring-2:focus { box-shadow: 0 0 0 2px var(--tw-ring-color, rgba(99, 102, 241, 0.6)); }
+        .focus\:ring-indigo-500\/60:focus { --tw-ring-color: rgba(99, 102, 241, 0.6); }
+        button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid rgba(99, 102, 241, 0.7); outline-offset: 2px; }
+        .disabled\:opacity-35:disabled { opacity: 0.35; }
+        .disabled\:pointer-events-none:disabled { pointer-events: none; }
+
+        /* Light Mode Overrides (No localStorage — toggled purely in memory) */
+        html.light body { background-color: #f8fafc; color: #0f172a; }
+        html.light header { background-color: rgba(255, 255, 255, 0.92); border-bottom-color: #e2e8f0; }
+        html.light select option { background-color: #ffffff; color: #0f172a; }
+        html.light .bg-\[\#0F172A\]\/90 { background-color: rgba(255, 255, 255, 0.92); }
+        html.light .bg-slate-900 { background-color: #f1f5f9; }
+        html.light .bg-slate-900\/75 { background-color: #ffffff; }
+        html.light .bg-slate-900\/90 { background-color: #ffffff; }
+        html.light .bg-slate-950\/60 { background-color: #f8fafc; }
+        html.light .bg-slate-950\/70 { background-color: #f1f5f9; }
+        html.light .bg-slate-800 { background-color: #e2e8f0; }
+        html.light .bg-slate-800\/90 { background-color: #e2e8f0; }
+        html.light .bg-indigo-950\/35 { background-color: #eef2ff; }
+        html.light .bg-indigo-500\/15 { background-color: #e0e7ff; }
+        html.light .bg-amber-500\/10 { background-color: #fef3c7; }
+        html.light .border-slate-800,
+        html.light .border-slate-800\/80,
+        html.light .border-slate-800\/90 { border-color: #e2e8f0; }
+        html.light .border-slate-700,
+        html.light .border-slate-700\/70,
+        html.light .border-slate-700\/80 { border-color: #cbd5e1; }
+        html.light .border-indigo-500\/30 { border-color: #c7d2fe; }
+        html.light .border-amber-500\/30 { border-color: #fde68a; }
+        html.light .text-slate-50,
+        html.light .text-slate-100 { color: #0f172a; }
+        html.light .text-slate-200 { color: #1e293b; }
+        html.light .text-slate-300 { color: #334155; }
+        html.light .text-slate-400 { color: #475569; }
+        html.light .text-slate-500 { color: #64748b; }
+        html.light .text-indigo-300,
+        html.light .text-indigo-400 { color: #4338ca; }
+        html.light .text-amber-200\/90,
+        html.light .text-amber-300,
+        html.light .text-amber-400,
+        html.light .text-amber-400\/90 { color: #b45309; }
+        html.light .marker\:text-indigo-400 li::marker { color: #4338ca; }
+        html.light .marker\:text-amber-400 li::marker { color: #b45309; }
+        html.light .hover\:bg-slate-800:hover { background-color: #e2e8f0; }
+        html.light .hover\:bg-slate-700:hover { background-color: #cbd5e1; }
+        html.light .hover\:text-slate-200:hover { color: #0f172a; }
+        html.light .shadow-black\/40 { --tw-shadow-color: rgba(15, 23, 42, 0.08); }
+        html.light .shadow-black\/60 { --tw-shadow-color: rgba(15, 23, 42, 0.14); }
+        html.light ::-webkit-scrollbar-track { background: #f1f5f9; }
+        html.light ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+
+        /* Responsive Breakpoints */
+        @media (min-width: 640px) {
+            .sm\:block { display: block; }
+            .sm\:inline { display: inline; }
+            .sm\:inline-block { display: inline-block; }
+            .sm\:flex-initial { flex: 0 1 auto; }
+            .sm\:flex-row { flex-direction: row; }
+            .sm\:items-center { align-items: center; }
+            .sm\:justify-start { justify-content: flex-start; }
+            .sm\:gap-5 { gap: 1.25rem; }
+            .sm\:w-28 { width: 7rem; }
+            .sm\:w-64 { width: 16rem; }
+            .sm\:mt-6 { margin-top: 1.5rem; }
+            .sm\:p-5 { padding: 1.25rem; }
+            .sm\:p-6 { padding: 1.5rem; }
+            .sm\:p-8 { padding: 2rem; }
+            .sm\:p-10 { padding: 2.5rem; }
+            .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+            .sm\:py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+            .sm\:py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+            .sm\:text-left { text-align: left; }
+            .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+            .sm\:text-\[15px\] { font-size: 0.9375rem; line-height: 1.55rem; }
+            .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+            .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+            .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+            .sm\:rounded-3xl { border-radius: 1.5rem; }
+        }
+
+        @media (min-width: 768px) {
+            .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .md\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+            .md\:col-span-5 { grid-column: span 5 / span 5; }
+            .md\:col-span-7 { grid-column: span 7 / span 7; }
+            .md\:justify-start { justify-content: flex-start; }
+            .md\:w-72 { width: 18rem; }
+            .md\:mx-0 { margin-left: 0; margin-right: 0; }
+            .md\:text-left { text-align: left; }
+            .md\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+            .md\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+        }
+
+        /* Animations & Scrollbar */
+        .slide-enter { animation: slideFade 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes slideFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0F172A; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+
+        /* Print Styles */
+        @media print {
+            header, nav, .no-print { display: none !important; }
+            body { background: #ffffff !important; color: #0f172a !important; }
+            #slide-view { display: none !important; }
+            #deck-overview { display: block !important; }
+            #cheat-sheet-view { display: block !important; padding-top: 0 !important; }
+            .print-slide { break-inside: avoid; border: 1px solid #cbd5e1 !important; background: #ffffff !important; color: #0f172a !important; margin-bottom: 1.5rem !important; box-shadow: none !important; }
+            .print-box { border: 1px solid #e2e8f0 !important; background: #f8fafc !important; color: #1e293b !important; }
+            .print-slide h2, .print-slide p, .print-box li, .print-box strong, .print-box blockquote { color: #0f172a !important; }
+            .print-slide span { color: #475569 !important; }
+            .print-slide .text-indigo-400, .print-slide .text-indigo-300 { color: #3730a3 !important; }
+            .print-slide .text-amber-400, .print-slide .text-amber-400\/90, .print-slide .text-amber-200\/90 { color: #92400e !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+    <header class="sticky top-0 z-30 bg-[#0F172A]/90 backdrop-blur-md border-b border-slate-800/80 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0 flex-1 sm:flex-initial">
+                <button type="button" data-cover-only onclick="openCoverModal()" title="View full book cover"
+                    class="hidden shrink-0 group relative rounded-md overflow-hidden border border-slate-700/80 hover:border-amber-400/70 transition focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+                    <img data-book-cover alt="Do the Hard Things First Book Cover" class="w-8 h-11 object-cover block group-hover:scale-105 transition-transform duration-200">
+                </button>
+                <div class="hidden sm:block">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90 block">Scott Allan</span>
+                    <h1 class="text-sm font-bold text-slate-100 leading-tight">Do the Hard Things First</h1>
+                </div>
+                <span class="hidden sm:inline-block h-6 w-px bg-slate-800"></span>
+                <select id="chapter-select" aria-label="Jump to slide" onchange="goToSlide(this.value)"
+                    class="w-full sm:w-64 md:w-72 bg-slate-900/90 border border-slate-700/80 text-slate-200 text-xs sm:text-sm font-medium rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 transition truncate">
+                </select>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+                <div id="layout-toggle-group" class="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-800" role="group" aria-label="Slide layout mode">
+                    <button type="button" id="btn-layout-grid" onclick="setLayoutMode('grid')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition">2×2 Grid</button>
+                    <button type="button" id="btn-layout-focus" onclick="setLayoutMode('focus')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition">Focused Box</button>
+                </div>
+                <button type="button" id="btn-view-mode" onclick="toggleOverview()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition">All Slides</button>
+                <button type="button" id="btn-cheat-sheet" onclick="toggleCheatSheet()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition">Cheat Sheet</button>
+                <button type="button" id="btn-theme-toggle" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light / dark mode"
+                    class="px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 inline-flex items-center justify-center transition">
+                    <svg id="icon-sun" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg id="icon-moon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button type="button" onclick="saveOfflineDeck()" class="px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-xs font-semibold text-amber-300 transition">Save</button>
+            </div>
+        </div>
+        <div class="w-full h-0.5 bg-slate-900">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-amber-400 transition-all duration-300" style="width: 8%;"></div>
+        </div>
+    </header>
+
+    <main id="slide-view" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8 flex flex-col justify-between">
+        <!-- Cover Slide (Slide 0, shown when BOOK_COVER is provided) -->
+        <section id="cover-slide" class="hidden slide-enter bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/40">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-5 flex justify-center">
+                    <div class="relative group cursor-pointer" onclick="openCoverModal()">
+                        <div class="absolute -inset-1 bg-gradient-to-tr from-indigo-500/30 via-teal-500/20 to-amber-400/30 rounded-2xl blur-md opacity-70 group-hover:opacity-100 transition"></div>
+                        <img data-book-cover alt="Do the Hard Things First Book Cover"
+                            class="relative w-56 sm:w-64 md:w-72 rounded-xl shadow-2xl shadow-black/60 border border-slate-700/70 block">
+                    </div>
+                </div>
+                <div class="md:col-span-7 space-y-5 text-center md:text-left">
+                    <div>
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-xs font-bold uppercase tracking-widest text-indigo-300">2×2 Study Slide Deck</span>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-amber-400/90 mb-1.5">Scott Allan</p>
+                        <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-50 leading-tight">Do the Hard Things First</h2>
+                        <p id="cover-subtitle" class="text-sm sm:text-base text-slate-400 mt-1">How to Win Over Procrastination and Master the Habit of Doing Difficult Work</p>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto md:mx-0">A practical 4-part system for dismantling fear-driven task avoidance, mastering 22 anti-procrastination strategies, rewiring negative conditioning, and taking decisive action across health, home, work, relationships, and finances.</p>
+                    <div id="cover-tags" class="hidden flex flex-wrap items-center justify-center md:justify-start gap-2"></div>
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 text-xs text-slate-400 pt-1">
+                        <span id="cover-chapter-count" class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800"></span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">4-Box Bento Schema</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">Recall Prompts &amp; Cheat Sheet</span>
+                    </div>
+                    <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                        <button type="button" onclick="goToSlide(1)"
+                            class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 transition">
+                            Start Deck →
+                        </button>
+                        <button type="button" onclick="toggleOverview()"
+                            class="px-5 py-3 rounded-xl bg-slate-950/70 hover:bg-slate-800 border border-slate-700/80 text-sm font-semibold text-slate-200 transition">
+                            Browse All Chapters
+                        </button>
+                        <button type="button" onclick="toggleCheatSheet()"
+                            class="px-5 py-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-sm font-semibold text-amber-300 transition">
+                            Master Cheat Sheet
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter Slide Canvas -->
+        <section id="slide-canvas" class="hidden slide-enter bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl shadow-black/40 flex flex-col justify-between">
+            <div class="pb-5 mb-6 border-b border-slate-800/90">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span id="slide-badge" class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter 01</span>
+                    <span class="text-xs text-slate-500 hidden sm:inline">Use ← → keys or swipe to navigate</span>
+                </div>
+                <h2 id="slide-title" class="font-serif text-xl sm:text-2xl md:text-3xl font-semibold text-slate-50 leading-snug"></h2>
+                <p id="slide-context" class="mt-2.5 text-sm sm:text-base text-amber-200/90 font-serif italic leading-relaxed"></p>
+            </div>
+
+            <div id="focus-tabs" class="hidden mb-5 flex flex-wrap gap-2">
+                <button type="button" onclick="selectFocusBox(0)" id="ftab-0" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">1. Chapter Learnings</button>
+                <button type="button" onclick="selectFocusBox(1)" id="ftab-1" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">2. Key Takeaways</button>
+                <button type="button" onclick="selectFocusBox(2)" id="ftab-2" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">3. Proverbs &amp; Sayings</button>
+                <button type="button" onclick="selectFocusBox(3)" id="ftab-3" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">4. Day-to-Day &amp; Work</button>
+            </div>
+
+            <div id="bento-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                <article id="box-0" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">1. Chapter Learnings</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Concept + Mechanism</span>
+                        </div>
+                        <ul id="box-learn" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400"></ul>
+                    </div>
+                </article>
+                <article id="box-1" class="bg-slate-950/60 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">2. Key Takeaways</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Core Insights</span>
+                        </div>
+                        <ul id="box-takeaways" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400"></ul>
+                    </div>
+                </article>
+                <article id="box-2" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">3. Proverbs &amp; Notable Sayings</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Memorable Wisdom</span>
+                        </div>
+                        <div id="box-proverbs" class="text-sm sm:text-[15px] leading-relaxed"></div>
+                    </div>
+                </article>
+                <article id="box-3" class="bg-slate-950/60 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">4. Day-to-Day &amp; Work Application</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Actionable Steps</span>
+                        </div>
+                        <ul id="box-application" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400"></ul>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Recall & Reflection Prompt -->
+            <div id="recall-container" class="hidden mt-5 bg-indigo-950/35 border border-indigo-500/30 rounded-2xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex-1">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300 block mb-1">Recall &amp; Reflection Prompt</span>
+                    <p id="slide-recall" class="text-sm sm:text-[15px] text-slate-100 font-serif italic leading-relaxed"></p>
+                </div>
+            </div>
+        </section>
+
+        <nav class="mt-5 sm:mt-6 flex items-center justify-between gap-3 no-print">
+            <button type="button" id="btn-prev" onclick="prevSlide()" class="px-4 sm:px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs sm:text-sm font-semibold text-slate-200 disabled:opacity-35 disabled:pointer-events-none transition">← Previous</button>
+            <div class="text-center"><span id="slide-counter" class="text-xs sm:text-sm font-semibold text-slate-300"></span></div>
+            <button type="button" id="btn-next" onclick="nextSlide()" class="px-4 sm:px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 disabled:opacity-35 disabled:pointer-events-none transition">Next →</button>
+        </nav>
+    </main>
+
+    <!-- All Slides Overview & Print View -->
+    <section id="deck-overview" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <div data-cover-only class="hidden print-slide mb-6 bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-5">
+            <img data-book-cover alt="Do the Hard Things First Book Cover" class="w-24 sm:w-28 rounded-lg shadow-lg border border-slate-700/70 shrink-0">
+            <div class="text-center sm:text-left">
+                <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90">Scott Allan</span>
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-0.5">Do the Hard Things First</h2>
+                <p id="overview-subtitle" class="text-xs sm:text-sm text-slate-400 mt-1"></p>
+                <div id="overview-tags" class="hidden mt-2.5 flex flex-wrap justify-center sm:justify-start gap-1.5"></div>
+            </div>
+        </div>
+
+        <div class="mb-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 no-print">
+            <input type="text" id="search-input" oninput="renderOverview()" placeholder="Search across all slides..." class="flex-1 bg-slate-900 border border-slate-800 text-slate-200 placeholder-slate-500 text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+            <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 whitespace-nowrap transition">Print / Save PDF</button>
+        </div>
+        <div id="overview-container" class="space-y-8"></div>
+    </section>
+
+    <!-- Master Cheat Sheet View -->
+    <section id="cheat-sheet-view" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <div class="print-slide bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/40 space-y-8">
+            <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-800">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">One-Page Synthesis</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-slate-50 mt-1">Master Cheat Sheet</h2>
+                    <p class="text-sm text-slate-400 mt-1">Do the Hard Things First — Scott Allan</p>
+                </div>
+                <button type="button" onclick="window.print()" class="no-print px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">Print Cheat Sheet</button>
+            </div>
+            <div id="cheat-sheet-content" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
+    </section>
+
+    <!-- Full-Size Cover Lightbox Modal -->
+    <div id="cover-modal" onclick="closeCoverModal()" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="relative max-w-sm w-full" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeCoverModal()" aria-label="Close cover preview"
+                class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm font-bold flex items-center justify-center shadow-lg transition">✕</button>
+            <img data-book-cover alt="Do the Hard Things First Book Cover" class="w-full rounded-xl shadow-2xl border border-slate-700/80 block">
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-800 border border-slate-700 text-slate-100 text-xs font-medium px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 no-print">Saved offline HTML deck</div>
+
+    <script>
+        const DOWNLOAD_FILENAME = "Do-the-Hard-Things-First-2x2-Study-Slides.html";
+        const BOOK_COVER = "data:image/webp;base64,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";
+        const BOOK_META = {
+  "title": "Do the Hard Things First",
+  "author": "Scott Allan",
+  "subtitle": "How to Win Over Procrastination and Master the Habit of Doing Difficult Work",
+  "description": "A practical 4-part system for dismantling fear-driven task avoidance, mastering 22 anti-procrastination strategies, rewiring negative conditioning, and taking decisive action across health, home, work, relationships, and finances.",
+  "slug": "Do-the-Hard-Things-First",
+  "tags": [
+    "Productivity",
+    "Procrastination",
+    "Habit Building",
+    "Self-Discipline",
+    "Mindset"
+  ],
+  "chapters": 15
+};
+        const BOOK_TAGS = [
+  "Productivity",
+  "Procrastination",
+  "Habit Building",
+  "Self-Discipline",
+  "Mindset"
+];
+        const MASTER_CHEAT_SHEET = {
+  "corePrinciples": [
+    "Emotion Regulation Over Laziness: Procrastination is prioritizing short-term mood repair to escape discomfort, not a lack of intelligence or work ethic.",
+    "Present vs. Future Self: Because the brain discounts distant rewards (hyperbolic discounting), action only happens when you close the gap right now.",
+    "Action Creates Motivation: Starting for 5 minutes generates the momentum and confidence you are waiting to feel.",
+    "Identity Drives Behavior: Stop labeling yourself a 'procrastinator'; act as an 'action taker' to rewire self-image.",
+    "80/20 Focus: Protect the vital 20% of tasks that drive 80% of results and refuse to start your day in the 80% noise."
+  ],
+  "actionRules": [
+    "Write It Down 5×: Commit your single #1 hard task to paper five times in a dated notebook to sharpen focus and recall.",
+    "5-Minute Time Block: Shrink starting inertia by committing to just five protected minutes on your calendar.",
+    "Don't Break the Chain: Mark an X on a visible wall calendar every day you execute your scheduled priority.",
+    "5-Second Impulse Delay: When hit by an impulse snap to check a phone or tab, breathe 5 seconds in, 5 seconds out, and tally it.",
+    "Temptation Bundling: Pair dreaded chores (laundry, inbox, expenses) with enjoyable activities (audiobooks, music, shows).",
+    "Weekly Review + 3 Non-Negotiables: Spend one hour weekly planning your top 3 projects alongside family, exercise, and sleep."
+  ],
+  "keyQuotes": [
+    "“Amateurs sit and wait for inspiration, the rest of us just get up and go to work.” — Stephen King",
+    "“Procrastination is not laziness. It is fear. Call it by its right name and forgive yourself.” — Julia Cameron",
+    "“If there are nine rabbits on the ground, if you want to catch one, just focus on one.” — Jack Ma",
+    "“The key is not to prioritize what's on your schedule, but to schedule your priorities.” — Stephen Covey",
+    "“How wonderful it is that nobody need wait a single moment before starting to improve the world.” — Anne Frank"
+  ],
+  "commonTraps": [
+    "Busy-Work Disguise: Spending hours clearing email or organizing lists to feel productive while avoiding your single hardest task.",
+    "All-or-Nothing Perfectionism: Reworking a project indefinitely to escape criticism instead of shipping flawed work.",
+    "Shiny Object Syndrome (SOS): Buying new courses, apps, or starting fresh projects while leaving half-built bridges behind.",
+    "Waiting for Tomorrow: Assuming next week will magically have more free time and lower stress than today.",
+    "Self-Accountability Illusion: Negotiating excuses with yourself instead of checking in with an external accountability partner."
+  ]
+};
+        const SLIDES = [
+  {
+    "number": 1,
+    "title": "Introduction: Why We Do Hard Things Last",
+    "context": "Procrastination is not laziness—it is short-term mood repair that sacrifices your future self for temporary emotional relief in the present.",
+    "chapterLearnings": [
+      "Emotion Regulation Trap: Procrastinators delay unpleasant tasks to escape negative emotions in the moment — prioritizing short-term mood repair over long-term well-being creates chronic chaos and unfinished projects.",
+      "Time Inconsistency: The brain naturally overvalues immediate rewards over distant ones — because goals live in the future while action only happens in the present, distant deadlines get extended indefinitely.",
+      "Self-Forgiveness Reset: Wiping away guilt for past delays stops shame from fueling further avoidance — starting each day with a clean slate redirects mental energy from rumination to execution.",
+      "Pay Now, Play Later: Tackling difficult work first builds momentum and eliminates residual anxiety — defaulting to easy 'busy work' creates the illusion of productivity while critical tasks rot."
+    ],
+    "keyTakeaways": [
+      "Procrastination is a learned habit of repetition, not an innate personality trait.",
+      "Action creates motivation—waiting to 'feel ready' guarantees indefinite delay.",
+      "Busyness with low-value tasks (like checking email for hours) masks critical task avoidance.",
+      "Unlimited resourcefulness defeats a perceived lack of resources or perfect conditions."
+    ],
+    "proverbs": "“Amateurs sit and wait for inspiration, the rest of us just get up and go to work.” — Stephen King; “If you are not willing to risk the usual you will have to settle for the ordinary.” — Jim Rohn",
+    "application": [
+      "Morning Reset: Begin each day by saying, 'I forgive you [Your Name]. Now let's do this!' to drop yesterday's guilt.",
+      "Work Audit: Spot where you are using easy tasks (re-checking email, tweaking lists) to avoid your single hardest project.",
+      "Future-Self Check: Before extending a deadline, ask how your future self will pay for today's delay."
+    ],
+    "recallPrompt": "Which critical task are you currently disguising with easy 'busy work' just to avoid short-term discomfort?"
+  },
+  {
+    "number": 2,
+    "title": "Part I: Coping Mechanisms & The Cost of Self-Sabotage",
+    "context": "Avoidance feels free in the moment, but every delay compounds into stress, lost credibility, and expensive long-term consequences.",
+    "chapterLearnings": [
+      "Coping Mechanisms as Permission Slips: Habits like self-isolation, distraction, comparison, denial, and externalization minimize immediate stress — they shield the ego now while silently compounding long-term damage.",
+      "Identity Attachment (Valorization): Brags like 'I'm such a procrastinator' fuse a temporary behavior to your self-image — acting the part reinforces avoidance instead of treating it as a changeable habit.",
+      "Failure by False Intention: Keeping a dreaded task on a to-do list creates a comforting illusion of intent — in reality, 'someday' functions as deliberate self-sabotage.",
+      "Extreme Procrastination Cost: Avoiding minor discomfort (like a $600 bill across town) triggers cascading crises — credit loss, broken relationships, missed opportunities, and chronic insomnia."
+    ],
+    "keyTakeaways": [
+      "Rate your top three coping mechanisms (1–10) to spot red flags before a delay spirals.",
+      "External circumstances rarely block 100% of progress; there is always one smaller step available.",
+      "The short-term euphoria of escaping a hard task is an illusion with a heavy future bill.",
+      "Replace 'I'm a procrastinator' with 'I'm an action taker' to reclaim identity power."
+    ],
+    "proverbs": "“Procrastination is not laziness. It is fear. Call it by its right name and forgive yourself.” — Julia Cameron; “The really happy people are those who have broken the chains of procrastination.” — Norman Vincent Peale",
+    "application": [
+      "Trigger Audit: When you feel the urge to scroll, isolate, or complain, pause and name the exact emotion driving the escape.",
+      "Five-Area Cost Sheet: Write down the concrete price you will pay in Work, Relationships, Health, Finance, and Productivity if you delay for another year.",
+      "Partial Action: When blocked externally, do the smallest available piece (send the email even if you can't make the call)."
+    ],
+    "recallPrompt": "Which of the ten coping mechanisms (e.g., distraction, denial, self-blame) do you lean on most when avoiding hard work?"
+  },
+  {
+    "number": 3,
+    "title": "Part I: The Five Core Fears Behind Procrastination",
+    "context": "All procrastination hides behind fear—specifically the fears of commitment, the unknown, discomfort, decision-making, and criticism.",
+    "chapterLearnings": [
+      "Fear of Commitment & Shipping: Delaying protects you from failing at work that matters — yet stalling and hiding behind 'waiting for motivation' guarantees failure by default.",
+      "Fear of the Unknown: Worst-case scenarios lock you into predictable mediocrity — clinging to a bad job or habit feels safer than uncertainty, even though inaction carries its own invisible cost.",
+      "Fear of Discomfort: Chronic avoidance is an addiction to the comfort zone — leaning into discomfort through tiny 2-to-5-minute steps builds a 'discomfort muscle' that makes hard tasks progressively easier.",
+      "Fear of Decision-Making & Criticism: Indecision ('let me think about it') shields the ego from looking foolish or facing negative feedback — setting boundaries around who can criticize you turns feedback into fuel."
+    ],
+    "keyTakeaways": [
+      "Fear is a compass pointing directly toward the work that matters most.",
+      "Not making a decision is still deciding—you are choosing inaction by default.",
+      "Discomfort is temporary; the regret of staying the same compounds permanently.",
+      "Aristotle's rule: the only way to avoid criticism is to do nothing, say nothing, and be nothing."
+    ],
+    "proverbs": "“Fear needs to be seen as a compass... because that feeling is telling us we're onto something.” — Scott Allan; “If you continue to do the things you've always done, you will only get what you've always got.”",
+    "application": [
+      "Decision Sprint: Stop using 'let me think about it' as a shield—commit to a clear yes or no on the spot for low-stakes choices.",
+      "Feedback Filter: List the 2–3 mentors or peers whose constructive criticism you actually welcome, and mute the rest.",
+      "Daily Discomfort Rep: Pick one uncomfortable task each morning and work on it for 2 to 5 minutes before checking messages."
+    ],
+    "recallPrompt": "Of the five core fears (Commitment, Unknown, Discomfort, Decision-Making, Criticism), which one is currently keeping you paralyzed?"
+  },
+  {
+    "number": 4,
+    "title": "Part I: Taking Control of Your Mind & Ten Reasons We Delay",
+    "context": "Understanding why your mind resists action—from hyperbolic discounting to perfectionism—lets you dismantle excuses before they stall you.",
+    "chapterLearnings": [
+      "Hyperbolic Delay Discounting: The brain sharply discounts rewards far in the future — eating junk food today feels far more valuable than health five years from now, creating a tug-of-war between present and future selves.",
+      "Perfectionism as a Shield: All-or-nothing standards make releasing flawed work feel intolerable — chasing unattainable flawlessness gives procrastinators a socially acceptable excuse to rework projects forever.",
+      "Decision Fatigue & Analysis Paralysis: Too many similar options deplete self-control resources — when every choice feels high-stakes, the brain freezes and defaults to postponing.",
+      "Self-Imposed Glass Ceiling: Fear-based thoughts create a mental feedback loop that mimics external limits — confronting the thought directly breaks the loop without needing to wait for extra courage."
+    ],
+    "keyTakeaways": [
+      "Abstract goals ('get in shape') drain energy; concrete goals with numbers and dates drive action.",
+      "Anxiety triggers procrastination, which breeds more anxiety—starting for 5 minutes breaks the loop.",
+      "You already possess courage inside you; repetition of action is what brings it to the surface.",
+      "If ADHD-like patterns drive persistent distraction, consider professional screening and targeted resources."
+    ],
+    "proverbs": "“The definition of insanity is doing the same thing repeatedly and expecting a different result.” — Albert Einstein; “I find that the harder I work, the more luck I seem to have.” — Thomas Jefferson",
+    "application": [
+      "Concrete Goal Rewrite: Turn vague goals into measurable specs (e.g., 'Save $300 on the 1st of every month' instead of 'save more').",
+      "Daily Mantra: Repeat 'I am great. I am fearless. I am courageous.' when imposter thoughts surface before hard work.",
+      "Option Cap: Cut decisions down to 2 choices maximum to prevent mental fatigue and analysis paralysis."
+    ],
+    "recallPrompt": "Which abstract goal or perfectionistic standard is quietly fueling your anxiety and delaying your next step?"
+  },
+  {
+    "number": 5,
+    "title": "Part II (Steps 1–3): Ownership, The Anti-Procrastination List & Deciding Now",
+    "context": "Transformation starts the moment you stop blaming external circumstances, expose every avoided task on paper, and commit to just one.",
+    "chapterLearnings": [
+      "[Step 1] Total Ownership: Blaming banks, bosses, or circumstances surrenders personal power — owning your thoughts, choices, and failures puts you back in the driver's seat of behavior change.",
+      "[Step 2] The Anti-Procrastination List: Brainstorming every avoided, unfinished, or broken task brings hidden mental clutter into daylight — capping the working list at 10 items or fewer prevents fresh overwhelm.",
+      "[Step 3] Deciding Now: Narrowing the list to a single #1 winner you can start in under 10 minutes creates immediate momentum — a firm decision cuts through hesitation and starts motion."
+    ],
+    "keyTakeaways": [
+      "When the house is burning down, stop searching for the arsonist and own the matches.",
+      "Procrastinators love making endless lists to feel busy; planning without deciding is a plan to fail.",
+      "Choosing one task means deliberately saying no to everything else fighting for your attention.",
+      "Minimize decision count early in the day to preserve willpower for execution."
+    ],
+    "proverbs": "“Procrastination is opportunity's assassin.” — Victor Kiam; “If there are nine rabbits on the ground, if you want to catch one, just focus on one.” — Jack Ma",
+    "application": [
+      "Step 1 Morning Oath: Start the day with: 'This is my life, and I'm totally responsible for it. Now let this day begin.'",
+      "Step 2 Five-Minute Dump: Write down every avoided task (bills, clutter, emails, repairs) and cap your active shortlist at 5–10 items.",
+      "Step 3 Single Commitment: Pick one 10-minute task from your shortlist today and declare aloud, 'I'm doing this now!'"
+    ],
+    "recallPrompt": "What single avoided task from your mental backlog can you commit to deciding on and starting within the next ten minutes?"
+  },
+  {
+    "number": 6,
+    "title": "Part II (Steps 4–6): Write It 5×, 5-Minute Time Blocks & Accountability",
+    "context": "Writing clarifies intent, five-minute blocks crush starting inertia, and external accountability keeps you honest when willpower fades.",
+    "chapterLearnings": [
+      "[Step 4] Write It Down Five Times: Physically writing a task five times engages emotion, memory, and focus — freeing the brain from tracking reminders lets it rehearse and execute the task cleanly.",
+      "[Step 5] Five-Minute Time Block: 80% of the friction in hard work lives at the starting line — committing to just five protected minutes bypasses resistance because the brain stops panicking about finishing the whole project.",
+      "[Step 6] External Accountability: Self-accountability fails easily when you negotiate excuses with yourself — checking in with a partner, coach, or friend adds positive urgency on low-motivation days."
+    ],
+    "keyTakeaways": [
+      "Goals written down are dramatically more likely to be completed than mental intentions.",
+      "Keep a dated notebook of completed hard tasks as a paper trail of proof and confidence.",
+      "Even elite performers like Hugh Jackman rely on daily accountability check-ins.",
+      "Once you hit minute five, momentum usually carries you forward naturally."
+    ],
+    "proverbs": "“We are what we repeatedly do. Excellence, then, is not an act but a habit.” — Will Durant; “You don't have to see the whole staircase, just take the first step.” — Martin Luther King, Jr.",
+    "application": [
+      "Daily Notebook Ritual: Write the date at the top and rewrite your #1 hard task five times before starting.",
+      "Sticky-Note Anchor: Place your single active task on a sticky note next to your trackpad or keyboard.",
+      "Accountability Text: Pair with one trusted friend or peer for a brief daily end-of-day check-in text."
+    ],
+    "recallPrompt": "Who is one reliable person you can ask today to be your daily or weekly accountability check-in partner?"
+  },
+  {
+    "number": 7,
+    "title": "Part II (Steps 7–9): Calendar Chains, Visualization & Closing Open Loops",
+    "context": "Unscheduled tasks stay wishes, mental rehearsal removes fear before you begin, and closing open loops restores calm mental bandwidth.",
+    "chapterLearnings": [
+      "[Step 7] Calendar + Don't Break the Chain: Assigning completion dates and marking a physical wall calendar with an X each day builds visual momentum — skipping feels costly once a streak forms.",
+      "[Step 8] Creative Visualization: Mentally rehearsing the first physical step of a dreaded task activates the same neural pathways as doing it — transforming paralysis into familiar execution.",
+      "[Step 9] Closing Open Loops: Unfinished tasks stay active in the subconscious, draining energy and breeding weekend guilt — dedicating a daily closing block clears mental RAM."
+    ],
+    "keyTakeaways": [
+      "Everything finished has an assigned date; tasks without dates stay on the 'someday' shelf.",
+      "Visualize watching yourself take the very first step—not just enjoying the finished outcome.",
+      "Next week will rarely offer more free time than today; close loops before leaving work.",
+      "Out of sight is out of mind—keep your open-loop list pinned visibly where you work."
+    ],
+    "proverbs": "“Vision without action is a daydream. Action without vision is a nightmare.” — Petr Ludwig; “Focus on being productive instead of busy.” — Tim Ferriss",
+    "application": [
+      "Wall Calendar Streak: Put an X on a visible wall calendar every day you complete your scheduled hard block.",
+      "10-Minute Morning Rehearsal: Sit quietly and picture opening the file, making the call, or starting the chore before you touch it.",
+      "End-of-Day Loop Sweep: Block 15 minutes before finishing work to close one lingering email, form, or half-done task."
+    ],
+    "recallPrompt": "What open loop from last week is still quietly draining your background energy every time you think about it?"
+  },
+  {
+    "number": 8,
+    "title": "Part II (Steps 10–12): Daily #1 Priority, Impulse Snaps & Automation",
+    "context": "Protect your single highest-leverage task by delaying sudden urges to switch tabs and automating repetitive decisions out of existence.",
+    "chapterLearnings": [
+      "[Step 10] Prioritize Your Daily #1 Item: Listing ten top priorities ensures all ten compete for attention and you default to the easiest — picking one non-negotiable task the night before forces single-focus execution.",
+      "[Step 11] Interrupting Impulse Snaps: Sudden urges to check your phone, open tabs, or grab snacks hijack flow — inserting a 5-to-10-second breathing delay breaks the stimulus-response loop.",
+      "[Step 12] Automate or Process Repetitive Tasks: Manual willpower fails on recurring chores like saving money or filing receipts — automating via software or a repeatable 15-minute routine puts consistency on autopilot."
+    ],
+    "keyTakeaways": [
+      "Every time you task-switch, you break priority momentum and pay a heavy cognitive reset cost.",
+      "Just because a sudden thought pops into your head does not mean you must react to it.",
+      "Tracking and counting your hourly impulse snaps dramatically lowers their frequency over time.",
+      "Pay yourself first automatically (e.g., 10% transfer) so saving never depends on monthly mood."
+    ],
+    "proverbs": "“The key is not to prioritize what's on your schedule, but to schedule your priorities.” — Stephen Covey; “Becoming is better than being.” — Carol Dweck",
+    "application": [
+      "3-Sticky-Note Rule: Write tomorrow's #1 task the night before on three sticky notes (screen, wall calendar, planner).",
+      "5-Second Impulse Rule: When tempted to open a new tab or check a phone, inhale 5 seconds, exhale 5 seconds, and tally it on a pad.",
+      "Weekly Automation Check: Pick one recurring task (savings, bill pay, receipt sorting) and automate it or turn it into a 15-minute Friday routine."
+    ],
+    "recallPrompt": "How many times per hour do 'impulse snaps' pull you off your #1 priority task?"
+  },
+  {
+    "number": 9,
+    "title": "Part II (Steps 13–15): Delegate, Remove Bottlenecks & Start Small",
+    "context": "You don't have to do everything yourself—clear skill bottlenecks by delegating, eliminate choke points, and shrink goals until starting is effortless.",
+    "chapterLearnings": [
+      "[Step 13] Delegate What You Won't or Can't Do: Avoiding tasks because you lack a skill leaves permanent open loops — outsourcing or asking for help frees your time for high-leverage strengths.",
+      "[Step 14] Identify Constraints (Bottlenecks): Internal bottlenecks (fear of tech, embarrassment asking for help) slow progress more than external limits — naming the choke point lets you finish, delegate, or delete it.",
+      "[Step 15] Begin with One Small Action: Heavy resistance shrinks when the first step is ridiculously tiny — compounding micro-steps (5 push-ups, 5 words, 1 sentence) builds unstoppable long-term momentum."
+    ],
+    "keyTakeaways": [
+      "Ask: 'Am I doing this myself, or hiring/asking someone else to handle it?'",
+      "Focus on your strengths rather than burning months mastering weak areas you dislike.",
+      "Progress beats perfection; a house is built one brick at a time.",
+      "The stronger your resistance to a task, the smaller the opening step should be."
+    ],
+    "proverbs": "“If you can't fly then run, if you can't run then walk, if you can't walk then crawl, but whatever you do you have to keep moving forward.” — Martin Luther King, Jr.",
+    "application": [
+      "Red-Mark Audit: Circle every task on your list that requires a skill you lack, and identify one person or freelancer who can handle it.",
+      "Bottleneck Triage: For your biggest stalled project, ask what the single choke point is—and either knock it out, delegate it, or cut it.",
+      "Micro-Step Scaling: Shrink your biggest resisted goal to a 2-minute entry action (e.g., open the doc and type one sentence)."
+    ],
+    "recallPrompt": "What stalled task are you clinging to out of pride or habit that you should delegate or shrink to a 2-minute step today?"
+  },
+  {
+    "number": 10,
+    "title": "Part II (Steps 16–18): 80/20 Principle, Weekly Review & Shiny Object Syndrome",
+    "context": "High achievers cut the 80% noise, plan the week before it starts, and protect focus from the lure of shiny new distractions.",
+    "chapterLearnings": [
+      "[Step 16] The 80/20 Principle: Roughly 20% of your actions drive 80% of your meaningful outcomes — starting the day on low-value busywork wires your brain to chase minor urgencies instead of core impact.",
+      "[Step 17] One-Hour Weekly Review: Planning on Friday afternoon or Sunday evening spots distractions early and eliminates overwhelm — protecting three non-negotiables (family, exercise, sleep) sustains energy all week.",
+      "[Step 18] Controlling Shiny Object Syndrome (SOS): Jumping to new courses, apps, or projects leaves half-built bridges behind — slowing down with the STATIC method stops impulsive buying and task-hopping."
+    ],
+    "keyTakeaways": [
+      "Ask each morning: 'Am I working inside my top 20% or my bottom 80%?'",
+      "Less than six hours of sleep drains willpower and triggers afternoon procrastination.",
+      "Use STATIC before chasing new ideas: Stop, Think, Argue pros/cons, sTay 24h, revIsit 48h, Complete current work first.",
+      "You don't need ten productivity tools—you need one good hammer and finished bridges."
+    ],
+    "proverbs": "“Lack of direction, not lack of time, is the problem. We all have twenty-four hour days.” — Zig Ziglar; “Until you value yourself, you will not value your time.” — M. Scott Peck",
+    "application": [
+      "80/20 Circles: Draw two circles today—put your top 3 high-impact actions in the 20% circle and cut time spent in the 80% circle.",
+      "Sunday Planning Hour: Block 60 minutes weekly to set your top 3 projects, schedule exercise, and identify likely distractions.",
+      "48-Hour Freeze: Wait 48 hours before buying any new course, tool, or launching a side idea mid-project."
+    ],
+    "recallPrompt": "Which shiny new project or low-value 80% habit is stealing time from the 20% work that would change your year?"
+  },
+  {
+    "number": 11,
+    "title": "Part II (Steps 19–22): Commitment Devices, Visual Triggers, Rewards & Temptation Bundling",
+    "context": "Design your environment so good habits happen automatically, and pair difficult chores with immediate rewards so your brain craves action.",
+    "chapterLearnings": [
+      "[Step 19] Future Commitment Devices: Decisions made today that lock in future behavior (deleting apps, selling a console, auto-transfers) eliminate the path of least resistance before temptation strikes.",
+      "[Step 20] Environmental Visual Triggers: Cues around your desk and phone drive default behavior — removing negative triggers (like a workspace TV) and adding visible goal reminders automates focus.",
+      "[Step 21] Rewarding Best Work: Celebrating small wins delivers a healthy dopamine hit that trains your brain to associate hard work with pleasure rather than burnout.",
+      "[Step 22] Premack Principle & Temptation Bundling: Pairing a dreaded 'should-do' task (laundry, inbox cleanup) with a fun 'want-to-do' activity (audiobook, favorite show) satisfies short-term cravings while building long-term habits."
+    ],
+    "keyTakeaways": [
+      "Lock in future behavior when your willpower is high so you don't rely on it when tired.",
+      "Set your phone wallpaper to your top goal to turn a common distraction cue into a motivational nudge.",
+      "Don't wait for the massive finish line to celebrate—reward weekly small wins along the way.",
+      "Two-column temptation bundles bridge the gap between present pleasure and future payoff."
+    ],
+    "proverbs": "“Twenty years from now you will be more disappointed by the things you didn't do than by the ones you did.” — Mark Twain",
+    "application": [
+      "Remove One Trigger: Delete one distracting app or unplug/move one time-sink device out of your workspace today.",
+      "5-Minute Morning Scan: Clear loose papers and clutter off your desk before starting work; spend 10 minutes tidying digital files.",
+      "Personal Bundle: Pair one avoided chore (e.g., folding laundry or organizing receipts) with one guilty-pleasure podcast or playlist."
+    ],
+    "recallPrompt": "What single environmental trigger can you remove—and what temptation bundle can you create—before tomorrow morning?"
+  },
+  {
+    "number": 12,
+    "title": "Part III: Breaking Negative Conditioning, Overwhelm & Limiting Self-Talk",
+    "context": "Lasting change requires dismantling the conditioned thoughts, physical stress, and self-defeating inner voice that keep the procrastination loop alive.",
+    "chapterLearnings": [
+      "Unraveling Negative Conditioning: Avoiding discomfort becomes a conditioned addiction that escalates over time — admitting where life feels unmanageable, sitting in silence, and writing out/discarding repeating lies breaks the spell.",
+      "Defeating Anxiety & Overwhelm: Trying to juggle everything at once creates paralyzing pressure — single-tasking, deep Box Breathing, and brain-dumping stressors onto paper immediately lower fight-or-flight panic.",
+      "Reprogramming Limiting Self-Talk: Repeating 'I'm such a procrastinator' cements a helpless identity — replacing autopilot labels with present-tense action statements ('I am a person who gets things done') rebuilds confidence."
+    ],
+    "keyTakeaways": [
+      "Box Breathing (inhale 5, hold 5, exhale 5, hold 5) triggers the body's relaxation response mid-overwhelm.",
+      "Thoughts create the experience of stress; reframe 'It's hopeless' to 'I can break this into smaller parts.'",
+      "Time management is a learnable skill, not a genetic trait—stop using it as an escape route.",
+      "Monitor your social circle; negative environments silently reinforce self-limiting inner dialogue."
+    ],
+    "proverbs": "“You may think twice about beginning to build your ark once it has already started raining.” — Max Brooks; “Remember, happiness doesn't depend upon who you are or what you have; it depends solely upon what you think.” — Dale Carnegie",
+    "application": [
+      "Thought-Burn Exercise: Write down the repeating negative thoughts stalling you, say 'I'm done with you!', and tear up the paper.",
+      "Box Breathing Reset: When overwhelm hits, run 4 rounds of 5-5-5-5 breathing paired with a calm mantra.",
+      "Self-Love Script: Keep 3 empowering identity statements on your desk and read them each morning during 15 minutes of silence."
+    ],
+    "recallPrompt": "What single limiting sentence do you repeat to yourself most often—and what truthful action statement will replace it?"
+  },
+  {
+    "number": 13,
+    "title": "Part IV: Do Hard Things Every Day (Health, Home & Workspace)",
+    "context": "Applying the system to your body, living space, and physical/digital workspace removes invisible energy leaks that erode daily confidence.",
+    "chapterLearnings": [
+      "Health & Daily Energy: Unmanaged habits like late-night bingeing and skipped exercise sap mental focus — asking 'What will this food do for my health?' and fixing sleep/movement anchors willpower for hard work.",
+      "Home Environment Neglect: Ignoring broken tiles, leaky handles, or cluttered closets quietly drains motivation — walking each room to list repairs and marking each 'Self' or 'Hire' eliminates silent resentment.",
+      "Workspace & Digital Wasteland: Cluttered desks and chaotic folders trigger file-dipping, multi-tasking, and burnout — sorting files into three root folders (Personal, Work/Business, Other) restores speed and clarity."
+    ],
+    "keyTakeaways": [
+      "Every small repair you ignore sends a subtle message that accepting low standards is okay.",
+      "Tackle just one home or workspace repair/declutter item per day to avoid overwhelm.",
+      "Pick one central cloud/storage home so you stop hunting across scattered apps and desktops.",
+      "Delegate tasks outside your strengths (like accounting or design) instead of stalling for months."
+    ],
+    "proverbs": "“If you don't pay appropriate attention to what has your attention, it will take more of your attention than it deserves.” — David Allen; “Keeping your body healthy expresses gratitude to the whole cosmos.” — Thich Nhat Hanh",
+    "application": [
+      "Health Check: Ask 'What will this food do for my health?' before your next meal, and turn off kitchen lights after dinner.",
+      "Room-by-Room List: Walk your home for 20 minutes listing every nagging fix, labeling each 'Self' or 'Hire.'",
+      "3-Folder Digital Sweep: Spend 10 minutes sorting desktop clutter into Personal, Work/Business, and Other folders."
+    ],
+    "recallPrompt": "Which single nagging fix at home or chaotic digital folder has been quietly draining your focus the longest?"
+  },
+  {
+    "number": 14,
+    "title": "Part IV: Do Hard Things in Relationships & Finances",
+    "context": "The hardest conversations and money habits yield the highest lifelong returns—avoiding them only guarantees steeper emotional and financial bills.",
+    "chapterLearnings": [
+      "Tough Relationship Conversations: Avoiding hard talks breeds silent resentment and distance — scheduling the conversation in advance on neutral ground reduces ambush defensiveness and opens genuine dialogue.",
+      "9 Communication Rules: Listening to understand, dropping assumptions, using 'I' statements, staying on one topic, and slowing the pace shift conflict from winning an argument to solving a shared problem.",
+      "Financial Habits & Automation: Ignoring money keeps you trapped in scarcity — tracking monthly numbers, automating Pay Yourself First (5–10%+), and building an extra income stream secures future freedom."
+    ],
+    "keyTakeaways": [
+      "Approach tough conversations with curiosity and problem-solving rather than needing to be 'right.'",
+      "Never interrupt—waiting for your turn to speak is not active listening.",
+      "Track every monthly expense so you know exactly where to cut wasted subscriptions.",
+      "Start small with side income: dedicate just one hour per week to exploring a second revenue stream."
+    ],
+    "proverbs": "“Disconnect from everything long enough to see if it feeds your soul or if it's a distraction.” — Maryam Hasnaa; “I never attempt to make money on the stock market. I buy on the assumption that they could close the market the next day and not reopen it for ten years.” — Warren Buffett",
+    "application": [
+      "Schedule the Talk: Send a calm message agreeing on a time and place for one postponed conversation this week.",
+      "Use 'I' Statements: Replace blaming phrasing ('You never...') with specific observations and 'I feel...' ownership.",
+      "Pay Yourself First: Confirm an automatic monthly transfer (even 5%–10%) moves into savings before bills are paid."
+    ],
+    "recallPrompt": "What difficult conversation or financial habit have you been postponing that would bring huge relief once addressed?"
+  },
+  {
+    "number": 15,
+    "title": "Conclusion: Final Thoughts on Doing the Hard Things First",
+    "context": "Victory lies in the daily struggle—confidence is never handed out before action, it is earned by showing up consistently when you feel resistance.",
+    "chapterLearnings": [
+      "Repetition Builds Identity: Reading strategies changes nothing without repeated practice — cycling back through the 22 steps turns deliberate effort into automatic lifelong habits.",
+      "Fear Never Fully Disappears: Even CEOs and peak performers feel fear — the difference is how you respond when resistance hits, choosing immediate action over endless delay.",
+      "Failure Is Not Fatal: Stumbling is part of mastering difficult work — the only true failure is giving up and surrendering control back to your procrastinating mind."
+    ],
+    "keyTakeaways": [
+      "Ask daily: 'If not today, when will I commit to doing this? If not now, then when?'",
+      "Confidence always follows action—never wait to feel confident before taking the first step.",
+      "You are in command of your mind; it is not commanding you.",
+      "Earn small daily wins and rack up confidence points one hard task at a time."
+    ],
+    "proverbs": "“How wonderful it is that nobody need wait a single moment before starting to improve the world.” — Anne Frank; “The only guarantee in life is that it will be hard.” — Tom Bilyeu",
+    "application": [
+      "Daily Anchor: Pick one strategy from Part II to practice exclusively for the next 7 days before stacking a second one.",
+      "Evening Reflection: Record at least one hard thing you completed today to reinforce your action-taker identity.",
+      "Resilience Check: When you miss a day or stumble, forgive yourself immediately and double down tomorrow."
+    ],
+    "recallPrompt": "Which single strategy from this entire deck will you practice relentlessly for the next seven days?"
+  }
+];
+
+        const HAS_COVER = Boolean(BOOK_COVER && BOOK_COVER.startsWith('data:image/'));
+        // activeView: 'slide' | 'overview' | 'cheatsheet'
+        let currentIndex = 0, layoutMode = 'grid', focusedBoxIndex = 0, activeView = 'slide';
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatRichItem(raw) {
+            const text = String(raw ?? '');
+            const match = text.match(/^((?:\[[^\]]{1,24}\]\s*)?[^:\n—]{2,60}?)(:\s|\s—\s)([\s\S]+)$/);
+            if (match && match[1].trim().split(/\s+/).length <= 8) {
+                return `<strong class="font-semibold text-slate-100">${escapeHtml(match[1].trim())}${escapeHtml(match[2])}</strong>${escapeHtml(match[3])}`;
+            }
+            return escapeHtml(text);
+        }
+
+        function getLearnings(s) {
+            return Array.isArray(s.chapterLearnings) ? s.chapterLearnings : (Array.isArray(s.whatToLearn) ? s.whatToLearn : []);
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isLight = html.classList.toggle('light');
+            html.classList.toggle('dark', !isLight);
+            const sun = document.getElementById('icon-sun');
+            const moon = document.getElementById('icon-moon');
+            const btn = document.getElementById('btn-theme-toggle');
+            if (sun && moon) {
+                sun.classList.toggle('hidden', isLight);
+                moon.classList.toggle('hidden', !isLight);
+            }
+            if (btn) btn.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+        }
+
+        function init() {
+            const subtitleEl = document.getElementById('cover-subtitle');
+            if (subtitleEl && !subtitleEl.textContent.trim()) subtitleEl.classList.add('hidden');
+            const countEl = document.getElementById('cover-chapter-count');
+            if (countEl) countEl.textContent = `${SLIDES.length} Chapters`;
+            const overviewSub = document.getElementById('overview-subtitle');
+            if (overviewSub) overviewSub.textContent = `Complete ${SLIDES.length}-Chapter 2×2 Study Slide Deck`;
+
+            const tags = (Array.isArray(BOOK_TAGS) && BOOK_TAGS.length > 0)
+                ? BOOK_TAGS
+                : (BOOK_META && Array.isArray(BOOK_META.tags) ? BOOK_META.tags : []);
+            if (tags.length > 0) {
+                const tagHtml = tags.map(tag => `<span class="px-2.5 py-1 rounded-full bg-slate-950/70 border border-slate-700/80 text-[11px] font-medium text-indigo-300">${escapeHtml(tag)}</span>`).join('');
+                ['cover-tags', 'overview-tags'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) { el.innerHTML = tagHtml; el.classList.remove('hidden'); }
+                });
+            }
+
+            if (HAS_COVER) {
+                document.querySelectorAll('img[data-book-cover]').forEach(img => { img.src = BOOK_COVER; });
+                document.querySelectorAll('[data-cover-only]').forEach(el => { el.classList.remove('hidden'); });
+                const fav = document.getElementById('favicon');
+                if (fav) fav.href = BOOK_COVER;
+            }
+
+            const select = document.getElementById('chapter-select');
+            const coverTitle = (BOOK_META && BOOK_META.title) ? BOOK_META.title : 'Do the Hard Things First';
+            const coverOpt = HAS_COVER ? `<option value="0">Cover: ${escapeHtml(coverTitle)}</option>` : '';
+            const offset = HAS_COVER ? 1 : 0;
+            select.innerHTML = coverOpt +
+                SLIDES.map((s, i) => `<option value="${i + offset}">Slide ${String(s.number).padStart(2, '0')}: ${escapeHtml(s.title)}</option>`).join('');
+            renderSlide();
+            renderOverview();
+            renderCheatSheet();
+            setupTouchSwipe();
+        }
+
+        function totalPositions() { return HAS_COVER ? SLIDES.length + 1 : SLIDES.length; }
+
+        function renderSlide() {
+            const coverEl = document.getElementById('cover-slide');
+            const canvas = document.getElementById('slide-canvas');
+            const layoutGroup = document.getElementById('layout-toggle-group');
+            const total = totalPositions();
+
+            document.getElementById('chapter-select').value = currentIndex;
+            document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+            document.getElementById('btn-prev').disabled = currentIndex === 0;
+            document.getElementById('btn-next').disabled = currentIndex === total - 1;
+
+            if (HAS_COVER && currentIndex === 0) {
+                coverEl.classList.remove('hidden');
+                coverEl.classList.remove('slide-enter'); void coverEl.offsetWidth; coverEl.classList.add('slide-enter');
+                canvas.classList.add('hidden');
+                layoutGroup.classList.add('hidden');
+                document.getElementById('slide-counter').textContent = `Cover • ${SLIDES.length} Chapters`;
+                return;
+            }
+
+            coverEl.classList.add('hidden');
+            canvas.classList.remove('hidden');
+            if (activeView === 'slide') layoutGroup.classList.remove('hidden');
+
+            const s = SLIDES[HAS_COVER ? currentIndex - 1 : currentIndex];
+            canvas.classList.remove('slide-enter'); void canvas.offsetWidth; canvas.classList.add('slide-enter');
+            document.getElementById('slide-badge').textContent = `Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}`;
+            document.getElementById('slide-counter').textContent = `Slide ${s.number} of ${SLIDES.length}`;
+            document.getElementById('slide-title').textContent = s.title;
+            document.getElementById('slide-context').textContent = `"${s.context}"`;
+            document.getElementById('box-learn').innerHTML = getLearnings(s).map(item => `<li>${formatRichItem(item)}</li>`).join('');
+            document.getElementById('box-takeaways').innerHTML = s.keyTakeaways.map(item => `<li>${formatRichItem(item)}</li>`).join('');
+            const proverbsEl = document.getElementById('box-proverbs');
+            proverbsEl.innerHTML = s.proverbs === "None found in this chapter."
+                ? `<p class="italic text-slate-500">${escapeHtml(s.proverbs)}</p>`
+                : `<blockquote class="pl-3.5 border-l-2 border-indigo-500/70 font-serif italic text-slate-100">${escapeHtml(s.proverbs)}</blockquote>`;
+            document.getElementById('box-application').innerHTML = s.application.map(item => `<li>${formatRichItem(item)}</li>`).join('');
+
+            const recallWrap = document.getElementById('recall-container');
+            const recallEl = document.getElementById('slide-recall');
+            if (s.recallPrompt && s.recallPrompt.trim()) {
+                recallEl.textContent = s.recallPrompt;
+                recallWrap.classList.remove('hidden');
+            } else {
+                recallWrap.classList.add('hidden');
+            }
+            applyLayoutMode();
+        }
+
+        function setLayoutMode(mode) {
+            layoutMode = mode;
+            document.getElementById('btn-layout-grid').className = mode === 'grid' ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition" : "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+            document.getElementById('btn-layout-focus').className = mode === 'focus' ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition" : "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+            applyLayoutMode();
+        }
+        function selectFocusBox(boxIdx) { focusedBoxIndex = boxIdx; applyLayoutMode(); }
+        function applyLayoutMode() {
+            const grid = document.getElementById('bento-grid'), focusTabs = document.getElementById('focus-tabs');
+            if (layoutMode === 'grid') {
+                focusTabs.classList.add('hidden');
+                grid.className = "grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5";
+                for (let i = 0; i < 4; i++) {
+                    const box = document.getElementById(`box-${i}`);
+                    box.classList.remove('hidden', 'p-6', 'sm:p-8'); box.classList.add('p-5', 'sm:p-6');
+                }
+            } else {
+                focusTabs.classList.remove('hidden');
+                grid.className = "grid grid-cols-1 gap-4";
+                for (let i = 0; i < 4; i++) {
+                    const box = document.getElementById(`box-${i}`), tab = document.getElementById(`ftab-${i}`);
+                    if (i === focusedBoxIndex) {
+                        box.classList.remove('hidden', 'p-5', 'sm:p-6'); box.classList.add('p-6', 'sm:p-8');
+                        tab.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm transition";
+                    } else {
+                        box.classList.add('hidden');
+                        tab.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-400 hover:text-slate-200 transition";
+                    }
+                }
+            }
+        }
+
+        function setView(view) {
+            activeView = view;
+            document.getElementById('slide-view').classList.toggle('hidden', view !== 'slide');
+            document.getElementById('deck-overview').classList.toggle('hidden', view !== 'overview');
+            document.getElementById('cheat-sheet-view').classList.toggle('hidden', view !== 'cheatsheet');
+            document.getElementById('layout-toggle-group').classList.toggle('hidden', view !== 'slide' || (HAS_COVER && currentIndex === 0));
+
+            const btnOverview = document.getElementById('btn-view-mode');
+            btnOverview.textContent = view === 'overview' ? 'Slide View' : 'All Slides';
+            btnOverview.className = view === 'overview'
+                ? "px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition"
+                : "px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition";
+
+            const btnCheat = document.getElementById('btn-cheat-sheet');
+            btnCheat.className = view === 'cheatsheet'
+                ? "px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition"
+                : "px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition";
+        }
+        function toggleOverview() { setView(activeView === 'overview' ? 'slide' : 'overview'); }
+        function toggleCheatSheet() { setView(activeView === 'cheatsheet' ? 'slide' : 'cheatsheet'); }
+        function goToSlide(idx) { currentIndex = parseInt(idx, 10); if (activeView !== 'slide') setView('slide'); renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        function nextSlide() { if (currentIndex < totalPositions() - 1) { currentIndex++; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        function prevSlide() { if (currentIndex > 0) { currentIndex--; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        function openCoverModal() { if (HAS_COVER) document.getElementById('cover-modal').classList.remove('hidden'); }
+        function closeCoverModal() { document.getElementById('cover-modal').classList.add('hidden'); }
+
+        function renderOverview() {
+            const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+            const container = document.getElementById('overview-container');
+            const filtered = SLIDES.filter(s => !query || [s.title, s.context, s.proverbs, s.recallPrompt || '', ...getLearnings(s), ...s.keyTakeaways, ...s.application].join(' ').toLowerCase().includes(query));
+            const offset = HAS_COVER ? 0 : -1;
+            container.innerHTML = filtered.length ? filtered.map(s => `
+                <section class="print-slide bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-8 shadow-lg">
+                    <div class="pb-4 mb-5 border-b border-slate-800 flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}</span>
+                            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-1">${escapeHtml(s.title)}</h2>
+                            <p class="mt-2 text-sm text-amber-200/90 font-serif italic">"${escapeHtml(s.context)}"</p>
+                        </div>
+                        <button type="button" onclick="goToSlide(${s.number + offset})" class="no-print px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition">Open Slide</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">1. Chapter Learnings</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400">${getLearnings(s).map(i => `<li>${formatRichItem(i)}</li>`).join('')}</ul>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">2. Key Takeaways</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.keyTakeaways.map(i => `<li>${formatRichItem(i)}</li>`).join('')}</ul>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">3. Proverbs &amp; Notable Sayings</h3>
+                            <p class="text-sm leading-relaxed ${s.proverbs === 'None found in this chapter.' ? 'italic text-slate-500' : 'font-serif italic text-slate-100'}">${escapeHtml(s.proverbs)}</p>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">4. Day-to-Day &amp; Work Application</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.application.map(i => `<li>${formatRichItem(i)}</li>`).join('')}</ul>
+                        </div>
+                    </div>
+                    ${s.recallPrompt ? `<div class="print-box mt-4 bg-indigo-950/35 border border-indigo-500/30 rounded-xl px-4 py-3">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300 block mb-0.5">Recall &amp; Reflection Prompt</span>
+                        <p class="text-sm text-slate-100 font-serif italic">${escapeHtml(s.recallPrompt)}</p>
+                    </div>` : ''}
+                </section>`).join('') : `<p class="text-center text-sm text-slate-500 py-12">No slides match your search.</p>`;
+        }
+
+        function renderCheatSheet() {
+            const container = document.getElementById('cheat-sheet-content');
+            const cs = MASTER_CHEAT_SHEET || {};
+            const sections = [
+                { title: 'Core Mental Models & Principles', color: 'text-indigo-400', marker: 'marker:text-indigo-400', items: cs.corePrinciples || [] },
+                { title: 'Top Actionable Rules & Habits', color: 'text-amber-400', marker: 'marker:text-amber-400', items: cs.actionRules || [] },
+                { title: 'Signature Quotes & Frameworks', color: 'text-indigo-400', marker: 'marker:text-indigo-400', items: cs.keyQuotes || [] },
+                { title: 'Watch-Outs & Common Traps', color: 'text-amber-400', marker: 'marker:text-amber-400', items: cs.commonTraps || [] }
+            ].filter(sec => sec.items.length > 0);
+            container.innerHTML = sections.length
+                ? sections.map(sec => `
+                    <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-2xl p-5 sm:p-6">
+                        <h3 class="text-xs font-bold uppercase tracking-wider ${sec.color} mb-3">${escapeHtml(sec.title)}</h3>
+                        <ul class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 ${sec.marker}">
+                            ${sec.items.map(item => `<li>${formatRichItem(item)}</li>`).join('')}
+                        </ul>
+                    </div>`).join('')
+                : `<p class="text-sm text-slate-500 italic col-span-full">No master cheat sheet data provided for this deck.</p>`;
+        }
+
+        function saveOfflineDeck() {
+            const blob = new Blob(['<!DOCTYPE html>' + String.fromCharCode(10) + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob), link = document.createElement('a');
+            link.href = url; link.download = DOWNLOAD_FILENAME; document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(url);
+            const toast = document.getElementById('toast'); toast.classList.remove('opacity-0'); setTimeout(() => toast.classList.add('opacity-0'), 2200);
+        }
+        function setupTouchSwipe() {
+            let startX = 0; const target = document.getElementById('slide-view');
+            target.addEventListener('touchstart', e => { startX = e.changedTouches[0].screenX; }, { passive: true });
+            target.addEventListener('touchend', e => { const diff = startX - e.changedTouches[0].screenX; if (Math.abs(diff) > 55) diff > 0 ? nextSlide() : prevSlide(); }, { passive: true });
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { closeCoverModal(); return; }
+            if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName) || activeView !== 'slide') return;
+            if (e.key === 'ArrowRight') nextSlide();
+            else if (e.key === 'ArrowLeft') prevSlide();
+            else if ((!HAS_COVER || currentIndex > 0) && layoutMode === 'focus' && ['1', '2', '3', '4'].includes(e.key)) selectFocusBox(parseInt(e.key, 10) - 1);
+        });
+        window.onload = init;
+    </script>
+</body>
+</html>

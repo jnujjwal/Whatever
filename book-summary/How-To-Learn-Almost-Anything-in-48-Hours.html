@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Tansel Ali">
+    <meta name="description" content="A practical disruption to rote learning by three-time Australian Memory Champion Tansel Ali. Learn foundational memory principles (SMASHIN SCOPE, Yellow Elephant Model), core mnemonics (Method of Loci, Mind Mapping, Speed Reading), number systems, and a 7-step framework to master exams, languages, speeches, music, and everyday skills fast.">
+    <meta name="keywords" content="Memory Techniques, Accelerated Learning, Study Skills, Mind Mapping, Speed Reading, Self-Improvement">
+    <title>How to Learn (Almost) Anything in 48 Hours — 2×2 Study Slide Deck</title>
+    <link id="favicon" rel="icon" type="image/webp" href="">
+    <style>
+        :root {
+            color-scheme: dark;
+            --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-serif: "Lora", Georgia, Cambria, "Times New Roman", Times, serif;
+        }
+        html.light {
+            color-scheme: light;
+        }
+
+        /* Preflight Reset (Zero-Dependency Offline Base) */
+        *, *::before, *::after { box-sizing: border-box; }
+        html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: var(--font-sans); }
+        body { margin: 0; background-color: #0F172A; color: #F1F5F9; font-family: var(--font-sans); line-height: inherit; transition: background-color 0.2s ease, color 0.2s ease; }
+        h1, h2, h3, h4, h5, h6, p, blockquote, figure, ul, ol { margin: 0; padding: 0; }
+        h1, h2, h3 { font-size: inherit; font-weight: inherit; }
+        ul, ol { list-style: none; }
+        img { display: block; max-width: 100%; height: auto; }
+        button, input, select, textarea {
+            font-family: inherit; font-size: 100%; font-weight: inherit; line-height: inherit;
+            color: inherit; margin: 0; padding: 0; background-color: transparent; border: 0 solid transparent;
+        }
+        button, select { text-transform: none; }
+        button { cursor: pointer; background-image: none; }
+        select { appearance: auto; }
+        select option { background-color: #0F172A; color: #F1F5F9; }
+        ::placeholder { color: #64748b; opacity: 1; }
+        ::selection { background-color: rgba(99, 102, 241, 0.3); color: #c7d2fe; }
+        [hidden] { display: none; }
+
+        /* Layout & Display */
+        .block { display: block; }
+        .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
+        .grid { display: grid; }
+        .hidden { display: none; }
+
+        .relative { position: relative; }
+        .fixed { position: fixed; }
+        .sticky { position: sticky; }
+        .absolute { position: absolute; }
+        .inset-0 { inset: 0; }
+        .-inset-1 { inset: -0.25rem; }
+        .top-0 { top: 0; }
+        .-top-3 { top: -0.75rem; }
+        .-right-3 { right: -0.75rem; }
+        .bottom-5 { bottom: 1.25rem; }
+        .left-1\/2 { left: 50%; }
+        .-translate-x-1\/2 { transform: translateX(-50%); }
+        .z-30 { z-index: 30; }
+        .z-50 { z-index: 50; }
+
+        .flex-1 { flex: 1 1 0%; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .shrink-0 { flex-shrink: 0; }
+        .items-start { align-items: flex-start; }
+        .items-center { align-items: center; }
+        .items-stretch { align-items: stretch; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .col-span-full { grid-column: 1 / -1; }
+
+        .gap-1\.5 { gap: 0.375rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-2\.5 { gap: 0.625rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-5 { gap: 1.25rem; }
+        .gap-8 { gap: 2rem; }
+
+        .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+        .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+        .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+        .space-y-8 > :not([hidden]) ~ :not([hidden]) { margin-top: 2rem; }
+
+        /* Sizing */
+        .min-h-screen { min-height: 100vh; }
+        .min-w-0 { min-width: 0; }
+        .w-px { width: 1px; }
+        .w-4 { width: 1rem; }
+        .w-8 { width: 2rem; }
+        .w-24 { width: 6rem; }
+        .w-56 { width: 14rem; }
+        .w-full { width: 100%; }
+        .max-w-sm { max-width: 24rem; }
+        .max-w-xl { max-width: 36rem; }
+        .max-w-6xl { max-width: 72rem; }
+        .h-0\.5 { height: 0.125rem; }
+        .h-4 { height: 1rem; }
+        .h-6 { height: 1.5rem; }
+        .h-8 { height: 2rem; }
+        .h-11 { height: 2.75rem; }
+        .h-full { height: 100%; }
+
+        /* Spacing */
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .mt-0\.5 { margin-top: 0.125rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-2\.5 { margin-top: 0.625rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mt-5 { margin-top: 1.25rem; }
+        .mb-0\.5 { margin-bottom: 0.125rem; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-1\.5 { margin-bottom: 0.375rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-2\.5 { margin-bottom: 0.625rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-5 { margin-bottom: 1.25rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+
+        .p-1 { padding: 0.25rem; }
+        .p-4 { padding: 1rem; }
+        .p-5 { padding: 1.25rem; }
+        .p-6 { padding: 1.5rem; }
+        .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+        .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+        .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+        .pt-1 { padding-top: 0.25rem; }
+        .pt-2 { padding-top: 0.5rem; }
+        .pb-4 { padding-bottom: 1rem; }
+        .pb-5 { padding-bottom: 1.25rem; }
+        .pl-3\.5 { padding-left: 0.875rem; }
+        .pl-4 { padding-left: 1rem; }
+
+        /* Typography */
+        .font-sans { font-family: var(--font-sans); }
+        .font-serif { font-family: var(--font-serif); }
+        .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+        .text-\[11px\] { font-size: 0.6875rem; line-height: 1rem; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .italic { font-style: italic; }
+        .uppercase { text-transform: uppercase; }
+        .tracking-wider { letter-spacing: 0.05em; }
+        .tracking-widest { letter-spacing: 0.1em; }
+        .leading-tight { line-height: 1.25; }
+        .leading-snug { line-height: 1.375; }
+        .leading-relaxed { line-height: 1.625; }
+        .text-center { text-align: center; }
+        .whitespace-nowrap { white-space: nowrap; }
+        .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .list-disc { list-style-type: disc; }
+
+        /* Text Colors */
+        .text-white { color: #ffffff; }
+        .text-slate-50 { color: #f8fafc; }
+        .text-slate-100 { color: #f1f5f9; }
+        .text-slate-200 { color: #e2e8f0; }
+        .text-slate-300 { color: #cbd5e1; }
+        .text-slate-400 { color: #94a3b8; }
+        .text-slate-500 { color: #64748b; }
+        .text-indigo-300 { color: #a5b4fc; }
+        .text-indigo-400 { color: #818cf8; }
+        .text-amber-200\/90 { color: rgba(253, 230, 138, 0.9); }
+        .text-amber-300 { color: #fcd34d; }
+        .text-amber-400 { color: #fbbf24; }
+        .text-amber-400\/90 { color: rgba(251, 191, 36, 0.9); }
+
+        .marker\:text-indigo-400 li::marker, .marker\:text-indigo-400::marker { color: #818cf8; }
+        .marker\:text-amber-400 li::marker, .marker\:text-amber-400::marker { color: #fbbf24; }
+        .placeholder-slate-500::placeholder { color: #64748b; }
+
+        /* Backgrounds & Gradients */
+        .bg-\[\#0F172A\]\/90 { background-color: rgba(15, 23, 42, 0.9); }
+        .bg-slate-800 { background-color: #1e293b; }
+        .bg-slate-800\/90 { background-color: rgba(30, 41, 59, 0.9); }
+        .bg-slate-900 { background-color: #0f172a; }
+        .bg-slate-900\/75 { background-color: rgba(15, 23, 42, 0.75); }
+        .bg-slate-900\/90 { background-color: rgba(15, 23, 42, 0.9); }
+        .bg-slate-950\/60 { background-color: rgba(2, 6, 23, 0.6); }
+        .bg-slate-950\/70 { background-color: rgba(2, 6, 23, 0.7); }
+        .bg-slate-950\/85 { background-color: rgba(2, 6, 23, 0.85); }
+        .bg-indigo-500\/15 { background-color: rgba(99, 102, 241, 0.15); }
+        .bg-indigo-600 { background-color: #4f46e5; }
+        .bg-indigo-950\/35 { background-color: rgba(30, 27, 75, 0.35); }
+        .bg-amber-500\/10 { background-color: rgba(245, 158, 11, 0.1); }
+
+        .bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-gradient-stops)); }
+        .bg-gradient-to-tr { background-image: linear-gradient(to top right, var(--tw-gradient-stops)); }
+        .from-indigo-500 { --tw-gradient-from: #6366f1; --tw-gradient-to: rgba(99, 102, 241, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .from-indigo-500\/30 { --tw-gradient-from: rgba(99, 102, 241, 0.3); --tw-gradient-to: rgba(99, 102, 241, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .via-teal-500\/20 { --tw-gradient-to: rgba(20, 184, 166, 0); --tw-gradient-stops: var(--tw-gradient-from), rgba(20, 184, 166, 0.2), var(--tw-gradient-to); }
+        .to-amber-400 { --tw-gradient-to: #fbbf24; }
+        .to-amber-400\/30 { --tw-gradient-to: rgba(251, 191, 36, 0.3); }
+
+        /* Borders & Radii */
+        .border { border-width: 1px; }
+        .border-b { border-bottom-width: 1px; }
+        .border-l-2 { border-left-width: 2px; }
+        .border-slate-600 { border-color: #475569; }
+        .border-slate-700 { border-color: #334155; }
+        .border-slate-700\/70 { border-color: rgba(51, 65, 85, 0.7); }
+        .border-slate-700\/80 { border-color: rgba(51, 65, 85, 0.8); }
+        .border-slate-800 { border-color: #1e293b; }
+        .border-slate-800\/80 { border-color: rgba(30, 41, 59, 0.8); }
+        .border-slate-800\/90 { border-color: rgba(30, 41, 59, 0.9); }
+        .border-indigo-500\/30 { border-color: rgba(99, 102, 241, 0.3); }
+        .border-indigo-500\/70 { border-color: rgba(99, 102, 241, 0.7); }
+        .border-amber-500\/30 { border-color: rgba(245, 158, 11, 0.3); }
+
+        .rounded-md { border-radius: 0.375rem; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-full { border-radius: 9999px; }
+
+        /* Effects */
+        .overflow-hidden { overflow: hidden; }
+        .object-cover { object-fit: cover; }
+        .opacity-0 { opacity: 0; }
+        .opacity-70 { opacity: 0.7; }
+        .pointer-events-none { pointer-events: none; }
+        .cursor-pointer { cursor: pointer; }
+        .blur-md { filter: blur(12px); }
+        .backdrop-blur-sm { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+        .backdrop-blur-md { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+
+        .shadow-sm { box-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgba(0, 0, 0, 0.05)); }
+        .shadow-lg { box-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)); }
+        .shadow-xl { box-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)); }
+        .shadow-2xl { box-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgba(0, 0, 0, 0.25)); }
+        .shadow-black\/40 { --tw-shadow-color: rgba(0, 0, 0, 0.4); }
+        .shadow-black\/60 { --tw-shadow-color: rgba(0, 0, 0, 0.6); }
+        .shadow-indigo-950\/50 { --tw-shadow-color: rgba(30, 27, 75, 0.5); }
+
+        /* Transitions */
+        .transition {
+            transition-property: color, background-color, border-color, opacity, box-shadow, transform, filter;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-colors { transition-property: color, background-color, border-color; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-opacity { transition-property: opacity; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-transform { transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .duration-200 { transition-duration: 200ms; }
+        .duration-300 { transition-duration: 300ms; }
+
+        /* Interactive States */
+        .hover\:bg-slate-700:hover { background-color: #334155; }
+        .hover\:bg-slate-800:hover { background-color: #1e293b; }
+        .hover\:bg-indigo-500:hover { background-color: #6366f1; }
+        .hover\:bg-amber-500\/20:hover { background-color: rgba(245, 158, 11, 0.2); }
+        .hover\:text-slate-200:hover { color: #e2e8f0; }
+        .hover\:border-amber-400\/70:hover { border-color: rgba(251, 191, 36, 0.7); }
+        .hover\:border-indigo-500\/40:hover { border-color: rgba(99, 102, 241, 0.4); }
+        .hover\:border-amber-500\/40:hover { border-color: rgba(245, 158, 11, 0.4); }
+        .group:hover .group-hover\:scale-105 { transform: scale(1.05); }
+        .group:hover .group-hover\:opacity-100 { opacity: 1; }
+        .focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+        .focus\:ring-2:focus { box-shadow: 0 0 0 2px var(--tw-ring-color, rgba(99, 102, 241, 0.6)); }
+        .focus\:ring-indigo-500\/60:focus { --tw-ring-color: rgba(99, 102, 241, 0.6); }
+        button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid rgba(99, 102, 241, 0.7); outline-offset: 2px; }
+        .disabled\:opacity-35:disabled { opacity: 0.35; }
+        .disabled\:pointer-events-none:disabled { pointer-events: none; }
+
+        /* Light Mode Overrides (No localStorage — toggled purely in memory) */
+        html.light body { background-color: #f8fafc; color: #0f172a; }
+        html.light header { background-color: rgba(255, 255, 255, 0.92); border-bottom-color: #e2e8f0; }
+        html.light select option { background-color: #ffffff; color: #0f172a; }
+        html.light .bg-\[\#0F172A\]\/90 { background-color: rgba(255, 255, 255, 0.92); }
+        html.light .bg-slate-900 { background-color: #f1f5f9; }
+        html.light .bg-slate-900\/75 { background-color: #ffffff; }
+        html.light .bg-slate-900\/90 { background-color: #ffffff; }
+        html.light .bg-slate-950\/60 { background-color: #f8fafc; }
+        html.light .bg-slate-950\/70 { background-color: #f1f5f9; }
+        html.light .bg-slate-800 { background-color: #e2e8f0; }
+        html.light .bg-slate-800\/90 { background-color: #e2e8f0; }
+        html.light .bg-indigo-950\/35 { background-color: #eef2ff; }
+        html.light .bg-indigo-500\/15 { background-color: #e0e7ff; }
+        html.light .bg-amber-500\/10 { background-color: #fef3c7; }
+        html.light .border-slate-800,
+        html.light .border-slate-800\/80,
+        html.light .border-slate-800\/90 { border-color: #e2e8f0; }
+        html.light .border-slate-700,
+        html.light .border-slate-700\/70,
+        html.light .border-slate-700\/80 { border-color: #cbd5e1; }
+        html.light .border-indigo-500\/30 { border-color: #c7d2fe; }
+        html.light .border-amber-500\/30 { border-color: #fde68a; }
+        html.light .text-slate-50,
+        html.light .text-slate-100 { color: #0f172a; }
+        html.light .text-slate-200 { color: #1e293b; }
+        html.light .text-slate-300 { color: #334155; }
+        html.light .text-slate-400 { color: #475569; }
+        html.light .text-slate-500 { color: #64748b; }
+        html.light .text-indigo-300,
+        html.light .text-indigo-400 { color: #4338ca; }
+        html.light .text-amber-200\/90,
+        html.light .text-amber-300,
+        html.light .text-amber-400,
+        html.light .text-amber-400\/90 { color: #b45309; }
+        html.light .marker\:text-indigo-400 li::marker { color: #4338ca; }
+        html.light .marker\:text-amber-400 li::marker { color: #b45309; }
+        html.light .hover\:bg-slate-800:hover { background-color: #e2e8f0; }
+        html.light .hover\:bg-slate-700:hover { background-color: #cbd5e1; }
+        html.light .hover\:text-slate-200:hover { color: #0f172a; }
+        html.light .shadow-black\/40 { --tw-shadow-color: rgba(15, 23, 42, 0.08); }
+        html.light .shadow-black\/60 { --tw-shadow-color: rgba(15, 23, 42, 0.14); }
+        html.light ::-webkit-scrollbar-track { background: #f1f5f9; }
+        html.light ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+
+        /* Responsive Breakpoints */
+        @media (min-width: 640px) {
+            .sm\:block { display: block; }
+            .sm\:inline { display: inline; }
+            .sm\:inline-block { display: inline-block; }
+            .sm\:flex-initial { flex: 0 1 auto; }
+            .sm\:flex-row { flex-direction: row; }
+            .sm\:items-center { align-items: center; }
+            .sm\:justify-start { justify-content: flex-start; }
+            .sm\:gap-5 { gap: 1.25rem; }
+            .sm\:w-28 { width: 7rem; }
+            .sm\:w-64 { width: 16rem; }
+            .sm\:mt-6 { margin-top: 1.5rem; }
+            .sm\:p-5 { padding: 1.25rem; }
+            .sm\:p-6 { padding: 1.5rem; }
+            .sm\:p-8 { padding: 2rem; }
+            .sm\:p-10 { padding: 2.5rem; }
+            .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+            .sm\:py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+            .sm\:py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+            .sm\:text-left { text-align: left; }
+            .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+            .sm\:text-\[15px\] { font-size: 0.9375rem; line-height: 1.55rem; }
+            .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+            .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+            .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+            .sm\:rounded-3xl { border-radius: 1.5rem; }
+        }
+
+        @media (min-width: 768px) {
+            .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .md\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+            .md\:col-span-5 { grid-column: span 5 / span 5; }
+            .md\:col-span-7 { grid-column: span 7 / span 7; }
+            .md\:justify-start { justify-content: flex-start; }
+            .md\:w-72 { width: 18rem; }
+            .md\:mx-0 { margin-left: 0; margin-right: 0; }
+            .md\:text-left { text-align: left; }
+            .md\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+            .md\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+        }
+
+        /* Animations & Scrollbar */
+        .slide-enter { animation: slideFade 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes slideFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0F172A; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+
+        /* Print Styles */
+        @media print {
+            header, nav, .no-print { display: none !important; }
+            body { background: #ffffff !important; color: #0f172a !important; }
+            #slide-view { display: none !important; }
+            #deck-overview { display: block !important; }
+            #cheat-sheet-view { display: block !important; padding-top: 0 !important; }
+            .print-slide { break-inside: avoid; border: 1px solid #cbd5e1 !important; background: #ffffff !important; color: #0f172a !important; margin-bottom: 1.5rem !important; box-shadow: none !important; }
+            .print-box { border: 1px solid #e2e8f0 !important; background: #f8fafc !important; color: #1e293b !important; }
+            .print-slide h2, .print-slide p, .print-box li, .print-box strong, .print-box blockquote { color: #0f172a !important; }
+            .print-slide span { color: #475569 !important; }
+            .print-slide .text-indigo-400, .print-slide .text-indigo-300 { color: #3730a3 !important; }
+            .print-slide .text-amber-400, .print-slide .text-amber-400\/90, .print-slide .text-amber-200\/90 { color: #92400e !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+    <header class="sticky top-0 z-30 bg-[#0F172A]/90 backdrop-blur-md border-b border-slate-800/80 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0 flex-1 sm:flex-initial">
+                <button type="button" data-cover-only onclick="openCoverModal()" title="View full book cover"
+                    class="hidden shrink-0 group relative rounded-md overflow-hidden border border-slate-700/80 hover:border-amber-400/70 transition focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+                    <img data-book-cover alt="How to Learn (Almost) Anything in 48 Hours Book Cover" class="w-8 h-11 object-cover block group-hover:scale-105 transition-transform duration-200">
+                </button>
+                <div class="hidden sm:block">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90 block">Tansel Ali</span>
+                    <h1 class="text-sm font-bold text-slate-100 leading-tight">How to Learn (Almost) Anything in 48 Hours</h1>
+                </div>
+                <span class="hidden sm:inline-block h-6 w-px bg-slate-800"></span>
+                <select id="chapter-select" aria-label="Jump to slide" onchange="goToSlide(this.value)"
+                    class="w-full sm:w-64 md:w-72 bg-slate-900/90 border border-slate-700/80 text-slate-200 text-xs sm:text-sm font-medium rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 transition truncate">
+                </select>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+                <div id="layout-toggle-group" class="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-800" role="group" aria-label="Slide layout mode">
+                    <button type="button" id="btn-layout-grid" onclick="setLayoutMode('grid')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition">2×2 Grid</button>
+                    <button type="button" id="btn-layout-focus" onclick="setLayoutMode('focus')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition">Focused Box</button>
+                </div>
+                <button type="button" id="btn-view-mode" onclick="toggleOverview()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition">All Slides</button>
+                <button type="button" id="btn-cheat-sheet" onclick="toggleCheatSheet()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition">Cheat Sheet</button>
+                <button type="button" id="btn-theme-toggle" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light / dark mode"
+                    class="px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 inline-flex items-center justify-center transition">
+                    <svg id="icon-sun" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg id="icon-moon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button type="button" onclick="saveOfflineDeck()" class="px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-xs font-semibold text-amber-300 transition">Save</button>
+            </div>
+        </div>
+        <div class="w-full h-0.5 bg-slate-900">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-amber-400 transition-all duration-300" style="width: 8%;"></div>
+        </div>
+    </header>
+
+    <main id="slide-view" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8 flex flex-col justify-between">
+        <!-- Cover Slide (Slide 0, shown when BOOK_COVER is provided) -->
+        <section id="cover-slide" class="hidden slide-enter bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/40">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-5 flex justify-center">
+                    <div class="relative group cursor-pointer" onclick="openCoverModal()">
+                        <div class="absolute -inset-1 bg-gradient-to-tr from-indigo-500/30 via-teal-500/20 to-amber-400/30 rounded-2xl blur-md opacity-70 group-hover:opacity-100 transition"></div>
+                        <img data-book-cover alt="How to Learn (Almost) Anything in 48 Hours Book Cover"
+                            class="relative w-56 sm:w-64 md:w-72 rounded-xl shadow-2xl shadow-black/60 border border-slate-700/70 block">
+                    </div>
+                </div>
+                <div class="md:col-span-7 space-y-5 text-center md:text-left">
+                    <div>
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-xs font-bold uppercase tracking-widest text-indigo-300">2×2 Study Slide Deck</span>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-amber-400/90 mb-1.5">Tansel Ali</p>
+                        <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-50 leading-tight">How to Learn (Almost) Anything in 48 Hours</h2>
+                        <p id="cover-subtitle" class="text-sm sm:text-base text-slate-400 mt-1">Shortcuts and brain hacks for learning new skills fast</p>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto md:mx-0">A practical disruption to rote learning by three-time Australian Memory Champion Tansel Ali. Learn foundational memory principles (SMASHIN SCOPE, Yellow Elephant Model), core mnemonics (Method of Loci, Mind Mapping, Speed Reading), number systems, and a 7-step framework to master exams, languages, speeches, music, and everyday skills fast.</p>
+                    <div id="cover-tags" class="hidden flex flex-wrap items-center justify-center md:justify-start gap-2"></div>
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 text-xs text-slate-400 pt-1">
+                        <span id="cover-chapter-count" class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800"></span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">4-Box Bento Schema</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">Recall Prompts &amp; Cheat Sheet</span>
+                    </div>
+                    <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                        <button type="button" onclick="goToSlide(1)"
+                            class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 transition">
+                            Start Deck →
+                        </button>
+                        <button type="button" onclick="toggleOverview()"
+                            class="px-5 py-3 rounded-xl bg-slate-950/70 hover:bg-slate-800 border border-slate-700/80 text-sm font-semibold text-slate-200 transition">
+                            Browse All Chapters
+                        </button>
+                        <button type="button" onclick="toggleCheatSheet()"
+                            class="px-5 py-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-sm font-semibold text-amber-300 transition">
+                            Master Cheat Sheet
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter Slide Canvas -->
+        <section id="slide-canvas" class="hidden slide-enter bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl shadow-black/40 flex flex-col justify-between">
+            <div class="pb-5 mb-6 border-b border-slate-800/90">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span id="slide-badge" class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter 01</span>
+                    <span class="text-xs text-slate-500 hidden sm:inline">Use ← → keys or swipe to navigate</span>
+                </div>
+                <h2 id="slide-title" class="font-serif text-xl sm:text-2xl md:text-3xl font-semibold text-slate-50 leading-snug"></h2>
+                <p id="slide-context" class="mt-2.5 text-sm sm:text-base text-amber-200/90 font-serif italic leading-relaxed"></p>
+            </div>
+
+            <div id="focus-tabs" class="hidden mb-5 flex flex-wrap gap-2">
+                <button type="button" onclick="selectFocusBox(0)" id="ftab-0" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">1. Chapter Learnings</button>
+                <button type="button" onclick="selectFocusBox(1)" id="ftab-1" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">2. Key Takeaways</button>
+                <button type="button" onclick="selectFocusBox(2)" id="ftab-2" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">3. Proverbs &amp; Sayings</button>
+                <button type="button" onclick="selectFocusBox(3)" id="ftab-3" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">4. Day-to-Day &amp; Work</button>
+            </div>
+
+            <div id="bento-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                <article id="box-0" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">1. Chapter Learnings</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Concept + Mechanism</span>
+                        </div>
+                        <ul id="box-learn" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400"></ul>
+                    </div>
+                </article>
+                <article id="box-1" class="bg-slate-950/60 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">2. Key Takeaways</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Core Insights</span>
+                        </div>
+                        <ul id="box-takeaways" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400"></ul>
+                    </div>
+                </article>
+                <article id="box-2" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">3. Proverbs &amp; Notable Sayings</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Memorable Wisdom</span>
+                        </div>
+                        <div id="box-proverbs" class="text-sm sm:text-[15px] leading-relaxed"></div>
+                    </div>
+                </article>
+                <article id="box-3" class="bg-slate-950/60 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">4. Day-to-Day &amp; Work Application</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Actionable Steps</span>
+                        </div>
+                        <ul id="box-application" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400"></ul>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Recall & Reflection Prompt -->
+            <div id="recall-container" class="hidden mt-5 bg-indigo-950/35 border border-indigo-500/30 rounded-2xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex-1">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300 block mb-1">Recall &amp; Reflection Prompt</span>
+                    <p id="slide-recall" class="text-sm sm:text-[15px] text-slate-100 font-serif italic leading-relaxed"></p>
+                </div>
+            </div>
+        </section>
+
+        <nav class="mt-5 sm:mt-6 flex items-center justify-between gap-3 no-print">
+            <button type="button" id="btn-prev" onclick="prevSlide()" class="px-4 sm:px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs sm:text-sm font-semibold text-slate-200 disabled:opacity-35 disabled:pointer-events-none transition">← Previous</button>
+            <div class="text-center"><span id="slide-counter" class="text-xs sm:text-sm font-semibold text-slate-300"></span></div>
+            <button type="button" id="btn-next" onclick="nextSlide()" class="px-4 sm:px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 disabled:opacity-35 disabled:pointer-events-none transition">Next →</button>
+        </nav>
+    </main>
+
+    <!-- All Slides Overview & Print View -->
+    <section id="deck-overview" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <div data-cover-only class="hidden print-slide mb-6 bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-5">
+            <img data-book-cover alt="How to Learn (Almost) Anything in 48 Hours Book Cover" class="w-24 sm:w-28 rounded-lg shadow-lg border border-slate-700/70 shrink-0">
+            <div class="text-center sm:text-left">
+                <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90">Tansel Ali</span>
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-0.5">How to Learn (Almost) Anything in 48 Hours</h2>
+                <p id="overview-subtitle" class="text-xs sm:text-sm text-slate-400 mt-1"></p>
+                <div id="overview-tags" class="hidden mt-2.5 flex flex-wrap justify-center sm:justify-start gap-1.5"></div>
+            </div>
+        </div>
+
+        <div class="mb-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 no-print">
+            <input type="text" id="search-input" oninput="renderOverview()" placeholder="Search across all slides..." class="flex-1 bg-slate-900 border border-slate-800 text-slate-200 placeholder-slate-500 text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+            <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 whitespace-nowrap transition">Print / Save PDF</button>
+        </div>
+        <div id="overview-container" class="space-y-8"></div>
+    </section>
+
+    <!-- Master Cheat Sheet View -->
+    <section id="cheat-sheet-view" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <div class="print-slide bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/40 space-y-8">
+            <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-800">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">One-Page Synthesis</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-slate-50 mt-1">Master Cheat Sheet</h2>
+                    <p class="text-sm text-slate-400 mt-1">How to Learn (Almost) Anything in 48 Hours — Tansel Ali</p>
+                </div>
+                <button type="button" onclick="window.print()" class="no-print px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">Print Cheat Sheet</button>
+            </div>
+            <div id="cheat-sheet-content" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
+    </section>
+
+    <!-- Full-Size Cover Lightbox Modal -->
+    <div id="cover-modal" onclick="closeCoverModal()" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="relative max-w-sm w-full" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeCoverModal()" aria-label="Close cover preview"
+                class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm font-bold flex items-center justify-center shadow-lg transition">✕</button>
+            <img data-book-cover alt="How to Learn (Almost) Anything in 48 Hours Book Cover" class="w-full rounded-xl shadow-2xl border border-slate-700/80 block">
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-800 border border-slate-700 text-slate-100 text-xs font-medium px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 no-print">Saved offline HTML deck</div>
+
+    <script>
+        const DOWNLOAD_FILENAME = "How-To-Learn-Almost-Anything-in-48-Hours-2x2-Study-Slides.html";
+        const BOOK_COVER = "data:image/webp;base64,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";
+        const BOOK_META = {
+  "title": "How to Learn (Almost) Anything in 48 Hours",
+  "author": "Tansel Ali",
+  "subtitle": "Shortcuts and brain hacks for learning new skills fast",
+  "description": "A practical disruption to rote learning by three-time Australian Memory Champion Tansel Ali. Learn foundational memory principles (SMASHIN SCOPE, Yellow Elephant Model), core mnemonics (Method of Loci, Mind Mapping, Speed Reading), number systems, and a 7-step framework to master exams, languages, speeches, music, and everyday skills fast.",
+  "slug": "How-To-Learn-Almost-Anything-in-48-Hours",
+  "tags": [
+    "Memory Techniques",
+    "Accelerated Learning",
+    "Study Skills",
+    "Mind Mapping",
+    "Speed Reading",
+    "Self-Improvement"
+  ],
+  "chapters": 14
+};
+        const BOOK_TAGS = [
+  "Memory Techniques",
+  "Accelerated Learning",
+  "Study Skills",
+  "Mind Mapping",
+  "Speed Reading",
+  "Self-Improvement"
+];
+        const MASTER_CHEAT_SHEET = {
+  "corePrinciples": [
+    "Imagination Over Rote Repetition: Words are processed on one side of the brain and images on the other — converting dry text into vivid, bizarre, multi-sensory stories encodes memories far faster than repeating words.",
+    "SMASHIN SCOPE (12 Visual Principles): Synaesthesia/Senses, Movement, Association, Sexuality/Self, Humour, Imagination, Numbers, Symbolism, Colour, Order, Positive Images, and Exaggeration turn static thoughts into unforgettable mental movies.",
+    "The Yellow Elephant Memory Model: Move every learning challenge through 4 steps — (1) identify the Abstract input, (2) convert it to an Image, (3) build a physical Association/story, and (4) adapt it for Communication to others.",
+    "Right Technique for the Right Job: Use Linking/Association for short lists, Method of Loci for ordered sequences, Major/Dominic Systems for numbers and cards, Mind Mapping for big-picture structure, and Speed Reading (Image Flow) for rapid comprehension.",
+    "Spaced Repetition & Practice: Memorisation stores data; practice builds understanding. Review after 1 hour, 1 day, 1 week, 1 month, 3 months, 6 months, and 1 year — then test in real-world conditions."
+  ],
+  "actionRules": [
+    "Follow the 48-Hour 7-Step Blueprint: Gather (3h) -> Strategy (2h) -> Organise (1h) -> Accountability (1h) -> Memorise in short bursts (30h) -> Spaced Review (1h) -> Real-world Practice (10h).",
+    "Share Your Goal Publicly: Accountability to friends, family, or social media prevents slacking off when motivation dips — Ali tweeted his Yellow Pages progress daily to finish 2,000+ ads in 24 days.",
+    "Always Use Physical Contact in Associations: Visualise two items physically colliding, shredding, or interacting rather than sitting passively side by side, which creates a weak link.",
+    "Learn Languages Through Phrases, Not Isolated Words: Master correct pronunciation and tones first, then memorise ~1,500 high-frequency phrases (25/day for 2 months = under 48 hours of study).",
+    "Use a Visual Guide & Image Flow When Reading: Run your finger or a pen underneath lines and group words into meaningful contextual phrases rather than reading word by word."
+  ],
+  "keyQuotes": [
+    "\"Nothing is impossible — the word itself says 'I'm possible'!\" — Audrey Hepburn",
+    "\"The great aim of education is not knowledge but action.\" — Herbert Spencer",
+    "\"Of all of our inventions for mass communication, pictures still speak the most universally understood language.\" — Walt Disney",
+    "\"Learning never exhausts the mind.\" — Leonardo da Vinci",
+    "\"Everything is practice.\" — Pelé"
+  ],
+  "commonTraps": [
+    "Overlapping Links in Chains: In Linking & Association, connect Item 1 only to Item 2 (never to Item 3) so you never lose sequence order.",
+    "Using the Wrong Technique Under Pressure: Attempting to use Method of Loci for random-order radio quizzes or unsequenced data slows recall — match the system to the test format.",
+    "Starting With Long Memorisation Sessions: Marathon sessions overwhelm the brain early on; begin with short, focused bursts (e.g., 25-minute Pomodoro blocks) and build endurance gradually.",
+    "Memorising Without Checking Pronunciation: Encoding the wrong sound or pitch (especially in tonal languages like Mandarin) locks in the wrong phrase accurately.",
+    "Death by PowerPoint: Flooding slides with dense text traps presentations at Step 1 (Abstract) of the Yellow Elephant Model — use keywords, mind maps, and visual narratives instead."
+  ]
+};
+        const SLIDES = [
+  {
+    "number": 1,
+    "title": "7-Step Guide to Learning Anything in 48 Hours",
+    "context": "Structured preparation, focused memorisation, spaced repetition, and real-world practice compress months of learning into 48 targeted hours.",
+    "chapterLearnings": [
+      "Front-Loaded Preparation (Steps 1–3, Up to 6h): Gather all resources (books, audio, apps, native speakers), choose the right memory strategy (e.g., Loci for lists, Mind Maps + SMASHIN SCOPE for concepts), and organise materials (e.g., a spreadsheet of 1,500 phrases) before memorising — eliminating friction ensures every study hour targets high-value input.",
+      "External Accountability (Step 4, Up to 1h): Share your learning commitment with a friend, family member, or public group — social accountability prevents procrastination because letting others down creates stronger motivational leverage than letting yourself down.",
+      "Short-Burst Memorisation (Step 5, Up to 30h): Begin with brief, manageable memorisation sessions rather than exhausting marathons — short intervals reduce cognitive strain, deliver quick wins, and let your brain scale capacity gradually.",
+      "Spaced Repetition Schedule (Step 6, Up to 1h): Review newly encoded material after 1 hour, 1 day, 1 week, 1 month, 3 months, 6 months, and 1 year — spaced retrieval interrupts forgetting and cements information into long-term memory.",
+      "Practice as the Feedback Loop (Step 7, Up to 10h): Apply what you memorised in real environments (such as speaking with native speakers) — memorisation stores information, while practice turns storage into true understanding and reveals gaps to re-memorise."
+    ],
+    "keyTakeaways": [
+      "The 48-hour budget splits deliberately: 7 hours planning/accountability, 30 hours memorisation, 1 hour review, and 10 hours real-world practice.",
+      "Never start memorising before organising materials to match your chosen technique.",
+      "Memorisation alone is not learning — real-world practice is where storage meets understanding.",
+      "Spaced repetition turns short-term recall into durable, long-term mastery."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "New Skill Sprint: Allocate 1 weekend day to Steps 1–3 (gather, strategise, organise) in a single spreadsheet before committing to daily 40-minute memorisation blocks.",
+      "Work Project: Pair with a colleague for weekly check-ins (Step 4) when upskilling on new software, then immediately run a live demo (Step 7) to surface gaps.",
+      "Exam Prep: Calendar your spaced repetition reviews (1h, 1d, 1w, 1m) the moment you finish encoding a chapter so review never gets skipped."
+    ],
+    "recallPrompt": "Which skill have you been delaying, and how would you allocate your first 7 hours (gather, strategise, organise, accountability) this week?"
+  },
+  {
+    "number": 2,
+    "title": "Ch. 1: Introduction",
+    "context": "Time is our only non-renewable resource, and replacing rote repetition with imaginative memory skills eliminates information overload and unlocks rapid learning.",
+    "chapterLearnings": [
+      "Information Overload vs. Brain Capacity: Constant bombardment from online feeds, courses, and work causes stress and anxiety — stress triggers forgetfulness and erodes confidence, which traditional rote learning only worsens.",
+      "Rote Learning Disruption: The book deliberately breaks from repetitive school habits after Tansel Ali memorised two Sydney Yellow Pages phone books in 24 days — proving the same brain hacks work for anyone, regardless of past grades, class, or background.",
+      "Universal Accessibility: High-speed learning does not require an elite degree or innate genius — leaders, athletes, and creators (like Elon Musk and LeBron James) rely on structured mental models, imagination, and the will to try.",
+      "Pushing Through Resistance: Like Muhammad Ali only counting sit-ups once they started to hurt, real growth happens when you persist past initial discomfort rather than avoiding failure."
+    ],
+    "keyTakeaways": [
+      "Make the most of now — delaying action keeps goals permanently in the future.",
+      "Your mind is far more capable than past school grades or labels suggest.",
+      "Failure is a prerequisite for building better learning systems, not a reason to quit.",
+      "Learning should feel exciting, imaginative, and fun rather than stressful."
+    ],
+    "proverbs": "\"Nothing is impossible — the word itself says 'I'm possible'!\" — Audrey Hepburn",
+    "application": [
+      "Daily Habit: Replace 15 minutes of passive scrolling with one deliberate skill-building action today instead of waiting for 'free time.'",
+      "Mindset Shift: Reframe one subject you labeled yourself 'bad at' as a skill you simply learned with the wrong (rote) method.",
+      "Work: When feeling overwhelmed by incoming data, pause and encode key takeaways visually instead of rereading the same emails repeatedly."
+    ],
+    "recallPrompt": "What is one personal goal you have put off because you felt you lacked the time or 'natural talent' — and what tiny step can you start right now?"
+  },
+  {
+    "number": 3,
+    "title": "Ch. 2: Memory Principles",
+    "context": "Imagination is the engine of memory: turning abstract words into vivid, multi-sensory visual stories creates stronger neural connections than rote repetition.",
+    "chapterLearnings": [
+      "Text vs. Movie Encoding: Words are processed on one side of the brain while images are processed on the other — movies hold attention without rewinding because they engage emotion, movement, and senses, whereas reading requires actively encoding text into mental imagery.",
+      "SMASHIN SCOPE (Tony Buzan & Vanda North): Twelve visual multipliers — Synaesthesia/Senses, Movement, Association, Sexuality/Self, Humour, Imagination, Numbers, Symbolism, Colour, Order, Positive Images, and Exaggeration — transform ordinary static pictures into bizarre, sticky mental stories in 30–60 seconds.",
+      "The Yellow Elephant Memory Model: A 4-step bridge for any memory problem — (1) spot the Abstract concept (no physical form, like names or quantum physics), (2) convert it to a concrete Image, (3) build a physical Association/story linking elements, and (4) adapt it for clear Communication to others.",
+      "Physical Connection Rule: Weak associations sit items passively side by side (a pen next to paper); strong associations make them collide, interact, or destroy each other (a pen shredding paper to pieces), triggering the brain's novelty detector."
+    ],
+    "keyTakeaways": [
+      "Logical, everyday images are easily forgotten; absurd, exaggerated, and emotional stories stick.",
+      "Abstract information (names, numbers, jargon) slips away until you translate it into a concrete image.",
+      "Using all senses (taste, smell, sound, touch) and movement turns static thoughts into memorable experiences.",
+      "Strong imagination boosts both memory retention and lateral problem-solving in meetings and sport."
+    ],
+    "proverbs": "\"Imagination is intelligence with an erection.\" — Victor Hugo; \"The secret of getting ahead is getting started.\" — Mark Twain",
+    "application": [
+      "Remembering Names: Convert an abstract name like 'Clare' into a rhyming image ('bear') and picture Clare physically interacting with the bear (e.g., claw hands or fur) rather than merely running away.",
+      "Active Listening: In conversations or lectures, convert spoken keywords into quick SMASHIN SCOPE mental images in real time instead of passively hearing words.",
+      "Problem Solving: Practise linking pairs of concrete + abstract words (e.g., 'toothpaste + hibernation') for 30 seconds daily to train creative lateral thinking."
+    ],
+    "recallPrompt": "Pick the last three abstract concepts or names you forgot — what exaggerated, multi-sensory SMASHIN SCOPE image would make each physically unforgettable?"
+  },
+  {
+    "number": 4,
+    "title": "Ch. 3: Memory Techniques",
+    "context": "Matching core mnemonics — Linking, Number Rhyme/Shape, Method of Loci, Mind Mapping, and Speed Reading — to the shape of your data makes recall fast and reliable.",
+    "chapterLearnings": [
+      "Linking & Association: Chain items sequentially by connecting Item 1 to Item 2, Item 2 to Item 3, and so on — keeping links strictly adjacent without overlapping (never link Item 1 to Item 3) preserves exact order for short lists and to-dos.",
+      "Number Rhyme & Number Shape Pegs: Fixed peg lists for 1–10 based on rhymes (1=gun, 2=shoe, 3=tree...) or visual shapes (1=candlestick, 2=swan, 3=trident...) — linking new items to pre-memorised pegs enables instant numbered recall in under 2 minutes.",
+      "Method of Loci (Memory Palace): Anchor items sequentially along familiar physical locations (front door -> bed -> shower -> sink -> cupboard) — because spatial memory is virtually limitless, Ali maintains over 300 locations just on one street walk.",
+      "Mind Mapping (Tony Buzan): Organise non-linear thoughts on one page with a central topic, clockwise thick branches starting at 1 o'clock, subheadings, colour, and images — revealing direct and tangential relationships at a glance for notes, essays, and speeches.",
+      "Speed Reading (Visual Guide + Image Flow): Running a finger or pen under text prevents regressive rereading, while Image Flow groups words into meaningful contextual phrases — e.g., (The quick brown fox) (jumps over) (the lazy dog) — tripling processing speed while improving comprehension."
+    ],
+    "keyTakeaways": [
+      "Use phonetic sound-alike triggers when a word (like 'kaleidoscope') is hard to picture directly (e.g., 'calendar').",
+      "Method of Loci is ideal for long, ordered lists because one weak link does not break the rest of the chain.",
+      "Mind maps externalise scattered thinking onto a single scannable canvas without needing expensive software.",
+      "Speed reading works because the brain visualises grouped phrase contexts far faster than individual words."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Daily Errands: Link your 5–10 item to-do list or grocery run into a single absurd 60-second story so you never leave home without your keys or list.",
+      "Presentations & Essays: Build a one-page hand-drawn mind map with time estimates on each branch before opening PowerPoint or writing a draft.",
+      "Reading Backlog: Use a pen as a pacer underneath every line of your next non-fiction article or email report and read in contextual phrase chunks."
+    ],
+    "recallPrompt": "Which 5-to-10-stop route in your home or commute can you turn into your first permanent Method of Loci palace right now?"
+  },
+  {
+    "number": 5,
+    "title": "Ch. 4: Advanced Memory Techniques",
+    "context": "Phonetic and person-action coding systems turn slippery strings of digits and playing cards into vivid, retrievable images and stories.",
+    "chapterLearnings": [
+      "The Major System: Maps digits 0–9 to consonant sounds (ignoring vowels and 'y'): 0=s/z, 1=t/d, 2=n, 3=m, 4=r, 5=l, 6=sh/j/ch/dg, 7=k/g/ck, 8=f/v/ph/gh, 9=p/b — pairing digits builds concrete words (e.g., 32=man, 77=cake, 86=fish, 09=soap) that link easily into stories.",
+      "Major System + Method of Loci: Store 2 digits (or more) per physical location to recall 20+ digit sequences reliably — keeping a quick reference chart nearby removes the need to memorise the code before starting.",
+      "Playing Card Encoding: Assign each of the 52 cards a consistent Major-based image (suit initial + rank sound, e.g., Ace of Spades = seat, 7 of Clubs = cake, King of Diamonds = diamond) — placing cards along 52 loci enables full-deck memorisation.",
+      "The Dominic System (Dominic O'Brien): Maps digits 0–9 to letters (0=O, 1=A, 2=B, 3=C, 4=D, 5=E, 6=S, 7=G, 8=H, 9=N) so every 2-digit pair becomes a Person (initials) or an Action — alternating Person + Action lets 4 digits fuse into one compact scene per location (e.g., 92 59 = Napoleon Bonaparte acting on stage)."
+    ],
+    "keyTakeaways": [
+      "You do not need to memorise the Major or Dominic code on day one — keep a cheat sheet handy and fluency builds automatically.",
+      "Exact sequence matters: mixing up two images in a number story produces the wrong digits on recall.",
+      "Building a spreadsheet of People and Actions supercharges speed with the Dominic System.",
+      "Combining a coding system with Method of Loci scales effortlessly from 10 cards to a full 52-card deck."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Work & Security: Encode important reference numbers, confirmation codes, or client IDs into quick 2-digit Major words.",
+      "Personal Memory: Build your personal 00–99 Dominic table of memorable celebrities, friends, and signature actions inside a simple spreadsheet.",
+      "Mental Fitness: Practise encoding 10 random playing cards across 10 rooms in your house, aiming to expand to 20 and then 52."
+    ],
+    "recallPrompt": "Using the Major System (9=p/b, 2=n, 7=k/g, 3=m), what single vivid image can you create for the last four digits of your own phone number?"
+  },
+  {
+    "number": 6,
+    "title": "Ch. 5: Plan, then Act",
+    "context": "Knowing memory techniques means nothing without discipline, emotional passion, focused planning, accountability, and consistent daily habits.",
+    "chapterLearnings": [
+      "Six Goal-Failure Traps: People abandon goals due to lack of discipline, fading passion, lack of focus (overwhelm), lack of accountability, feeling 'too busy', or getting caught in negative self-talk — naming the exact barrier makes it solvable.",
+      "The 6-Step Memory Coaching Formula: (1) Problem Solving (identify barriers), (2) Program Development (map Knowledge, Skills, Resources), (3) Goal Setting (add a 'How will it feel?' column to ignite emotion), (4) Action Plan, (5) Habit Plan, and (6) Ongoing Support & Review.",
+      "Emotional Vision & Pomodoro Execution: Attaching visceral feeling to a goal turns a dry to-do list into fierce motivation, while 25-minute Pomodoro work blocks with short breaks reclaim focus from daily distractions.",
+      "Case Study — Sydney Yellow Pages (2,000+ Ads in 24 Days): Ali skipped Method of Loci (too slow, insufficient loci, random testing) in favour of SMASHIN SCOPE + Major System + basic Linking — averaging 60 ads/hour (reviewed 4 times), tweeting daily for accountability, and finishing by day 18 with 6 days left to double speed to 120 ads/hour."
+    ],
+    "keyTakeaways": [
+      "Write goals down and place them where you see them daily so they stay top of mind.",
+      "Without an emotional connection ('How will it feel?'), goals remain joyless tasks.",
+      "Plan tomorrow the night before to eliminate time-wasting distractions.",
+      "Using the wrong memory technique on the wrong test (like Ali's early 1116 SEN radio stumble: 3/10 words) exposes gaps fast — adapt strategy to context."
+    ],
+    "proverbs": "\"The great aim of education is not knowledge but action.\" — Herbert Spencer",
+    "application": [
+      "Goal Planning: Create a 5-column table (Goal | How will it feel? | Knowledge | Skills | Resources) for your #1 learning target this quarter.",
+      "Time Management: Schedule two distraction-free 25-minute Pomodoro blocks from the night before dedicated purely to your learning goal.",
+      "Accountability: Post a daily progress update to a friend, study partner, or private group — start today rather than waiting for Monday or January 1."
+    ],
+    "recallPrompt": "Which of the six goal-failure traps derails you most often, and how will you attach an emotional 'How will it feel?' trigger to your next learning goal?"
+  },
+  {
+    "number": 7,
+    "title": "Ch. 6: Everyday Memory",
+    "context": "Simple visual triggers and number stories solve daily friction — from lost keys and parked cars to passwords, PINs, names, and workplace stress.",
+    "chapterLearnings": [
+      "3-Step Object Recall (Keys & Errands): Visualise putting the item down (exaggerate size/sound), physically Associate it with the surface (giant keys snapping the table in half), then trigger Recall either consciously or accidentally when walking past the table.",
+      "Exit Trigger Points: To never forget essentials (keys, phone, charger, contracts), link every item directly to your front door, car seat, or shoes right as you leave — the door itself becomes your automatic checklist.",
+      "Passwords, PINs & Credit Cards: Use the Yellow Elephant Model to convert abstract alphanumeric logins into a story anchored to the website — distinguish lowercase letters (small/faint images) from uppercase (large/bold images), and encode PINs, card digits, expiry dates, and CVVs with Major/Dominic words.",
+      "Mindful Stress-Relief Visualisation: Applying SMASHIN SCOPE (warm sun, cool water, soft sand, ocean sounds) shifts your brain into the present moment, breaking anxious thought loops quickly."
+    ],
+    "keyTakeaways": [
+      "When remembering where you parked, never associate your car with another parked car — it may leave before you return.",
+      "For shopping lists over 20 items, switch from Linking to Method of Loci so one forgotten link does not break the chain.",
+      "Exaggerate one distinctive physical feature of a new person's face before linking their name image (e.g., Bruce Lee kicking a bald man named Bruce).",
+      "Daily brain exercises protect cognitive sharpness as dementia rates rise globally."
+    ],
+    "proverbs": "\"You never realise what a good memory you have until you try to forget something.\" — Franklin P. Jones",
+    "application": [
+      "Morning Routine: Link tomorrow's must-bring items directly to your front door handle before going to sleep.",
+      "Digital Security: Ditch the 25 worst passwords (like '123456' or 'qwerty') and encode one unique random password with small/large visual cues.",
+      "Stress Reset: When feeling tense at work, close your eyes for 2 minutes and build a vivid 5-sense SMASHIN SCOPE beach or nature scene."
+    ],
+    "recallPrompt": "What everyday annoyance (keys, parking spot, names, or passwords) costs you the most frustration — and what visual trigger will you install for it today?"
+  },
+  {
+    "number": 8,
+    "title": "Ch. 7: Study Techniques",
+    "context": "Whole-brain studying replaces exhausting overnight cramming with visual formula stories, mind-mapped essays, and condensed one-page summaries.",
+    "chapterLearnings": [
+      "Self-Aware Motivation: Knowing why you are studying — and picking topics you genuinely want to learn alongside required coursework — lowers resistance and turns dry material into an engaging Yellow Elephant conversion exercise.",
+      "Visual Math Formulas: Replace abstract operators with fixed actions/images (e.g., multiplication = 'jump', division = 'separating', sin = 'sign', cos = 'cos lettuce', hypotenuse = 'hippopotamus', x = 'xylophone') — chaining them into mini-stories locks in geometry, trigonometry, and the quadratic formula fast.",
+      "Mind-Mapped Essay Writing: Turn any essay prompt into a branching skeleton (Introduction, Body explanations/examples/critiques, Conclusion) — once the skeleton is visible, you can fill in any branch non-chronologically and bolt in authoritative quotes and facts.",
+      "Condensing Dense Subjects (Rocket Science Example): Multi-page technical text (like NASA's 4 forces on a rocket) compresses cleanly into a single colour-coded mind map showing vector quantities, interactions, and differences at a glance."
+    ],
+    "keyTakeaways": [
+      "Rote repetition and overnight cramming trigger stress and rapid forgetting.",
+      "Maths feels hard because it is an abstract language — translating symbols into stories bridges understanding.",
+      "You do not have to write an essay from start to finish in order once your mind-map skeleton is built.",
+      "Social learning accelerates comprehension — study and quiz with peers whenever possible."
+    ],
+    "proverbs": "\"The whole purpose of education is to turn mirrors into windows.\" — Sydney J. Harris",
+    "application": [
+      "Exam Prep: Take one dense textbook chapter and condense it onto a single A4 mind map instead of highlighting paragraphs.",
+      "Technical Formulas: Pick your 3 most-forgotten formulas or acronyms and create one reusable image for every symbol.",
+      "Report Writing: Draft your next work report or proposal as a 4-branch mind map first, filling in the easiest sections before the introduction."
+    ],
+    "recallPrompt": "Which dense chapter, report, or formula could you convert into a single-page mind map or visual story this week?"
+  },
+  {
+    "number": 9,
+    "title": "Ch. 8: Speaking to an Audience",
+    "context": "Great presentations move past Step 1 (Abstract text) of the Yellow Elephant Model into memorable keywords, imagery, mind maps, and human delivery.",
+    "chapterLearnings": [
+      "7-Step Speech Preparation: (1) Know your audience (size, demographics, expectations), (2) Distill your key message into one simple sentence, (3) Mind-map the structure, (4) Estimate section timing, (5) Rehearse aloud (mirror/video/friends), (6) Deliver naturally using keyword triggers rather than word-for-word scripts, and (7) Gather feedback and reflect.",
+      "Keyword Delivery vs. Robotic Memorisation: Memorising an entire speech verbatim makes speakers sound robotic and vulnerable to disruptions (hecklers, tech glitches) — anchoring to visual keywords lets you stay adaptable, human, and trustworthy.",
+      "Escaping 'Death by PowerPoint': Wall-of-text slides trap audiences in Abstract processing — replacing dense prose (like Strunk & White's rules) with a structured mind map or narrative illustration transforms dry information into Step 2 (Image) clarity.",
+      "Audience-Centred Adaptation: What makes a memory story funny or vivid in your own head (Steps 1–3 of Yellow Elephant) may not suit an audience — Step 4 (Communication) requires tailoring visuals and clarity to the listener."
+    ],
+    "keyTakeaways": [
+      "If you cannot state your core message in one clear sentence, simplify your talk.",
+      "Always rehearse timing and body language before stepping onto a stage or call.",
+      "Post-speech reflection and outside feedback turn every talk into an upgrade for the next one.",
+      "Visual mind maps and narrative sketches beat text-heavy slides every time."
+    ],
+    "proverbs": "\"Of all of our inventions for mass communication, pictures still speak the most universally understood language.\" — Walt Disney",
+    "application": [
+      "Meetings: Write your single one-sentence key message at the top of your notes before presenting any project update.",
+      "Slide Design: Replace your next bullet-heavy slide deck with a clean visual mind map or simple narrative diagram.",
+      "Confidence: Memorise 5–7 keyword triggers along a familiar room's Method of Loci so you can speak naturally without staring at cue cards."
+    ],
+    "recallPrompt": "Think of your next presentation or tough conversation — what is its single one-sentence key message, and what 5 visual keywords unlock it?"
+  },
+  {
+    "number": 10,
+    "title": "Ch. 9: Learning Languages",
+    "context": "Memorising high-frequency phrases with accurate pronunciation and vivid stories gets you speaking a new language in months — under 48 hours of total study.",
+    "chapterLearnings": [
+      "Phrases Over Isolated Words: Just as children learn their mother tongue through context ('Come here', 'How are you?'), memorising whole phrases lets you speak immediately without translating grammar word by word.",
+      "Pronunciation & Tones First: Always lock in phonetics and pitch before creating phrase stories — in tonal languages like Mandarin (5 tones: flat, rising, dipping, falling, neutral), encoding the wrong tone permanently memorises the wrong meaning.",
+      "Sound-Alike Phrase Association: Apply the Yellow Elephant Model to translate foreign sounds into English imagery — e.g., Mandarin 'Nǐ hǎo ma' (How are you?) becomes hitting your 'knee', your 'ma' asking 'How?' — slashing repetition from 100+ drills down to 3–4 visual reviews.",
+      "The 1,500-Phrase Formula: Mastering 1,500 core phrases gives functional conversational fluency — learning 25 phrases a day in 40 minutes takes 2 months (40 hours total, under the 48-hour threshold), or 17 phrases a day for 3 months."
+    ],
+    "keyTakeaways": [
+      "Avoid thinking a language is 'too hard' before testing structured techniques — some rules (like Mandarin principles) are simpler than English.",
+      "Exact word-to-image matches are unnecessary; even triggering the first syllable or letter often unlocks the whole phrase.",
+      "Always practise with a native speaker early so you catch pronunciation mistakes before locking them in.",
+      "Visualise the emotional payoff of conversing fluently to sustain daily momentum."
+    ],
+    "proverbs": "\"Learning never exhausts the mind.\" — Leonardo da Vinci",
+    "application": [
+      "Daily 40-Minute Sprint: Spend 40 minutes a day encoding 25 practical phrases from a Wikitravel or Dig Mandarin list in a spreadsheet.",
+      "Travel Prep: Master 5–10 polite essentials ('thank you', 'speak slowly', 'where is...') in your destination's language using SMASHIN SCOPE stories before departing.",
+      "Feedback Loop: Book a short chat with a native speaker or language exchange partner each week to test your memorised phrases aloud."
+    ],
+    "recallPrompt": "Which language would excite you most to speak, and what 3 essential everyday phrases can you encode with sound-alike images today?"
+  },
+  {
+    "number": 11,
+    "title": "Ch. 10: Music",
+    "context": "Memorising tablature, scales, and chord-note sequences with number systems and word stories frees your fingers to focus purely on muscle memory.",
+    "chapterLearnings": [
+      "Guitar Tablature + Major System: Guitar tabs map exact fret numbers across 6 strings (thickest low E to thinnest high E) — converting fret sequences (e.g., Für Elise's 12-11-12-11-12-7-10-8-5) into Major words (Tin-Toad-Tin-Toad-Tin-Key-Toes-Woof-Lie) lets you memorise melodies and scales before touching the fretboard.",
+      "Scales in 3-Digit Chunks: Grouping fret positions into 3-digit Major words (e.g., 357=milk, 457=relic, 568=leech-off) compresses full scale patterns (like C Ionian) into one quick imaginative scene.",
+      "Keyboard Note Chunking: Group song letter-notes into 3–4 letter words (e.g., 'You Are My Sunshine': CFG = cafe good, AAA = AAA batteries, GAFF = mistake, FGA = fog around) and link them into a sequential story.",
+      "Cognitive & Motor Benefits: Separating mental note-memorisation from physical practice accelerates muscle memory — and learning to play an instrument actively grows brain connectivity, fine motor skills, and broader academic performance."
+    ],
+    "keyTakeaways": [
+      "You do not need deep music theory to start playing simple songs via tablature or lettered keys.",
+      "Self-taught legends (Jimi Hendrix, Prince, Keith Richards, Eddie Van Halen) prove consistent hands-on practice goes a long way.",
+      "Memorise the sequence mentally first so practice time goes 100% into finger placement and rhythm.",
+      "Free online platforms (YouTube, Virtual Piano, GuitarMasterClass, Ultimate Guitar) remove cost barriers."
+    ],
+    "proverbs": "\"One good thing about music — when it hits you, you feel no pain.\" — Bob Marley",
+    "application": [
+      "Beginner Practice: Pick one simple melody you love, chunk the first 8–12 notes into 3-letter words or Major words, and build a 30-second story.",
+      "Fretboard Warm-Up: Use a plectrum to pluck random frets for 5 minutes a day purely to build finger coordination and comfort.",
+      "Skill Stack: Pair mental rehearsal (reciting your note story away from the instrument) with 15 minutes of daily physical muscle-memory drills."
+    ],
+    "recallPrompt": "What is one simple song you would love to play on guitar or keyboard, and how can you chunk its opening notes into a short memorable story?"
+  },
+  {
+    "number": 12,
+    "title": "Ch. 11: Knowing More About... Everything",
+    "context": "Systemised association lets you rapidly store capitals, trivia, famous quotes, and complex sports statistics in long-term memory.",
+    "chapterLearnings": [
+      "3 Diagnostic Questions: Before memorising any dataset, ask (1) What knowledge am I trying to acquire? (2) How many pieces of information are there? and (3) Which technique fits best?",
+      "Capitals & Trivia via Direct Linking: Pair country + capital (e.g., Morocco + Rabat = eating rabbit stew in Morocco) or quiz keyword + answer (male swan + cob = eating corn on the cob) into one tight, humorous image.",
+      "Memorising Quotes + Attribution: Break key phrases into sequential images, link them, and physically attach an image representing the author's name (e.g., A. P. J. Abdul Kalam = pyjamas singing Paula Abdul) so you recall both quote and speaker.",
+      "Multi-Variable Sports Statistics: Encode up to 11 data points per match (day, date, teams, score, scorers, minutes) into a single flowing Major/Dominic story — or encode individual player stats (kicks, handballs, marks, tackles) right behind an image of the player's name."
+    ],
+    "keyTakeaways": [
+      "For abstract country or city names, amplify imagery with SMASHIN SCOPE or personal friends' names (e.g., Gabriel for Gabon).",
+      "One cohesive story can bind an entire row of multi-column statistics effortlessly.",
+      "Always scale detail to what you actually need (e.g., just teams and score vs. full minute-by-minute stats).",
+      "Testing yourself by sharing facts with friends verifies recall and keeps learning fun."
+    ],
+    "proverbs": "\"Without knowledge action is useless, and knowledge without action is futile.\" — Abu Bakr Siddiq (ra)",
+    "application": [
+      "Networking & Culture: Memorise 10 key capitals, greetings, or local trivia facts before visiting a new country or meeting international clients.",
+      "Work Data: Encode key quarterly KPIs, product specs, or historical milestones using Linking + Major words so you recall numbers effortlessly in meetings.",
+      "Public Speaking: Memorise 3 inspiring quotes with exact author attribution to open and close presentations cleanly."
+    ],
+    "recallPrompt": "Pick one set of facts useful for your career or hobbies (e.g., KPIs, client names, history dates, or quotes) — which technique will you use to encode the first 10 items?"
+  },
+  {
+    "number": 13,
+    "title": "Ch. 12: Become a Memory Athlete",
+    "context": "Competitive memory training pushes ordinary people to extraordinary focus, discipline, and recall speeds that supercharge everyday performance.",
+    "chapterLearnings": [
+      "10 Events of the World Memory Championships: Held over 3 days — Names & Faces, Binary Numbers, One-Hour Numbers, Abstract Images, Speed Numbers, Historic/Future Dates, One-Hour Cards, Random Words, Spoken Numbers, and Speed Cards (record at writing: 20.44 seconds by Simon Reinhard).",
+      "Chunking Density Advantage: In Speed Numbers (40 digits/row), storing 2 digits per location forces 20 fragile micro-stories, whereas storing 4 digits (or 6–10 digits in 1-hour events) compresses each row into fewer, richer storylines with lower error risk.",
+      "Unified Principle of Memory & Speed Reading: Both skills execute the exact same brain operation — converting abstract symbols into grouped visual stories — proving that richer chunks produce stronger, faster recall.",
+      "Structured Competition Training: Practise with timed blocks (e.g., 20 min memorise / 10 min review for 1-hour events; zero-review 5-min sprints for speed numbers; binary grouped in 3-bit octal pairs 000–111)."
+    ],
+    "keyTakeaways": [
+      "Memory championships are full of ordinary people applying above-average effort and smart systems.",
+      "Packing more connected information into a single location creates meaning and slashes mistake rates.",
+      "Never memorise for one solid hour without breaks — fatigue erases recall.",
+      "Training like a mental athlete builds transferable skills: focus, self-discipline, accountability, and time management."
+    ],
+    "proverbs": "\"The healthiest competition occurs when average people win by putting in above-average effort.\" — Colin Powell",
+    "application": [
+      "Names & Faces Drill: Practice with 10 LinkedIn or directory profiles, timing both encoding and photo-only recall.",
+      "Error-Proofing Habit: Alternate 10–20 minute memorisation bursts with brief review sweeps instead of pushing straight through fatigue.",
+      "Chunk Upgrade: Move from 2-digit Major words to 4-digit Dominic Person+Action pairs inside your everyday Method of Loci."
+    ],
+    "recallPrompt": "Which one timed memory-athlete drill (names/faces, random words, or speed numbers) will you try this week as a 10-minute brain workout?"
+  },
+  {
+    "number": 14,
+    "title": "Put Your Memory to Work",
+    "context": "Memory is not the enemy of creativity or critical thinking — it is the foundational playground that makes expertise and fast problem-solving possible.",
+    "chapterLearnings": [
+      "The False Dichotomy in Education (Daniel Kilov): Critiquing fact-based learning in favour of '21st-century thinking skills' ignores cognitive science — Herbert Simon's Nobel-winning chess studies proved expert reasoning relies on vast memory banks of stored board patterns, not raw IQ alone.",
+      "Ancient Art of Memory: Practised since 500 BC by thinkers like Thomas Aquinas, Francis Bacon, and René Descartes — in Greek mythology, Mnemosyne (memory) is literally the mother of the Muses (creativity).",
+      "Active Skill Benchmarks: Measure your reading speed with the 1,038-word WPM test (1,038 ÷ minutes read), practise freehand narrative illustration (Chris Argyris's 'Skilled Incompetence' essay), and expand global fluency with greetings and phrases across 40+ languages.",
+      "Graduated Mastery Challenges: Push your toolbox forward with real milestones — mind-map a magazine, read a 300-page book in 3 hours, remember 20 new names, deliver a 20-minute note-free speech, learn 1,500 language phrases, or pick up a new instrument in under 48 hours."
+    ],
+    "keyTakeaways": [
+      "You cannot think critically about a field without storing a rich body of background knowledge in memory.",
+      "Baseline your current reading speed (WPM) before practising Image Flow so you can track real gains.",
+      "Freehand narrative sketches offer a powerful visual alternative to linear notes and mind maps.",
+      "Practising with a friend turns solo drills into motivating, memorable challenges."
+    ],
+    "proverbs": "\"Everything is practice.\" — Pelé",
+    "application": [
+      "Speed Reading Baseline: Time yourself reading one 1,000-word article today, calculate your WPM, then re-test after 2 weeks of finger-guided Image Flow.",
+      "Narrative Sketching: Summarise one work article using simple hand-drawn comic panels instead of bullet notes.",
+      "48-Hour Challenge: Commit to one signature challenge from the book (e.g., 20-minute note-free talk or 50 phone numbers) with a friend holding you accountable."
+    ],
+    "recallPrompt": "Which single flagship challenge from the final section will you commit to completing in the next 30 days — and who will hold you accountable?"
+  }
+];
+
+        const HAS_COVER = Boolean(BOOK_COVER && BOOK_COVER.startsWith('data:image/'));
+        // activeView: 'slide' | 'overview' | 'cheatsheet'
+        let currentIndex = 0, layoutMode = 'grid', focusedBoxIndex = 0, activeView = 'slide';
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatRichItem(raw) {
+            const text = String(raw ?? '');
+            const match = text.match(/^((?:\[[^\]]{1,24}\]\s*)?[^:\n—]{2,60}?)(:\s|\s—\s)([\s\S]+)$/);
+            if (match && match[1].trim().split(/\s+/).length <= 8) {
+                return `<strong class="font-semibold text-slate-100">${escapeHtml(match[1].trim())}${escapeHtml(match[2])}</strong>${escapeHtml(match[3])}`;
+            }
+            return escapeHtml(text);
+        }
+
+        function getLearnings(s) {
+            return Array.isArray(s.chapterLearnings) ? s.chapterLearnings : (Array.isArray(s.whatToLearn) ? s.whatToLearn : []);
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isLight = html.classList.toggle('light');
+            html.classList.toggle('dark', !isLight);
+            const sun = document.getElementById('icon-sun');
+            const moon = document.getElementById('icon-moon');
+            const btn = document.getElementById('btn-theme-toggle');
+            if (sun && moon) {
+                sun.classList.toggle('hidden', isLight);
+                moon.classList.toggle('hidden', !isLight);
+            }
+            if (btn) btn.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+        }
+
+        function init() {
+            const subtitleEl = document.getElementById('cover-subtitle');
+            if (subtitleEl && !subtitleEl.textContent.trim()) subtitleEl.classList.add('hidden');
+            const countEl = document.getElementById('cover-chapter-count');
+            if (countEl) countEl.textContent = `${SLIDES.length} Chapters`;
+            const overviewSub = document.getElementById('overview-subtitle');
+            if (overviewSub) overviewSub.textContent = `Complete ${SLIDES.length}-Chapter 2×2 Study Slide Deck`;
+
+            const tags = (Array.isArray(BOOK_TAGS) && BOOK_TAGS.length > 0)
+                ? BOOK_TAGS
+                : (BOOK_META && Array.isArray(BOOK_META.tags) ? BOOK_META.tags : []);
+            if (tags.length > 0) {
+                const tagHtml = tags.map(tag => `<span class="px-2.5 py-1 rounded-full bg-slate-950/70 border border-slate-700/80 text-[11px] font-medium text-indigo-300">${escapeHtml(tag)}</span>`).join('');
+                ['cover-tags', 'overview-tags'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) { el.innerHTML = tagHtml; el.classList.remove('hidden'); }
+                });
+            }
+
+            if (HAS_COVER) {
+                document.querySelectorAll('img[data-book-cover]').forEach(img => { img.src = BOOK_COVER; });
+                document.querySelectorAll('[data-cover-only]').forEach(el => { el.classList.remove('hidden'); });
+                const fav = document.getElementById('favicon');
+                if (fav) fav.href = BOOK_COVER;
+            }
+
+            const select = document.getElementById('chapter-select');
+            const coverTitle = (BOOK_META && BOOK_META.title) ? BOOK_META.title : 'How to Learn (Almost) Anything in 48 Hours';
+            const coverOpt = HAS_COVER ? `<option value="0">Cover: ${escapeHtml(coverTitle)}</option>` : '';
+            const offset = HAS_COVER ? 1 : 0;
+            select.innerHTML = coverOpt +
+                SLIDES.map((s, i) => `<option value="${i + offset}">Slide ${String(s.number).padStart(2, '0')}: ${escapeHtml(s.title)}</option>`).join('');
+            renderSlide();
+            renderOverview();
+            renderCheatSheet();
+            setupTouchSwipe();
+        }
+
+        function totalPositions() { return HAS_COVER ? SLIDES.length + 1 : SLIDES.length; }
+
+        function renderSlide() {
+            const coverEl = document.getElementById('cover-slide');
+            const canvas = document.getElementById('slide-canvas');
+            const layoutGroup = document.getElementById('layout-toggle-group');
+            const total = totalPositions();
+
+            document.getElementById('chapter-select').value = currentIndex;
+            document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+            document.getElementById('btn-prev').disabled = currentIndex === 0;
+            document.getElementById('btn-next').disabled = currentIndex === total - 1;
+
+            if (HAS_COVER && currentIndex === 0) {
+                coverEl.classList.remove('hidden');
+                coverEl.classList.remove('slide-enter'); void coverEl.offsetWidth; coverEl.classList.add('slide-enter');
+                canvas.classList.add('hidden');
+                layoutGroup.classList.add('hidden');
+                document.getElementById('slide-counter').textContent = `Cover • ${SLIDES.length} Chapters`;
+                return;
+            }
+
+            coverEl.classList.add('hidden');
+            canvas.classList.remove('hidden');
+            if (activeView === 'slide') layoutGroup.classList.remove('hidden');
+
+            const s = SLIDES[HAS_COVER ? currentIndex - 1 : currentIndex];
+            canvas.classList.remove('slide-enter'); void canvas.offsetWidth; canvas.classList.add('slide-enter');
+            document.getElementById('slide-badge').textContent = `Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}`;
+            document.getElementById('slide-counter').textContent = `Slide ${s.number} of ${SLIDES.length}`;
+            document.getElementById('slide-title').textContent = s.title;
+            document.getElementById('slide-context').textContent = `"${s.context}"`;
+            document.getElementById('box-learn').innerHTML = getLearnings(s).map(item => `<li>${formatRichItem(item)}</li>`).join('');
+            document.getElementById('box-takeaways').innerHTML = s.keyTakeaways.map(item => `<li>${formatRichItem(item)}</li>`).join('');
+            const proverbsEl = document.getElementById('box-proverbs');
+            proverbsEl.innerHTML = s.proverbs === "None found in this chapter."
+                ? `<p class="italic text-slate-500">${escapeHtml(s.proverbs)}</p>`
+                : `<blockquote class="pl-3.5 border-l-2 border-indigo-500/70 font-serif italic text-slate-100">${escapeHtml(s.proverbs)}</blockquote>`;
+            document.getElementById('box-application').innerHTML = s.application.map(item => `<li>${formatRichItem(item)}</li>`).join('');
+
+            const recallWrap = document.getElementById('recall-container');
+            const recallEl = document.getElementById('slide-recall');
+            if (s.recallPrompt && s.recallPrompt.trim()) {
+                recallEl.textContent = s.recallPrompt;
+                recallWrap.classList.remove('hidden');
+            } else {
+                recallWrap.classList.add('hidden');
+            }
+            applyLayoutMode();
+        }
+
+        function setLayoutMode(mode) {
+            layoutMode = mode;
+            document.getElementById('btn-layout-grid').className = mode === 'grid' ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition" : "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+            document.getElementById('btn-layout-focus').className = mode === 'focus' ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition" : "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+            applyLayoutMode();
+        }
+        function selectFocusBox(boxIdx) { focusedBoxIndex = boxIdx; applyLayoutMode(); }
+        function applyLayoutMode() {
+            const grid = document.getElementById('bento-grid'), focusTabs = document.getElementById('focus-tabs');
+            if (layoutMode === 'grid') {
+                focusTabs.classList.add('hidden');
+                grid.className = "grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5";
+                for (let i = 0; i < 4; i++) {
+                    const box = document.getElementById(`box-${i}`);
+                    box.classList.remove('hidden', 'p-6', 'sm:p-8'); box.classList.add('p-5', 'sm:p-6');
+                }
+            } else {
+                focusTabs.classList.remove('hidden');
+                grid.className = "grid grid-cols-1 gap-4";
+                for (let i = 0; i < 4; i++) {
+                    const box = document.getElementById(`box-${i}`), tab = document.getElementById(`ftab-${i}`);
+                    if (i === focusedBoxIndex) {
+                        box.classList.remove('hidden', 'p-5', 'sm:p-6'); box.classList.add('p-6', 'sm:p-8');
+                        tab.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm transition";
+                    } else {
+                        box.classList.add('hidden');
+                        tab.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-400 hover:text-slate-200 transition";
+                    }
+                }
+            }
+        }
+
+        function setView(view) {
+            activeView = view;
+            document.getElementById('slide-view').classList.toggle('hidden', view !== 'slide');
+            document.getElementById('deck-overview').classList.toggle('hidden', view !== 'overview');
+            document.getElementById('cheat-sheet-view').classList.toggle('hidden', view !== 'cheatsheet');
+            document.getElementById('layout-toggle-group').classList.toggle('hidden', view !== 'slide' || (HAS_COVER && currentIndex === 0));
+
+            const btnOverview = document.getElementById('btn-view-mode');
+            btnOverview.textContent = view === 'overview' ? 'Slide View' : 'All Slides';
+            btnOverview.className = view === 'overview'
+                ? "px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition"
+                : "px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition";
+
+            const btnCheat = document.getElementById('btn-cheat-sheet');
+            btnCheat.className = view === 'cheatsheet'
+                ? "px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition"
+                : "px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition";
+        }
+        function toggleOverview() { setView(activeView === 'overview' ? 'slide' : 'overview'); }
+        function toggleCheatSheet() { setView(activeView === 'cheatsheet' ? 'slide' : 'cheatsheet'); }
+        function goToSlide(idx) { currentIndex = parseInt(idx, 10); if (activeView !== 'slide') setView('slide'); renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        function nextSlide() { if (currentIndex < totalPositions() - 1) { currentIndex++; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        function prevSlide() { if (currentIndex > 0) { currentIndex--; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        function openCoverModal() { if (HAS_COVER) document.getElementById('cover-modal').classList.remove('hidden'); }
+        function closeCoverModal() { document.getElementById('cover-modal').classList.add('hidden'); }
+
+        function renderOverview() {
+            const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+            const container = document.getElementById('overview-container');
+            const filtered = SLIDES.filter(s => !query || [s.title, s.context, s.proverbs, s.recallPrompt || '', ...getLearnings(s), ...s.keyTakeaways, ...s.application].join(' ').toLowerCase().includes(query));
+            const offset = HAS_COVER ? 0 : -1;
+            container.innerHTML = filtered.length ? filtered.map(s => `
+                <section class="print-slide bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-8 shadow-lg">
+                    <div class="pb-4 mb-5 border-b border-slate-800 flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}</span>
+                            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-1">${escapeHtml(s.title)}</h2>
+                            <p class="mt-2 text-sm text-amber-200/90 font-serif italic">"${escapeHtml(s.context)}"</p>
+                        </div>
+                        <button type="button" onclick="goToSlide(${s.number + offset})" class="no-print px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition">Open Slide</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">1. Chapter Learnings</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400">${getLearnings(s).map(i => `<li>${formatRichItem(i)}</li>`).join('')}</ul>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">2. Key Takeaways</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.keyTakeaways.map(i => `<li>${formatRichItem(i)}</li>`).join('')}</ul>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">3. Proverbs &amp; Notable Sayings</h3>
+                            <p class="text-sm leading-relaxed ${s.proverbs === 'None found in this chapter.' ? 'italic text-slate-500' : 'font-serif italic text-slate-100'}">${escapeHtml(s.proverbs)}</p>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">4. Day-to-Day &amp; Work Application</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.application.map(i => `<li>${formatRichItem(i)}</li>`).join('')}</ul>
+                        </div>
+                    </div>
+                    ${s.recallPrompt ? `<div class="print-box mt-4 bg-indigo-950/35 border border-indigo-500/30 rounded-xl px-4 py-3">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300 block mb-0.5">Recall &amp; Reflection Prompt</span>
+                        <p class="text-sm text-slate-100 font-serif italic">${escapeHtml(s.recallPrompt)}</p>
+                    </div>` : ''}
+                </section>`).join('') : `<p class="text-center text-sm text-slate-500 py-12">No slides match your search.</p>`;
+        }
+
+        function renderCheatSheet() {
+            const container = document.getElementById('cheat-sheet-content');
+            const cs = MASTER_CHEAT_SHEET || {};
+            const sections = [
+                { title: 'Core Mental Models & Principles', color: 'text-indigo-400', marker: 'marker:text-indigo-400', items: cs.corePrinciples || [] },
+                { title: 'Top Actionable Rules & Habits', color: 'text-amber-400', marker: 'marker:text-amber-400', items: cs.actionRules || [] },
+                { title: 'Signature Quotes & Frameworks', color: 'text-indigo-400', marker: 'marker:text-indigo-400', items: cs.keyQuotes || [] },
+                { title: 'Watch-Outs & Common Traps', color: 'text-amber-400', marker: 'marker:text-amber-400', items: cs.commonTraps || [] }
+            ].filter(sec => sec.items.length > 0);
+            container.innerHTML = sections.length
+                ? sections.map(sec => `
+                    <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-2xl p-5 sm:p-6">
+                        <h3 class="text-xs font-bold uppercase tracking-wider ${sec.color} mb-3">${escapeHtml(sec.title)}</h3>
+                        <ul class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 ${sec.marker}">
+                            ${sec.items.map(item => `<li>${formatRichItem(item)}</li>`).join('')}
+                        </ul>
+                    </div>`).join('')
+                : `<p class="text-sm text-slate-500 italic col-span-full">No master cheat sheet data provided for this deck.</p>`;
+        }
+
+        function saveOfflineDeck() {
+            const blob = new Blob(['<!DOCTYPE html>' + String.fromCharCode(10) + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob), link = document.createElement('a');
+            link.href = url; link.download = DOWNLOAD_FILENAME; document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(url);
+            const toast = document.getElementById('toast'); toast.classList.remove('opacity-0'); setTimeout(() => toast.classList.add('opacity-0'), 2200);
+        }
+        function setupTouchSwipe() {
+            let startX = 0; const target = document.getElementById('slide-view');
+            target.addEventListener('touchstart', e => { startX = e.changedTouches[0].screenX; }, { passive: true });
+            target.addEventListener('touchend', e => { const diff = startX - e.changedTouches[0].screenX; if (Math.abs(diff) > 55) diff > 0 ? nextSlide() : prevSlide(); }, { passive: true });
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { closeCoverModal(); return; }
+            if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName) || activeView !== 'slide') return;
+            if (e.key === 'ArrowRight') nextSlide();
+            else if (e.key === 'ArrowLeft') prevSlide();
+            else if ((!HAS_COVER || currentIndex > 0) && layoutMode === 'focus' && ['1', '2', '3', '4'].includes(e.key)) selectFocusBox(parseInt(e.key, 10) - 1);
+        });
+        window.onload = init;
+    </script>
+</body>
+</html>
