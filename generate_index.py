@@ -110,8 +110,8 @@ def extract_deck_metadata(file_path: Path) -> dict:
     }
 
 
-def render_tag_datalist(books: list[dict]) -> str:
-    """Build an HTML <datalist> of unique tags for search-bar autocomplete."""
+def get_tag_index(books: list[dict]) -> list[dict]:
+    """Return unique tags sorted by frequency descending, then alphabetically."""
     counts = Counter()
     display_names = {}
     for b in books:
@@ -120,22 +120,8 @@ def render_tag_datalist(books: list[dict]) -> str:
             counts[key] += 1
             display_names.setdefault(key, tag)
 
-    if not counts:
-        return '<datalist id="tag-suggestions"></datalist>'
-
     sorted_keys = sorted(counts.keys(), key=lambda k: (-counts[k], display_names[k].lower()))
-    options = []
-    for key in sorted_keys:
-        label = html.escape(display_names[key])
-        count = counts[key]
-        noun = "book" if count == 1 else "books"
-        options.append(f'<option value="tag:{label}">{count} {noun}</option>')
-
-    return (
-        '<datalist id="tag-suggestions">\n            '
-        + "\n            ".join(options)
-        + "\n        </datalist>"
-    )
+    return [{"tag": display_names[k], "count": counts[k]} for k in sorted_keys]
 
 
 def render_card(book: dict) -> str:
@@ -195,7 +181,7 @@ def build_index():
     # Default initial order: GitHub availability date (newest first).
     books.sort(key=lambda b: (b["added_ts"], b["title"].lower()), reverse=True)
 
-    datalist_html = render_tag_datalist(books)
+    tag_index_json = json.dumps(get_tag_index(books), ensure_ascii=False)
     cards_html = "\n".join(render_card(b) for b in books)
     count_label = f"{len(books)} Book{'s' if len(books) != 1 else ''}"
 
@@ -242,6 +228,13 @@ def build_index():
         html.light #search::placeholder {{ color: #64748b; }}
         html.light #sort option {{ background-color: #ffffff; color: #0f172a; }}
         html.light #btn-theme-toggle:hover {{ background-color: #f1f5f9; }}
+        html.light #tag-dropdown {{ background-color: #ffffff; border-color: #cbd5e1; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14); }}
+        html.light .tag-option {{ color: #1e293b; }}
+        html.light .tag-option:hover,
+        html.light .tag-option[aria-selected="true"] {{ background-color: #eef2ff; color: #3730a3; }}
+        html.light .tag-option-prefix {{ color: #64748b; }}
+        html.light .tag-option-count {{ color: #64748b; background-color: #f1f5f9; }}
+        html.light .tag-dropdown-header {{ color: #64748b; border-bottom-color: #e2e8f0; }}
         html.light .book-card {{ background-color: #ffffff; border-color: #e2e8f0; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06); }}
         html.light .book-card:hover {{ border-color: #6366f1; box-shadow: 0 6px 16px rgba(79, 70, 229, 0.12); }}
         html.light .card-cover-wrap {{ background-color: #f1f5f9; border-bottom-color: #e2e8f0; }}
@@ -265,9 +258,20 @@ def build_index():
                 <p id="book-count" class="text-xs text-slate-400">{count_label}</p>
             </div>
             <div class="ml-auto w-full sm:w-auto flex items-center gap-2">
-                <input type="text" id="search" list="tag-suggestions" oninput="filterBooks()" placeholder="Search title, author, or tag:..."
-                    class="flex-1 sm:w-64 md:w-72 bg-slate-900 border border-slate-700/80 text-slate-200 placeholder-slate-500 text-xs sm:text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
-                {datalist_html}
+                <div id="search-wrap" class="relative flex-1 sm:w-64 md:w-72">
+                    <input type="text" id="search" autocomplete="off"
+                        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tag-dropdown"
+                        oninput="onSearchInput()" onfocus="openTagDropdown()" onkeydown="onSearchKeydown(event)"
+                        placeholder="Search title, author, or tag:..."
+                        class="w-full bg-slate-900 border border-slate-700/80 text-slate-200 placeholder-slate-500 text-xs sm:text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+                    <div id="tag-dropdown" role="listbox"
+                        class="hidden absolute left-0 right-0 top-full mt-1.5 bg-slate-900 border border-slate-700/90 rounded-xl shadow-2xl shadow-black/50 overflow-hidden z-40">
+                        <div class="tag-dropdown-header px-3 py-1.5 border-b border-slate-800 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                            Filter by Tag
+                        </div>
+                        <ul id="tag-dropdown-list" class="max-h-60 overflow-y-auto py-1"></ul>
+                    </div>
+                </div>
                 <select id="sort" onchange="sortBooks()" aria-label="Sort books"
                     class="bg-slate-900 border border-slate-700/80 text-slate-200 text-xs sm:text-sm rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 cursor-pointer shrink-0">
                     <option value="newest">Newest</option>
@@ -321,6 +325,18 @@ def build_index():
 
     <script>
         const TOTAL_BOOKS = {len(books)};
+        const ALL_TAGS = {tag_index_json};
+        let activeSuggestionIndex = -1;
+        let currentSuggestions = [];
+
+        function escapeHtml(str) {{
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }}
 
         function toggleTheme() {{
             const html = document.documentElement;
@@ -334,6 +350,107 @@ def build_index():
                 moon.classList.toggle('hidden', !isLight);
             }}
             if (btn) btn.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+        }}
+
+        function getMatchingTags(rawQuery) {{
+            const q = rawQuery.toLowerCase().trim();
+            if (!ALL_TAGS.length) return [];
+            const term = q.startsWith('tag:') ? q.slice(4).trim() : q;
+            if (!term) return ALL_TAGS.slice(0, 8);
+            return ALL_TAGS.filter(item => item.tag.toLowerCase().includes(term)).slice(0, 8);
+        }}
+
+        function renderTagDropdown(matches) {{
+            const dropdown = document.getElementById('tag-dropdown');
+            const list = document.getElementById('tag-dropdown-list');
+            const input = document.getElementById('search');
+            currentSuggestions = matches;
+            activeSuggestionIndex = -1;
+
+            if (!matches.length) {{
+                dropdown.classList.add('hidden');
+                input.setAttribute('aria-expanded', 'false');
+                return;
+            }}
+
+            list.innerHTML = matches.map((item, idx) => {{
+                const safeTag = escapeHtml(item.tag);
+                const noun = item.count === 1 ? 'book' : 'books';
+                return `
+                    <li>
+                        <button type="button" role="option" aria-selected="false" data-idx="${{idx}}"
+                            onclick="selectTagSuggestion(${{idx}})"
+                            class="tag-option w-full px-3 py-2 text-left text-xs flex items-center justify-between gap-2 text-slate-200 hover:bg-indigo-600/20 hover:text-indigo-200 transition">
+                            <span class="truncate"><span class="tag-option-prefix text-slate-500 mr-0.5">tag:</span>${{safeTag}}</span>
+                            <span class="tag-option-count shrink-0 px-1.5 py-0.5 rounded bg-slate-800 text-[10px] text-slate-400">${{item.count}} ${{noun}}</span>
+                        </button>
+                    </li>`;
+            }}).join('');
+
+            dropdown.classList.remove('hidden');
+            input.setAttribute('aria-expanded', 'true');
+        }}
+
+        function openTagDropdown() {{
+            const q = document.getElementById('search').value;
+            renderTagDropdown(getMatchingTags(q));
+        }}
+
+        function closeTagDropdown() {{
+            const dropdown = document.getElementById('tag-dropdown');
+            const input = document.getElementById('search');
+            dropdown.classList.add('hidden');
+            input.setAttribute('aria-expanded', 'false');
+            activeSuggestionIndex = -1;
+        }}
+
+        function updateActiveSuggestion() {{
+            const options = document.querySelectorAll('#tag-dropdown-list .tag-option');
+            options.forEach((opt, idx) => {{
+                const isSelected = idx === activeSuggestionIndex;
+                opt.setAttribute('aria-selected', String(isSelected));
+                opt.classList.toggle('bg-indigo-600/25', isSelected);
+                opt.classList.toggle('text-indigo-200', isSelected);
+                if (isSelected) opt.scrollIntoView({{ block: 'nearest' }});
+            }});
+        }}
+
+        function selectTagSuggestion(idx) {{
+            const item = currentSuggestions[idx];
+            if (!item) return;
+            const input = document.getElementById('search');
+            input.value = `tag:${{item.tag}}`;
+            closeTagDropdown();
+            filterBooks();
+        }}
+
+        function onSearchInput() {{
+            filterBooks();
+            openTagDropdown();
+        }}
+
+        function onSearchKeydown(event) {{
+            const dropdown = document.getElementById('tag-dropdown');
+            const isOpen = !dropdown.classList.contains('hidden');
+
+            if (event.key === 'Escape') {{
+                closeTagDropdown();
+                return;
+            }}
+            if (!isOpen || !currentSuggestions.length) return;
+
+            if (event.key === 'ArrowDown') {{
+                event.preventDefault();
+                activeSuggestionIndex = (activeSuggestionIndex + 1) % currentSuggestions.length;
+                updateActiveSuggestion();
+            }} else if (event.key === 'ArrowUp') {{
+                event.preventDefault();
+                activeSuggestionIndex = (activeSuggestionIndex - 1 + currentSuggestions.length) % currentSuggestions.length;
+                updateActiveSuggestion();
+            }} else if (event.key === 'Enter' && activeSuggestionIndex >= 0) {{
+                event.preventDefault();
+                selectTagSuggestion(activeSuggestionIndex);
+            }}
         }}
 
         function sortBooks() {{
@@ -395,6 +512,10 @@ def build_index():
         }}
 
         document.addEventListener('click', (event) => {{
+            const searchWrap = document.getElementById('search-wrap');
+            if (searchWrap && !searchWrap.contains(event.target)) {{
+                closeTagDropdown();
+            }}
             const wrap = document.getElementById('disclaimer-wrap');
             if (wrap && !wrap.contains(event.target)) {{
                 const tip = document.getElementById('disclaimer-tooltip');
