@@ -221,7 +221,8 @@ def build_index():
         html.light h1,
         html.light .book-card h2 {{ color: #0f172a; }}
         html.light .book-card:hover h2 {{ color: #4338ca; }}
-        html.light #book-count {{ color: #475569; }}
+        html.light #book-count,
+        html.light #view-count-wrap {{ color: #475569; }}
         html.light #search,
         html.light #sort,
         html.light #btn-theme-toggle {{ background-color: #ffffff; border-color: #cbd5e1; color: #0f172a; }}
@@ -257,7 +258,13 @@ def build_index():
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
             <div>
                 <h1 class="font-serif text-lg sm:text-xl font-semibold text-slate-50">Uj Bookshelf</h1>
-                <p id="book-count" class="text-xs text-slate-400">{count_label}</p>
+                <p class="text-xs text-slate-400 flex items-center gap-1.5">
+                    <span id="book-count">{count_label}</span>
+                    <span id="view-count-wrap" class="hidden">
+                        <span class="opacity-60">|</span>
+                        <a href="https://hits.sh/jnujjwal.github.io/Whatever/" target="_blank" rel="noopener noreferrer" id="view-count" class="hover:underline"></a>
+                    </span>
+                </p>
             </div>
             <div class="ml-auto w-full sm:w-auto flex items-center gap-2">
                 <div id="search-wrap" class="relative flex-1 sm:w-64 md:w-72">
@@ -524,6 +531,27 @@ def build_index():
             }}
         }}
 
+        async function loadViewCount() {{
+            try {{
+                const res = await fetch('https://hits.sh/jnujjwal.github.io/Whatever.svg?label=views');
+                if (!res.ok) return;
+                const svg = await res.text();
+                const matches = [...svg.matchAll(/<text[^>]*>\s*([^<]+?)\s*<\/text>/g)];
+                const countText = matches.length ? matches[matches.length - 1][1].trim() : '';
+                if (!countText) return;
+                const num = Number(countText.replace(/,/g, ''));
+                const label = (!Number.isNaN(num) && num === 1) ? 'View' : 'Views';
+                const el = document.getElementById('view-count');
+                const wrap = document.getElementById('view-count-wrap');
+                if (el && wrap) {{
+                    el.textContent = `${{countText}} ${{label}}`;
+                    wrap.classList.remove('hidden');
+                }}
+            }} catch (e) {{
+                // Offline or blocked — leave hidden
+            }}
+        }}
+
         function toggleDisclaimer(event) {{
             event.stopPropagation();
             const btn = document.getElementById('disclaimer-btn');
@@ -547,6 +575,8 @@ def build_index():
                 btn.setAttribute('aria-expanded', 'false');
             }}
         }});
+
+        loadViewCount();
     </script>
 </body>
 </html>
