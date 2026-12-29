@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Brent Dykes">
+    <meta name="description" content="A practical guide to combining data, narrative structure, and visual design so insights overcome resistance, persuade audiences, and drive meaningful change.">
+    <meta name="keywords" content="Data Storytelling, Analytics, Data Visualization, Communication, Persuasion, Leadership">
+    <title>Effective Data Storytelling — 2×2 Study Slide Deck</title>
+    <link id="favicon" rel="icon" type="image/webp" href="">
+    <style>
+        :root {
+            color-scheme: dark;
+            --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-serif: "Lora", Georgia, Cambria, "Times New Roman", Times, serif;
+        }
+        html.light {
+            color-scheme: light;
+        }
+
+        /* Preflight Reset (Zero-Dependency Offline Base) */
+        *, *::before, *::after { box-sizing: border-box; }
+        html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: var(--font-sans); }
+        body { margin: 0; background-color: #0F172A; color: #F1F5F9; font-family: var(--font-sans); line-height: inherit; transition: background-color 0.2s ease, color 0.2s ease; }
+        h1, h2, h3, h4, h5, h6, p, blockquote, figure, ul, ol { margin: 0; padding: 0; }
+        h1, h2, h3 { font-size: inherit; font-weight: inherit; }
+        ul, ol { list-style: none; }
+        img { display: block; max-width: 100%; height: auto; }
+        button, input, select, textarea {
+            font-family: inherit; font-size: 100%; font-weight: inherit; line-height: inherit;
+            color: inherit; margin: 0; padding: 0; background-color: transparent; border: 0 solid transparent;
+        }
+        button, select { text-transform: none; }
+        button { cursor: pointer; background-image: none; }
+        select { appearance: auto; }
+        select option { background-color: #0F172A; color: #F1F5F9; }
+        ::placeholder { color: #64748b; opacity: 1; }
+        ::selection { background-color: rgba(99, 102, 241, 0.3); color: #c7d2fe; }
+        [hidden] { display: none; }
+
+        /* Layout & Display */
+        .block { display: block; }
+        .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
+        .grid { display: grid; }
+        .hidden { display: none; }
+
+        .relative { position: relative; }
+        .fixed { position: fixed; }
+        .sticky { position: sticky; }
+        .absolute { position: absolute; }
+        .inset-0 { inset: 0; }
+        .-inset-1 { inset: -0.25rem; }
+        .top-0 { top: 0; }
+        .-top-3 { top: -0.75rem; }
+        .-right-3 { right: -0.75rem; }
+        .bottom-5 { bottom: 1.25rem; }
+        .left-1\/2 { left: 50%; }
+        .-translate-x-1\/2 { transform: translateX(-50%); }
+        .z-30 { z-index: 30; }
+        .z-50 { z-index: 50; }
+
+        .flex-1 { flex: 1 1 0%; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .shrink-0 { flex-shrink: 0; }
+        .items-start { align-items: flex-start; }
+        .items-center { align-items: center; }
+        .items-stretch { align-items: stretch; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .col-span-full { grid-column: 1 / -1; }
+
+        .gap-1\.5 { gap: 0.375rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-2\.5 { gap: 0.625rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-5 { gap: 1.25rem; }
+        .gap-8 { gap: 2rem; }
+
+        .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+        .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+        .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+        .space-y-8 > :not([hidden]) ~ :not([hidden]) { margin-top: 2rem; }
+
+        /* Sizing */
+        .min-h-screen { min-height: 100vh; }
+        .min-w-0 { min-width: 0; }
+        .w-px { width: 1px; }
+        .w-4 { width: 1rem; }
+        .w-8 { width: 2rem; }
+        .w-24 { width: 6rem; }
+        .w-56 { width: 14rem; }
+        .w-full { width: 100%; }
+        .max-w-sm { max-width: 24rem; }
+        .max-w-xl { max-width: 36rem; }
+        .max-w-6xl { max-width: 72rem; }
+        .h-0\.5 { height: 0.125rem; }
+        .h-4 { height: 1rem; }
+        .h-6 { height: 1.5rem; }
+        .h-8 { height: 2rem; }
+        .h-11 { height: 2.75rem; }
+        .h-full { height: 100%; }
+
+        /* Spacing */
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .mt-0\.5 { margin-top: 0.125rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-2\.5 { margin-top: 0.625rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mt-5 { margin-top: 1.25rem; }
+        .mb-0\.5 { margin-bottom: 0.125rem; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-1\.5 { margin-bottom: 0.375rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-2\.5 { margin-bottom: 0.625rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-5 { margin-bottom: 1.25rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+
+        .p-1 { padding: 0.25rem; }
+        .p-4 { padding: 1rem; }
+        .p-5 { padding: 1.25rem; }
+        .p-6 { padding: 1.5rem; }
+        .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+        .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+        .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+        .pt-1 { padding-top: 0.25rem; }
+        .pt-2 { padding-top: 0.5rem; }
+        .pb-4 { padding-bottom: 1rem; }
+        .pb-5 { padding-bottom: 1.25rem; }
+        .pl-3\.5 { padding-left: 0.875rem; }
+        .pl-4 { padding-left: 1rem; }
+
+        /* Typography */
+        .font-sans { font-family: var(--font-sans); }
+        .font-serif { font-family: var(--font-serif); }
+        .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+        .text-\[11px\] { font-size: 0.6875rem; line-height: 1rem; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .italic { font-style: italic; }
+        .uppercase { text-transform: uppercase; }
+        .tracking-wider { letter-spacing: 0.05em; }
+        .tracking-widest { letter-spacing: 0.1em; }
+        .leading-tight { line-height: 1.25; }
+        .leading-snug { line-height: 1.375; }
+        .leading-relaxed { line-height: 1.625; }
+        .text-center { text-align: center; }
+        .whitespace-nowrap { white-space: nowrap; }
+        .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .list-disc { list-style-type: disc; }
+
+        /* Text Colors */
+        .text-white { color: #ffffff; }
+        .text-slate-50 { color: #f8fafc; }
+        .text-slate-100 { color: #f1f5f9; }
+        .text-slate-200 { color: #e2e8f0; }
+        .text-slate-300 { color: #cbd5e1; }
+        .text-slate-400 { color: #94a3b8; }
+        .text-slate-500 { color: #64748b; }
+        .text-indigo-300 { color: #a5b4fc; }
+        .text-indigo-400 { color: #818cf8; }
+        .text-amber-200\/90 { color: rgba(253, 230, 138, 0.9); }
+        .text-amber-300 { color: #fcd34d; }
+        .text-amber-400 { color: #fbbf24; }
+        .text-amber-400\/90 { color: rgba(251, 191, 36, 0.9); }
+
+        .marker\:text-indigo-400 li::marker, .marker\:text-indigo-400::marker { color: #818cf8; }
+        .marker\:text-amber-400 li::marker, .marker\:text-amber-400::marker { color: #fbbf24; }
+        .placeholder-slate-500::placeholder { color: #64748b; }
+
+        /* Backgrounds & Gradients */
+        .bg-\[\#0F172A\]\/90 { background-color: rgba(15, 23, 42, 0.9); }
+        .bg-slate-800 { background-color: #1e293b; }
+        .bg-slate-800\/90 { background-color: rgba(30, 41, 59, 0.9); }
+        .bg-slate-900 { background-color: #0f172a; }
+        .bg-slate-900\/75 { background-color: rgba(15, 23, 42, 0.75); }
+        .bg-slate-900\/90 { background-color: rgba(15, 23, 42, 0.9); }
+        .bg-slate-950\/60 { background-color: rgba(2, 6, 23, 0.6); }
+        .bg-slate-950\/70 { background-color: rgba(2, 6, 23, 0.7); }
+        .bg-slate-950\/85 { background-color: rgba(2, 6, 23, 0.85); }
+        .bg-indigo-500\/15 { background-color: rgba(99, 102, 241, 0.15); }
+        .bg-indigo-600 { background-color: #4f46e5; }
+        .bg-indigo-950\/35 { background-color: rgba(30, 27, 75, 0.35); }
+        .bg-amber-500\/10 { background-color: rgba(245, 158, 11, 0.1); }
+
+        .bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-gradient-stops)); }
+        .bg-gradient-to-tr { background-image: linear-gradient(to top right, var(--tw-gradient-stops)); }
+        .from-indigo-500 { --tw-gradient-from: #6366f1; --tw-gradient-to: rgba(99, 102, 241, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .from-indigo-500\/30 { --tw-gradient-from: rgba(99, 102, 241, 0.3); --tw-gradient-to: rgba(99, 102, 241, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .via-teal-500\/20 { --tw-gradient-to: rgba(20, 184, 166, 0); --tw-gradient-stops: var(--tw-gradient-from), rgba(20, 184, 166, 0.2), var(--tw-gradient-to); }
+        .to-amber-400 { --tw-gradient-to: #fbbf24; }
+        .to-amber-400\/30 { --tw-gradient-to: rgba(251, 191, 36, 0.3); }
+
+        /* Borders & Radii */
+        .border { border-width: 1px; }
+        .border-b { border-bottom-width: 1px; }
+        .border-l-2 { border-left-width: 2px; }
+        .border-slate-600 { border-color: #475569; }
+        .border-slate-700 { border-color: #334155; }
+        .border-slate-700\/70 { border-color: rgba(51, 65, 85, 0.7); }
+        .border-slate-700\/80 { border-color: rgba(51, 65, 85, 0.8); }
+        .border-slate-800 { border-color: #1e293b; }
+        .border-slate-800\/80 { border-color: rgba(30, 41, 59, 0.8); }
+        .border-slate-800\/90 { border-color: rgba(30, 41, 59, 0.9); }
+        .border-indigo-500\/30 { border-color: rgba(99, 102, 241, 0.3); }
+        .border-indigo-500\/70 { border-color: rgba(99, 102, 241, 0.7); }
+        .border-amber-500\/30 { border-color: rgba(245, 158, 11, 0.3); }
+
+        .rounded-md { border-radius: 0.375rem; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-full { border-radius: 9999px; }
+
+        /* Effects */
+        .overflow-hidden { overflow: hidden; }
+        .object-cover { object-fit: cover; }
+        .opacity-0 { opacity: 0; }
+        .opacity-70 { opacity: 0.7; }
+        .pointer-events-none { pointer-events: none; }
+        .cursor-pointer { cursor: pointer; }
+        .blur-md { filter: blur(12px); }
+        .backdrop-blur-sm { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+        .backdrop-blur-md { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+
+        .shadow-sm { box-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgba(0, 0, 0, 0.05)); }
+        .shadow-lg { box-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)); }
+        .shadow-xl { box-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)); }
+        .shadow-2xl { box-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgba(0, 0, 0, 0.25)); }
+        .shadow-black\/40 { --tw-shadow-color: rgba(0, 0, 0, 0.4); }
+        .shadow-black\/60 { --tw-shadow-color: rgba(0, 0, 0, 0.6); }
+        .shadow-indigo-950\/50 { --tw-shadow-color: rgba(30, 27, 75, 0.5); }
+
+        /* Transitions */
+        .transition {
+            transition-property: color, background-color, border-color, opacity, box-shadow, transform, filter;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-colors { transition-property: color, background-color, border-color; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-opacity { transition-property: opacity; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-transform { transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .duration-200 { transition-duration: 200ms; }
+        .duration-300 { transition-duration: 300ms; }
+
+        /* Interactive States */
+        .hover\:bg-slate-700:hover { background-color: #334155; }
+        .hover\:bg-slate-800:hover { background-color: #1e293b; }
+        .hover\:bg-indigo-500:hover { background-color: #6366f1; }
+        .hover\:bg-amber-500\/20:hover { background-color: rgba(245, 158, 11, 0.2); }
+        .hover\:text-slate-200:hover { color: #e2e8f0; }
+        .hover\:border-amber-400\/70:hover { border-color: rgba(251, 191, 36, 0.7); }
+        .hover\:border-indigo-500\/40:hover { border-color: rgba(99, 102, 241, 0.4); }
+        .hover\:border-amber-500\/40:hover { border-color: rgba(245, 158, 11, 0.4); }
+        .group:hover .group-hover\:scale-105 { transform: scale(1.05); }
+        .group:hover .group-hover\:opacity-100 { opacity: 1; }
+        .focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+        .focus\:ring-2:focus { box-shadow: 0 0 0 2px var(--tw-ring-color, rgba(99, 102, 241, 0.6)); }
+        .focus\:ring-indigo-500\/60:focus { --tw-ring-color: rgba(99, 102, 241, 0.6); }
+        button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid rgba(99, 102, 241, 0.7); outline-offset: 2px; }
+        .disabled\:opacity-35:disabled { opacity: 0.35; }
+        .disabled\:pointer-events-none:disabled { pointer-events: none; }
+
+        /* Light Mode Overrides (No localStorage — toggled purely in memory) */
+        html.light body { background-color: #f8fafc; color: #0f172a; }
+        html.light header { background-color: rgba(255, 255, 255, 0.92); border-bottom-color: #e2e8f0; }
+        html.light select option { background-color: #ffffff; color: #0f172a; }
+        html.light .bg-\[\#0F172A\]\/90 { background-color: rgba(255, 255, 255, 0.92); }
+        html.light .bg-slate-900 { background-color: #f1f5f9; }
+        html.light .bg-slate-900\/75 { background-color: #ffffff; }
+        html.light .bg-slate-900\/90 { background-color: #ffffff; }
+        html.light .bg-slate-950\/60 { background-color: #f8fafc; }
+        html.light .bg-slate-950\/70 { background-color: #f1f5f9; }
+        html.light .bg-slate-800 { background-color: #e2e8f0; }
+        html.light .bg-slate-800\/90 { background-color: #e2e8f0; }
+        html.light .bg-indigo-950\/35 { background-color: #eef2ff; }
+        html.light .bg-indigo-500\/15 { background-color: #e0e7ff; }
+        html.light .bg-amber-500\/10 { background-color: #fef3c7; }
+        html.light .border-slate-800,
+        html.light .border-slate-800\/80,
+        html.light .border-slate-800\/90 { border-color: #e2e8f0; }
+        html.light .border-slate-700,
+        html.light .border-slate-700\/70,
+        html.light .border-slate-700\/80 { border-color: #cbd5e1; }
+        html.light .border-indigo-500\/30 { border-color: #c7d2fe; }
+        html.light .border-amber-500\/30 { border-color: #fde68a; }
+        html.light .text-slate-50,
+        html.light .text-slate-100 { color: #0f172a; }
+        html.light .text-slate-200 { color: #1e293b; }
+        html.light .text-slate-300 { color: #334155; }
+        html.light .text-slate-400 { color: #475569; }
+        html.light .text-slate-500 { color: #64748b; }
+        html.light .text-indigo-300,
+        html.light .text-indigo-400 { color: #4338ca; }
+        html.light .text-amber-200\/90,
+        html.light .text-amber-300,
+        html.light .text-amber-400,
+        html.light .text-amber-400\/90 { color: #b45309; }
+        html.light .marker\:text-indigo-400 li::marker { color: #4338ca; }
+        html.light .marker\:text-amber-400 li::marker { color: #b45309; }
+        html.light .hover\:bg-slate-800:hover { background-color: #e2e8f0; }
+        html.light .hover\:bg-slate-700:hover { background-color: #cbd5e1; }
+        html.light .hover\:text-slate-200:hover { color: #0f172a; }
+        html.light .shadow-black\/40 { --tw-shadow-color: rgba(15, 23, 42, 0.08); }
+        html.light .shadow-black\/60 { --tw-shadow-color: rgba(15, 23, 42, 0.14); }
+        html.light ::-webkit-scrollbar-track { background: #f1f5f9; }
+        html.light ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+
+        /* Responsive Breakpoints */
+        @media (min-width: 640px) {
+            .sm\:block { display: block; }
+            .sm\:inline { display: inline; }
+            .sm\:inline-block { display: inline-block; }
+            .sm\:flex-initial { flex: 0 1 auto; }
+            .sm\:flex-row { flex-direction: row; }
+            .sm\:items-center { align-items: center; }
+            .sm\:justify-start { justify-content: flex-start; }
+            .sm\:gap-5 { gap: 1.25rem; }
+            .sm\:w-28 { width: 7rem; }
+            .sm\:w-64 { width: 16rem; }
+            .sm\:mt-6 { margin-top: 1.5rem; }
+            .sm\:p-5 { padding: 1.25rem; }
+            .sm\:p-6 { padding: 1.5rem; }
+            .sm\:p-8 { padding: 2rem; }
+            .sm\:p-10 { padding: 2.5rem; }
+            .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+            .sm\:py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+            .sm\:py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+            .sm\:text-left { text-align: left; }
+            .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+            .sm\:text-\[15px\] { font-size: 0.9375rem; line-height: 1.55rem; }
+            .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+            .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+            .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+            .sm\:rounded-3xl { border-radius: 1.5rem; }
+        }
+
+        @media (min-width: 768px) {
+            .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .md\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+            .md\:col-span-5 { grid-column: span 5 / span 5; }
+            .md\:col-span-7 { grid-column: span 7 / span 7; }
+            .md\:justify-start { justify-content: flex-start; }
+            .md\:w-72 { width: 18rem; }
+            .md\:mx-0 { margin-left: 0; margin-right: 0; }
+            .md\:text-left { text-align: left; }
+            .md\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+            .md\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+        }
+
+        /* Animations & Scrollbar */
+        .slide-enter { animation: slideFade 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes slideFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0F172A; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+
+        /* Print Styles */
+        @media print {
+            header, nav, .no-print { display: none !important; }
+            body { background: #ffffff !important; color: #0f172a !important; }
+            #slide-view { display: none !important; }
+            #deck-overview { display: block !important; }
+            #cheat-sheet-view { display: block !important; padding-top: 0 !important; }
+            .print-slide { break-inside: avoid; border: 1px solid #cbd5e1 !important; background: #ffffff !important; color: #0f172a !important; margin-bottom: 1.5rem !important; box-shadow: none !important; }
+            .print-box { border: 1px solid #e2e8f0 !important; background: #f8fafc !important; color: #1e293b !important; }
+            .print-slide h2, .print-slide p, .print-box li, .print-box strong, .print-box blockquote { color: #0f172a !important; }
+            .print-slide span { color: #475569 !important; }
+            .print-slide .text-indigo-400, .print-slide .text-indigo-300 { color: #3730a3 !important; }
+            .print-slide .text-amber-400, .print-slide .text-amber-400\/90, .print-slide .text-amber-200\/90 { color: #92400e !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+    <header class="sticky top-0 z-30 bg-[#0F172A]/90 backdrop-blur-md border-b border-slate-800/80 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0 flex-1 sm:flex-initial">
+                <button type="button" data-cover-only onclick="openCoverModal()" title="View full book cover"
+                    class="hidden shrink-0 group relative rounded-md overflow-hidden border border-slate-700/80 hover:border-amber-400/70 transition focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+                    <img data-book-cover alt="Effective Data Storytelling Book Cover" class="w-8 h-11 object-cover block group-hover:scale-105 transition-transform duration-200">
+                </button>
+                <div class="hidden sm:block">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90 block">Brent Dykes</span>
+                    <h1 class="text-sm font-bold text-slate-100 leading-tight">Effective Data Storytelling</h1>
+                </div>
+                <span class="hidden sm:inline-block h-6 w-px bg-slate-800"></span>
+                <select id="chapter-select" aria-label="Jump to slide" onchange="goToSlide(this.value)"
+                    class="w-full sm:w-64 md:w-72 bg-slate-900/90 border border-slate-700/80 text-slate-200 text-xs sm:text-sm font-medium rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 transition truncate">
+                </select>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+                <div id="layout-toggle-group" class="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-800" role="group" aria-label="Slide layout mode">
+                    <button type="button" id="btn-layout-grid" onclick="setLayoutMode('grid')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition">2×2 Grid</button>
+                    <button type="button" id="btn-layout-focus" onclick="setLayoutMode('focus')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition">Focused Box</button>
+                </div>
+                <button type="button" id="btn-view-mode" onclick="toggleOverview()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition">All Slides</button>
+                <button type="button" id="btn-cheat-sheet" onclick="toggleCheatSheet()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition">Cheat Sheet</button>
+                <button type="button" id="btn-theme-toggle" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light / dark mode"
+                    class="px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 inline-flex items-center justify-center transition">
+                    <svg id="icon-sun" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg id="icon-moon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button type="button" onclick="saveOfflineDeck()" class="px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-xs font-semibold text-amber-300 transition">Save</button>
+            </div>
+        </div>
+        <div class="w-full h-0.5 bg-slate-900">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-amber-400 transition-all duration-300" style="width: 8%;"></div>
+        </div>
+    </header>
+
+    <main id="slide-view" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8 flex flex-col justify-between">
+        <!-- Cover Slide (Slide 0, shown when BOOK_COVER is provided) -->
+        <section id="cover-slide" class="hidden slide-enter bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/40">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-5 flex justify-center">
+                    <div class="relative group cursor-pointer" onclick="openCoverModal()">
+                        <div class="absolute -inset-1 bg-gradient-to-tr from-indigo-500/30 via-teal-500/20 to-amber-400/30 rounded-2xl blur-md opacity-70 group-hover:opacity-100 transition"></div>
+                        <img data-book-cover alt="Effective Data Storytelling Book Cover"
+                            class="relative w-56 sm:w-64 md:w-72 rounded-xl shadow-2xl shadow-black/60 border border-slate-700/70 block">
+                    </div>
+                </div>
+                <div class="md:col-span-7 space-y-5 text-center md:text-left">
+                    <div>
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-xs font-bold uppercase tracking-widest text-indigo-300">2×2 Study Slide Deck</span>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-amber-400/90 mb-1.5">Brent Dykes</p>
+                        <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-50 leading-tight">Effective Data Storytelling</h2>
+                        <p id="cover-subtitle" class="text-sm sm:text-base text-slate-400 mt-1">How to Drive Change with Data, Narrative, and Visuals</p>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto md:mx-0">A practical guide to combining data, narrative structure, and visual design so insights overcome resistance, persuade audiences, and drive meaningful change.</p>
+                    <div id="cover-tags" class="hidden flex flex-wrap items-center justify-center md:justify-start gap-2"></div>
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 text-xs text-slate-400 pt-1">
+                        <span id="cover-chapter-count" class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800"></span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">4-Box Bento Schema</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">Recall Prompts &amp; Cheat Sheet</span>
+                    </div>
+                    <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                        <button type="button" onclick="goToSlide(1)"
+                            class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 transition">
+                            Start Deck →
+                        </button>
+                        <button type="button" onclick="toggleOverview()"
+                            class="px-5 py-3 rounded-xl bg-slate-950/70 hover:bg-slate-800 border border-slate-700/80 text-sm font-semibold text-slate-200 transition">
+                            Browse All Chapters
+                        </button>
+                        <button type="button" onclick="toggleCheatSheet()"
+                            class="px-5 py-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-sm font-semibold text-amber-300 transition">
+                            Master Cheat Sheet
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter Slide Canvas -->
+        <section id="slide-canvas" class="hidden slide-enter bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl shadow-black/40 flex flex-col justify-between">
+            <div class="pb-5 mb-6 border-b border-slate-800/90">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span id="slide-badge" class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter 01</span>
+                    <span class="text-xs text-slate-500 hidden sm:inline">Use ← → keys or swipe to navigate</span>
+                </div>
+                <h2 id="slide-title" class="font-serif text-xl sm:text-2xl md:text-3xl font-semibold text-slate-50 leading-snug"></h2>
+                <p id="slide-context" class="mt-2.5 text-sm sm:text-base text-amber-200/90 font-serif italic leading-relaxed"></p>
+            </div>
+
+            <div id="focus-tabs" class="hidden mb-5 flex flex-wrap gap-2">
+                <button type="button" onclick="selectFocusBox(0)" id="ftab-0" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">1. Chapter Learnings</button>
+                <button type="button" onclick="selectFocusBox(1)" id="ftab-1" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">2. Key Takeaways</button>
+                <button type="button" onclick="selectFocusBox(2)" id="ftab-2" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">3. Proverbs &amp; Sayings</button>
+                <button type="button" onclick="selectFocusBox(3)" id="ftab-3" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">4. Day-to-Day &amp; Work</button>
+            </div>
+
+            <div id="bento-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                <article id="box-0" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">1. Chapter Learnings</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Concept + Mechanism</span>
+                        </div>
+                        <ul id="box-learn" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400"></ul>
+                    </div>
+                </article>
+                <article id="box-1" class="bg-slate-950/60 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">2. Key Takeaways</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Core Insights</span>
+                        </div>
+                        <ul id="box-takeaways" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400"></ul>
+                    </div>
+                </article>
+                <article id="box-2" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">3. Proverbs &amp; Notable Sayings</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Memorable Wisdom</span>
+                        </div>
+                        <div id="box-proverbs" class="text-sm sm:text-[15px] leading-relaxed"></div>
+                    </div>
+                </article>
+                <article id="box-3" class="bg-slate-950/60 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">4. Day-to-Day &amp; Work Application</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Actionable Steps</span>
+                        </div>
+                        <ul id="box-application" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400"></ul>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Recall & Reflection Prompt -->
+            <div id="recall-container" class="hidden mt-5 bg-indigo-950/35 border border-indigo-500/30 rounded-2xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex-1">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300 block mb-1">Recall &amp; Reflection Prompt</span>
+                    <p id="slide-recall" class="text-sm sm:text-[15px] text-slate-100 font-serif italic leading-relaxed"></p>
+                </div>
+            </div>
+        </section>
+
+        <nav class="mt-5 sm:mt-6 flex items-center justify-between gap-3 no-print">
+            <button type="button" id="btn-prev" onclick="prevSlide()" class="px-4 sm:px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs sm:text-sm font-semibold text-slate-200 disabled:opacity-35 disabled:pointer-events-none transition">← Previous</button>
+            <div class="text-center"><span id="slide-counter" class="text-xs sm:text-sm font-semibold text-slate-300"></span></div>
+            <button type="button" id="btn-next" onclick="nextSlide()" class="px-4 sm:px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 disabled:opacity-35 disabled:pointer-events-none transition">Next →</button>
+        </nav>
+    </main>
+
+    <!-- All Slides Overview & Print View -->
+    <section id="deck-overview" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <div data-cover-only class="hidden print-slide mb-6 bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-5">
+            <img data-book-cover alt="Effective Data Storytelling Book Cover" class="w-24 sm:w-28 rounded-lg shadow-lg border border-slate-700/70 shrink-0">
+            <div class="text-center sm:text-left">
+                <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90">Brent Dykes</span>
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-0.5">Effective Data Storytelling</h2>
+                <p id="overview-subtitle" class="text-xs sm:text-sm text-slate-400 mt-1"></p>
+                <div id="overview-tags" class="hidden mt-2.5 flex flex-wrap justify-center sm:justify-start gap-1.5"></div>
+            </div>
+        </div>
+
+        <div class="mb-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 no-print">
+            <input type="text" id="search-input" oninput="renderOverview()" placeholder="Search across all slides..." class="flex-1 bg-slate-900 border border-slate-800 text-slate-200 placeholder-slate-500 text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+            <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 whitespace-nowrap transition">Print / Save PDF</button>
+        </div>
+        <div id="overview-container" class="space-y-8"></div>
+    </section>
+
+    <!-- Master Cheat Sheet View -->
+    <section id="cheat-sheet-view" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <div class="print-slide bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/40 space-y-8">
+            <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-800">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">One-Page Synthesis</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-slate-50 mt-1">Master Cheat Sheet</h2>
+                    <p class="text-sm text-slate-400 mt-1">Effective Data Storytelling — Brent Dykes</p>
+                </div>
+                <button type="button" onclick="window.print()" class="no-print px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">Print Cheat Sheet</button>
+            </div>
+            <div id="cheat-sheet-content" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
+    </section>
+
+    <!-- Full-Size Cover Lightbox Modal -->
+    <div id="cover-modal" onclick="closeCoverModal()" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="relative max-w-sm w-full" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeCoverModal()" aria-label="Close cover preview"
+                class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm font-bold flex items-center justify-center shadow-lg transition">✕</button>
+            <img data-book-cover alt="Effective Data Storytelling Book Cover" class="w-full rounded-xl shadow-2xl border border-slate-700/80 block">
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-800 border border-slate-700 text-slate-100 text-xs font-medium px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 no-print">Saved offline HTML deck</div>
+
+    <script>
+        const DOWNLOAD_FILENAME = "Effective-Data-Storytelling-2x2-Study-Slides.html";
+        const BOOK_COVER = "data:image/webp;base64,UklGRvhHAABXRUJQVlA4IOxHAAAQEQGdASqQAQICPmEulEakIqIhJnMa0IAMCU3fjHsi+K/NEmAak3tP5D+sfuh33l/O+/2j/Af6z/Efu581NeftP9r/U/9k9zX/Q7Fus/Lq8u/U/+B/fv85+63zF/vH+7/y/+H+BX6J/6H+G/f/6AP1X/7n93/1PtT/sN7kv7z/yPxV+AX9W/xX7W/+34Yv8p+v//W+DP9a/zn7PfAB/T/9L////Z7bXsN/5j/n///3Cv6B/w///67n7n/935Tf7D/2P3X/8/vN////fe4B///bb/gH//6zfqH/YPyc8Jf8V/fv77/oP7x6w/j30z92/u37R/kv8pGXfsM/2PRP+S/Z78X/e/2z/wn7hfd3+O/2HhL8oP7r8wfgI/J/53/dfzD/vn7ye7rsxds/dz1BfYD57/sv7t/l/+x/tf3L+lz4j/c/4f+8f9T3O+xX/P9wD+af1X/W/3394f7r///sj/f+EJ+Q/6/sC/zj++f9T/Mflv9N/9z/5f9l/pv2q91v6N/rf/R/rvgP/m/9m/3/9+/ej/G///xZ+kSXT0muv661tdf11ra6/rrW10cOQJ7eGxsQoKSZkxHxKkY/f4nAX5ZFb0svrIuSRb+7dtCwpafvWTtoj0m/o/yo2G1Wx43v/iLxmXT3Goe12z1wuWH/a0vu85f6pjTt+XFguvGXNC2ErV6I1qjQees5PGVWCr3/xJA0dvTMGpclWBf1PjTeimXI1G8lGjuszLkMp2+oaFWjUc9E9uutbXX9da1GJrY71RI9bOyKhV8XWbNDMbk4OnZlVvYAVe9/O6XDgoStflcvKjHje/+IvG9/8PNgmgcRMYK4mZ6Gxg8fVNX899XbJiWCr3+TP5Tg+eIN4WRZ1aW6p9g0oGIi4Rx2IJpg/0g9YGfHGyXBG045iTXhSJ5kiS2oLNDYnbTr2po2Xb4iSxWuDIgKkNxSKzv7FZ65vg750iiq2OL1svXQjPCUcnkgxt+RCTNTS0Gl5dkKoqfydIOLYLHYdaURWcPG/yfBAb11SsVJcJfQ5sJH+pPwk5/YA/DXKeUgI0usPjhySaNT+isKuq7DJVJtWSqhzBjfYwdiQLFMZNc5FvkkyuA/Mrddgrps+mAnMPMXB1HBVJEJcdGXUy5cuXLly5cuXKdz97ZMSwVe/+IvG9/8ReN7/4i8b3nq9kk/82jQGxmtrr+utbWZcsHqRwtSQlWFc6GhdvM6/5h9gJ+fMa8Xj42jd08qio21WOUpCyrwQYm0STEsFRhcSXi/P2If67DRepG2AumfzNEE5uG7I4/Xz/xYMgqztkyQyL1aYiGnN2AgXit5U0sp9u0YAaybg+hjc5DZSrFSVAcs/7lUtWvKtKUnoVD2ccxoUZt4TqSEVAtHgqaRv8clrGO/zGVHnY/CoFt2FytapUXTU00CfjkuhcJVVk7aiLrQ/WcQMNtFRAnqUeB72xEO8x8Gv/DcrTH+7fhbUtd8tdflTT1gscVbCup/SVZtNk3XISfNOtcVi608D/f5EXKeeUjt7rys6CfZvUjrQ9QQ+OkPiLZqIbQ5q2G2IDLiQRAfRIXyw7KqiMhVI6Smp4u0CjxPiirB4lACS/HmdBFVBdrr7cFKqVa1BK/Og6uc4J3I6bXfsOOoSaQeQSfTFF6hFTuwIN/+LhR7lIt/Vyqc1YJyWtplMJFNaad1zmbyzjHJnVlzJx/106nV6Q9NwIjwo+ocwpQepEO6VX/rCY125urq1rG36+CIko4sR8utbPaRwLC0nger+CAjDasevbAwWR0pV+pjFdgL86gej0FzwEiWMhsNPScFn8l7ei1XQO5Tkx9cN5h83EfucALq4J5zomYh4w6hUhtymdMSszsJ32D0u7r7pHIREIr+5w6eluOoDru6+LfoWcwN5uAVhKCqnN90xYRgayWK120SFREVvYZzXcPTWLU8wv8zOSYDfD4i5Rsl5y5ophpQjCnn9Hq4np6dGDgd0z1H458Xzasks0s37B2jODwT5Zcqdsu/otFJbTbBdqlwQpb9zJVwUnYwtjBYBybPmYE6QvwF6BO2HXNckdWJsoP8aSg/aTVqHYb/dX687KmDukXnjdY87rQ866ELOlrN2rbPCgO5FzGLqkAtF+WBfGne1s++XmLrAa45HwXB6k2zeS/B2odBA3y4k7wi89tF+qq6f+JUKRJr+uaXH1gr5exz9Yelj7iVwTnpkF5CvcGM6Vu7cA22zl3DeOuagZRPbIGl947CcOJgJUq8H8s6oS5En1OgNZXwb1oTWJYV/VZd3CDTXmBNdfyKC8UTzQGvhNVK/XtJT43IL4UVJH5WU3hyUpRjD1UK4p4ZbMuLlP6GT/ej/fTYeeuw92xQVdbv27YaiRLgODj/pI7eZSKVNy/AR2/uv/YGM2OwaQ+n2nytnUcIReN4LfVAm9zb82lkuO328EozO4wnYWOEMrO6NyImpA0Zt5A/mpyTLrIOfdY4MmEnhHzzD2pV//nwyIgwlwrR68Bh3rOqkJWc4TD2Vym5ToP6QGmp/Yc2z73TiT9KI8F8ky5CJJejqr3/w8IwPVYKpTBMgh22H0PZ8rFOn8MPmiPcvEkMVDWevLIMhq1QsploabVI6EhBKs8tF7hJr/ljdL/iLyskVzS5UX5mAG5Dgrr/xF43fiUY0x2IbwLh6N6XV/Tf7CdjvvAB9C7KnrxHvFFv2c1tmzkhaAAH/d0lNvabsP15WHwMw7Wtrr+upRiWQ7lEMELiNmLbTtiqUWxxPIOMuJtqns9DXDowkWVl+mEI8lUlOpBclt6Jqabmcx7Y5chcn0P5ZyVIHTZYv+IvG9/8ReN7/46eN7/4i8b3/xF43v/iLxu5Ql0EzTvHoDjn03XoPfbxhQ7N2DCUjy5wLAqA4i8b3/xF43v/h4yCALn9uxBGhcwbyLt11ra6/rrW11/XWvooB4AA/tgidzKy2L3uI/61fpqaQtuwAAAtqjPLL5CkJ17mz8hiwehmUWfvJlcRU0DcuPXMI2JXoYx73oazMHG+ZQ7Iv/6u1NBaaOG9MnANHEDJgb686vW5F66RsYn90APwv78txBuLBRLa+ROiSvTNlI5PyXqFqlrQ4tpcBLf3WlBj2e7SoEdAC8c1IhWlyl3QqX8hmn2s2k2YETvZmVl/tOJABmYuhy98k344AZo7g3O6BkzIExIf1QlkPJHk3XZR1Yo/KbzSzBwMXmp+u7d6MBT6hb40wikVPl8mppq82J7aXLLvSh/6vGajuA+eRTDg+SabHlQkvJFoFjBkc8dMTVYNdaDndspPpACPD2qe4UTbjB+86L2vTUDPRW94sBaMzwvdKMIKH0p2L/YpMEWEi2wer+gVMVZ0kV9u7xoUSi3ucPsfbGgkcj4BtRHwOezMemKMiO6lLG78E4hD5UKGxPs9+u4lkvBrDwmtzdDqKt50VwWeIp1Qw9cH5rNttgxSjazHQYJReJjGOH13Gh+1sALEmZyJBV4C0DTNco0OluraNu0zmrr77pTvenZ8S3UuRnYnLk1OCtH/II6fnNmmmGxC3sdlL4CzsD6quXqECPxaW6/cxVgrYCMPBOblyVPQT3UDo0Eqfm15dSXHulzCodnnJOs49MeOVhmRe4s4DAGqw7FOs4u8LeEGMvjuie1khF0H6Xf+Qn1TTxOEHsFSLa++lapGc35mDdxjaIuljd3FN6KuAgA6ldiOyc+Y+D3/CWKQWdVLApt64i/TQF5yJ0Y5uxBJRHkPr3DWg/Ek63v0Dx1NwKUmzrnq11r2WZk8b+3Y/LQLKDjFluNiwNbH3VQbsonE9H4uBeFwFgJkDxTF7PEb8KFYIcEd7/zGw29Z52pHoQovD2qD+jtotAZCWmOoCyUG3Boj7kNteDF9gGA3Q0CS2D4IykktqUSTbtQJOWVV5dm0DqrxIOaz25vg+YyTk8Z7+8UGluDkE26LWE4TkGXOpVjNWXORpVBkpftU3t6nwPjqITJYsyDqeSSTRPV/GEQqqJ7IWGjspIxOdaAaybxE69UPWa2ujCrHI5pzBd36toE1C258WIirgQxi3bpfXa8VCFgnfK78kJGiKUcpyi2VUedkC9HqWPJ7Febnuo4z2VHVpdHEFK9bOltvVp8SUXG5eNMhkq/siE9wzh4Eqpqu5KPHXqV0n65XkjcVBgNq5a502RNwXFoKOBoaW9NI2jCdMPdS62xAAtnOjt0CdKKveAW9MQxwWBSzmE2g6uhUN5jrvP2b2rtYc341UXjKTC4i1WA8kped2vr+/D67GBD/r3RYCUGV6Zmko+LFS6qA9U/+iXW1hpvOvSLVz2dqAX5v8huNHBVOXOCAMl7uItbdboJdKIeZuh+pu7VTJTWy1Hmw7uZrirH1JsKlqBrCL/FcAYkrKARHk0uDMIqCdjgtj74hN6BLG95waHcJtjtfjtBQ/4gNCoMRtV4/l6vek1XvC/+nhl0cY8g615aiQ+4yp8DKZGjvCty3eea5yY5XoeJwK/yjBtQlWxve0DIiYILNMukVxb/dR+Hxy6v/d7q6CPvzdiHVzcZGFqU/R0HIrl+sod+sK04YJwsmNcZIfXI/VAgTneMRM9jAtU60jI6hJ474Mnfwsehnb5q3O2ySHdFhRYkiMYFnuCNLlXF4555FzXUkJ07iAgPhdY95ybRjQk9WIQ2l+ilvfPMaDsngbaVPSokmm8alnthvCvlEUGqQwjAFW85SoQwCFDf31idvrwIBw2Bl+uws++WppwDCOzux1UAaipMM62Wvmy6R9JT3KfiPuWumnP8sXO430S3tM9F/QQ6f4iUQWKvWvuUzGjKRYR8KmB/PxzyUm8J49cJynuShjPO0t8aygbXN8W9b0GdnOE1ex7t7XerbGQKAABugZm6uGRkmUy5DJr9NrdAXTUWKtjsZotuetwdK2onFuIiigCXvIrS4Pq1hzYrYSqaj1s2C+On2ZSrhBdVAn3HHDl+nLqnTBz7229UI31xPUtB24ohSfphuLDG7h9p0Lj5sFkH6v/d3yWwNXCsLQ+CjNp3InkYsaoMoQc4kA0AYu809xn86VxN+kDlbG6tCKmu8hKipQqY3hB/BmBTVI3gmvRKhKwiPovDsN+00C6oc8xpgNU6jzSyLltCUvFT49ybkWYPurN1fKuqkzv/ospcZNCPf7psYf2x+Bh7z0D+YcxegYia8g+SGLIlaxSoZU/eoUp7WM3ZxnVf3Ymk57bzRZ+H2m0/nuKP0+N89oZmyvY0ClvReocFTmQWMkbuM3OWNO+oJTsHHghwsmtwWZXw2q2qsmLLLzXs9OKkDvbcO4CRfzGPcHuVWO4/3TGVCdSqIqhpoPSj3IwDq81ZWHc3Brml56K905KEf5KNwzv0mWx7hMoSjvMW0a0ukpeL4rNUl2TLfrHX2C/Yb/JP8ZKH3UVUWgAdjqPiRtppmj1Vs4HkLhxdByJ1pUQoIhx+pa8QAmkxQI2LlcfJO4ozMJxWT1tY9IJDIw54rGNYEVJB1X2iUP3QT8VGtTVciyltR0rRtRm+mfpD2klqH/QVqiDttSwIP1mqqEZWGXscPIzavL9YL50Mlf9DBXB8wIQMSp2Dn96FUqce+aYUKtRGtDB+vWF10E+bVHGYjyOtcuugbkdZjJv7Ld00bWgHIztyucuRzMy6oiHnwBJivK183VszXB1R7kIxEdGOnpPdYWh91gKMR465Z8SoFllidzErE8865jwlSi+maiumVntzrA30NYHf6yA/E9vAfQ4/i1xy++XmciiGL9SnAjBwao325uQXxKwVSAKUQBXS3gGMu2Gi4hN/O1lrzbh/qMHZYxQR20mgPZb7a+p8/D2NurPsDYimM5z89ojC/hpb8uVZ1Cw1Vu6WJrmk3G4RSKMSWCZfx778W0TpkSfr1Zw9C/eE5biKWHrdaPFe9rRlh0HAFAKzBJ9AfjaZwmPeae9ZgLz0ED2GIgF15xWmWnczkRPC8FHV0wZrgMFJ/UQjwjW+7Ejiqt4wFYcRPJ60q1rTvYij+gBKz569eSenDaeZDe6JsPwh/+dtMw1O6o45skEBM4WcZwOYGqJLS1KSFpf/QdbSRzWENK0xmEzqKWhTLuKXzTeUU4dXLC3GQH7n+GGfHVzu27bRHOhveD7TcRgEQXmDiWV5tzUFnPHwzoEPopuqDUlSl9ECGufT2/i5CHsKfHcEBtjaXE4IFyokepSkP8+J+QK4FLehB55133crhOtZQkumN/hNTX8baZcwR6Lo2ShvUZFDWwo0vi83zlRfYbyR+O5PhzkB6FgCa45+GWuuKhm7V5/lTEfCRQwQFHXd5AWDaNYZQte5bb9rMuNpxHruQ6pmYfHbMBauEvlNo5uNbAe/PxkpkSL99hP0wkTern3zcoHTLHtnErduGQ0ao0pWOW3RjHDBfv0XL/65FqZfwR1VRi+k5qErEPmEOgQjapcEkhuMDIpJ7aSUJdJYXHBk/NrMbxA4x7ACsWoFMBjJgibD32cdbDzdtnvjCM8bHCK05e47DNq7Jc4QrwI62l+yHWpKGqC6aB2ftSFzW63jgGjqlNrCTuz3J/UM1BggHeCBwSptCXdM0KKh+INKEAukIGxeoK9xxf18uTw8ywNwXFzf+/T2SM8cK1jyvaMmqWfNETFR8LrmcQmi/2IFR7s7SVNpOVvMBs2rSNKbdjI7i8HgzyjlkR+0rwAhvNFQqmrdAwGthVgzBwJCp/cV4ZLVD8i6PGwYs+830EKxUH1mUOguemIXnVLiEbQ0n+gvjKUVD6Jbu2TUklGCZlUjN+b9fDvWEUfDDf1U1OFsg7wisDJRfsjSP2bRTs+0KTYrJnAwKn7Kzzrvt0SB9scctakwa5sG4LUxHwWV7TsyvIpzmOE+MV2AQJgtSbf1yQtq7ftnNNdfK5Ns1M8Xn0F05mezXtqXvkHRz1GjC3spwU83SjrWse8rk6ttcw8lvPBHJo24+aPmA8up+O624jtbULWkcH528JekIox152Njq0ETw38N9/g1qGcpU2RJ1etBcE5jw7ai8TBwWNH1tcnGYAXgqDK3HM57Afya7gGqRfSzdKomgnbFxi5taYp1W0/pedmPEDMt5wAPRK2I9Ek3dWaFxOsKZfbOBzsenvs9+ZvrOzlAYN7xEtgWsm8h308j1XPJ3OJL+WBYAjDoaf0wzILROHIAZ6Add30j/9Jaq5sjZLLPQS9SYFoGkZM/I6o2AFBEdvPA/EVyJ03C2uzK0RBjMiYwZZ5S8d90RPAzyj2g6spuSsN8z8elJVNqFFtFkhpnofKlvcZI/E+k2coVPpjF8CQAVjYzd+sYss7uwYh7hVRNbijzcEkgkRzcV3O69lwYUoCCayOf23ZD8XAE8ZM53lFR3re2rLv62iboG7aOoh2PjtnFkovV1WifKFGIfSKqFGF+sy+9pqW9C3C/6tAqD6BeRIQgyuiZ/Omt79utkj5k84cnYkngv9AeYaXBBPjSPPUCuR8M/tkZ100XKopDukCS793lHwByvdPRyqcog4QvmTfn3SFpml2gks0SgYw0ZkmWRYf+g4yIrmxIjbtMMs6yXcUdikzs08dSTNBwHZyMVGHJRFOMM6If7nULsXa+wOscPe2Vxcr+G6YJ1OLhfcINKBtzSMiPOQaIGAO1TaM5uBupUkQaWRoJH/ja/cV8gGDu3kxqRFCmAYxQ7S5PVsjxrDn56okq2z1VwPTdvtm4UDeJtIcz+Dth/K/nFAHf9eGYB3xQVdSWo6WauNOIIpBzBllrEYpT66/0T+QmEntIFkhekmxmx7AMfDFnAZAKk+NOZKz8p5sZ9cCMONJ4Ey5kH0t/KOazDCOCKY2YOZMBkY9I9L42gT8O+j5bwBvzkVM7WXiZFXvT0fm0n3UMaa2pafuqcfbD5NvYK2xP2sMCvbVAm+ohJ3fPDczXudUIW6KzGoQBrQMyz1KV+GpKHsyMLx49pz7HuwOzJNxJf//GhC39AyueiEW46wSC92Zlpx+/La8d9EGTOs0vXYUdxYnRLa3XjlfNRHA2tQS275SfWr8/BD/6vBA1YGgf906SjKfbx4K71KjyrLwl/M2E+O7JYRQd6q3nrJ3DYVFHk3IK2Y28xo3y5TsB+HDnWW0gKuCaZY5rDrJevNaOJpCECwvF5GzHbIcEDaUrJG0DuaesoQ9B9nggOsB+HrXG/C9sfp7WZ6LBVmNUfAG69VGQtDGSbMVqhGOGkJC/LHVBps7q/fVuT10F7aeO1NntmpcLmTbI+z72scS/1elDiSwU88kJ1WZSUg1wy966z2votm7nYI6fP3BrAAuspp+oRdYEGjguE1Q6eKTZArMsRJS5Wg2PZgoAe4o9huOcX78p92+8hqpQdNqeHSr+Pbqgngq6L6LIynPsSSY4sLiuzgTzh42IUYvlX6Fx29f+5KMPNCmJCnAwu4T99kdn7dxg1EoJabNYbXEw/RF4SiCGHhuo88pi3+Qy29LKTxF/D75WgjqmhJUO2124ASpIAAO+AAZYAD+gPwAAAAAAORpMbt3o1dKVY8gAHz3Wqdnk5iTpoAkQULC2cN43RINyh+/4cgEsTpPV6k9ExQM2YVmP6+wZq7DN99AlL/HRTQ6kjnZMWnYStEoH9zbds0YLXuFZa4SrJGyEegy7f1UfI3LHgphsfNPod+s1/82cjdUocCvKDe6sDBNETxhJTDDPmFVULca2f3wI2VYR16U5+A8eVxboQBx0pRYhN32VCCbWq++1TnoO6gk0eYWrsoRdWIjBQ4lZkVD0fZdMsok3hvFAXu+C8H8kV8AVGvC21jukHZk2RILFID0NyBdd054z5Zz+6AjtCvcUWvWEY4i+ih8gfiT3Fhna5jGZIjSYGom22bF5kR88OdQfaSkqXD/DoXQuGNogitZLcsr7g4buXtr9Jol1hgqC/OeuLWgYKbzSetgkbMKwmi9WgPuNznD5pNRVYSJbLoMHZWbZMHrbw1qIUuk0kY55VMfxRlpyrflU4WZbew7yR/Ba6PsQZdTbbpy3tbyztKgL+lGcpnf301p9W4Oylyu14nOuMFogBuFR64a4ST1aJpQ22I9KuLEnrGX77QgFIXRREU67eVy/q4JZnuAwVAp6micxTqGgruUiDGY4pl9n9cl/svy4FLm4YeuuEM5V9fR7IEQi974jb/8je/VdUoVv9xIh022i2Vb8eBOT1qsYLMq0q7Q4uxBPea4JIKxhsBDoxzNY4eyAomcllKIjJzKVvu190arbC0WiLu4RTSZQsU13uNNe64HmDp1H6baCloPVjGDRZqTAZPhC5uNlYUxLpsMrLiXPeZjCJvc9LsmwU+aguEs7wPSr/0pcuS/rGcL0d14z8+3xT/r1JCruYm01aZr7ILYFlvHenHvAp0zSgJodPK33TqNnQ10CJq1EKdakmbzPyUxrncXmf6WO3kNfQXTxm2srGXw/jFdURn6SwiwMfWHv1BwViaCTLe+LWDbGNvG6/ScQvrAwuyR2rYbdnGCwN9NcTFteobZS+pGHbZ9Dn7YnVNoAS0y0QPoMCLxK9TrHnr9MgORaAMYMj0VmZl7OS3oQt18EixbgZtx9xqJ+VBGMu2/V4Fn6kSBMvuzgPXSom7hjS1AajDcbUsBtMCH7Q3N1yr6ljsxIsX//CQ+C5E1Sd6eY/3bM7m50z4RunBvNCJgBhhSXMSwab4YO5ZyA3JF1CAfhWe7+UqaBQCc7Xwi96OL2QXutXhJyblVWUGTtlwh8SZApfh/5ti5RzSHrUG1K9+eV/sLDlCMEnya9MbwQPt47LJ46AO/8BXUR+uqkZlNxRZE1GJFMfkWR+yy0cLpGQ60+zkyl0Agnx6Fah2f8ExQbeopm9sd4yXPElvDop9GJq4l17FUjlHBONGFKzeUYadzf05/HFi4XiAogaIaQjE0ogll3iSp9tNKQaMXD2VduhtafZgsp6sISm+FI/gDCjwjm6hqOuGvtADD169NKvZ4mS99Vd2Vh3KmEXR0hIIi3SSb+BywzpDRZrZXxI5AG8SbKbijuvk94uf9AIzDfpQ9Pf8cO/7n5BBRgxxuINDiAsbWt6Ngp8jdAoOa8xDWt01WwRC0xCxRs93O0Mr4Pxq7ryD0C+C5M8yVTx4b8PdONAzc+snzMggICcK4dQpEYsNYkJ4eMaQ2AS6xKCL5x8HnPU6xzD6WzZQTUFKBq/9bGO7B8JokdP9WqnyIRzK8TYrIcIeUxuJpkq/JiH68FOnj7S9uGAoudZoVIygvGux0tgDMPFkXXda1kzhcKY0wGeGHZL9JXFGggsldMhdzLg++4aqMFQBvyz5yOZHCs01gBEMgjaPs2iatjmEDFY414QP8tdKH80Ogbmx0LY5QPbOsDVID9WpZSL+hU/3fmREaQsSNqNBUwEv99rl4bYlGjh9F0X7Q66MW1H1+EpW4/Uvejhdm6DI5Xy0l4kl+H25NG5124R1g0AkKmcXPeHOFoYi6FalfrjCcIpbpgXTBdPu+NAH8XleDIggc/+ybAjp5SqDF8s3UgWxAjIDKd/mlKxESgAJ3ZecxGHrCTyx2KYY2qDMu1o7lHgkQfjJHIIRCxabQ6vwItZNCeEzVx+8xNQ8VSsXdsU+mgZOYTwKZsVJ7OPj6wyk7hM5Ls3rSoa4rzncZPfQ/gxKD50J+l6EEPIaaCG3vBo0pkJdAdh21NZu1qup1jAQuyHbxlAKwSre0OQUd2j0Tsk49GeoVzo4l3x+E8N7Rs41tdMHjrM+E089+2/wdis5dw+be2QI0cBwA9ZtXYdXIYgcOaTa0Oc7aUZ2fRqf7m+Zw8qVEOlxxez4UDpw1CaBI2fCg7nvTBTBmAcycNCGG8KNRzuGC/mXrl2Sow1h31D3ZDDsAJgV/UO+P9H+Sb6WGyEXaur92Wht0Fg+wz/0leAgQV0B6JnjMA+JiVajDM1Wrm1VnmRTtlctINTK/A6/dBZjMkQcDeaR4euEcby575tCaRvvmOwd1G8De0KwtxI4hjCFx77G+aqjfbsw0Jcm31DRY6+DmU6264YQEWnNlTjlnDDfJrLUwVYtU4pY5JAUVuGd9hE0rEgm1fIhJsM6mqeiwr8EnPXbZiG4gvSaZU1j5TKP9VWskU2Z+O0b6sJogto06xm0I5Kb5EzjE+hl+moAbXHSMgTAjlFyDxb/MHcRrTHFlQROK32MGLFFjMF3E4zkWqlJcMYrLd/8+EvnINKb5/Rp5IhvXO0nqOt9Vg+eh5rb8OJFwdTiGfDwmP/CRGz0R2ujLs0P6KESCk+M0E2G8z3zfxMOwieR/1vTVq8R8bKJgTcXFMBMKsU99aIAgvYDw1Hyo31vUoY4OIyE2QDAeFrgoKJoRdwiehi61LwRdlKSQXxy8JBiQCHCbCRN8mTEWTK5aXTgvhX6JHC3/Ht8M/66cnNbhgQWG3jdL77swmXVYt7hI1IYolStCPMROG+JiPKbqjZce2fXzFPsFbF/d+GdYMevUeWeMZQQbwAXZgawAKGib5Ql/3C8HhmTwghmkIPv8RDaBA4g/xhX1Ha6s/w8BWT1bo+y33RYEjaSzPV/zmw5HXzkuwlf4DToLWs+j98TeKOIBwBbseDiWhil8Pn6jVPFQVkbDjGH+yW88irIbDvjOTS7kwJ42gcIArcD1qpI6ZMULmQNrqgfz0gKH/N2QMAMIQzAGXd3dF4/i1nmfiNLJGU7FAB+MnlcRr9lrbzxiOgMm78iSxk7dwJguYsFRjEwofz6WuVpZ1G32mczEl8h7u1FcnJ2xjXzdx0DS3uxwWEJVYhTJiwWqBiq+edK6a1wy6h3uEv7SHrBycdwH/tAtO7lRpmPSCOrz0x2rwenzcuXzhfke2izTqzj0Y6G25wPIckU9+Xrj54RhbwpyaYsA0gIRNX/Pgn3EBy8xXMrN9+Qu+kce/sUv849pp2hc3y4kTnGvVjUDoNENRlt/mfPRdQXdsumJR9+F/f3vSdfHAhJ0iue+EXtGHoxb++07UfxU3p0l15taz0PR0Wb9eCvyJHkywEbmeu5e2uKx4DnWdD+Bubj26sNepijQxjLKcGF0d/phNYstXcc95MOUkLFXSXyJ3e02DZzvg6DYeHYxkvzEgKFg4Rte/17+4e72XQ9nUlzr3tqlc336AQTstWcna1bm8mXV6dUe/bZSN+QY71cgLtJHiZAHNTY0rpdjOv1tdxtonnZJaaRA9alca5ffq77VqMRllv6VBIF1r7ezvZYDmWIHKXZwu3QxfQBXCI5tQzoI6WcO+u8p1JGB6BCJosLyzFYVY39EfwPtbkJloBVDSVQojDQalVjK0XZg0SqGW/FAmmlPU2hb4kK6AqOT2zT+ZzjHhomGBXVCsC5tck6vJzyxYnEQv/+lud/3//7q5c0QHeDQ9zcAi9IS7uZylWgvg3cK8RX6csA3orItMixJURNfwh14H/hfx/CcKotM83/P0a9dULBHRazVdT73VKONgdKKsVij/P1YLsNPPwAnU0sMehUiipLN4SNHGZY7n/Vf80+kZyb+dBPpgbgziMW/TTwPdw8+9XU/quNSwtspCrI1Uz5Yd/hxPycfGkDl0drs1YhdisIljdTbvQ6uVHkPBB8p9b1ibdXPVGVthGlTWqWq9k955zuBcu8vzTB06OoGW7Ub+G/NVymeHfQ4aSmxPlGw7DcwFAwfTCifSrttfwsfUA1sh06M5BRlnSv0KWTZuCzSDTQL0An7sgB6q4vF8gNg81Ycq1boXtPzd3Qceeld4uAfytwjkVpvxDsFDpV1/CifKlvBFJjdEUmOROSGcAn2gwVxHk5neuBnm4yDnfLhFGJj+AWeMkxDtvQDU9jRYfCzUboB7EbOxtX5VHQiHXw8TkdphFcVLTZo0kqAjKplG9Y8wCofOKf0aiOC4Ig+F3WwcntbXngcnD8YSnDntKtrlpKwwW5lGa8H6hWCWwubCH03QaIG44xYpFU0AWG6Q9tkLr0Ckgsysg6bayNcaBKdVxZnyF35I/shSNYvZBRuFhwSAFpAtVO3P2ZLeJ1TGmlLFh+vksuSEveQCfV4PT5voEKDV2lwzMAkBbxEADt3hr79vhYnBw+/AqpHVrl5iLVkYBaMEztwPoYAVFHxnp3HohtBqGPutKoV8jE8/qr2S2wyn3oF1GgqxSP7sVNqHsxoIAlEKB8VwZbnyEsYxGxn1O0A20sqKDAsRN2j0WXX0E0wLzyzc1HrAdOuiJFbGeS7+azh9V33+4SMLaROxmGPbqXS3WnFT/QhIHh0CaMvVPrFoY7i4jqhpNCednbRGPscKok5izJZqFA1D0VWSJ0fD+/yrK8sRRUcww2NunG5wknZXAL09xkGgLyQ2qVZz1BCxtVBmV+ocDqmD76TI8gcDsQ2jzhQx1Tc2vUVwgJ2MaDKe4yuBKDT3AXPNTtsnprIpz+Gema5BjEHq5Q+Sh2MrCVlMqQ+g83owS5wz5BArvG1sXkfqrN/xWWAy9yncuyEg19anDZBZ+49ewmyQQVRebeASljsyF4Hd1C2pOu7kNJAw2w1gEZTLltfRGjHreNlSzZDQq0QKYCzQ6bVG34qHUbM5uTkpv7F7W5/Wzi8ugOT/BF5sIa9kcRajz2IlXvaZlSQzNc7aYFBnPbPO6tStP2czezAeaFutUfQOC1vvnUBs9NBGgf1T5mrVTjyVhOz72VzkptYSW5yxTQWHbNjCIHmueniTm/Ed8AN2z35djLuETAB56XykjkH6yOi6Zvb5Dz0h08sObpabN5Vy9Yt3rqf2p59so5VCCtfm8y76gRuMlZ4RNmuiyyDYDskqnv01HfRhoA5pwswoGvT/of1UjxYwV2sdAmYFjepZudFDIScYEoFeIHfg9bQ4bJdaVFd1LRjgdAhn4ydMjXskDDJhWVvciP/eZRJxNbVn+KSZeqUPscpTiU81dhURhcnsdU0k8nJOiZRsZQ+KrzIjtpZB4GUJBVlgJ7RviCHVHFK/7m03NAY/xAaHPdZOe56CIs5qWzKWa2ZmFh2gP7HxddBtdFkyBvBXTd65Tn7b9NLvF1hQBQGbKYevUbtOD0y66eWOIkXt+WMjUnM0KFi9G9I7HI0Czg7QdkU0YKQ243oZHTf74/inm2V+llbZSkCrbGUcOYW6GugUQBZQ1CwCJynrDxDVp50EOnz8OMlDP24L9R4MSqwbzqbkO1eH2H4Pe5YHzGfgrlAkoO+Xuv3ikj23LPYe+2VypV+x2f6R6hAHoAr1NViYSJvMKaQ/tjix+IlhcVHdCJBaB+OokjE+g2DVkHc+qdkI05iT2a5m4KxblWzRcqlRLUTTBU9PD1YxiYQ+kALCb1QmPaNqTytrt9QYhapvJruHuVxs+BQEaiiK1cYxewG8IsgQW6Guz/oGHG+l3DF07ZHxZ3MUT5GMbPEnQ7xMmSeIJlQmjD01G96b5Nb43nBGB8gE5gm2mGZGdQiJMFwmdIKmg1hYYtGirFmkB7OPtbeJLaukaVuLTR9EBc9lTP9rOtFJtGZE8zWge0XXaoSV44Pumebypcap6QlgqMBqv4eNETH6XrKfYtI06KEta8WqmkIFfX7v6qZ0ogO1IDAscnBrLXg1My5vGVsrsUvqYUEAA/nIBC/MOQQ2k/PzDGBgf8eaV2OU4I3YXL35hh9iaZJuEUDaODFf8r58FAPlEzaKMWngjiEfScwiiDp9tvA17SOCq73dx3zAgtJlqQODzIpvgVGn4UDzFZ+V3RAwIFOIBSEhNjB6wVSASPCvtgFgTcFfFZyczIZw4ENUm/BeDiTaYNy2WiJ/bAKGn+5/Ise3+t5gPLSer2rv+s6/nmiEHXQ5gRotMAJxfctEfxQ2qc+PnbfZqqk2ke8m3b0P98BMgHQ/W8YPwWnKCPsyiJOsgFeLExrbNJpxL1LuFv4xwI7+iFFr8qGj+h6+NPKIkaDfUi6T/BVQF9b9uJrs/zylgatxSsjM+8dsP4nHm4f9aXXWiRU7ofm7eFeyraP8sTt4fEeIrLymG0ogY/mvCgJ9pbYtHle/kUA/bC/cMq0BMgWtJ6z4keQfBAbgmHwKrU+U801MNHKzdZnpUP/H0/ro56zX2HfcLjh+CInA0/1wBOrcZWtWsNEj3GDEc1yk+EFo2g3wycpcUbSydCOfDpqvFUSw/EgRVvDMJJDrqMeFmQCwe5a5ZoZicj7Kql0/3e99Uu8B7CNQ7vv6n2fgXV92mKWJmgHS1SgCcP0SxP+rJzSkbNp2YKMFHf4NRzg5iYFw+a/BpBxhVwQq0pTkWo1O0A9wSVEWw9CuTvh2Y7MHCrccK9CNDse2mkP5iYBuGt3NTA/QL5i3+OeBTqDHyHCXLVBVWaRtlqOMQnyIBP6BZiJRYYFqhFRccaqnN6P2oYrCqErieRfu4Nt8e8EE4e42qERV9TgTGC4O2w+0DzVHuWgTY4LJElXPMDKcQ7BRDVvRY9YPhUDDq7cgEAXA2rXsy5gerDHJNw0gXCxTggydG3bA0OrLuvRM/EY7FMG7AMdzNsKOeA96RHPzRFh/cvKVdlbWqC2B+mImo/q08NHmw0o4FVTrZ1iCG7YfSFf4LJwQyxg0GVP0an89SmottHFx6gJwdIzuEZIrkX72YNcVJDlq8jAPA7dQSiwfH8SghqZ3KopoSMQiAY4qrxwAp1vReYV8RjYLSy5lNR2y7jKA9nu/RtXvtHgO7vf9hGULHln449o2yugSNXPJkdjsHN1DIzLUJoZPxICzJc0JRwa+eYCnydTWPKGtSMksm0aj26LivacESzvdfp6E1O+x6mEXu+p03STDPk3SBUPUrG0k9XtoCvl1nBI9SscQ9JoAld8Tu9fGhD4i/btIFh0e1ImmOrUM42uhzURMu2iHZapNDbUOyS+ORhKfke9JpnCckbWdntvyXDrLTdOeKoQuw50RmuMtDPBEUnQ03KxeXZgK9ErSgYnYrw7Kvludl0kwLmZjTPE2zjVVzDBNBygCJ7RFRtmay4cvUw1PBtvwcIO7oK9/vjORklfOxCh86/PStpkZ/pyFg3HjIN4OWOVZEthn6+ZDrOdbcgpoDrAYYg61sJyCcGfHbiVYDN4qBYM+7NvWP2E39JUW9zd3f+d1rGzhMbazztC49Wmn5VXTqO2bqO3vobj0opR7Wnb+wEHqtwVC/rU7uiZvVIMZMMGJcu2MMMO9M2xW7GVkPTPM05q+iZ2VGs9B8ig9e/ejjHjPtcCBlxwK77Z5FfTGb3b0nrdRdyJEWqiExtErqYFAjDWm3Xp/Y7h1YtFcq4bngPHY5pBcJ/K8GFwiIwbe1+sEm2/b8OmXVcaiG7zezRjxEghubDrLp9RnCCGo0YnFhfkpXlddwvN62RMCdsp/B7G3/SazyVBS+mpEnXqUsESvg6sYYnHqOqq/0jibP4E2T01kNFfcc8Vau+rX28MI6jsUb5t2L17epNVNuphx+nXVQ8Y0VJPNsZYBxRAMKrIaaCzlmW+hNW80tMhXkewMZ2RyXXbJtTc6kvX+7zU4kTZyH5OslfnFyOFip7jd/Jt1VWRLYumnoFY4HChQJWD7wRFjB0H5iwbjWbq2Qef6bTXcXxNEAWKwuuTNhpyIX8WQ2HwAX3CWilZziAT6cXMnhdVCOL9Q+cEMUJ34TatcSBieR8UDBqa+PmGgR9zRF5RnpkEVXEZOxMrdbs2rv8ge8+dqyeifWDiJtRb4QPc9M/MUCnX6MuyoISIfnm+kCNnzCIG3EEQiWFoCHb4AjsjEaszjhS7Q9/Ji8RYqhuR7K5UfnfvBntFsxswGa6qLl+GpC/C6OfdQTXq2IKHZZrlZX3prOoxfdrIFiDlyMiUQ7JQRI33IYYFQl3su2G2AyurAe673vNa8xCZzA1yuCVZZGlbFWt+lfiSndXxiK+Sr5srUq4xvHejU+tVbUglTUb667BfxjkJhdVd4mbihIud+NIpejD//OVc3k26LDusXbGFokNi9+nAWW8IGe6fZLzkuk5yVr5/f77qvAIMSkTzwc4TbLrdYX1rwvZ3B4t0g0jseEEyqv3yiiIG+futCHZXp5MzRRZ53LasHgI9zIymVuRbO361KRsqdQqEzJKyL0BJAj755dmP2n34aMPGYt4Xbm6eBhWmxC04fcMSmhsvrbpU0IU+rvevJOqKYbZheqY7+VgyA3WwvIphkYXLn4UCKYDPUE4c/tNKQU7tl1XOCK01vRP3EQQNlrlvvLY6hVf1Isqhebsm50yhNHfT+k1fdP8m4YwE7vGXXkpSniNTjqKLkVPqhg4LAzygtXUgho/MUD88GD/KwMLkm4YwE80cTcE+lVWmZQLIWNJAObw4ZURWI6D7Jm0N9SmlwpOcEjUub8A9mMe5c1kR56DHTI/vtSZIvhTq5/Df/OWEMUD5RJP2j/0UyxAmAaD/gDvMPKmtc1eZP+wV+81UPA9JvgRM4E5XHduT8h0KsozrxplPYtOdrE6jXQDU5WzFSKapV4ls9yhpUfhlEF9FTT+SNDdUvL74i5C8jnUXujnan5TdiOTrTFHJVVy4ygd1v2tLbkxdqbPWRXY9Mm3W16XSOgtKKEmtIYK7oX7LrAB0jt+c4AfX8BQ45vKgrhEnENU/YyosTnCL74YY4ULUbU5VCYRaVFSbcnSHdIW4c2hfSrgk3I/qZ0CtkMoFRMAHZm+rOU8O+rlKvC/qejUIZZpXZZoKQv8e1p9siCE3o8r8hMRt+1BXlwD/RuwQoMdcbOhK/lOeGM0bjYEAIGsAxxeIuTr3N2uMJhWm3x4EMVc2YGt9hdgn5IKvSQ5SDdzqO4puspB85QWNPC5TavR/j2IvsqgDmCTq4Ad7+/H+//7osxs0kIvtDOEM/31bV2kXgomulN9j4rg8gVHoE1FZCyEgRxQH6goZBCorfH6l8IqI9v1VMhVCXqYJ2ryj87zf8UdXadFL1IjmlnDlY0dMo/5dJFYFtzEYpcFjmoBDrFI/dWuEgwU7VbDwgAAAAAABzV3G9CeS0qvbaZNLHn9/RvLgMspdoZT7fGPJsOn90sY3hKUeqoTOKLUn9jOtMLRUoCaR+vojqdcTRCeaNg7kpVLJ12hI+Y0UhsUc3L1qJW/A+8wey5XQ3o80I4ibIIlSajw/HMRzqxsMd4w8P+mD8kxfzsY02gcSCM71ybCENg2eRmDbLtjcbVkFQ77uXS5d4Duoh3bM+w73QQDxWuvd3abqevynsqD6YlkC/SMQu/qaOOmpYQYMu+1IGM4xTvPHddoawqE2ixyKVeZRO9dO0cIKnHmv6ebglDsNwfb5ctBB8eX9quJ72u5cQ8QowIqAVWahvMSAT4pA/+s1DW1KUQrNwvuesqoKzavSFTv/xAiCOeupEQWWFYmeqaCt6ywopc2xB/7h/3aHLFv1HPR2glXDUTYPaGRAvSzIsaUmeuP3HOwysp4nHxk4ks3G+0cCryJOmfKgcZKsqiM0kEWCon//ALW2NSm7w/7FY6ymNs05RFpo6emnV+9dya+NEw4ygKW8zx30Ndjqp+oil0+r6UVa5Ns4hCvVBV34gvnOwKLKU6Th3yj7rN5/mB6XLljhFq686Rb4kga9+Q/ythQIarJuQISwtS+CgFCPleGdr/7XbPh4fWIGE0HNRgyBHlsPHHIPA89fsNq2RS7M55pu7bu8OytVmAW8nCg9dKyw6yP/Zj5UBb4+PnTjGhvsoiWMqWcb5X0WfgfzqTI93a1w4KsH81TMNpDF2fz+ApeHc/ryawsuaFKC6Fvta8eOPlpY7LZK6YLls8ZfJg29GqqnHOe7KzpC06uke3sQR9Fvxk6HcTz73zoIH4t/9sXza+ghZiaCFbVeG1hbjonc4ijcLrskRYhsE5Re09cX2c0B6gjMX9bVz7strai7AKVTGgR5Z6GRE4HxjHBcWVg65/iXUUYRm6sT5itUl8qx8z5j4iC7jSHVfeutr+FQCK8XL3qenA07Qv2qzTlF/E/hu7Bjj+6SYaNRKD/jfgb0Ot+g2T+3mOndcyncEc6aag0a9LxLE/IdnnrrjneRh8dMN3JKXKe3adzVFzVHxysI1AM2XejERpMvKgzypSovbPK2r3FkX8AXJUV3u6F4S/lNPEOVpvCeDBhG2PvrX5H62Kxaj67rKd/8NmOVAxP2Lh44OFTD4aGiH2F+UhcC87p3jZOw23I32kCqdRC7MX5A0DMgfN5z076xoYw8PxFZichAabkJ3/tLWqvBMYtHuIhqDfOND/bx726xRk6Ycss9BYj7EnxI4cUMPROun838cz0dqyp7krnpEthAPmXF26rIt83wiDMHc4wcCPB7w6md7Uby9t/IGMEAi6OApmyXBiJwgGn8n9ZtzN+qavCIw07LrZwDtPLOrGEefiiRW2t/cN+HylL6vegvxrg0sZjGhTHVya/abm91LEtcXCm58sRpJxXb8+PBi6iQtDlvH4xWBKM/tv9on3dGMAsd4PVT9QE/fMpvv6EBj+TBM9GlKwi4JVbH8j9VmaHD4flx4RxbDR85zD1va3eXr7RmmPw1WFvSZdbivT2O0ECLaRXO2LiHhEjeOmH9VhhZjSccSFliXqA+1nWHhLeBhzbnVojCEQUr0FA+BFCz4T3AvdmC/TbC5JvwH/rCiwnJhBCcq4G/pRN986isK2ALy0XwzW3JBGb/0o7MRI/0UxCdrHkdhA8wfYBano/buJ9iGJTn1e3KF5D1IPPP8FGKoOGZ9eGL0e2yz9en4OPrcmnBI3sgIdFA108zSZzoIJ7+eQbDSkDRv9cQ7Dt5xLXrNwm9Y5gxfFkIhPLiXNQ7CgQCf/rtoeLscRs6gnjDMp4oNdBudpJE8vCBWIwOtUS/tH+Hf/ncM2kkewOjlgiJz4CuRdKEu/NlOz9mxAsLWtA+n2Au/iYluFbyE89/iwZ1HO4idu9RcpkCzGnjGOavPPyHoGsfrdZPyBrmYPtBlZKEj6/FmzlXZ3kJ3XnHOXNPeSyR2sL9VV5BPOxeWlDgKpFbFg0l6STV/OY2iVQZOOeTxXDeSUlpEdWGlEq8czVDWwvw6A8bil+m910/qOc3XVQh7nlt5tjSE9NuVxJwU1rG8fWH0dwSW4YSTd/NXlrYR2Xr7RmalflgWvmTnX+yzcq+aABMh8mU6B5ksAk/IHiF40aA8wL3aFaEW78HAmfvuODIUv8v+B6uqdLTkSuZ6r0mWfDDYn6A8H8WwISutjwZ/DtsEyL1VKPMdIz0CydByjRDzSFqNwQRFEYHox4VPqrkxF9OILnJrWbCxxGjk3u3B+MlJNwZ+D66pLmuLS+ixC/6p+wYCk6wppRAmrFn+TZIFaZmUiyEZwfHlUNasLhmc9+9Ng4Aiw5tF7zO6wr+tLjSkGwyyaFWWmtXM9aVRa3W331LBIcY2n1uUbc40kiurPUel0hVHEQiqyJwguo4rKYEiVIA948h9P3WX0NNpQ1xLfZ0j1Cdbdx8dR/oMFt572z74LELYfzm0selwvIy89ssK4atDFR8c24rIdA9RDWO5mOY3M0tMGGyPbCgOYOZqAgBzveVlVtp4Oy3UKG3u9sqCWOtDY+kdTziNPzGP8rS1npSfBbzg1ssRSHnpoMuP0FlMc+Pe5jj4b9T2I7mG+38uLfGGqRQlKEJHE4UJdlN4rWAnqPsO3GjSLCXpEFXRpY4lgn8JRY3W83kzscmH3LrPKpbhm2sBGL23yrj1agus6kdVQpop5ZJeZCocTeCgdNCQWHOEIpxh9H/ZVHmPTfI6xx7SM0BpWN7ZzsXujFAT3pVc1zSACrmpsV+9eMd2cK5Wot/mDNlMqPyE+rd5ytxjo+OQQCfru9WvJxdu2umnd4iEcK5IVHoFIKVlx+rNdIG3aTQbITfqs2ACICyjlgrcHaGIUPvhL4V6QrvU5RZbGVlEmgwhHNxTtuvF/aa8FKnh5MKHT/+mHXkLRRlb3VaT7Ei1IHekWH64ffCyKZyFYRM4SOkPUvAs8BOhIFHxFftXCcPL950QDED/1HasM/u1Nl0v/8tpyOmix4adxoXMiNfKHXBid2j5aKrr+UkhX7XyHARLwq6fT5c9oQacLiSGkXlBzAOHGhfsfFTpk8KSBQDj5n0l+RWzRGdjyrSrsTYM8wXNnPCOR80bX0UXc2LrKhOs1KkUanse6CcxAI9BvbzMnZybQLGxJjO2i9g6+SGPo2AoZRw9mAbNuziMvtcycZ3B0OFU2p90vxWwi4xuDtibdoiwyN3ZX/HXyCpETqyd0eycoJLvrC0mEC9TdbinTmJKqjpEDilR7aeuoyTxEztj+HZNjtJ9Cu7BybJK3XvCECNl+qbGeIEu4gUPx7uhyFpSkUrUQwV8r9syTMSCbcuk2O0XlB7pvveqGQQbRJ7KTOoheVK4OfZd1XPXyAIO76zITUBQSpxzvfT1zYTI5PWbE+ujlmPQurvzdIosdapLbPewV4L+cMf0/e2yNZdnvwGQpQaoSZDPXrrYYUDj8nbxpHGJPIliCDAG6WZ13GCGtltwtWlhKYXU1svGsG9rxFMd8EjSc/PF/r6W3msapW0CRbdsGvww3vYtifMTYEVPXF5hX7Xdnyz9ApqwHu/xv2MHglFa7CzJriEQE0AoYSOJn+dMX/hbW8EvOPpM+80AJENGu1EwinMFuT3inVRk/AmLxMLdJOb2jWaxynuYLuv9qwTZk28fwkK+HMaYsigL8Elg3Q/wOSU/GWdJbbZpFp0LI+3hzrkLrMybnIie3wd1ZbFAEgjrZJ6jOKJFEsVja4266BM4eoKozs7eh+S3cSot5AAoYo1EdR0U8A4CSh4J21bG58Gw9Cw6Vc5MuE9wLz4U7ORvwVK+6JxDvhP73zBKmJXgLrIlyz3k7vGlCg/PaVQ93I84Ri0t2Fh9MsP64yW6rxi2XZ1BP9tG3pi5U1su7XBsJKzufi2uVw/e74KLVToBPsQ7cnvs1tjc7U7Md5qlZlEoVf35CdYqxoqs65u5btXVCVAPf0BDI0OWDgqH487yCl94eJqo5RchkRSoI+bSapllq0w/uMeZsk/y8e5t6kMu4iHHk4D26MqQpVMxqggYgQKCy8MsRbxwtZcDiKhiRHAJL5r9G0FiMllZ1Zn1XHOCtf52wXUbFlTmBRcn/1G/UxqrmoA5Nvi6f/Sp0hV8gZ/g94fxtAxwal5G3tV7KzRKyzDSl6XzMY8zmeHNPTOrJ8pQf18TUEY7lFIAeEhf9VPCHBLVmeFqPSWoLk+4AqmT7FIbA8i8fNUSfXfJAylz6FtpbPXZPJ/vervEHlX1urbjvUvaHRcmyA5oSeDdzonhigpGvEO9ORCFEMUXwGcSDp2e03V5KMoJ8f/+ge0hygvzgHJ88DK2xuT/oyFM4BLNsTJ0qn94dtF2LcIa6NXEgzFhIgCQuLgPdEhGeLVcTVa+e/5yaMZwJ3cW9akg9pXGthkpQmkZUcuo7BmDnA309sfIQlrvSLl6MNJ/ox3+87c8FRwRROWX9INpTIEUF2PPfrQTdyyVgXwZIGRt6FyPI0E62W9ElGiiU4SDNc5v4ihqnaUuqhEQoasjAZELBxM1NTLohlgII3/jqhEvcLvP6p81P+VJvfqh9yGC11DiA2RywE3xwDpR28q1HygYpuBBvWKIFb0cYGiVj0zPwBBOR95NRVw6eWb9JCv8/0d2eZ+yZS2wqWd19FAAADW2ZSWV3CyFE3enaf/Q1XKnjbtQs6BKilPM7NG6/vpHleyXmM4/m+XauXZ2F9rjIJVeeJ20+NgdGPVf8FMdTyEeSN8vK56vlaIv7jUZjOi/orlxpCLv/JbQiUL8XtLdu0Kis6nVJhQuKsqiyBmJYKatfvS82DQw9cMNznWC1mZxWvTYvVLf92S8ilWbLl+H4Is4Wa4HQdF9G2YmDskrIxgPrMSsF0ZPuADja5Yz/V0rlV6yCohy25UAMsgs7Rn8cpbz8RSPaUTOeeETl8urT17tTMWY3VHuFYUSiOkRLtgZIv1kLl5tRkvgYyNzkjZbZWiR6fZjacAxzkMdWzGDIqmChLtINQ/Omz5uZkir4RhlAk/3ZNn2VmLGlI1M4g6UqdVbG8OIXMXtrixR1D+rfsENw1Wv37bcZvWjHKwbAWE4FNQ07pv9e/Lnf8pGIuQo9mc0JfrI7UeBoL+97J7m9eCUyjgSGyl3UdQ/qS1gZfBI/4YRKOGKSYAO9SJlCcJan+C/ejl5pk8EebFfI0NIB/yZovgeBydTdpRsGvNYFjGm4XcvHy3YNnnHeXHdoh32+4/6iEKEP9TTuTVIPxNQEOVo/BKkr7X1YxwtAQPZAY7boREZKYbqN7qeRygTGFmYANWDv1ItI5jlSW8ferVV/gjwKSqGi9nFhkZZyyjt7e7JPs8P1zmUsvXl7JJsctUTKTH64vr7w9pYWQxIL0gHMpS7O/4Ji9XgC/h3BQamln30+dH7MKidO1vz4htE8zqa+hiakReD78lZQO0WFaXwTH7igYYL3I29oFctszfmpk1iCODoeuA2geiT664PjksG3txFvQ2YKVzfCcKQmelnNGL/QLs/uw6GGh2A3e6nVbXPkGf/P1xPiaIP0JRFCwFMOuA2vKXVc8tgT+JnotixlEoxSxivwAizHJWqejoILsXFRUKM4sehZuyfoGfaEvyJDeA2XK6K3hSck8PiqCD8voAOQY9NDHRYvceEugOWvC7/CEVO+vwXRpCZGdBBOdsY3IdT+qPAPK03CGsF94tezxgret6CkiYxUOJz/eFWxMAoR1VvVlfrTSBh3JJdmj8rU8uAfsOgloKlfDExDkIO8AZDa3E97KaykU+ZrN2Z47XqV4jPv7zSfYSIZabggGEAi3ZIAX0+HzUD+WTRrHgqAzEs4iUwxV2ghtoQh3lzbai6QAWp5eR08outM4q3ZtQ2mxzw5saR2t25WTxUaPS0yQ0txnky+Bt+zQUdH5eR8uMxgDpob2crApBd/0O2P5UY04AW1HfDMoqgErXTWzXOWOiABfR4uZ46xr4gECNl3rE7rGmT9QKZhA6RaR7K//Hk0jD+hBVuU/VzdB6pwsJYRi/dVyNOgMMok3mcRTuBgI32cb9VWnlJsALYAAAAPe8Qx3WbtxFHJ7D+cLsyBy6Wn2p8ZHHhk/+4C7HMXqnB/2v3OES9iOkzb56Wy5g2UUrDViQlkMyaixVO0th27cn/+bgFI+rzG8e4B7DJDvB8b47gmRksSeeW9Wp47PazYXftzj7ZAmfsgul8IHuVkg8Oxks5gozhY66iz47Ig9otTx+QLT3OxlzBe39XqHOUvuWArTClBIHHPnM8iw/5wudtZejIFhgnA6oBP8YndempO5N3tbcvQl//aEv1wTT/9AXv1zmDW3Blcm1kUbbnVEqfXm7ePR3xUPFvQzti7LZFTYi7ixQgJgxeNH8bDJE77VPQ56GM2VJG09SWjOGmZl/9s21gFv9oYmbHbg8yjpErw+XsrljX9mYOXJcnLtWksP3kfVU8qUg/4WTEMIcPhC/U/gCE/5elwvVvf1Gakg00y7iD4gjCN6BeAAALzKlsfIFyd2G/cZ0U6Ep35u3oSdVu6/lbyOw8SQkbMZSmAQGKx+eJB/busqTB4xHqdrFnIvFwIwnOPPBV+13oycLrqJwagdzHl9SDYzaCRG+9f5/gjO/1mnVKfthkcNgizyeyJ3E4Br/Z7RakAf3XcHMVtPhe0wFDsVtKQAAAA";
+        const BOOK_META = {
+  "title": "Effective Data Storytelling",
+  "author": "Brent Dykes",
+  "subtitle": "How to Drive Change with Data, Narrative, and Visuals",
+  "description": "A practical guide to combining data, narrative structure, and visual design so insights overcome resistance, persuade audiences, and drive meaningful change.",
+  "slug": "Effective-Data-Storytelling",
+  "tags": [
+    "Data Storytelling",
+    "Analytics",
+    "Data Visualization",
+    "Communication",
+    "Persuasion",
+    "Leadership"
+  ],
+  "chapters": 9
+};
+        const BOOK_TAGS = [
+  "Data Storytelling",
+  "Analytics",
+  "Data Visualization",
+  "Communication",
+  "Persuasion",
+  "Leadership"
+];
+        const MASTER_CHEAT_SHEET = {
+  "corePrinciples": [
+    "Three Pillars of Data Storytelling: Data + Narrative explains, Data + Visuals enlightens, and Narrative + Visuals engages — combining all three drives change.",
+    "Bridge Logic and Emotion: System 1 (fast, intuitive, emotional) gates System 2 (slow, analytical) — stories lower defensive shields so facts can be evaluated objectively.",
+    "Story Zone Criterion: Invest in full data storytelling for medium-to-high-value insights that are hard to accept (unpleasant, disruptive, unexpected, complex, risky, costly, or counterintuitive).",
+    "4D Framework for Discovery: Ground every analysis in your audience's Problem, desired Outcome, active Actions, and key Measures before exploring the data.",
+    "Exploration vs. Explanation: Discover insights quickly with rough exploratory charts, then redesign simple, focused explanatory visuals tailored to an unfamiliar audience."
+  ],
+  "actionRules": [
+    "Pass the 'So What?' Test: Ensure every central insight is valuable, relevant, practical, specific, concrete, and contextualized before building a story around it.",
+    "Structure with the Data Storytelling Arc: Lead with the Setting & Hook, build tension with Rising Insights, peak at the Aha Moment, and close with Solution & Next Steps.",
+    "Use a Data Trailer for Executives: Respect senior leaders' time with a brief teaser that previews the problem, stakes, and core recommendation without spoiling the narrative.",
+    "Follow the 7 Visual Storytelling Principles: Visualize the right data, choose the right chart, calibrate to your message, remove noise, focus attention, make data approachable, and instill trust.",
+    "Replace Old Myths with New Narratives: Never leave a mental-model gap when debunking misinformation; supply an alternative, coherent story backed by clear visuals."
+  ],
+  "keyQuotes": [
+    "\"Numbers have an important story to tell. They rely on you to give them a clear and convincing voice.\" — Stephen Few",
+    "\"You can't beat a story with fact. You can only beat it with a better story.\" — Shawn Callahan",
+    "\"The greatest value of a picture is when it forces us to notice what we never expected to see.\" — John W. Tukey",
+    "\"When we dream alone, it's just a dream. But when we dream together, it is the beginning of a new reality.\" — Brazilian proverb",
+    "\"If you do not know how to ask the right question, you discover nothing.\" — W. Edwards Deming"
+  ],
+  "commonTraps": [
+    "Data Cut (Forgery #1): Presenting raw exploratory outputs assuming 'the facts speak for themselves' while neglecting narrative and tailored visuals.",
+    "Data Cameo (Forgery #2): Starting with a preconceived agenda and cherry-picking data points to support it rather than letting data drive the story.",
+    "Data Decoration (Forgery #3): Sharing flashy charts without a clear insight or cohesive narrative — adding visual noise instead of meaning.",
+    "Information Deficit Myth: Believing skeptical audiences simply lack more facts, which ignores motivated reasoning and can trigger the backfire effect.",
+    "The Slideument Trap: Creating dense, text-heavy decks meant to be both presented live and read as handouts — split them into a clean presentation and a separate document."
+  ]
+};
+        const SLIDES = [
+  {
+    "number": 1,
+    "title": "Introduction to Driving Change through Insight",
+    "context": "Discovering a valuable insight is only half the battle; driving change requires communicating it so others understand, believe, and act on it.",
+    "chapterLearnings": [
+      "Analytics Path to Value: Value follows a domino chain from Data → Information → Insight → Data Story → Decision → Action → Value — skipping effective communication breaks the chain so insights die in the boardroom.",
+      "Informing vs. Communicating: Informing passively hands over facts and expects the audience to interpret them, whereas communicating actively clarifies meaning through two-way engagement so the receiver grasps the 'so what?' and feels moved to act.",
+      "Meritocracy Illusion: Insight and change go hand-in-hand, and resistance is often proportional to an insight's disruptive potential — sheer merit never guarantees adoption against cultural inertia and the status quo.",
+      "Data Literacy Dual Core: Being data literate means both understanding/analyzing data and communicating it clearly — without the communication half, vast data volumes remain dormant and worthless."
+    ],
+    "keyTakeaways": [
+      "Everyone is now an analyst; domain experts often spot insights that technical analysts miss due to context.",
+      "An insight is 'an unexpected shift in the way we understand things' (Gary Klein) that opens new opportunities or challenges.",
+      "Your relationship to the insight (Personal, Insider, or Outsider) shapes how much credibility, context, and resistance you encounter.",
+      "Small, data-backed improvements (kaizen/lean) compound over time just as powerfully as disruptive breakthroughs."
+    ],
+    "proverbs": "\"Any powerful idea is absolutely fascinating and absolutely useless until we choose to use it.\" — Richard Bach | \"Numbers have an important story to tell. They rely on you to give them a clear and convincing voice.\" — Stephen Few",
+    "application": [
+      "Work: Before presenting a surprising finding to leadership, anticipate the cultural change it threatens and frame it as a data story rather than a bulleted observation.",
+      "Daily Habit: Whenever you share a metric in an email or meeting, pair the number with one sentence explaining why it matters and what decision it informs."
+    ],
+    "recallPrompt": "Think of a time a good idea or data point you shared was dismissed — was it rejected on its merits, or because it lacked a compelling story to overcome resistance?"
+  },
+  {
+    "number": 2,
+    "title": "Why Tell Stories with Data?",
+    "context": "Humans are hardwired for stories; weaving data with narrative and visuals beats statistics alone in attention, comprehension, memory, and persuasion.",
+    "chapterLearnings": [
+      "Three Essential Elements of Data Stories: Data + Narrative explains, Data + Visuals enlightens, and Narrative + Visuals engages — combining all three creates the persuasive force needed to drive change.",
+      "Expanded Rhetorical Triangle: Effective data stories unite all five of Aristotle's appeals — Ethos (credibility), Logos (logic/data), Pathos (emotion/narrative), Telos (purpose/main insight), and Kairos (opportune timing).",
+      "Stories Beat Statistics: In Chip Heath's classroom tests, 63% of listeners remembered stories while only 5% recalled statistics — narrative gives isolated facts a thematic structure that anchors them in memory and motivates action (e.g., the Rokia charity study doubled donations).",
+      "Four Communication Goals: Like a high-striker carnival game, a strong data message climbs four rungs — Attention → Understand → Remember → Act — hitting the action bell only when narrative and visuals reinforce the insight."
+    ],
+    "keyTakeaways": [
+      "Conflict is rarely facts vs. anecdotes; it is an incumbent narrative vs. a better challenger narrative.",
+      "Visuals boost human bandwidth — illustrated ER wound-care instructions dramatically outperformed text-only versions in reading, comprehension, and compliance.",
+      "Even abstract concepts like herd immunity become urgent when visualized (e.g., the FRED Measles simulator helping pass California SB 277).",
+      "Steve Denning transformed knowledge management at the World Bank not with charts, but with short, vivid stories from Zambia and Pakistan."
+    ],
+    "proverbs": "\"Sometimes reality is too complex. Stories give it form.\" — Jean-Luc Godard | \"You can't beat a story with fact. You can only beat it with a better story.\" — Shawn Callahan",
+    "application": [
+      "Work: Pair key performance metrics with a single concrete customer or frontline vignette so stakeholders remember the insight after the meeting ends.",
+      "Presentation Design: Replace text-heavy instruction slides with clear charts or diagrams to double comprehension and follow-through."
+    ],
+    "recallPrompt": "What incumbent 'story' or excuse is currently blocking progress on a team you work with, and what better data-backed narrative could replace it?"
+  },
+  {
+    "number": 3,
+    "title": "The Psychology of Data Storytelling",
+    "context": "Because emotion and narrative drive human decision making, data stories act as an express lane around cognitive defenses that block dry facts.",
+    "chapterLearnings": [
+      "System 1 vs. System 2 Processing: Kahneman's System 1 (fast, intuitive, emotional autopilot) feeds impressions to System 2 (slow, lazy, analytical controller) — most decisions originate emotionally, as shown by António Damásio's patients who struggled to make simple choices without emotion.",
+      "Defensive Reactions to Facts: We uncritically accept confirming data, fight conflicting facts like physical threats, bend evidence via motivated reasoning, and can double down on myths through the backfire effect — unless charts or stories lower our guard.",
+      "Neuroscience of Stories: Unlike dry facts (which only light up Broca's and Wernicke's areas), stories engage sensory/motor regions, create neural coupling between speaker and listener (Uri Hasson), and release cortisol (attention) and oxytocin (empathy/trust) (Paul Zak).",
+      "Narrative Transportation & Mental Gaps: Absorbed listeners lower skepticism and align beliefs with the story; when debunking a myth, you must supply a replacement narrative so the brain does not revert to the incomplete, incorrect model."
+    ],
+    "keyTakeaways": [
+      "Ignaz Semmelweis's handwashing data cut maternity deaths dramatically, yet failed because he relied on dry tables and scorn rather than narrative and visuals.",
+      "Heider and Simmel's 1944 shape animation proves System 1 automatically invents causal stories even with minimal cues.",
+      "The Wason Selection Task shows abstract logic jumps from ~10% accuracy to 65–75% when framed as a relatable story (e.g., bartender checking ages).",
+      "Data visualizations reduce ambiguity and make it harder for skeptics to ignore warming trends or factual corrections."
+    ],
+    "proverbs": "\"The human mind is a story processor, not a logic processor.\" — Jonathan Haidt | \"The mind is not a vessel to be filled but a fire to be kindled.\" — Plutarch",
+    "application": [
+      "Change Management: When correcting a widespread team misconception, don't just disprove the old belief — present a clear, visual alternative explanation that fills the causal gap.",
+      "Stakeholder Meetings: Humanize faceless metrics by naming the customer segment, employee, or real-world persona affected by the numbers."
+    ],
+    "recallPrompt": "When have you recently reacted more skeptically to data simply because it contradicted something you wanted to believe?"
+  },
+  {
+    "number": 4,
+    "title": "The Anatomy of a Data Story",
+    "context": "Data visualization alone is not data storytelling; true data stories curate a finite, concrete insight through six essential narrative and visual elements.",
+    "chapterLearnings": [
+      "Data Storytelling Continuum: Unlike storyframing (informative, exploratory, abstract, continuous, automated — e.g., live dashboards), storytelling sits on the insightful, explanatory, concrete, finite, curated side where a human shapes meaning around a snapshot of data.",
+      "Six Essential Elements: Every true data story combines (1) Data Foundation, (2) Main Point, (3) Explanatory Focus ('how' and 'why', not just 'what'), (4) Linear Sequence, (5) Dramatic Elements (setting, plot, characters), and (6) Visual Anchors.",
+      "Inverted Pyramid vs. Narrative Arc: News stories front-load the conclusion for skimmers (an 'antistory' that trades away emotional tension), whereas literary narratives build sequentially to a climax so insights resonate and stick.",
+      "Direct vs. Indirect Delivery: Live presentations (direct) allow flexibility and less slide text, while standalone reports (indirect) need richer annotations — avoid the 'slideument' hybrid that tries to do both and succeeds at neither."
+    ],
+    "keyTakeaways": [
+      "Storytelling pioneers Florence Nightingale (polar area diagram) and Dr. John Snow (cholera Voronoi map) combined statistics with persuasive visuals to save lives.",
+      "Know your audience across eight dimensions: goals, beliefs/preferences, expectations, timing, topic familiarity, data literacy, seniority, and audience mix.",
+      "Use selective pre-meetings for controversial insights to identify allies, uncover blind spots, and refine your narrative before the group pitch.",
+      "Focus storytelling effort inside the Story Zone: medium-to-high-value insights that are unpleasant, disruptive, unexpected, complex, risky, costly, or counterintuitive."
+    ],
+    "proverbs": "\"Every story is complicated until it finds the right storyteller.\" — Anonymous | \"Don't say the old lady screamed — bring her on and let her scream.\" — Mark Twain",
+    "application": [
+      "Work: Before designing slides, check where your finding lands on the Story Zone matrix; if it's obvious and low-stakes, send a brief note instead of building a full story.",
+      "Presentations: If executives request a 'leave-behind' deck, build a lean visual presentation for the meeting and a separate annotated document for reading later."
+    ],
+    "recallPrompt": "Look at your most recent dashboard or report — is it actually storyframing (helping others explore) or storytelling (explaining one concrete insight)?"
+  },
+  {
+    "number": 5,
+    "title": "Data: The Foundation of Your Data Story",
+    "context": "A compelling narrative cannot rescue weak or biased data; rigorous questioning, validation, and discipline turn raw facts into actionable insights.",
+    "chapterLearnings": [
+      "Data Foundation Pillars: Every insight depends on Relevance (applicable and timely for the question) and Trustworthiness (accurate, clean, and properly analyzed) — flaws like tiny sample sizes (the chocolate hoax) ruin credibility.",
+      "4D Framework for Discovery: Navigate the data maze by defining your audience's Problem (current state), Outcome (desired future state), Actions (strategic initiatives), and Measures (KPIs and exact metric definitions).",
+      "Six Criteria of an Actionable Insight: Expand Kaushik's 'So What?' test by verifying the insight is Valuable, Relevant (Why care?), Practical, Specific (What to do?), Concrete (quantified impact), and Contextualized (benchmarked).",
+      "Three Data Forgeries to Avoid: Beware the Data Cut (raw data without narrative/visuals), Data Cameo (preconceived story cherry-picking data), and Data Decoration (pretty charts with no clear insight)."
+    ],
+    "keyTakeaways": [
+      "Analysis has two distinct phases: Exploration (fast, rough charts for yourself) and Explanation (simple, clear visuals for an audience) — like Indiana Jones shifting from archaeologist to professor.",
+      "Watch for System 1 cognitive biases during analysis: Confirmation Bias, Survivorship Bias (Abraham Wald's WWII bombers), and the Curse of Knowledge (Stanford tappers vs. listeners).",
+      "Guard against System 2 logical fallacies: Correlation ≠ Causation, Texas Sharpshooter (painting targets around random clusters), and Hasty Generalization.",
+      "Verify exact definitions of shared metrics (e.g., what counts as an 'active customer') before interpreting trends."
+    ],
+    "proverbs": "\"Data! Data! Data! I can't make bricks without clay.\" — Sherlock Holmes (Arthur Conan Doyle) | \"The purpose of computing is insight, not numbers.\" — Richard Hamming",
+    "application": [
+      "Analysis Kickoff: Spend 10 minutes writing down your stakeholder's 4D profile (Problem, Outcome, Actions, Measures) before pulling a single dataset.",
+      "Self-Audit: Before sharing a deck, ask yourself: 'Am I guilty of a Data Cut, Data Cameo, or Data Decoration? Did I actively try to disprove my hypothesis?'"
+    ],
+    "recallPrompt": "Which cognitive bias or logical fallacy (confirmation, survivorship, curse of knowledge, or correlation fallacy) poses the biggest risk in your current analysis work?"
+  },
+  {
+    "number": 6,
+    "title": "Narrative: The Structure of Your Data Story",
+    "context": "A proven dramatic arc organizes scattered facts into a memorable sequence that builds tension toward your central Aha Moment and drives action.",
+    "chapterLearnings": [
+      "Data Storytelling Arc: Adapted from Freytag's Pyramid, the arc moves through four stages — Setting & Hook (establish context and spark curiosity), Rising Insights (build tension and causal evidence), Aha Moment (climax/main insight), and Solution & Next Steps (clear call to action).",
+      "Storyboarding Backwards: Start by locking in your Aha Moment first, then define the Hook and Setting needed to care, connect them with relevant Rising Insights, and finish with concrete Solution options.",
+      "Data Trailer for Impatient Executives: When senior leaders demand an executive summary upfront, deliver a brief teaser that frames the problem, stakes, and preview of the recommendation without spoiling the narrative tension.",
+      "Heroes, Conflict, and Analogies: Frame your audience or customers as the hero facing a meaningful conflict (data-backed stakes), and translate unfamiliar technical metrics into concrete everyday analogies."
+    ],
+    "keyTakeaways": [
+      "Nine common story-point types (e.g., trend, comparison, outlier, relationship, composition) help flesh out the rising action.",
+      "Like Aristotle's three-act structure and Campbell's Hero's Journey, tension is what sustains attention until the resolution.",
+      "Never overload a single arc with unrelated findings; give distinct major insights their own story.",
+      "A clear call to action at the resolution converts audience understanding into organizational momentum."
+    ],
+    "proverbs": "\"A lost coin is found by means of a candle; the deepest truth is found by means of a simple story.\" — Anthony De Mello",
+    "application": [
+      "Slide Deck Planning: Sketch your story on sticky notes starting with the Aha Moment slide before opening PowerPoint or Tableau.",
+      "Executive Briefings: Open with a 60-second Data Trailer (problem, stakes, why act now) so leaders eagerly engage with the full narrative."
+    ],
+    "recallPrompt": "Take a presentation you need to give soon — what is the single Aha Moment at its climax, and what Hook will make the audience care in the first 30 seconds?"
+  },
+  {
+    "number": 7,
+    "title": "Visuals (Part 1): Setting the Scenes of Your Data Story",
+    "context": "Data visualizations reveal patterns raw tables hide; choosing the right data, chart type, and framing sets clear scenes that align with human perception.",
+    "chapterLearnings": [
+      "Preattentive Attributes & Gestalt Principles: Human eyes detect visual cues like position, length, color, and size before conscious thought, and group items using Gestalt laws (proximity, similarity, enclosure, continuity) to spot patterns instantly.",
+      "Visual Accuracy Hierarchy: Based on Cleveland and McGill's perception research, comparisons along a common aligned scale (bar charts, dot plots, line charts) are far more accurate than angles, areas, or color intensity.",
+      "Principle #1 (Visualize the Right Data): Adjust metrics, ratios, or aggregations (e.g., % change or revenue per customer instead of misleading dual y-axes) so the chart directly expresses the core relationship.",
+      "Principle #2 & #3 (Right Chart & Calibrate to Message): Match chart families to your comparison type (trend, composition, distribution, relationship), then calibrate baselines, sorting, and time ranges so the key comparison stands out accurately."
+    ],
+    "keyTakeaways": [
+      "Anscombe's Quartet proves identical summary statistics can hide radically different underlying shapes — always plot the data.",
+      "Facilitate meaningful comparisons (benchmark, period-over-period, target, category) rather than leaving numbers isolated.",
+      "Use small multiples (panel/facet charts) or dumbbell charts when grouped or stacked bars obscure middle comparisons.",
+      "Avoid dual y-axis charts when they imply spurious alignment or distort relative growth rates."
+    ],
+    "proverbs": "\"The greatest value of a picture is when it forces us to notice what we never expected to see.\" — John W. Tukey",
+    "application": [
+      "Chart Selection: Replace stacked bars or pie charts with sorted horizontal bar charts, lollipop charts, or dot plots whenever precise comparisons matter.",
+      "Data Hygiene: Before plotting two growing metrics on a dual-axis chart, convert both to percent change from a common starting point."
+    ],
+    "recallPrompt": "Which chart type do you default to out of habit (e.g., pie or stacked bar), and what perceptually clearer alternative could replace it?"
+  },
+  {
+    "number": 8,
+    "title": "Visuals (Part 2): Polishing the Scenes of Your Data Story",
+    "context": "After choosing the right chart, disciplined editing removes clutter, directs visual focus, makes numbers approachable, and reinforces audience trust.",
+    "chapterLearnings": [
+      "Principle #4 (Remove Unnecessary Noise): Strip away chartjunk — heavy gridlines, 3D effects, redundant borders, dark backgrounds, and spaghetti lines — so every remaining pixel reinforces the message.",
+      "Principle #5 (Focus Attention): Use strategic grayscale for background context and one high-contrast accent color for the key insight, paired with explanatory titles, typographic hierarchy, and progressive layering.",
+      "Principle #6 (Make Data Approachable & Engaging): Humanize numbers using clear icons, subtle imagery, relatable benchmarks, and digestible units (e.g., comparing records or dollar amounts to familiar everyday references).",
+      "Principle #7 (Instill Trust in Your Numbers): Double-check calculations (like parts summing to 100%), start bar axes at zero, cite data sources clearly, label scales honestly, and disclose assumptions or limitations."
+    ],
+    "keyTakeaways": [
+      "Color palettes serve distinct jobs: sequential (magnitude), diverging (midpoint deviation), and categorical (distinct groups).",
+      "An explanatory chart title states the takeaway ('Sales dropped 22% after Q2 price hike') rather than just the topic ('Sales by Quarter').",
+      "Progressive layering (building a complex chart step-by-step across slides) prevents cognitive overload during live talks.",
+      "Even a single careless math error (like a pie chart totaling 91.8%) destroys storyteller ethos and audience trust."
+    ],
+    "proverbs": "\"This is my favorite part about analytics: Taking boring, flat data and bringing it to life through visualization.\" — John W. Tukey",
+    "application": [
+      "5-Minute Declutter Pass: Take your next chart, mute all series to light gray, highlight only the series you are talking about in one bold color, and rewrite the title as a headline takeaway.",
+      "Trust Checklist: Before hitting send, verify every part-to-whole chart totals 100%, every bar baseline is zero, and every chart lists its source and date range."
+    ],
+    "recallPrompt": "Open a chart you built recently — what three visual elements could you delete right now without losing any meaning?"
+  },
+  {
+    "number": 9,
+    "title": "Crafting Your Own Data Story",
+    "context": "Great data storytellers act as trusted guides and change agents — uniting data rigor, narrative arc, and polished visuals across everyday formats.",
+    "chapterLearnings": [
+      "Learning from Hans Rosling: In 'The Joy of Stats,' Rosling masters visual storytelling by orienting axes clearly, adding reference lines, narrating pace and pauses, reacting emotionally to anomalies, breaking aggregate bubbles into details, and projecting forward.",
+      "Deconstructing a Complete Data Story: Real-world stories (such as the US education / PISA analysis) move seamlessly across three acts — establishing the problem with context, uncovering hidden drivers, and landing on a nuanced policy conclusion.",
+      "Everyday Data Stories: Not every story needs a 30-slide deck; concise formats like a single-email Data Trailer or a focused before/after scatterplot can save a key project or win executive support.",
+      "Role as Guide and Change Agent: Like a skilled Pompeii tour guide who turns overwhelming ruins into meaning, a data storyteller curates the path through complexity so teams align around shared insight and act together."
+    ],
+    "keyTakeaways": [
+      "Orient your audience to any unfamiliar chart (axes, colors, bubble sizes) before revealing the trend inside it.",
+      "Physical energy, voice modulation, and intentional pauses amplify the emotional weight of key turning points.",
+      "Adapt story length and polish to the stakes, audience, and channel — keep everyday stories crisp and focused.",
+      "True impact requires becoming bilingual in data literacy and human storytelling to spark collective action."
+    ],
+    "proverbs": "\"When we dream alone, it's just a dream. But when we dream together, it is the beginning of a new reality.\" — Brazilian proverb",
+    "application": [
+      "Live Presentations: Spend 15 seconds orienting listeners to your chart's axes and units before clicking forward to reveal the insight.",
+      "Everyday Emails: Practice drafting a 3-bullet 'mini data story' (Hook + Key Visual + Next Step) for your next weekly update."
+    ],
+    "recallPrompt": "What upcoming decision at work or in life deserves a crafted data story so you can act as a guide and move others to action?"
+  }
+];
+
+        const HAS_COVER = Boolean(BOOK_COVER && BOOK_COVER.startsWith('data:image/'));
+        // activeView: 'slide' | 'overview' | 'cheatsheet'
+        let currentIndex = 0, layoutMode = 'grid', focusedBoxIndex = 0, activeView = 'slide';
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatRichItem(raw) {
+            const text = String(raw ?? '');
+            const match = text.match(/^((?:\[[^\]]{1,24}\]\s*)?[^:\n—]{2,60}?)(:\s|\s—\s)([\s\S]+)$/);
+            if (match && match[1].trim().split(/\s+/).length <= 8) {
+                return `<strong class="font-semibold text-slate-100">${escapeHtml(match[1].trim())}${escapeHtml(match[2])}</strong>${escapeHtml(match[3])}`;
+            }
+            return escapeHtml(text);
+        }
+
+        function getLearnings(s) {
+            return Array.isArray(s.chapterLearnings) ? s.chapterLearnings : (Array.isArray(s.whatToLearn) ? s.whatToLearn : []);
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isLight = html.classList.toggle('light');
+            html.classList.toggle('dark', !isLight);
+            const sun = document.getElementById('icon-sun');
+            const moon = document.getElementById('icon-moon');
+            const btn = document.getElementById('btn-theme-toggle');
+            if (sun && moon) {
+                sun.classList.toggle('hidden', isLight);
+                moon.classList.toggle('hidden', !isLight);
+            }
+            if (btn) btn.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+        }
+
+        function init() {
+            const subtitleEl = document.getElementById('cover-subtitle');
+            if (subtitleEl && !subtitleEl.textContent.trim()) subtitleEl.classList.add('hidden');
+            const countEl = document.getElementById('cover-chapter-count');
+            if (countEl) countEl.textContent = `${SLIDES.length} Chapters`;
+            const overviewSub = document.getElementById('overview-subtitle');
+            if (overviewSub) overviewSub.textContent = `Complete ${SLIDES.length}-Chapter 2×2 Study Slide Deck`;
+
+            const tags = (Array.isArray(BOOK_TAGS) && BOOK_TAGS.length > 0)
+                ? BOOK_TAGS
+                : (BOOK_META && Array.isArray(BOOK_META.tags) ? BOOK_META.tags : []);
+            if (tags.length > 0) {
+                const tagHtml = tags.map(tag => `<span class="px-2.5 py-1 rounded-full bg-slate-950/70 border border-slate-700/80 text-[11px] font-medium text-indigo-300">${escapeHtml(tag)}</span>`).join('');
+                ['cover-tags', 'overview-tags'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) { el.innerHTML = tagHtml; el.classList.remove('hidden'); }
+                });
+            }
+
+            if (HAS_COVER) {
+                document.querySelectorAll('img[data-book-cover]').forEach(img => { img.src = BOOK_COVER; });
+                document.querySelectorAll('[data-cover-only]').forEach(el => { el.classList.remove('hidden'); });
+                const fav = document.getElementById('favicon');
+                if (fav) fav.href = BOOK_COVER;
+            }
+
+            const select = document.getElementById('chapter-select');
+            const coverTitle = (BOOK_META && BOOK_META.title) ? BOOK_META.title : 'Effective Data Storytelling';
+            const coverOpt = HAS_COVER ? `<option value="0">Cover: ${escapeHtml(coverTitle)}</option>` : '';
+            const offset = HAS_COVER ? 1 : 0;
+            select.innerHTML = coverOpt +
+                SLIDES.map((s, i) => `<option value="${i + offset}">Slide ${String(s.number).padStart(2, '0')}: ${escapeHtml(s.title)}</option>`).join('');
+            renderSlide();
+            renderOverview();
+            renderCheatSheet();
+            setupTouchSwipe();
+        }
+
+        function totalPositions() { return HAS_COVER ? SLIDES.length + 1 : SLIDES.length; }
+
+        function renderSlide() {
+            const coverEl = document.getElementById('cover-slide');
+            const canvas = document.getElementById('slide-canvas');
+            const layoutGroup = document.getElementById('layout-toggle-group');
+            const total = totalPositions();
+
+            document.getElementById('chapter-select').value = currentIndex;
+            document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+            document.getElementById('btn-prev').disabled = currentIndex === 0;
+            document.getElementById('btn-next').disabled = currentIndex === total - 1;
+
+            if (HAS_COVER && currentIndex === 0) {
+                coverEl.classList.remove('hidden');
+                coverEl.classList.remove('slide-enter'); void coverEl.offsetWidth; coverEl.classList.add('slide-enter');
+                canvas.classList.add('hidden');
+                layoutGroup.classList.add('hidden');
+                document.getElementById('slide-counter').textContent = `Cover • ${SLIDES.length} Chapters`;
+                return;
+            }
+
+            coverEl.classList.add('hidden');
+            canvas.classList.remove('hidden');
+            if (activeView === 'slide') layoutGroup.classList.remove('hidden');
+
+            const s = SLIDES[HAS_COVER ? currentIndex - 1 : currentIndex];
+            canvas.classList.remove('slide-enter'); void canvas.offsetWidth; canvas.classList.add('slide-enter');
+            document.getElementById('slide-badge').textContent = `Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}`;
+            document.getElementById('slide-counter').textContent = `Slide ${s.number} of ${SLIDES.length}`;
+            document.getElementById('slide-title').textContent = s.title;
+            document.getElementById('slide-context').textContent = `"${s.context}"`;
+            document.getElementById('box-learn').innerHTML = getLearnings(s).map(item => `<li>${formatRichItem(item)}</li>`).join('');
+            document.getElementById('box-takeaways').innerHTML = s.keyTakeaways.map(item => `<li>${formatRichItem(item)}</li>`).join('');
+            const proverbsEl = document.getElementById('box-proverbs');
+            proverbsEl.innerHTML = s.proverbs === "None found in this chapter."
+                ? `<p class="italic text-slate-500">${escapeHtml(s.proverbs)}</p>`
+                : `<blockquote class="pl-3.5 border-l-2 border-indigo-500/70 font-serif italic text-slate-100">${escapeHtml(s.proverbs)}</blockquote>`;
+            document.getElementById('box-application').innerHTML = s.application.map(item => `<li>${formatRichItem(item)}</li>`).join('');
+
+            const recallWrap = document.getElementById('recall-container');
+            const recallEl = document.getElementById('slide-recall');
+            if (s.recallPrompt && s.recallPrompt.trim()) {
+                recallEl.textContent = s.recallPrompt;
+                recallWrap.classList.remove('hidden');
+            } else {
+                recallWrap.classList.add('hidden');
+            }
+            applyLayoutMode();
+        }
+
+        function setLayoutMode(mode) {
+            layoutMode = mode;
+            document.getElementById('btn-layout-grid').className = mode === 'grid' ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition" : "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+            document.getElementById('btn-layout-focus').className = mode === 'focus' ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition" : "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+            applyLayoutMode();
+        }
+        function selectFocusBox(boxIdx) { focusedBoxIndex = boxIdx; applyLayoutMode(); }
+        function applyLayoutMode() {
+            const grid = document.getElementById('bento-grid'), focusTabs = document.getElementById('focus-tabs');
+            if (layoutMode === 'grid') {
+                focusTabs.classList.add('hidden');
+                grid.className = "grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5";
+                for (let i = 0; i < 4; i++) {
+                    const box = document.getElementById(`box-${i}`);
+                    box.classList.remove('hidden', 'p-6', 'sm:p-8'); box.classList.add('p-5', 'sm:p-6');
+                }
+            } else {
+                focusTabs.classList.remove('hidden');
+                grid.className = "grid grid-cols-1 gap-4";
+                for (let i = 0; i < 4; i++) {
+                    const box = document.getElementById(`box-${i}`), tab = document.getElementById(`ftab-${i}`);
+                    if (i === focusedBoxIndex) {
+                        box.classList.remove('hidden', 'p-5', 'sm:p-6'); box.classList.add('p-6', 'sm:p-8');
+                        tab.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm transition";
+                    } else {
+                        box.classList.add('hidden');
+                        tab.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-400 hover:text-slate-200 transition";
+                    }
+                }
+            }
+        }
+
+        function setView(view) {
+            activeView = view;
+            document.getElementById('slide-view').classList.toggle('hidden', view !== 'slide');
+            document.getElementById('deck-overview').classList.toggle('hidden', view !== 'overview');
+            document.getElementById('cheat-sheet-view').classList.toggle('hidden', view !== 'cheatsheet');
+            document.getElementById('layout-toggle-group').classList.toggle('hidden', view !== 'slide' || (HAS_COVER && currentIndex === 0));
+
+            const btnOverview = document.getElementById('btn-view-mode');
+            btnOverview.textContent = view === 'overview' ? 'Slide View' : 'All Slides';
+            btnOverview.className = view === 'overview'
+                ? "px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition"
+                : "px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition";
+
+            const btnCheat = document.getElementById('btn-cheat-sheet');
+            btnCheat.className = view === 'cheatsheet'
+                ? "px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition"
+                : "px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition";
+        }
+        function toggleOverview() { setView(activeView === 'overview' ? 'slide' : 'overview'); }
+        function toggleCheatSheet() { setView(activeView === 'cheatsheet' ? 'slide' : 'cheatsheet'); }
+        function goToSlide(idx) { currentIndex = parseInt(idx, 10); if (activeView !== 'slide') setView('slide'); renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        function nextSlide() { if (currentIndex < totalPositions() - 1) { currentIndex++; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        function prevSlide() { if (currentIndex > 0) { currentIndex--; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        function openCoverModal() { if (HAS_COVER) document.getElementById('cover-modal').classList.remove('hidden'); }
+        function closeCoverModal() { document.getElementById('cover-modal').classList.add('hidden'); }
+
+        function renderOverview() {
+            const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+            const container = document.getElementById('overview-container');
+            const filtered = SLIDES.filter(s => !query || [s.title, s.context, s.proverbs, s.recallPrompt || '', ...getLearnings(s), ...s.keyTakeaways, ...s.application].join(' ').toLowerCase().includes(query));
+            const offset = HAS_COVER ? 0 : -1;
+            container.innerHTML = filtered.length ? filtered.map(s => `
+                <section class="print-slide bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-8 shadow-lg">
+                    <div class="pb-4 mb-5 border-b border-slate-800 flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}</span>
+                            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-1">${escapeHtml(s.title)}</h2>
+                            <p class="mt-2 text-sm text-amber-200/90 font-serif italic">"${escapeHtml(s.context)}"</p>
+                        </div>
+                        <button type="button" onclick="goToSlide(${s.number + offset})" class="no-print px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition">Open Slide</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">1. Chapter Learnings</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400">${getLearnings(s).map(i => `<li>${formatRichItem(i)}</li>`).join('')}</ul>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">2. Key Takeaways</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.keyTakeaways.map(i => `<li>${formatRichItem(i)}</li>`).join('')}</ul>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">3. Proverbs &amp; Notable Sayings</h3>
+                            <p class="text-sm leading-relaxed ${s.proverbs === 'None found in this chapter.' ? 'italic text-slate-500' : 'font-serif italic text-slate-100'}">${escapeHtml(s.proverbs)}</p>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">4. Day-to-Day &amp; Work Application</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.application.map(i => `<li>${formatRichItem(i)}</li>`).join('')}</ul>
+                        </div>
+                    </div>
+                    ${s.recallPrompt ? `<div class="print-box mt-4 bg-indigo-950/35 border border-indigo-500/30 rounded-xl px-4 py-3">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300 block mb-0.5">Recall &amp; Reflection Prompt</span>
+                        <p class="text-sm text-slate-100 font-serif italic">${escapeHtml(s.recallPrompt)}</p>
+                    </div>` : ''}
+                </section>`).join('') : `<p class="text-center text-sm text-slate-500 py-12">No slides match your search.</p>`;
+        }
+
+        function renderCheatSheet() {
+            const container = document.getElementById('cheat-sheet-content');
+            const cs = MASTER_CHEAT_SHEET || {};
+            const sections = [
+                { title: 'Core Mental Models & Principles', color: 'text-indigo-400', marker: 'marker:text-indigo-400', items: cs.corePrinciples || [] },
+                { title: 'Top Actionable Rules & Habits', color: 'text-amber-400', marker: 'marker:text-amber-400', items: cs.actionRules || [] },
+                { title: 'Signature Quotes & Frameworks', color: 'text-indigo-400', marker: 'marker:text-indigo-400', items: cs.keyQuotes || [] },
+                { title: 'Watch-Outs & Common Traps', color: 'text-amber-400', marker: 'marker:text-amber-400', items: cs.commonTraps || [] }
+            ].filter(sec => sec.items.length > 0);
+            container.innerHTML = sections.length
+                ? sections.map(sec => `
+                    <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-2xl p-5 sm:p-6">
+                        <h3 class="text-xs font-bold uppercase tracking-wider ${sec.color} mb-3">${escapeHtml(sec.title)}</h3>
+                        <ul class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 ${sec.marker}">
+                            ${sec.items.map(item => `<li>${formatRichItem(item)}</li>`).join('')}
+                        </ul>
+                    </div>`).join('')
+                : `<p class="text-sm text-slate-500 italic col-span-full">No master cheat sheet data provided for this deck.</p>`;
+        }
+
+        function saveOfflineDeck() {
+            const blob = new Blob(['<!DOCTYPE html>' + String.fromCharCode(10) + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob), link = document.createElement('a');
+            link.href = url; link.download = DOWNLOAD_FILENAME; document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(url);
+            const toast = document.getElementById('toast'); toast.classList.remove('opacity-0'); setTimeout(() => toast.classList.add('opacity-0'), 2200);
+        }
+        function setupTouchSwipe() {
+            let startX = 0; const target = document.getElementById('slide-view');
+            target.addEventListener('touchstart', e => { startX = e.changedTouches[0].screenX; }, { passive: true });
+            target.addEventListener('touchend', e => { const diff = startX - e.changedTouches[0].screenX; if (Math.abs(diff) > 55) diff > 0 ? nextSlide() : prevSlide(); }, { passive: true });
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { closeCoverModal(); return; }
+            if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName) || activeView !== 'slide') return;
+            if (e.key === 'ArrowRight') nextSlide();
+            else if (e.key === 'ArrowLeft') prevSlide();
+            else if ((!HAS_COVER || currentIndex > 0) && layoutMode === 'focus' && ['1', '2', '3', '4'].includes(e.key)) selectFocusBox(parseInt(e.key, 10) - 1);
+        });
+        window.onload = init;
+    </script>
+</body>
+</html>
