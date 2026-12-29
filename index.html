@@ -76,7 +76,7 @@
                     <span id="view-count-wrap" class="inline-flex items-center gap-1.5">
                         <span class="opacity-60">|</span>
                         <a href="https://hits.sh/jnujjwal.github.io/Whatever/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center">
-                            <img alt="Views" src="https://hits.sh/jnujjwal.github.io/Whatever.svg?label=views&color=64748b&labelColor=1e293b" onerror="document.getElementById('view-count-wrap').classList.add('hidden')" class="h-4 rounded-sm"/>
+                            <img alt="Views" src="https://hits.sh/jnujjwal.github.io/Whatever.svg?label=views&amp;color=64748b&amp;labelColor=1e293b" onerror="this.closest('#view-count-wrap').classList.add('hidden')" class="h-4 rounded-sm"/>
                         </a>
                     </span>
                 </p>
@@ -443,11 +443,11 @@
 
         function escapeHtml(str) {
             return String(str ?? '')
-                .replace(/&/g, '&')
-                .replace(/</g, '<')
-                .replace(/>/g, '>')
-                .replace(/"/g, '"')
-                .replace(/'/g, ''');
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
 
         function toggleTheme() {
