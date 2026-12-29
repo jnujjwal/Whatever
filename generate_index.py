@@ -243,7 +243,7 @@ def build_index():
         html.light .card-cover-wrap {{ background-color: #f1f5f9; border-bottom-color: #e2e8f0; }}
         html.light .fallback-cover {{ background: linear-gradient(135deg, #e2e8f0, #f8fafc, #e0e7ff); }}
         html.light .fallback-cover span:last-child {{ color: #0f172a; }}
-        html.light .book-card p.text-amber-400\/90 {{ color: #b45309; }}
+        html.light .book-card p.text-amber-400\\/90 {{ color: #b45309; }}
         html.light #disclaimer-btn {{ color: #475569; }}
         html.light #disclaimer-btn:hover {{ color: #0f172a; }}
         html.light #disclaimer-tooltip {{ background-color: #ffffff; border-color: #cbd5e1; color: #334155; }}
@@ -263,7 +263,7 @@ def build_index():
                     <span id="view-count-wrap" class="inline-flex items-center gap-1.5">
                         <span class="opacity-60">|</span>
                         <a href="https://hits.sh/jnujjwal.github.io/Whatever/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center">
-                            <img alt="Views" src="https://hits.sh/jnujjwal.github.io/Whatever.svg?label=views&color=64748b&labelColor=1e293b" onerror="document.getElementById('view-count-wrap').classList.add('hidden')" class="h-4 rounded-sm"/>
+                            <img alt="Views" src="https://hits.sh/jnujjwal.github.io/Whatever.svg?label=views&amp;color=64748b&amp;labelColor=1e293b" onerror="this.closest('#view-count-wrap').classList.add('hidden')" class="h-4 rounded-sm"/>
                         </a>
                     </span>
                 </p>
@@ -346,11 +346,11 @@ def build_index():
 
         function escapeHtml(str) {{
             return String(str ?? '')
-                .replace(/&/g, '&')
-                .replace(/</g, '<')
-                .replace(/>/g, '>')
-                .replace(/"/g, '"')
-                .replace(/'/g, ''');
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }}
 
         function toggleTheme() {{
