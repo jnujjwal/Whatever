@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="James Clear">
+    <meta name="description" content="A practical operating manual synthesizing biology, neuroscience, psychology, and philosophy into the Four Laws of Behavior Change—showing how tiny 1% daily improvements, identity shifts, and intentional environment design compound into remarkable, lasting results.">
+    <meta name="keywords" content="Habits, Productivity, Behavior Change, Self-Improvement, Psychology, Systems Thinking">
+    <title>Atomic Habits — 2×2 Study Slide Deck</title>
+    <link id="favicon" rel="icon" type="image/webp" href="">
+    <style>
+        :root {
+            color-scheme: dark;
+            --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-serif: "Lora", Georgia, Cambria, "Times New Roman", Times, serif;
+        }
+        html.light {
+            color-scheme: light;
+        }
+
+        /* Preflight Reset (Zero-Dependency Offline Base) */
+        *, *::before, *::after { box-sizing: border-box; }
+        html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: var(--font-sans); }
+        body { margin: 0; background-color: #0F172A; color: #F1F5F9; font-family: var(--font-sans); line-height: inherit; transition: background-color 0.2s ease, color 0.2s ease; }
+        h1, h2, h3, h4, h5, h6, p, blockquote, figure, ul, ol { margin: 0; padding: 0; }
+        h1, h2, h3 { font-size: inherit; font-weight: inherit; }
+        ul, ol { list-style: none; }
+        img { display: block; max-width: 100%; height: auto; }
+        button, input, select, textarea {
+            font-family: inherit; font-size: 100%; font-weight: inherit; line-height: inherit;
+            color: inherit; margin: 0; padding: 0; background-color: transparent; border: 0 solid transparent;
+        }
+        button, select { text-transform: none; }
+        button { cursor: pointer; background-image: none; }
+        select { appearance: auto; }
+        select option { background-color: #0F172A; color: #F1F5F9; }
+        ::placeholder { color: #64748b; opacity: 1; }
+        ::selection { background-color: rgba(99, 102, 241, 0.3); color: #c7d2fe; }
+        [hidden] { display: none; }
+
+        /* Layout & Display */
+        .block { display: block; }
+        .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
+        .grid { display: grid; }
+        .hidden { display: none; }
+
+        .relative { position: relative; }
+        .fixed { position: fixed; }
+        .sticky { position: sticky; }
+        .absolute { position: absolute; }
+        .inset-0 { inset: 0; }
+        .-inset-1 { inset: -0.25rem; }
+        .top-0 { top: 0; }
+        .-top-3 { top: -0.75rem; }
+        .-right-3 { right: -0.75rem; }
+        .bottom-5 { bottom: 1.25rem; }
+        .left-1\/2 { left: 50%; }
+        .-translate-x-1\/2 { transform: translateX(-50%); }
+        .z-30 { z-index: 30; }
+        .z-50 { z-index: 50; }
+
+        .flex-1 { flex: 1 1 0%; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .shrink-0 { flex-shrink: 0; }
+        .items-start { align-items: flex-start; }
+        .items-center { align-items: center; }
+        .items-stretch { align-items: stretch; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .col-span-full { grid-column: 1 / -1; }
+
+        .gap-1\.5 { gap: 0.375rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-2\.5 { gap: 0.625rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-5 { gap: 1.25rem; }
+        .gap-8 { gap: 2rem; }
+
+        .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+        .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+        .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+        .space-y-8 > :not([hidden]) ~ :not([hidden]) { margin-top: 2rem; }
+
+        /* Sizing */
+        .min-h-screen { min-height: 100vh; }
+        .min-w-0 { min-width: 0; }
+        .w-px { width: 1px; }
+        .w-4 { width: 1rem; }
+        .w-8 { width: 2rem; }
+        .w-24 { width: 6rem; }
+        .w-56 { width: 14rem; }
+        .w-full { width: 100%; }
+        .max-w-sm { max-width: 24rem; }
+        .max-w-xl { max-width: 36rem; }
+        .max-w-6xl { max-width: 72rem; }
+        .h-0\.5 { height: 0.125rem; }
+        .h-4 { height: 1rem; }
+        .h-6 { height: 1.5rem; }
+        .h-8 { height: 2rem; }
+        .h-11 { height: 2.75rem; }
+        .h-full { height: 100%; }
+
+        /* Spacing */
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .mt-0\.5 { margin-top: 0.125rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-2\.5 { margin-top: 0.625rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mt-5 { margin-top: 1.25rem; }
+        .mb-0\.5 { margin-bottom: 0.125rem; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-1\.5 { margin-bottom: 0.375rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-2\.5 { margin-bottom: 0.625rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-5 { margin-bottom: 1.25rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+
+        .p-1 { padding: 0.25rem; }
+        .p-4 { padding: 1rem; }
+        .p-5 { padding: 1.25rem; }
+        .p-6 { padding: 1.5rem; }
+        .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+        .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+        .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+        .pt-1 { padding-top: 0.25rem; }
+        .pt-2 { padding-top: 0.5rem; }
+        .pb-4 { padding-bottom: 1rem; }
+        .pb-5 { padding-bottom: 1.25rem; }
+        .pl-3\.5 { padding-left: 0.875rem; }
+        .pl-4 { padding-left: 1rem; }
+
+        /* Typography */
+        .font-sans { font-family: var(--font-sans); }
+        .font-serif { font-family: var(--font-serif); }
+        .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+        .text-\[11px\] { font-size: 0.6875rem; line-height: 1rem; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .italic { font-style: italic; }
+        .uppercase { text-transform: uppercase; }
+        .tracking-wider { letter-spacing: 0.05em; }
+        .tracking-widest { letter-spacing: 0.1em; }
+        .leading-tight { line-height: 1.25; }
+        .leading-snug { line-height: 1.375; }
+        .leading-relaxed { line-height: 1.625; }
+        .text-center { text-align: center; }
+        .whitespace-nowrap { white-space: nowrap; }
+        .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .list-disc { list-style-type: disc; }
+
+        /* Text Colors */
+        .text-white { color: #ffffff; }
+        .text-slate-50 { color: #f8fafc; }
+        .text-slate-100 { color: #f1f5f9; }
+        .text-slate-200 { color: #e2e8f0; }
+        .text-slate-300 { color: #cbd5e1; }
+        .text-slate-400 { color: #94a3b8; }
+        .text-slate-500 { color: #64748b; }
+        .text-indigo-300 { color: #a5b4fc; }
+        .text-indigo-400 { color: #818cf8; }
+        .text-amber-200\/90 { color: rgba(253, 230, 138, 0.9); }
+        .text-amber-300 { color: #fcd34d; }
+        .text-amber-400 { color: #fbbf24; }
+        .text-amber-400\/90 { color: rgba(251, 191, 36, 0.9); }
+
+        .marker\:text-indigo-400 li::marker, .marker\:text-indigo-400::marker { color: #818cf8; }
+        .marker\:text-amber-400 li::marker, .marker\:text-amber-400::marker { color: #fbbf24; }
+        .placeholder-slate-500::placeholder { color: #64748b; }
+
+        /* Backgrounds & Gradients */
+        .bg-\[\#0F172A\]\/90 { background-color: rgba(15, 23, 42, 0.9); }
+        .bg-slate-800 { background-color: #1e293b; }
+        .bg-slate-800\/90 { background-color: rgba(30, 41, 59, 0.9); }
+        .bg-slate-900 { background-color: #0f172a; }
+        .bg-slate-900\/75 { background-color: rgba(15, 23, 42, 0.75); }
+        .bg-slate-900\/90 { background-color: rgba(15, 23, 42, 0.9); }
+        .bg-slate-950\/60 { background-color: rgba(2, 6, 23, 0.6); }
+        .bg-slate-950\/70 { background-color: rgba(2, 6, 23, 0.7); }
+        .bg-slate-950\/85 { background-color: rgba(2, 6, 23, 0.85); }
+        .bg-indigo-500\/15 { background-color: rgba(99, 102, 241, 0.15); }
+        .bg-indigo-600 { background-color: #4f46e5; }
+        .bg-indigo-950\/35 { background-color: rgba(30, 27, 75, 0.35); }
+        .bg-amber-500\/10 { background-color: rgba(245, 158, 11, 0.1); }
+
+        .bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-gradient-stops)); }
+        .bg-gradient-to-tr { background-image: linear-gradient(to top right, var(--tw-gradient-stops)); }
+        .from-indigo-500 { --tw-gradient-from: #6366f1; --tw-gradient-to: rgba(99, 102, 241, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .from-indigo-500\/30 { --tw-gradient-from: rgba(99, 102, 241, 0.3); --tw-gradient-to: rgba(99, 102, 241, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .via-teal-500\/20 { --tw-gradient-to: rgba(20, 184, 166, 0); --tw-gradient-stops: var(--tw-gradient-from), rgba(20, 184, 166, 0.2), var(--tw-gradient-to); }
+        .to-amber-400 { --tw-gradient-to: #fbbf24; }
+        .to-amber-400\/30 { --tw-gradient-to: rgba(251, 191, 36, 0.3); }
+
+        /* Borders & Radii */
+        .border { border-width: 1px; }
+        .border-b { border-bottom-width: 1px; }
+        .border-l-2 { border-left-width: 2px; }
+        .border-slate-600 { border-color: #475569; }
+        .border-slate-700 { border-color: #334155; }
+        .border-slate-700\/70 { border-color: rgba(51, 65, 85, 0.7); }
+        .border-slate-700\/80 { border-color: rgba(51, 65, 85, 0.8); }
+        .border-slate-800 { border-color: #1e293b; }
+        .border-slate-800\/80 { border-color: rgba(30, 41, 59, 0.8); }
+        .border-slate-800\/90 { border-color: rgba(30, 41, 59, 0.9); }
+        .border-indigo-500\/30 { border-color: rgba(99, 102, 241, 0.3); }
+        .border-indigo-500\/70 { border-color: rgba(99, 102, 241, 0.7); }
+        .border-amber-500\/30 { border-color: rgba(245, 158, 11, 0.3); }
+
+        .rounded-md { border-radius: 0.375rem; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-full { border-radius: 9999px; }
+
+        /* Effects */
+        .overflow-hidden { overflow: hidden; }
+        .object-cover { object-fit: cover; }
+        .opacity-0 { opacity: 0; }
+        .opacity-70 { opacity: 0.7; }
+        .pointer-events-none { pointer-events: none; }
+        .cursor-pointer { cursor: pointer; }
+        .blur-md { filter: blur(12px); }
+        .backdrop-blur-sm { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+        .backdrop-blur-md { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+
+        .shadow-sm { box-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgba(0, 0, 0, 0.05)); }
+        .shadow-lg { box-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)); }
+        .shadow-xl { box-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)); }
+        .shadow-2xl { box-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgba(0, 0, 0, 0.25)); }
+        .shadow-black\/40 { --tw-shadow-color: rgba(0, 0, 0, 0.4); }
+        .shadow-black\/60 { --tw-shadow-color: rgba(0, 0, 0, 0.6); }
+        .shadow-indigo-950\/50 { --tw-shadow-color: rgba(30, 27, 75, 0.5); }
+
+        /* Transitions */
+        .transition {
+            transition-property: color, background-color, border-color, opacity, box-shadow, transform, filter;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-colors { transition-property: color, background-color, border-color; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-opacity { transition-property: opacity; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-transform { transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .duration-200 { transition-duration: 200ms; }
+        .duration-300 { transition-duration: 300ms; }
+
+        /* Interactive States */
+        .hover\:bg-slate-700:hover { background-color: #334155; }
+        .hover\:bg-slate-800:hover { background-color: #1e293b; }
+        .hover\:bg-indigo-500:hover { background-color: #6366f1; }
+        .hover\:bg-amber-500\/20:hover { background-color: rgba(245, 158, 11, 0.2); }
+        .hover\:text-slate-200:hover { color: #e2e8f0; }
+        .hover\:border-amber-400\/70:hover { border-color: rgba(251, 191, 36, 0.7); }
+        .hover\:border-indigo-500\/40:hover { border-color: rgba(99, 102, 241, 0.4); }
+        .hover\:border-amber-500\/40:hover { border-color: rgba(245, 158, 11, 0.4); }
+        .group:hover .group-hover\:scale-105 { transform: scale(1.05); }
+        .group:hover .group-hover\:opacity-100 { opacity: 1; }
+        .focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+        .focus\:ring-2:focus { box-shadow: 0 0 0 2px var(--tw-ring-color, rgba(99, 102, 241, 0.6)); }
+        .focus\:ring-indigo-500\/60:focus { --tw-ring-color: rgba(99, 102, 241, 0.6); }
+        button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid rgba(99, 102, 241, 0.7); outline-offset: 2px; }
+        .disabled\:opacity-35:disabled { opacity: 0.35; }
+        .disabled\:pointer-events-none:disabled { pointer-events: none; }
+
+        /* Light Mode Overrides (No localStorage — toggled purely in memory) */
+        html.light body { background-color: #f8fafc; color: #0f172a; }
+        html.light header { background-color: rgba(255, 255, 255, 0.92); border-bottom-color: #e2e8f0; }
+        html.light select option { background-color: #ffffff; color: #0f172a; }
+        html.light .bg-\[\#0F172A\]\/90 { background-color: rgba(255, 255, 255, 0.92); }
+        html.light .bg-slate-900 { background-color: #f1f5f9; }
+        html.light .bg-slate-900\/75 { background-color: #ffffff; }
+        html.light .bg-slate-900\/90 { background-color: #ffffff; }
+        html.light .bg-slate-950\/60 { background-color: #f8fafc; }
+        html.light .bg-slate-950\/70 { background-color: #f1f5f9; }
+        html.light .bg-slate-800 { background-color: #e2e8f0; }
+        html.light .bg-slate-800\/90 { background-color: #e2e8f0; }
+        html.light .bg-indigo-950\/35 { background-color: #eef2ff; }
+        html.light .bg-indigo-500\/15 { background-color: #e0e7ff; }
+        html.light .bg-amber-500\/10 { background-color: #fef3c7; }
+        html.light .border-slate-800,
+        html.light .border-slate-800\/80,
+        html.light .border-slate-800\/90 { border-color: #e2e8f0; }
+        html.light .border-slate-700,
+        html.light .border-slate-700\/70,
+        html.light .border-slate-700\/80 { border-color: #cbd5e1; }
+        html.light .border-indigo-500\/30 { border-color: #c7d2fe; }
+        html.light .border-amber-500\/30 { border-color: #fde68a; }
+        html.light .text-slate-50,
+        html.light .text-slate-100 { color: #0f172a; }
+        html.light .text-slate-200 { color: #1e293b; }
+        html.light .text-slate-300 { color: #334155; }
+        html.light .text-slate-400 { color: #475569; }
+        html.light .text-slate-500 { color: #64748b; }
+        html.light .text-indigo-300,
+        html.light .text-indigo-400 { color: #4338ca; }
+        html.light .text-amber-200\/90,
+        html.light .text-amber-300,
+        html.light .text-amber-400,
+        html.light .text-amber-400\/90 { color: #b45309; }
+        html.light .marker\:text-indigo-400 li::marker { color: #4338ca; }
+        html.light .marker\:text-amber-400 li::marker { color: #b45309; }
+        html.light .hover\:bg-slate-800:hover { background-color: #e2e8f0; }
+        html.light .hover\:bg-slate-700:hover { background-color: #cbd5e1; }
+        html.light .hover\:text-slate-200:hover { color: #0f172a; }
+        html.light .shadow-black\/40 { --tw-shadow-color: rgba(15, 23, 42, 0.08); }
+        html.light .shadow-black\/60 { --tw-shadow-color: rgba(15, 23, 42, 0.14); }
+        html.light ::-webkit-scrollbar-track { background: #f1f5f9; }
+        html.light ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+
+        /* Responsive Breakpoints */
+        @media (min-width: 640px) {
+            .sm\:block { display: block; }
+            .sm\:inline { display: inline; }
+            .sm\:inline-block { display: inline-block; }
+            .sm\:flex-initial { flex: 0 1 auto; }
+            .sm\:flex-row { flex-direction: row; }
+            .sm\:items-center { align-items: center; }
+            .sm\:justify-start { justify-content: flex-start; }
+            .sm\:gap-5 { gap: 1.25rem; }
+            .sm\:w-28 { width: 7rem; }
+            .sm\:w-64 { width: 16rem; }
+            .sm\:mt-6 { margin-top: 1.5rem; }
+            .sm\:p-5 { padding: 1.25rem; }
+            .sm\:p-6 { padding: 1.5rem; }
+            .sm\:p-8 { padding: 2rem; }
+            .sm\:p-10 { padding: 2.5rem; }
+            .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+            .sm\:py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+            .sm\:py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+            .sm\:text-left { text-align: left; }
+            .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+            .sm\:text-\[15px\] { font-size: 0.9375rem; line-height: 1.55rem; }
+            .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+            .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+            .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+            .sm\:rounded-3xl { border-radius: 1.5rem; }
+        }
+
+        @media (min-width: 768px) {
+            .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .md\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+            .md\:col-span-5 { grid-column: span 5 / span 5; }
+            .md\:col-span-7 { grid-column: span 7 / span 7; }
+            .md\:justify-start { justify-content: flex-start; }
+            .md\:w-72 { width: 18rem; }
+            .md\:mx-0 { margin-left: 0; margin-right: 0; }
+            .md\:text-left { text-align: left; }
+            .md\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+            .md\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+        }
+
+        /* Animations & Scrollbar */
+        .slide-enter { animation: slideFade 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes slideFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0F172A; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+
+        /* Print Styles */
+        @media print {
+            header, nav, .no-print { display: none !important; }
+            body { background: #ffffff !important; color: #0f172a !important; }
+            #slide-view { display: none !important; }
+            #deck-overview { display: block !important; }
+            #cheat-sheet-view { display: block !important; padding-top: 0 !important; }
+            .print-slide { break-inside: avoid; border: 1px solid #cbd5e1 !important; background: #ffffff !important; color: #0f172a !important; margin-bottom: 1.5rem !important; box-shadow: none !important; }
+            .print-box { border: 1px solid #e2e8f0 !important; background: #f8fafc !important; color: #1e293b !important; }
+            .print-slide h2, .print-slide p, .print-box li, .print-box strong, .print-box blockquote { color: #0f172a !important; }
+            .print-slide span { color: #475569 !important; }
+            .print-slide .text-indigo-400, .print-slide .text-indigo-300 { color: #3730a3 !important; }
+            .print-slide .text-amber-400, .print-slide .text-amber-400\/90, .print-slide .text-amber-200\/90 { color: #92400e !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+    <header class="sticky top-0 z-30 bg-[#0F172A]/90 backdrop-blur-md border-b border-slate-800/80 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0 flex-1 sm:flex-initial">
+                <button type="button" data-cover-only onclick="openCoverModal()" title="View full book cover"
+                    class="hidden shrink-0 group relative rounded-md overflow-hidden border border-slate-700/80 hover:border-amber-400/70 transition focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+                    <img data-book-cover alt="Atomic Habits Book Cover" class="w-8 h-11 object-cover block group-hover:scale-105 transition-transform duration-200">
+                </button>
+                <div class="hidden sm:block">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90 block">James Clear</span>
+                    <h1 class="text-sm font-bold text-slate-100 leading-tight">Atomic Habits</h1>
+                </div>
+                <span class="hidden sm:inline-block h-6 w-px bg-slate-800"></span>
+                <select id="chapter-select" aria-label="Jump to slide" onchange="goToSlide(this.value)"
+                    class="w-full sm:w-64 md:w-72 bg-slate-900/90 border border-slate-700/80 text-slate-200 text-xs sm:text-sm font-medium rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 transition truncate">
+                </select>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+                <div id="layout-toggle-group" class="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-800" role="group" aria-label="Slide layout mode">
+                    <button type="button" id="btn-layout-grid" onclick="setLayoutMode('grid')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition">2×2 Grid</button>
+                    <button type="button" id="btn-layout-focus" onclick="setLayoutMode('focus')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition">Focused Box</button>
+                </div>
+                <button type="button" id="btn-view-mode" onclick="toggleOverview()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition">All Slides</button>
+                <button type="button" id="btn-cheat-sheet" onclick="toggleCheatSheet()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition">Cheat Sheet</button>
+                <button type="button" id="btn-theme-toggle" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light / dark mode"
+                    class="px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 inline-flex items-center justify-center transition">
+                    <svg id="icon-sun" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg id="icon-moon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button type="button" onclick="saveOfflineDeck()" class="px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-xs font-semibold text-amber-300 transition">Save</button>
+            </div>
+        </div>
+        <div class="w-full h-0.5 bg-slate-900">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-amber-400 transition-all duration-300" style="width: 8%;"></div>
+        </div>
+    </header>
+
+    <main id="slide-view" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8 flex flex-col justify-between">
+        <!-- Cover Slide (Slide 0, shown when BOOK_COVER is provided) -->
+        <section id="cover-slide" class="hidden slide-enter bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/40">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-5 flex justify-center">
+                    <div class="relative group cursor-pointer" onclick="openCoverModal()">
+                        <div class="absolute -inset-1 bg-gradient-to-tr from-indigo-500/30 via-teal-500/20 to-amber-400/30 rounded-2xl blur-md opacity-70 group-hover:opacity-100 transition"></div>
+                        <img data-book-cover alt="Atomic Habits Book Cover"
+                            class="relative w-56 sm:w-64 md:w-72 rounded-xl shadow-2xl shadow-black/60 border border-slate-700/70 block">
+                    </div>
+                </div>
+                <div class="md:col-span-7 space-y-5 text-center md:text-left">
+                    <div>
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-xs font-bold uppercase tracking-widest text-indigo-300">2×2 Study Slide Deck</span>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-amber-400/90 mb-1.5">James Clear</p>
+                        <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-50 leading-tight">Atomic Habits</h2>
+                        <p id="cover-subtitle" class="text-sm sm:text-base text-slate-400 mt-1">An Easy & Proven Way to Build Good Habits & Break Bad Ones</p>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto md:mx-0">A practical operating manual synthesizing biology, neuroscience, psychology, and philosophy into the Four Laws of Behavior Change—showing how tiny 1% daily improvements, identity shifts, and intentional environment design compound into remarkable, lasting results.</p>
+                    <div id="cover-tags" class="hidden flex flex-wrap items-center justify-center md:justify-start gap-2"></div>
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 text-xs text-slate-400 pt-1">
+                        <span id="cover-chapter-count" class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800"></span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">4-Box Bento Schema</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">Recall Prompts &amp; Cheat Sheet</span>
+                    </div>
+                    <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                        <button type="button" onclick="goToSlide(1)"
+                            class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 transition">
+                            Start Deck →
+                        </button>
+                        <button type="button" onclick="toggleOverview()"
+                            class="px-5 py-3 rounded-xl bg-slate-950/70 hover:bg-slate-800 border border-slate-700/80 text-sm font-semibold text-slate-200 transition">
+                            Browse All Chapters
+                        </button>
+                        <button type="button" onclick="toggleCheatSheet()"
+                            class="px-5 py-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-sm font-semibold text-amber-300 transition">
+                            Master Cheat Sheet
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter Slide Canvas -->
+        <section id="slide-canvas" class="hidden slide-enter bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl shadow-black/40 flex flex-col justify-between">
+            <div class="pb-5 mb-6 border-b border-slate-800/90">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span id="slide-badge" class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter 01</span>
+                    <span class="text-xs text-slate-500 hidden sm:inline">Use ← → keys or swipe to navigate</span>
+                </div>
+                <h2 id="slide-title" class="font-serif text-xl sm:text-2xl md:text-3xl font-semibold text-slate-50 leading-snug"></h2>
+                <p id="slide-context" class="mt-2.5 text-sm sm:text-base text-amber-200/90 font-serif italic leading-relaxed"></p>
+            </div>
+
+            <div id="focus-tabs" class="hidden mb-5 flex flex-wrap gap-2">
+                <button type="button" onclick="selectFocusBox(0)" id="ftab-0" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">1. Chapter Learnings</button>
+                <button type="button" onclick="selectFocusBox(1)" id="ftab-1" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">2. Key Takeaways</button>
+                <button type="button" onclick="selectFocusBox(2)" id="ftab-2" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">3. Proverbs &amp; Sayings</button>
+                <button type="button" onclick="selectFocusBox(3)" id="ftab-3" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">4. Day-to-Day &amp; Work</button>
+            </div>
+
+            <div id="bento-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                <article id="box-0" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">1. Chapter Learnings</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Concept + Mechanism</span>
+                        </div>
+                        <ul id="box-learn" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400"></ul>
+                    </div>
+                </article>
+                <article id="box-1" class="bg-slate-950/60 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">2. Key Takeaways</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Core Insights</span>
+                        </div>
+                        <ul id="box-takeaways" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400"></ul>
+                    </div>
+                </article>
+                <article id="box-2" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">3. Proverbs &amp; Notable Sayings</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Memorable Wisdom</span>
+                        </div>
+                        <div id="box-proverbs" class="text-sm sm:text-[15px] leading-relaxed"></div>
+                    </div>
+                </article>
+                <article id="box-3" class="bg-slate-950/60 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">4. Day-to-Day &amp; Work Application</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Actionable Steps</span>
+                        </div>
+                        <ul id="box-application" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400"></ul>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Recall & Reflection Prompt -->
+            <div id="recall-container" class="hidden mt-5 bg-indigo-950/35 border border-indigo-500/30 rounded-2xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex-1">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300 block mb-1">Recall &amp; Reflection Prompt</span>
+                    <p id="slide-recall" class="text-sm sm:text-[15px] text-slate-100 font-serif italic leading-relaxed"></p>
+                </div>
+            </div>
+        </section>
+
+        <nav class="mt-5 sm:mt-6 flex items-center justify-between gap-3 no-print">
+            <button type="button" id="btn-prev" onclick="prevSlide()" class="px-4 sm:px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs sm:text-sm font-semibold text-slate-200 disabled:opacity-35 disabled:pointer-events-none transition">← Previous</button>
+            <div class="text-center"><span id="slide-counter" class="text-xs sm:text-sm font-semibold text-slate-300"></span></div>
+            <button type="button" id="btn-next" onclick="nextSlide()" class="px-4 sm:px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 disabled:opacity-35 disabled:pointer-events-none transition">Next →</button>
+        </nav>
+    </main>
+
+    <!-- All Slides Overview & Print View -->
+    <section id="deck-overview" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <div data-cover-only class="hidden print-slide mb-6 bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-5">
+            <img data-book-cover alt="Atomic Habits Book Cover" class="w-24 sm:w-28 rounded-lg shadow-lg border border-slate-700/70 shrink-0">
+            <div class="text-center sm:text-left">
+                <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90">James Clear</span>
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-0.5">Atomic Habits</h2>
+                <p id="overview-subtitle" class="text-xs sm:text-sm text-slate-400 mt-1"></p>
+                <div id="overview-tags" class="hidden mt-2.5 flex flex-wrap justify-center sm:justify-start gap-1.5"></div>
+            </div>
+        </div>
+
+        <div class="mb-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 no-print">
+            <input type="text" id="search-input" oninput="renderOverview()" placeholder="Search across all slides..." class="flex-1 bg-slate-900 border border-slate-800 text-slate-200 placeholder-slate-500 text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+            <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 whitespace-nowrap transition">Print / Save PDF</button>
+        </div>
+        <div id="overview-container" class="space-y-8"></div>
+    </section>
+
+    <!-- Master Cheat Sheet View -->
+    <section id="cheat-sheet-view" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <div class="print-slide bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/40 space-y-8">
+            <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-800">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">One-Page Synthesis</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-slate-50 mt-1">Master Cheat Sheet</h2>
+                    <p class="text-sm text-slate-400 mt-1">Atomic Habits — James Clear</p>
+                </div>
+                <button type="button" onclick="window.print()" class="no-print px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">Print Cheat Sheet</button>
+            </div>
+            <div id="cheat-sheet-content" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
+    </section>
+
+    <!-- Full-Size Cover Lightbox Modal -->
+    <div id="cover-modal" onclick="closeCoverModal()" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="relative max-w-sm w-full" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeCoverModal()" aria-label="Close cover preview"
+                class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm font-bold flex items-center justify-center shadow-lg transition">✕</button>
+            <img data-book-cover alt="Atomic Habits Book Cover" class="w-full rounded-xl shadow-2xl border border-slate-700/80 block">
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-800 border border-slate-700 text-slate-100 text-xs font-medium px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 no-print">Saved offline HTML deck</div>
+
+    <script>
+        const DOWNLOAD_FILENAME = "Atomic-Habits-2x2-Study-Slides.html";
+        const BOOK_COVER = "data:image/webp;base64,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";
+        const BOOK_META = {
+  "title": "Atomic Habits",
+  "author": "James Clear",
+  "subtitle": "An Easy & Proven Way to Build Good Habits & Break Bad Ones",
+  "description": "A practical operating manual synthesizing biology, neuroscience, psychology, and philosophy into the Four Laws of Behavior Change—showing how tiny 1% daily improvements, identity shifts, and intentional environment design compound into remarkable, lasting results.",
+  "slug": "Atomic-Habits",
+  "tags": [
+    "Habits",
+    "Productivity",
+    "Behavior Change",
+    "Self-Improvement",
+    "Psychology",
+    "Systems Thinking"
+  ],
+  "chapters": 23
+};
+        const BOOK_TAGS = [
+  "Habits",
+  "Productivity",
+  "Behavior Change",
+  "Self-Improvement",
+  "Psychology",
+  "Systems Thinking"
+];
+        const MASTER_CHEAT_SHEET = {
+  "corePrinciples": [
+    "1% Compounding & Latent Potential: Tiny daily gains (1.01^365 = 37.78) stay invisible through the Valley of Disappointment until crossing a critical threshold unlocks nonlinear breakthroughs.",
+    "Systems Over Goals: Goals merely set direction, while systems determine actual progress — you do not rise to the level of your goals; you fall to the level of your systems.",
+    "Identity-Based Change: True behavior change shifts from outcomes (what you get) to identity (who you become) — every small habit acts as a vote reinforcing your self-image.",
+    "The Four-Stage Habit Loop: Every automatic behavior runs in sequence: Cue (notice reward) → Craving (want change in state) → Response (act) → Reward (satisfy & teach).",
+    "Environment as Invisible Hand: Context and visual cues dictate behavior far more reliably than willpower — disciplined people structure surroundings to avoid temptation rather than resist it.",
+    "Goldilocks Rule & Deliberate Practice: Peak motivation lives on the edge of current ability (~4% stretch), and lasting mastery pairs automatic habits with periodic reflection and review."
+  ],
+  "actionRules": [
+    "1st Law — Make It Obvious (Invert: Make It Invisible): Audit routines with a Habits Scorecard, write implementation intentions (I will [BEHAVIOR] at [TIME] in [LOCATION]), stack habits (After [CURRENT], I will [NEW]), and redesign visual cues.",
+    "2nd Law — Make It Attractive (Invert: Make It Unattractive): Pair needed actions with wanted ones (temptation bundling), join cultures where desired habits are normal, create motivation rituals, and reframe 'have to' as 'get to.'",
+    "3rd Law — Make It Easy (Invert: Make It Difficult): Reduce friction for good habits and increase friction for bad ones, prime your room after each use, apply the Two-Minute Rule, and automate with onetime choices and commitment devices.",
+    "4th Law — Make It Satisfying (Invert: Make It Unsatisfying): Add immediate aligned rewards (and visible savings for avoided habits), track streaks without missing twice, and add social/financial pain via an accountability partner or Habit Contract.",
+    "Choose the Right Arena & Keep It Running: Exploit strengths ~80–90% while exploring 10–20%, stick to schedules even when bored, and run an Annual Review plus mid-year Integrity Report to refine habits and prevent blind complacency."
+  ],
+  "keyQuotes": [
+    "\"You do not rise to the level of your goals. You fall to the level of your systems.\" — James Clear (Ch. 1)",
+    "\"Every action you take is a vote for the type of person you wish to become.\" — James Clear (Ch. 2)",
+    "\"What is immediately rewarded is repeated. What is immediately punished is avoided.\" — Cardinal Rule of Behavior Change (Ch. 15)",
+    "\"The first rule of compounding: Never interrupt it unnecessarily.\" — Charlie Munger (Ch. 16)",
+    "\"When a measure becomes a target, it ceases to be a good measure.\" — Charles Goodhart (Ch. 16)",
+    "\"A lack of self-awareness is poison. Reflection and review is the antidote.\" — James Clear (Ch. 20)"
+  ],
+  "commonTraps": [
+    "Quitting in the Valley of Disappointment: Abandoning good habits before crossing the Plateau of Latent Potential because early linear expectations clash with delayed compounding returns.",
+    "Relying on Willpower Over Environment: Trying to resist recurring cues in a tempting environment fails long-term because cue-induced wanting operates nonconsciously and mental grooves never fully vanish.",
+    "Mistaking Motion for Action: Planning, researching, and optimizing routines feel productive without risking failure, yet only active repetitions cross the Habit Line toward automaticity.",
+    "Missing Twice & All-or-Nothing Thinking: Treating one slip as total failure spirals into abandoning the habit entirely; missing once is an accident, whereas missing twice seeds a competing habit.",
+    "Optimizing the Wrong Metric (Goodhart's Law): Chasing a single number like scale weight or hours worked distorts behavior away from the underlying purpose, ignoring qualitative progress.",
+    "Clinging to a Brittle Identity: Tying self-worth narrowly to one role (e.g., 'I'm the athlete' or 'I'm the CEO') breeds pride, blocks feedback, and triggers crisis when circumstances shift."
+  ]
+};
+        const SLIDES = [
+  {
+    "number": 1,
+    "title": "Introduction: My Story",
+    "context": "Tiny, consistent habits can rebuild a life from severe adversity into fulfilling one's full potential.",
+    "chapterLearnings": [
+      "Gradual Compounding from Small Wins: After a sophomore-year baseball bat injury caused skull fractures, seizures, and a medically induced coma, James Clear rebuilt his life through small college routines in sleep, tidiness, studying, and lifting — stacking modest daily controls created a ripple effect of confidence that led to straight A's, 30 lbs of lean muscle, and Academic All-America honors.",
+      "Definition of an Atomic Habit: The title pairs 'atomic' (a single irreducible unit that is also the source of immense power) with 'habit' (a regular, often automatic response) — small routines matter not in isolation, but as building blocks compounding into life-altering results.",
+      "Integrated Cognitive-Behavioral Model: Clear expands B. F. Skinner's external 'stimulus, response, reward' and Charles Duhigg's 'cue, routine, reward' into a four-step loop — cue, craving, response, reward — because internal thoughts, moods, and emotions directly shape whether external cues trigger action.",
+      "Operating Manual Over Theory: Drawing from biology, neuroscience, philosophy, and psychology, the book translates durable principles of human behavior into repeatable systems — because human situations shift constantly, whereas core behavioral mechanisms remain timeless."
+    ],
+    "keyTakeaways": [
+      "Progress rarely stems from one dramatic breakthrough; it emerges from a long series of small wins persisted over years.",
+      "Same habits produce the same results; better habits unlock outcomes that feel unimaginable at the start.",
+      "Both external stimuli (cues, rewards) and internal states (cravings, beliefs, emotions) govern habit formation.",
+      "Focus on what lies within your control: the daily system of habits governing health, work, money, and relationships."
+    ],
+    "proverbs": "\"To write a great book, you must first become the book.\" — Naval Ravikant  •  \"With the same habits, you'll end up with the same results. But with better habits, anything is possible.\" — James Clear",
+    "application": [
+      "Personal Recovery & Reset: When overwhelmed by a major setback, restore control with 2–3 tiny foundational routines (fixed bedtime, tidy workspace, short study block) rather than waiting for full readiness.",
+      "Writing & Career Growth: Build credibility through fixed-cadence output (e.g., publishing on set days each week) long before feeling like an expert, letting evidence replace impostor syndrome.",
+      "Whole-Life Audits: Apply the four-step loop (cue, craving, response, reward) uniformly across fitness, finances, productivity, and relationships instead of inventing disconnected fixes."
+    ],
+    "recallPrompt": "Which single small routine restored your sense of control during a past setback, and where could that same quiet consistency replace dramatic all-or-nothing effort today?"
+  },
+  {
+    "number": 2,
+    "title": "Ch. 1: The Surprising Power of Atomic Habits",
+    "context": "You do not rise to the level of your goals; you fall to the level of your systems.",
+    "chapterLearnings": [
+      "Aggregation of Marginal Gains: Coach Dave Brailsford improved every tiny variable in British Cycling by 1% (bike seats, handwashing hygiene, massage gels, white truck floors to spot dust) — combining hundreds of minor upgrades flipped a century of mediocrity into 60% of available 2008 Beijing cycling golds (57% technically per notes) and five Tour de France wins in six years.",
+      "Exponential 1% Compounding: Improving 1% daily yields 1.01^365 = 37.78× growth in a year, whereas declining 1% daily drops you to 0.99^365 = 0.03 — just as a 3.5-degree nose shift out of LAX sends a plane to Washington, D.C. instead of New York, tiny trajectory shifts compound dramatically over time.",
+      "Lagging Measures & Compounding Edge: Outcomes like net worth, weight, knowledge, and clutter lag behind underlying spending, eating, learning, and cleaning habits — because time multiplies whatever you repeat, habits act as a double-edged sword (compounding productivity and relationships or stress, negative self-talk, and outrage).",
+      "Plateau of Latent Potential: Early effort feels wasted inside the 'Valley of Disappointment' because compounding delays visible payoff — like an ice cube heated from 25°F to 31°F before melting at 32°F, or bamboo growing roots underground for five years before shooting up 90 feet in six weeks, stored work releases all at once upon crossing a threshold.",
+      "Four Problems With Goals-First Thinking: (1) Winners and losers share the same goals (survivorship bias), (2) achieving a goal gives only temporary change without fixing inputs, (3) goals defer happiness into an 'either-or' future, and (4) goals cause a post-finish 'yo-yo' drop — focusing on systems keeps you refining the game indefinitely."
+    ],
+    "keyTakeaways": [
+      "Prioritize your current trajectory over your current results; lagging outcomes reveal past habits, not future direction.",
+      "Good habits make time your ally, while bad habits make time your enemy through invisible negative compounding.",
+      "Mastery demands patience through the Valley of Disappointment—unseen effort is being stored, not wasted.",
+      "Goals set direction, but systems drive ongoing progress by fixing inputs rather than treating symptoms."
+    ],
+    "proverbs": "\"The score takes care of itself.\" — Bill Walsh  •  \"When nothing seems to help, I go and look at a stonecutter hammering away at his rock, perhaps a hundred times without as much as a crack showing in it. Yet at the hundred and first blow it will split in two, and I know it was not that last blow that did it—but all that had gone before.\" — Jacob Riis  •  \"You do not rise to the level of your goals. You fall to the level of your systems.\" — James Clear",
+    "application": [
+      "Work & Team Ops: Replace outcome-only targets (quarterly revenue) with repeatable weekly inputs (testing cadence, customer calls, process checklists) that compound regardless of short-term noise.",
+      "Personal Finance: Track trajectory rather than balance—a disciplined monthly savings habit from zero outpaces high-earning overspending over ten years.",
+      "Long-Term Skill Building: When practice shows zero visible movement after a month, treat yourself as sitting at 29°F rather than failing, and keep hammering the process."
+    ],
+    "recallPrompt": "Look at one area where results have stalled: are you judging a lagging outcome too early, and what daily input system would reliably tilt your trajectory 1% better?"
+  },
+  {
+    "number": 3,
+    "title": "Ch. 2: How Your Habits Shape Your Identity (and Vice Versa)",
+    "context": "True behavior change is identity change—every small habit casts a vote for the type of person you wish to become.",
+    "chapterLearnings": [
+      "Three Layers of Behavior Change: Change occurs across concentric layers—Outcomes (what you get), Processes (what you do), and Identity (what you believe) — outcome-based habits work outside-in and clash with old self-images, whereas identity-based habits work inside-out so behavior aligns naturally with who you believe you are.",
+      "Intrinsic Pride Over Willpower: Saying 'I'm not a smoker' rather than 'I'm trying to quit' signals a shifted belief system — once pride enters self-image (like Brian Clark scheduling a manicure and stopping lifelong nail-biting), actions congruent with identity require minimal willpower because contradicting yourself creates internal dissonance.",
+      "Identity Conflict as a Double-Edged Sword: Repeating self-limiting scripts ('I'm terrible with directions,' 'I'm not a morning person') grooves mental resistance against rational good habits — progress requires unlearning old labels and continuously editing and upgrading beliefs.",
+      "Two-Step Identity Formation (Votes): Derived from Latin essentitas ('being') and identidem ('repeatedly'), identity is 'repeated beingness' built via two steps: (1) decide the type of person you want to be, and (2) prove it with small wins — each habit acts as a majority vote, meaning occasional slips do not ruin your self-image as long as you win most votes.",
+      "Identity-Driven Feedback Loop: Habits shape identity and identity shapes future habits — anchoring the loop to principles ('What would a healthy person do?') rather than external results keeps changes durable across life shifts."
+    ],
+    "keyTakeaways": [
+      "The goal is not to read a book, run a marathon, or learn an instrument—it is to become a reader, runner, or musician.",
+      "Beliefs require proof; one-off feats fade, whereas frequent habits supply the core evidence that transforms self-trust.",
+      "You do not need a unanimous election to claim a new identity—you only need a majority of daily votes.",
+      "Habits ultimately matter less for what they get you than for who they help you become."
+    ],
+    "proverbs": "\"The most practical way to change who you are is to change what you do.\"  •  \"Every action you take is a vote for the type of person you wish to become.\" — James Clear",
+    "application": [
+      "Health Decisions: Frame micro-choices with an identity lens—ask 'What would a healthy person do right now?' when choosing stairs vs. elevator or salad vs. takeout.",
+      "Leadership & Work: Shift from outcome goals ('hit quota') to identity standards ('be the reliable teammate who follows up promptly and listens carefully'), then gather daily proof.",
+      "Dropping Limiting Labels: Audit one negative self-story you repeat ('I'm always late') and replace it with two small weekly counter-votes (leaving 5 minutes early)."
+    ],
+    "recallPrompt": "What single outcome are you chasing right now, and who is the type of person who naturally achieves it—what tiny vote can you cast for that identity today?"
+  },
+  {
+    "number": 4,
+    "title": "Ch. 3: How to Build Better Habits in 4 Simple Steps",
+    "context": "Habits are reliable, automated shortcuts that reduce cognitive load so your conscious mind stays free for higher-value problems.",
+    "chapterLearnings": [
+      "Thorndike's Law of Effect & Trial-and-Error: Tracking cats escaping puzzle boxes showed average escape times plummeting from 1.5 minutes to 6.3 seconds as random exploration pruned wasted moves — behaviors followed by satisfying consequences are repeated, while unpleasant ones fade away.",
+      "Cognitive Load & Freedom Paradox: Because the conscious mind acts as a single-task bottleneck, the brain automates recurring solutions into 'if this, then that' scripts to save energy — rather than making life dull, handling fundamentals automatically frees mental capacity for creativity, focus, and true freedom.",
+      "The Four-Stage Habit Loop: Every habit cycles through Cue (notices a hint predicting reward), Craving (desires a change in internal state), Response (executes the habit based on motivation, friction, and ability), and Reward (satisfies the craving and teaches the brain what to remember) — remove any stage and the behavior stops or fails to repeat.",
+      "Problem Phase vs. Solution Phase: Cue and Craving form the Problem Phase (realizing something needs to change), while Response and Reward form the Solution Phase (acting to achieve relief or gain) — every everyday habit from flipping a light switch to checking notifications solves a perceived internal or external problem.",
+      "The Four Laws of Behavior Change: Clear maps each stage to a practical design lever: Make it obvious (Cue), Make it attractive (Craving), Make it easy (Response), Make it satisfying (Reward) — breaking bad habits simply inverts each lever to invisible, unattractive, difficult, and unsatisfying."
+    ],
+    "keyTakeaways": [
+      "Habits are memories of reliable solutions that solved recurring problems in your past environment.",
+      "What you crave is never the habit itself, but the change in internal state it delivers (relief, alertness, entertainment).",
+      "Cues are meaningless until interpreted; observer thoughts and emotions convert raw information into craving.",
+      "Every persistent behavior can be engineered or dismantled by adjusting one of four levers rather than forcing willpower."
+    ],
+    "proverbs": "\"behaviors followed by satisfying consequences tend to be repeated and those that produce unpleasant consequences are less likely to be repeated.\" — Edward Thorndike  •  \"Habits are, simply, reliable solutions to recurring problems in our environment.\" — Jason Hreha",
+    "application": [
+      "Diagnosing a Bad Habit: Break down a recurring distraction (e.g., social media during work) into Cue (hitting a project snag), Craving (relieving frustration), Response (unlocking phone), Reward (momentary distraction) before fixing it.",
+      "Designing a Good Habit: Audit any stalled goal against all four questions: How do I make it obvious, attractive, easy, and satisfying?",
+      "Protecting Creative Focus: Automate morning basics (clothes, breakfast, bills, calendar checks) so peak conscious attention lands on hard strategic work."
+    ],
+    "recallPrompt": "Pick one stubborn habit you want to change and trace its Cue, Craving, Response, and Reward—which of the four stages is currently the weakest link or strongest hook?"
+  },
+  {
+    "number": 5,
+    "title": "Ch. 4: The Man Who Didn't Look Right",
+    "context": "You cannot change a habit until you bring its automatic cues and mindless actions back into conscious awareness.",
+    "chapterLearnings": [
+      "The Brain as a Prediction Machine: Repeated exposure trains the brain to spot subtle outcome-predicting cues automatically—as seen when a paramedic spotted her father-in-law's blocked artery from facial blood flow or radar operators flagged disguised missiles — expertise operates nonconsciously before verbal explanation.",
+      "Danger of Nonconscious Autopilot: Once cues like treats on the counter or a buzzing phone become invisible through repetition, behaviors fire mindlessly (e.g., a retail clerk cutting up a real credit card after a string of gift cards) — leaving unexamined habits running your life by default.",
+      "Pointing-and-Calling Safety System: Japanese railway conductors physically point at signals, speedometers, and platforms while calling out status aloud—engaging eyes, hands, mouth, and ears drags routine checks into conscious awareness, cutting errors by up to 85% and accidents by 30% (and NYC subway mis-berthings by 57%).",
+      "The Habits Scorecard Exercise: Writing down every daily habit from waking up to bedtime and labeling each '+' (good), '-' (bad), or '=' (neutral) turns hidden patterns visible without judgment — rating hinges on long-term net outcome and alignment with desired identity, not moral labels.",
+      "Neutral Observation Before Action: Early awareness deliberately skips self-blame or praise—speaking a bad habit aloud ('I am about to eat this cookie I don't need, which hurts my health') makes distant consequences feel concrete and interrupts mindless execution."
+    ],
+    "keyTakeaways": [
+      "You do not need to be consciously aware of a cue for a habit to begin—triggers spark action automatically.",
+      "There are no inherently 'good' or 'bad' habits, only habits effective at solving problems with net positive or negative long-term outcomes.",
+      "Ask 'Does this cast a vote for or against my desired identity?' whenever scoring an ambiguous routine.",
+      "Behavior change always begins with awareness, not immediate force or self-criticism."
+    ],
+    "proverbs": "\"Until you make the unconscious conscious, it will direct your life and you will call it fate.\" — Carl Jung",
+    "application": [
+      "Daily Awareness Audit: List your morning and evening routines sequentially, marking each +, -, or = against your current health, focus, or financial identity without changing anything for three days.",
+      "Personal Point-and-Call: Verbalize key tasks or impulse checks aloud ('Keys, wallet, phone—all packed' or 'Checking this feed now delays my deadline by 20 minutes') to break autopilot.",
+      "Workplace Error Reduction: Add brief point-and-verify callouts to high-stakes recurring workflows (deployments, financial transfers, patient checklists)."
+    ],
+    "recallPrompt": "Which everyday behavior runs so automatically that you barely notice initiating it—and what happens when you say both the action and its outcome out loud right before doing it?"
+  },
+  {
+    "number": 6,
+    "title": "Ch. 5: The Best Way to Start a New Habit",
+    "context": "Many people think they lack motivation when what they really lack is clarity on exactly when and where to act.",
+    "chapterLearnings": [
+      "Implementation Intentions (Time + Location): In a 2001 British exercise study, adding a motivational lecture yielded only 35–38% weekly workouts (matching the control group), whereas writing 'I will exercise on [DAY] at [TIME] in [PLACE]' spiked compliance to 91% — pre-committing time and location removes decision friction at the moment of action.",
+      "Fresh Start & Defensive 'No': Scheduling habits on temporal landmarks (Monday, first of the month/year) leverages naturally higher hope — meanwhile, concrete plans make it far easier to decline distractions that sneak through vague goals like 'work out more.'",
+      "The Diderot Effect: After buying an elegant scarlet robe, philosopher Denis Diderot felt compelled to upgrade his rug, chair, sculptures, and table to match — illustrating how one action or possession triggers a chain reaction of subsequent behaviors.",
+      "Habit Stacking (Positive Diderot Effect): Developed by BJ Fogg's Tiny Habits framework, stacking binds a new behavior onto an existing reliable anchor ('After [CURRENT HABIT], I will [NEW HABIT]') — leveraging the natural neurological momentum of completed actions instead of inventing cues from scratch.",
+      "Specificity & Frequency Matching: Vague triggers ('when I take a lunch break') collapse in ambiguity, whereas precise physical cues ('when I close my laptop for lunch, I will do ten push-ups next to my desk') matched to the same daily frequency reliably fire the habit."
+    ],
+    "keyTakeaways": [
+      "Time and location are the two most common, reliable external cues for launching new habits.",
+      "Implementation intention formula: I will [BEHAVIOR] at [TIME] in [LOCATION].",
+      "Habit stacking formula: After [CURRENT HABIT], I will [NEW HABIT]—chains can link entire morning or evening routines.",
+      "Choose anchor habits that are already automatic, uncrowded, and occur at the exact frequency you want the new habit."
+    ],
+    "proverbs": "\"Many people think they lack motivation when what they really lack is clarity.\" — James Clear  •  \"no more coordination, no more unity, no more beauty\" — Denis Diderot",
+    "application": [
+      "Morning Anchor Chain: After I pour my morning coffee, I will meditate for 60 seconds; after that, I will write my top 3 priorities; after that, I will start task one.",
+      "Work Transitions: After closing my laptop for lunch, do 10 push-ups beside the desk; when ending the workday, clear the desk and set tomorrow's first file.",
+      "Situational If-Then Rules: Pair recurring moments with values—when a phone call rings, take one breath before answering; when purchasing over $100, wait 24 hours."
+    ],
+    "recallPrompt": "Take one vague intention you keep postponing ('read more,' 'exercise,' 'plan ahead') and rewrite it into both an exact time/location statement and a crisp habit-stacking line anchored to an existing routine."
+  },
+  {
+    "number": 7,
+    "title": "Ch. 6: Motivation Is Overrated; Environment Often Matters More",
+    "context": "Environment is the invisible hand that shapes human behavior—become the architect of your spaces, not merely a consumer of them.",
+    "chapterLearnings": [
+      "Choice Architecture Without Persuasion: Physician Anne Thorndike cut hospital cafeteria soda sales by 11.4% and boosted bottled water sales by 25.8% simply by placing water in every register fridge and food station — people grab what is obvious and convenient rather than arguing themselves into healthier choices.",
+      "Lewin's Equation & Retail Placement: Kurt Lewin summarized behavior as B = f(P, E), a function of the Person in their Environment — explaining why Suggestion Impulse Buying moves eye-level brands and 45% of Coca-Cola sales happen via end-of-aisle racks, purely from visual salience.",
+      "Visual Dominance of Human Sensing: Out of ~11 million sensory receptors in the body, ~10 million are dedicated to sight and roughly half the brain's resources process vision — making visual cues (like upstairs Dutch electric meters cutting energy use 30%, or Amsterdam's urinal fly stickers cutting cleaning costs 8%) the strongest catalyst of behavior.",
+      "The Context Is the Cue: Habits bind not just to isolated objects but to the entire relationship with a room (e.g., insomniacs restricting beds strictly to sleep retrained rapid onset) — because competing cues overpower willpower, building new habits works fastest in a fresh context or rearranged zone.",
+      "One Space, One Use: Assigning dedicated zones or devices (desk for work, chair for reading, separate tablet for reading vs. phone for messaging) prevents cue mashups where easy habits like scrolling defeat deep focus."
+    ],
+    "keyTakeaways": [
+      "Small shifts in visual placement drive massive behavioral changes without altering motivation or willpower.",
+      "Think of environments as filled with relationships to objects—the same couch cues reading for one person and binge-watching for another.",
+      "If a habit matters, sprinkle multiple obvious visual cues for it directly into your daily path.",
+      "Stable, single-purpose physical and digital environments produce stable, predictable habits."
+    ],
+    "proverbs": "\"Environment is the invisible hand that shapes human behavior.\"  •  \"Be the designer of your world and not merely the consumer of it.\" — James Clear",
+    "application": [
+      "Home Health Defaults: Put apples in a display bowl on the counter, pre-fill water bottles in high-traffic rooms, and place nightly vitamins beside the bathroom faucet.",
+      "Small-Space Zoning: In a single room or studio, dedicate one chair exclusively for reading, one desk surface strictly for deep work, and never take work laptops into bed.",
+      "Digital Separation: Keep a laptop browser dedicated to writing/work, use an e-reader exclusively for books, and isolate social apps onto one specific device or screen page."
+    ],
+    "recallPrompt": "Scan the room where you spend the most hours today: which visible object triggers an unwanted habit, and which good habit currently hides out of sight in a drawer or closet?"
+  },
+  {
+    "number": 8,
+    "title": "Ch. 7: The Secret to Self-Control",
+    "context": "The people with the best self-control are typically the ones who need to use it the least.",
+    "chapterLearnings": [
+      "Context Shifts Dissolve Addiction Cues: Lee Robins's Vietnam War study shocked experts—though up to 20% of stationed soldiers were heroin-addicted, only 5% became re-addicted within a year of returning home (and 12% in three years), flipping the usual 90% rehab relapse rate because leaving Vietnam removed the surrounding drug cues.",
+      "Disciplined Environments Beat Heroic Willpower: Research comparing 'disciplined' people against strugglers shows they are not morally stronger—they simply structure daily routines to spend far less time inside tempting environments where willpower gets drained.",
+      "Cue-Induced Wanting & Permanent Grooves: Once encoded in the brain, habit pathways rarely erase completely (e.g., an ex-smoker craving cigarettes decades later on horseback, or cocaine addicts firing reward circuits from 33-millisecond subliminal photos) — even well-meaning anti-smoking or shame warnings can backfire by spiking stress that cues the exact habit.",
+      "Autocatalytic Bad-Habit Loops: Negative habits generate the very discomfort they temporarily numb—junk food causes sluggishness that drives more junk food; health anxiety drives smoking that worsens health — making cue removal far smarter than fighting urges mid-spiral.",
+      "Inversion of the 1st Law (Make It Invisible): Eliminating exposure to the single cue that starts a habit cuts bad behaviors off at the source, conserving finite self-control for genuine emergencies."
+    ],
+    "keyTakeaways": [
+      "Self-control is a short-term tactic, not a reliable long-term strategy for lasting behavior change.",
+      "You can break a habit, yet you are unlikely to forget it—old neural triggers reactivate fast when cues return.",
+      "It is far easier to avoid temptation entirely than to repeatedly resist it in the moment.",
+      "Nobody consistently sustains positive habits inside an environment saturated with negative cues."
+    ],
+    "proverbs": "\"The people with the best self-control are typically the ones who need to use it the least.\"  •  \"Self-control is a short-term strategy, not a long-term one.\" — James Clear",
+    "application": [
+      "Deep Work Protection: Leave your phone in another room for 3–4 hours each morning rather than placing it face-down on your desk.",
+      "Home Media & Finance: Move the TV out of the bedroom, unplug gaming consoles into a closet after use, and unsubscribe from tech-review feeds or shopping newsletters that spark envy and spending.",
+      "Emotional Trigger Reset: Notice when stress, guilt, or boredom precedes a bad habit and break the environment link instead of relying on shaming reminders."
+    ],
+    "recallPrompt": "Which recurring temptation are you trying to overpower with willpower each week that could simply be removed from sight or placed behind a closed door today?"
+  },
+  {
+    "number": 9,
+    "title": "Ch. 8: How to Make a Habit Irresistible",
+    "context": "It is the anticipation of a reward—not its fulfillment—that sparks dopamine and drives us to take action.",
+    "chapterLearnings": [
+      "Supernormal Stimuli: Niko Tinbergen discovered gull chicks peck wildly at exaggerated cardboard beaks with three red dots, and greylag geese haul volleyballs into nests — modern society engineers heightened stimuli (hyperpalatable junk food blending crunch/cream dynamic contrast to hit the 'bliss point,' social likes, edited ads) that hijack ancient Paleolithic instincts.",
+      "Dopamine-Driven Anticipation Loop: When researchers blocked dopamine in rats, desire vanished entirely even though they still grinned when fed sugar water ('liking' remained without 'wanting') — dopamine spikes before the action upon spotting a cue, while missed rewards drop dopamine in disappointment and delayed rewards trigger a double spike.",
+      "Neural Asymmetry (Wanting > Liking): Far more brain circuitry governs wanting (100% of the nucleus accumbens activates during craving) than liking (only ~10% activates in hedonic hot spots) — showing desire, not experienced pleasure, is the primary engine initiating behavior.",
+      "Temptation Bundling (Premack's Principle): Applying David Premack's finding that more probable behaviors reinforce less probable ones, temptation bundling pairs an action you need to do with one you want to do (e.g., Ronan Byrne's Netflix-powered stationary bike or ABC's 'TGIT' wine-and-popcorn lineup).",
+      "Habit Stacking + Temptation Bundling: Chaining a current anchor to a needed habit and immediately unlocking a wanted reward ('After [CURRENT], I will [NEED]; after [NEED], I will [WANT]') conditions your brain to anticipate the difficult step eagerly."
+    ],
+    "keyTakeaways": [
+      "Modern temptations compress concentrated rewards that our 50,000-year-old reward circuits never evolved to handle.",
+      "Dopamine measures craving, motivation, and predicted reward—not just pleasure after consumption.",
+      "Anticipating a reward often feels stronger than attaining it, which explains persistent urge loops.",
+      "Pairing hard habits with favorite immediate wants borrows dopamine's anticipation engine for productive ends."
+    ],
+    "proverbs": "\"We've gotten too good at pushing our own buttons.\" — Stephan Guyenet  •  \"more probable behaviors will reinforce less probable behaviors.\" — David Premack",
+    "application": [
+      "Cardio & Chore Bundling: Restrict your favorite podcast, audiobook, or binge-worthy show exclusively to gym workouts, laundry folding, or kitchen cleanup.",
+      "Work Outreach Stack: After returning from lunch, call three prospective clients (need); immediately after finishing the third call, check sports scores or news (want).",
+      "Auditing Supernormal Loops: Spot apps or foods tuned for hyper-novelty (infinite scroll, crunchy-creamy snacks) and avoid buying or keeping them at baseline visibility."
+    ],
+    "recallPrompt": "What enjoyable activity do you currently do effortlessly every day that you could restrict as a bundled reward unlocked only right after (or during) a habit you keep putting off?"
+  },
+  {
+    "number": 10,
+    "title": "Ch. 9: The Role of Family and Friends in Shaping Your Habits",
+    "context": "We adopt the habits praised by our tribe—join a culture where your desired behavior is the normal behavior.",
+    "chapterLearnings": [
+      "The Power of Tribal Belonging: Laszlo Polgar raised Susan, Sofia, and Judit inside a home culture where chess mastery brought relentless praise, turning extreme daily practice into joy (making Judit the youngest grandmaster ever) — because ancestral exile meant death, fitting into a group remains one of our strongest motivators.",
+      "Imitating the Close: A 32-year study of 12,000 people showed obesity risk jumped 57% if a close friend became obese (and weight-loss ripples to spouses one-third of the time), while astronaut Mike Massimino's tiny MIT class produced four astronauts — proximity transmits habits silently through invisible peer pressure.",
+      "Joining an Aligned Shared-Identity Culture: Change accelerates when you join a group where (1) your desired habit is normal and (2) you already share common ground (like Nerd Fitness pairing Star Wars fans with strength training) — shifting 'I am a runner' into 'We are runners' embeds identity in community.",
+      "Imitating the Many (Conformity): In Solomon Asch's line-length tests, nearly 75% of subjects eventually denied their own eyes at least once to agree with a scripted crowd of actors — even wild chimpanzees abandon better nut-cracking techniques to match a new troop, proving acceptance often trumps accuracy.",
+      "Imitating the Powerful: People naturally mimic leaders, mentors, and high-status figures whose behaviors signal prestige, respect, and resource access, while actively dodging actions that risk lowering social standing."
+    ],
+    "keyTakeaways": [
+      "We imitate our earliest habits from culture rather than choosing them consciously.",
+      "Three social groups shape habits: the close (family/friends), the many (the tribe), and the powerful (status leaders).",
+      "When change requires opposing the tribe, it feels unattractive; when it helps you fit in, it feels irresistible.",
+      "Staying connected to a community after reaching a goal is vital for sustaining the underlying identity."
+    ],
+    "proverbs": "\"A genius is not born, but is educated and trained.\" — Laszlo Polgar  •  \"The lone wolf dies, but the pack survives.\"  •  \"The customs and practices of life in society sweep us along.\" — Michel de Montaigne",
+    "application": [
+      "Community Upgrades: Join a book club, running group, coding guild, or writing cohort whose members share your quirks and treat your target habit as ordinary.",
+      "Breaking Herd Drag: When diverging from unhealthy office or friend-group norms, recruit just one ally—Asch's follow-ups show a single dissenter sharply lowers conformity pressure.",
+      "Curating Models: Intentionally study and shadow workflows of high-status peers or mentors whose daily habits (not just outcomes) you genuinely want to absorb."
+    ],
+    "recallPrompt": "Which habits in your week exist mainly to fit in with the close, the many, or the powerful—and what one group could you join where your desired habit is already the default?"
+  },
+  {
+    "number": 11,
+    "title": "Ch. 10: How to Find and Fix the Causes of Your Bad Habits",
+    "context": "Every craving is a surface mask over an ancient underlying motive—reprogram the prediction and you reshape the urge.",
+    "chapterLearnings": [
+      "Surface Cravings vs. Underlying Motives: Modern habits never invent new drives; they latch onto ancient desires—conserving energy, food/water, love, bonding, social approval, reducing uncertainty, and status (e.g., Tinder for love, Google for uncertainty, Instagram for approval) — meaning many healthier habits can satisfy the exact same motive.",
+      "Predictions Preceding Emotion and Action: Life feels reactive, yet it is predictive—every cue runs a split-second simulation predicting reward or threat, producing feelings that signal a gap between your current and desired state — as neuroscientist Antonio Damasio showed, losing emotional signaling destroys decision-making itself.",
+      "Inversion of the 2nd Law (Make It Unattractive): Allen Carr's Easy Way to Stop Smoking systematically dismantles each smoking cue ('it does not relieve stress; it destroys your nerves') — once you strip away the predicted benefit, the cue loses its pull and craving evaporates.",
+      "Reframing 'Have To' into 'Get To': Swapping a single word turns burdens into privileges ('I get to wake up early for work / cook for my family / build endurance') — even reframing racing pregame jitters as 'an adrenaline rush helping me concentrate' converts threat sensations into positive cues.",
+      "Motivation Rituals: Consistently performing a brief, enjoyable cue right before a tough habit (e.g., headphones on before deep writing, or three deep breaths and a smile before petting your dog) conditions that ritual to summon focus or positive mood automatically."
+    ],
+    "keyTakeaways": [
+      "Habits are modern solutions to timeless human motives; replacing the solution works better than fighting the motive.",
+      "The real trigger behind every habit is the prediction attached to the cue, not the objective object itself.",
+      "Highlighting the hidden costs and false promises of a bad habit makes it unattractive.",
+      "A consistent pre-habit motivation ritual trains positive anticipation for demanding work."
+    ],
+    "proverbs": "\"It is emotion that allows you to mark things as good, bad, or indifferent.\" — Antonio Damasio  •  \"You don't 'have' to. You 'get' to.\" — James Clear",
+    "application": [
+      "Stress Swap Map: Identify the true motive behind an unwanted habit (e.g., checking news = reducing uncertainty) and route that same motive into a better response (5-minute brisk walk or writing the next concrete step).",
+      "Reframing Script: Turn dread into agency before tough blocks—say 'I get to build focus,' 'Saving this money expands my future freedom,' or 'Each distraction in meditation is a rep for refocusing.'",
+      "Pre-Game Focus Ritual: Put on the same headphones, brew the same tea, and take three deep breaths strictly before starting deep work until the cue sparks focus on autopilot."
+    ],
+    "recallPrompt": "Choose one bad habit and name the deeper ancient motive underneath it—then write a one-line reframe that exposes why the habit actually fails to deliver what it promises."
+  },
+  {
+    "number": 12,
+    "title": "Ch. 11: Walk Slowly, but Never Backward",
+    "context": "If you want to master a habit, start with repetition, not perfection—habits form based on frequency, not time.",
+    "chapterLearnings": [
+      "Quantity Beats Perfectionism: Professor Jerry Uelsmann's film photography 'quantity' group (graded on 100 photos) produced all the best images by iterating and learning from errors, while the 'quality' group (graded on one 'perfect' shot) ended with theories and one mediocre photo.",
+      "Motion vs. Action: 'Motion' (outlining articles, shopping for diet plans, interviewing trainers) feels productive while safely dodging failure or judgment, whereas 'action' (writing the draft, eating the meal, lifting the weights) is the only behavior that produces actual outcomes.",
+      "Hebb's Law & Physical Brain Remodeling: Repeating an action triggers long-term potentiation—'neurons that fire together wire together' — physically reshaping structures like musicians' cerebellums, mathematicians' parietal lobules, and London taxi drivers' hippocampi (which shrink again after retirement).",
+      "Automaticity & The Habit Line: Learning curves follow a steep-then-flat trajectory where effortful steps cross the 'Habit Line' into nonconscious automaticity — proving habit formation depends on the number of repetitions completed, not arbitrary calendar myths like 21 or 30 days."
+    ],
+    "keyTakeaways": [
+      "Preparation becomes procrastination whenever planning substitutes for practicing.",
+      "Active reps outperform passive study because direct feedback prunes errors quickly.",
+      "Stop asking 'How many days does a habit take?' and ask 'How many repetitions are required?'",
+      "The 3rd Law—make it easy—matters precisely because ease drives the high repetition count needed to cross the Habit Line."
+    ],
+    "proverbs": "\"The best is the enemy of the good.\" — Voltaire  •  \"Neurons that fire together wire together.\" — Donald Hebb",
+    "application": [
+      "Motion Cap Rule: Time-box research and planning (e.g., 20 minutes), then immediately ship one rough rep—write 100 words, draft one ugly slide, or do one starter set.",
+      "Repetition Counter: Track total completed sessions (Reps 1 to 100) rather than stressing over calendar milestones; consistency beats intensity early on.",
+      "Low-Friction Reps: Design habits simple enough to execute daily so you cross the Habit Line months sooner than sporadic heroic marathons."
+    ],
+    "recallPrompt": "Where are you currently stuck in 'motion' (researching, outlining, planning) to avoid risking imperfection—and what is one small 'action' rep you can complete today?"
+  },
+  {
+    "number": 13,
+    "title": "Ch. 12: The Law of Least Effort",
+    "context": "Redesign your environment so that the actions that matter most are also the path of least resistance.",
+    "chapterLearnings": [
+      "Law of Least Effort (Global to Daily): Jared Diamond showed agriculture spread 2–3× faster across east-west Eurasia (shared latitude and climate) than north-south Americas/Africa — like farmers choosing easy crop latitudes, brains evolved to conserve precious energy and gravitate toward the lowest-effort option.",
+      "Friction as the True Obstacle: We do not want habits like dieting, journaling, or meditating—we want their outcomes (health, clarity, calm) — every extra step between you and the outcome behaves like a kink in a garden hose; cranking up motivation strains the hose, whereas removing friction lets action flow naturally.",
+      "Addition by Subtraction: Borrowing from 1970s Japanese 'lean production' (which cut assembly time to one-third of US rivals and slashed defects 5× by eliminating wasted reaching) and the UK government lifting tax response rates from 19.2% to 23.4% by linking directly to the form, subtracting tiny steps dramatically raises follow-through.",
+      "Priming the Environment ('Resetting the Room'): Following Oswald Nuckols's habit of resetting rooms immediately after use (folding blankets, placing keys, wiping the sink while shower water warms) removes setup friction so the next desired action requires near-zero energy.",
+      "Inverting Friction to Curb Bad Habits: Adding even 10–20 seconds of hassle (unplugging the TV and removing remote batteries, leaving phones in another room, deleting social apps) introduces enough energy cost to derail mindless impulses without stopping genuine intent."
+    ],
+    "keyTakeaways": [
+      "Conventional advice blames laziness, yet conserving energy is smart, hardwired human nature.",
+      "Build habits along the existing flow of your commute and daily schedule rather than going out of your way.",
+      "Make good habits the path of least resistance and stack tiny points of friction in front of bad ones.",
+      "Resetting a space after each activity isn't just cleaning—it is priming tomorrow's effortless start."
+    ],
+    "proverbs": "\"People think I work hard but I'm actually really lazy. I'm just proactively lazy. It gives you so much time back.\" — Oswald Nuckols",
+    "application": [
+      "Evening Room Reset: Before bed, lay out gym clothes/shoes, place the breakfast skillet on the stove, clear your desk to tomorrow's single file, and charge your phone outside the bedroom.",
+      "Meal Prep Friction Swap: Pre-chop fruits and vegetables into grab-and-go containers on weekends while moving treats to opaque high shelves.",
+      "High-Friction Distraction Guard: Sign out of distracting websites after each use, remove social apps from your home screen, and pick a gym directly on your commute path."
+    ],
+    "recallPrompt": "Think of a good habit you keep skipping and a bad habit you repeat effortlessly: what single step can you subtract from the good one, and what 15-second obstacle can you add to the bad one?"
+  },
+  {
+    "number": 14,
+    "title": "Ch. 13: How to Stop Procrastinating by Using the Two-Minute Rule",
+    "context": "Standardize before you optimize—master the art of showing up with a two-minute gateway habit.",
+    "chapterLearnings": [
+      "Habits as Highway Entrance Ramps: Though 40–50% of daily actions are habitual, tiny routines exert outsized control over hours that follow — choreographer Twyla Tharp defined her daily ritual not as two hours of training, but simply hailing the cab to the gym at 5:30 a.m.",
+      "Decisive Moments (Forks in the Road): A handful of everyday choices (changing into gym clothes at 5:15 p.m. vs. crashing on the couch, choosing which restaurant to enter) constrain every option available to your future self — mastering these gateways steers the entire day.",
+      "The Two-Minute Rule: Scale any new habit down to take under two minutes ('read before bed' → 'read one page'; 'run 3 miles' → 'tie running shoes'; 'study' → 'open notes') — lowering activation energy bypasses procrastination and creates a gateway habit that naturally unlocks continuation.",
+      "Capping to Avoid Feeling Tricked: If two minutes feels like a self-deception, literally stop at 120 seconds (like Greg McKeown journaling less than he wanted or Ernest Hemingway stopping while writing went well) — keeping effort below the 'chore' threshold sustains joy and casts consistent identity votes.",
+      "Habit Shaping (Phased Scaling): Once the art of showing up is standardized, advance gradually through two-minute-anchored phases (e.g., Phase 1: home by 10 p.m. → Phase 2: devices off → Phase 3: in bed → Phase 4: lights out → Phase 5: wake at 6 a.m.) without skipping rungs."
+    ],
+    "keyTakeaways": [
+      "Habits are the entry point, not the end point—they are the cab, not the gym.",
+      "You cannot optimize or improve a habit that does not yet exist consistently.",
+      "Even 1 push-up or 1 minute of reading outweighs zero because it keeps casting votes for your desired identity.",
+      "Ritualizing the first two minutes eases transition into deep focus and peak work."
+    ],
+    "proverbs": "\"The best way is to always stop when you are going good.\" — Ernest Hemingway  •  \"Standardize before you optimize. You can't improve a habit that doesn't exist.\" — James Clear",
+    "application": [
+      "Scale Down Stalled Goals: Rewrite an intimidating habit into a 120-second gateway (e.g., open the code editor and write one test; lace shoes and walk to the end of the driveway).",
+      "Decisive-Moment Rituals: Identify your 5:15 p.m. fork in the road and build a 30-second trigger (e.g., immediately swap work clothes for workout clothes the moment you walk home).",
+      "Workday Shutdown & Startup: Adopt a crisp 2-minute startup sequence (desk clear, timer set, single doc open) and a 2-minute shutdown routine (tomorrow's top task written, tabs closed)."
+    ],
+    "recallPrompt": "Which intimidating project or habit are you currently avoiding because it feels too big—and what is its exact, undeniably easy two-minute gateway version?"
+  },
+  {
+    "number": 15,
+    "title": "Ch. 14: How to Make Good Habits Inevitable and Bad Habits Impossible",
+    "context": "Lock in future behavior with commitment devices, onetime actions, and automation so right choices happen without willpower.",
+    "chapterLearnings": [
+      "Commitment Devices (Ulysses Pacts): Facing a six-month publisher deadline, Victor Hugo locked all his clothes in a chest so he couldn't go out, finishing The Hunchback of Notre Dame two weeks early — a present choice that restricts future options leverages temporary motivation to invert the 3rd Law (Make It Difficult) when temptation strikes later.",
+      "Automating Away Failure (Incorruptible Cashier): John Henry Patterson wiped out chronic employee theft overnight by installing James Ritty's locked mechanical cash register—shifting store losses to $5,000 profit in six months — proving structural constraints beat lecturing human character.",
+      "High-Leverage Onetime Actions: Single upfront decisions compound indefinitely without daily willpower—good mattresses and blackout curtains lock in sleep; water filters and smaller plates lock in nutrition; silencing notifications and unsubscribing lock in focus; automatic savings plans lock in wealth.",
+      "Technology as Habit Insurance (and Trap): Automation guarantees infrequent crucial behaviors (automatic bill pay, retirement deductions, prescription refills, website blockers) — yet the exact same frictionlessness makes autoplay binges and food-delivery impulses effortless, requiring active lockouts (like Clear's assistant resetting social passwords Monday to Friday)."
+    ],
+    "keyTakeaways": [
+      "A commitment device flips effort: it makes quitting the good habit costlier and harder than executing it.",
+      "The ultimate way to sustain consistency is automating behaviors so they happen by default.",
+      "Onetime purchases and setup steps yield compounding returns without demanding daily mental energy.",
+      "Guard against effortless-tech drift (autoplay, instant scrolling) by using tech blockers and intentional lockouts."
+    ],
+    "proverbs": "\"Civilization advances by extending the number of operations we can perform without thinking about them.\" — Alfred North Whitehead",
+    "application": [
+      "This-Weekend Onetime List: Pick 3 high-ROI one-shot wins—enable automatic savings transfer, install blackout curtains, mute group chats, and disable email/social notifications.",
+      "Pre-Commitments for Weak Moments: Plug an outlet timer onto your Wi-Fi router for 10 p.m., prepay group fitness classes, or ask restaurants to box half your entree before serving.",
+      "Weekly Social Lockout: Use a website blocker or swap password-reset duties with a trusted friend every Monday morning and unlock only for the weekend."
+    ],
+    "recallPrompt": "Which single onetime purchase, automation rule, or commitment device could you set up in the next hour to lock in a good habit for the entire coming year?"
+  },
+  {
+    "number": 16,
+    "title": "Ch. 15: The Cardinal Rule of Behavior Change",
+    "context": "What is immediately rewarded is repeated; what is immediately punished is avoided.",
+    "chapterLearnings": [
+      "Sensory Satisfaction Drives Adoption: In Karachi slums where residents already knew handwashing mattered, Stephen Luby's rollout of fragrant, foaming Safeguard soap turned a chore into a pleasant sensory habit—slashing childhood diarrhea 52%, pneumonia 48%, and impetigo 35%, with over 95% maintaining handwashing stations six years later (just as mint flavoring powered Wrigley gum and toothpaste).",
+      "Immediate-Return vs. Delayed-Return Mismatch: Human neocortices (~200,000 years old) evolved on immediate-return savannahs, whereas modern society only shifted to delayed returns (paychecks, savings, fitness) within the last ~500 years — leaving modern minds biased toward instant gratification.",
+      "Time Inconsistency & Misaligned Outcomes: Present You discounts future consequences, creating an asymmetry—bad habits reward immediately and punish later (taste now, weight gain later), whereas good habits cost now and reward later (sweat today, fitness next year).",
+      "Immediate Reinforcement & Ending Memory: Because brains remember the ending of an experience best, pairing a small immediate reward with a good habit bridges the delay until intrinsic benefits kick in — while making rewards identity-aligned (massage for workouts, not ice cream) prevents cancelling out your self-image.",
+      "Making Avoidance Visible: Habits of avoidance ('no frivolous spending,' 'skip takeout') feel unrewarding because nothing visibly happens — opening a labeled savings jar/account ('Trip to Europe') and transferring $5–$50 every time you skip a purchase turns doing nothing into visible immediate progress."
+    ],
+    "keyTakeaways": [
+      "The first three laws make a behavior happen this time; the 4th Law (Make It Satisfying) makes it repeat next time.",
+      "Always question actions delivering instant pleasure with delayed costs—the sweeter the first fruit, the more bitter the later fruit.",
+      "Early on, incentives start habits while waiting for delayed rewards; long-term, identity sustains them.",
+      "Choose short-term rewards that reinforce your target identity rather than contradicting it."
+    ],
+    "proverbs": "\"It almost always happens that when the immediate consequence is favorable, the later consequences are disastrous, and vice versa. ... Often, the sweeter the first fruit of a habit, the more bitter are its later fruits.\" — Frédéric Bastiat  •  \"What is immediately rewarded is repeated. What is immediately punished is avoided.\" — Cardinal Rule of Behavior Change",
+    "application": [
+      "Make Avoidance Pay: Create a dedicated goal-named savings account (e.g., 'Travel Fund') and instantly transfer the exact cost every time you skip an impulse buy, coffee, or takeout meal.",
+      "Upgrade Sensory Cues: Make dull essentials genuinely pleasant—switch to better-smelling soap, enjoyable tea during morning review, or crisp stationery for journaling.",
+      "Aligned Rewards: Pair deep-work sprints or workouts with free-time perks, walks, or a massage—never food or spending habits that contradict the goal."
+    ],
+    "recallPrompt": "Which healthy habit feels all sacrifice and zero immediate payoff right now—and what tiny, identity-aligned reward could you place at its exact finish line?"
+  },
+  {
+    "number": 17,
+    "title": "Ch. 16: How to Stick with Good Habits Every Day",
+    "context": "Make progress visible with a streak—and obey one recovery law above all: never miss twice.",
+    "chapterLearnings": [
+      "Paper Clip Strategy & Visual Progress: Rookie stockbroker Trent Dyrsmid moved 120 paper clips jar-to-jar after each daily call and scaled to $5 million in business within 18 months — physical counters, punch cards, and X-marks on calendars deliver instant proof of movement.",
+      "Why Habit Tracking Works (3 Laws at Once): Tracking simultaneously makes habits Obvious (visual chain cues the next rep and keeps you honest—daily food loggers lost 2× weight), Attractive (visible progress fuels momentum), and Satisfying (checking off an X or jar clip becomes its own reward).",
+      "Reducing Tracking Friction: Because manual logging adds a second habit burden, automate metrics wherever possible (bank statements, step counters), track only your highest-leverage 1–2 habits manually, and stack logging onto the finish ('After [HABIT], I will [TRACK]').",
+      "Never Miss Twice & Compounding Protection: Life interrupts every streak eventually; skipping once has negligible damage, yet skipping twice starts a competing habit — because a 33% loss erases a 50% gain, showing up on bad days (even for five minutes or ten squats) avoids zeros and preserves compounding.",
+      "Goodhart's Law & Wrong Metrics: Optimizing solely for scale weight, quarterly earnings, or hours logged bends behavior away from real health, learning, or purpose — track multiple lenses (including nonscale victories like sleep, energy, or mood) so measurements inform rather than hijack."
+    ],
+    "keyTakeaways": [
+      "Don't break the chain focuses effort on showing up and process consistency, not perfection on any single day.",
+      "Missing once is an accident; missing twice is the start of a new habit.",
+      "Bad, scaled-down workouts are often the most valuable because they stop losses from eating into compounding gains.",
+      "Just because something is easy to measure does not make it the most important thing."
+    ],
+    "proverbs": "\"The first rule of compounding: Never interrupt it unnecessarily.\" — Charlie Munger  •  \"When a measure becomes a target, it ceases to be a good measure.\" — Charles Goodhart  •  \"Missing once is an accident. Missing twice is the start of a new habit.\" — James Clear",
+    "application": [
+      "Single-Habit Calendar: Pick your single keystone habit this month, hang a wall calendar in plain sight, and place an X directly after finishing each rep.",
+      "Two-Jar Focus Counter: Put 5–10 clips or coins on one side of your desk and slide one across after every completed Pomodoro block, cold email, or drafted page.",
+      "Bad-Day Minimum & Nonscale Check: Define a 'keep the streak alive' floor (5 minutes, 1 page, 10 push-ups) for chaotic days, and review weekly qualitative wins (mood, energy, clarity) alongside raw numbers."
+    ],
+    "recallPrompt": "Where do you tend to slip into all-or-nothing collapse after missing one day—and what minimum 'never miss twice' floor will keep your streak alive next time life interferes?"
+  },
+  {
+    "number": 18,
+    "title": "Ch. 17: How an Accountability Partner Can Change Everything",
+    "context": "Make bad habits painful in the moment by attaching a local, immediate, and public cost to breaking your word.",
+    "chapterLearnings": [
+      "Immediate Pain Teaches Fastest: Negotiator Roger Fisher proposed implanting nuclear launch codes inside a volunteer's chest so a president would have to kill someone personally before firing—turning distant abstract death into immediate visceral pain — similarly, bad habits persist only when their costs stay vague, distant, and painless.",
+      "Conditions for Effective Consequences: Punishment changes behavior only when its strength matches the temptation and enforcement is immediate, local, tangible, and reliable (e.g., late fees ensure bill payments; seat belt legislation lifted U.S. seat belt use from 14% in 1984 to over 88% by 2016).",
+      "The Habit Contract: Written agreements signed by you and 1–2 accountability partners specify the exact daily habit and an enforced immediate penalty (e.g., entrepreneur Bryan Harris paying his trainer $200 or wearing a rival Alabama hat after missing habits) — formal signatures signal seriousness and prevent quiet slacking.",
+      "Social Cost of Being Watched: Even without financial penalties, an accountability partner (like Margaret Cho's 'song a day' challenge with a friend) or automated public consequences (Thomas Frank's scheduled 6:10 a.m. tweet paying five responders $5 if he oversleeps) weaponize our deep concern for social reputation."
+    ],
+    "keyTakeaways": [
+      "The inversion of the 4th Law is make it immediately unsatisfying—close the gap between action and consequence.",
+      "Procrastination persists whenever the pain of delaying is smaller than the pain of acting.",
+      "Knowing someone else is tracking your commitment turns private self-promises into public stakes.",
+      "Formalizing expectations and consequences in writing outperforms vague verbal resolutions."
+    ],
+    "proverbs": "\"Pain is an effective teacher. If a failure is painful, it gets fixed. If a failure is relatively painless, it gets ignored.\" — James Clear",
+    "application": [
+      "Simple Accountability Check-In: Pair with a friend or peer on a shared tracker with a quick daily ping ('Done' or 'Missed')—no spreadsheets needed.",
+      "Draft a 1-Quarter Habit Contract: Write one specific daily behavior, one weekly review metric, one concrete penalty (donation or embarrassing task), and collect two signatures.",
+      "Automated Public Stakes: Set an automatic message, Slack check-in, or calendar invite with a stakeholder so skipping requires actively canceling and explaining yourself."
+    ],
+    "recallPrompt": "Whose opinion do you respect enough that reporting a missed rep would genuinely sting—and what specific written commitment could you ask them to witness for the next 30 days?"
+  },
+  {
+    "number": 19,
+    "title": "Ch. 18: The Truth About Talent (When Genes Matter and When They Don't)",
+    "context": "Genes do not determine your destiny; they determine your areas of opportunity—play a game where the odds favor you.",
+    "chapterLearnings": [
+      "Physical & Contextual Fit: Michael Phelps (6'4\", long torso, 194 lbs) and runner Hicham El Guerrouj (5'9\", long legs, 138 lbs) share the same pant inseam yet would fail if swapped — fixed genetic traits become massive advantages in aligned environments and steep handicaps in misaligned ones.",
+      "Big Five Personality Predispositions: Traits like Openness, Conscientiousness, Extroversion, Agreeableness (linked to higher oxytocin), and Neuroticism (amygdala sensitivity) carry biological roots that nudge preferences — low-conscientiousness individuals thrive best using heavy environment design rather than forcing rigid willpower.",
+      "Explore/Exploit Trade-Off: Because life is too short to test everything, invest early exploration widely, then spend ~80–90% exploiting the strongest fit you find while dedicating 10–20% to continued exploration (like Google's 20% time that birthed Gmail and AdWords).",
+      "Four Questions to Spot Natural Advantage: Ask (1) What feels like fun to me but work to others? (2) What makes me lose track of time (flow)? (3) Where do I earn greater returns than average? (4) What comes naturally without people-pleasing?",
+      "Create Your Own Game (Skill Stacking): Rather than trying to out-compete natural giants head-on, combine 2–3 top-25% skills like Scott Adams (drawing + humor + business → Dilbert) or Clear's biomechanics major — narrowing specialization neutralizes raw genetic disadvantages."
+    ],
+    "keyTakeaways": [
+      "Pick the right habit for your wiring and progress feels light; copy someone else's popular habit and life feels like friction.",
+      "The mark of natural fit isn't pure enjoyment—it's handling the pain of a craft more easily than most peers.",
+      "Genes never replace hard work; they clarify where hard work yields the highest compounding return.",
+      "When you can't win by being better, win by being different through unique skill combinations."
+    ],
+    "proverbs": "\"Genes can predispose, but they don't predetermine.\" — Gabor Maté  •  \"Boiling water will soften a potato but harden an egg.\" — James Clear",
+    "application": [
+      "Customize Popular Habits: Swap running for rock climbing or cycling, nonfiction for novels you actually devour, or rigid bullet journals for voice memos—stick to formats matching your Big Five profile.",
+      "80/20 Career Portfolio: Allocate 80–90% of effort to proven high-return strengths while running one small experiment each quarter (10–20%) to uncover better fits.",
+      "Build a Personal Skill Stack: List three distinct skills where you sit comfortably in the top 25% and craft projects or roles sitting uniquely at their intersection."
+    ],
+    "recallPrompt": "What demanding task hurts you noticeably less than it hurts peers around you—and what 2 or 3 complementary skills could you stack to carve out a category you can win?"
+  },
+  {
+    "number": 20,
+    "title": "Ch. 19: The Goldilocks Rule: How to Stay Motivated in Life and Work",
+    "context": "The greatest threat to success is not failure, but boredom—professionals stick to the schedule even when novelty fades.",
+    "chapterLearnings": [
+      "Steve Martin's Incremental Climb: Starting at age ten selling Disneyland guidebooks, Martin expanded his act by just a minute or two per year for eighteen years ('10 years learning, 4 refining, 4 wild success') — mixing reliable jokes with fresh stretches to keep growth sustainable without quitting.",
+      "The Goldilocks Rule & Yerkes–Dodson Law: Peak motivation occurs on tasks of 'just manageable difficulty' at the midpoint between boredom (too easy) and anxiety/failure (too hard) — research estimates flow states unlock when challenges push roughly ~4% beyond current ability.",
+      "Variable Rewards & Novelty Drive: Alternating unpredictable outcomes (slot machines, games, social feeds) spike dopamine most strongly around a 50/50 split between winning and wanting — explaining why people abandon solid, working routines the moment results become predictable.",
+      "Falling in Love With Boredom: Echoing an Olympic weightlifting coach's secret, separating elites from everyone else comes down to handling repetitive daily reps without quitting — amateurs chase fresh moods and hacks, whereas professionals show up on schedule regardless of feeling motivated."
+    ],
+    "keyTakeaways": [
+      "Keep new habits ridiculously easy until established, then gradually calibrate ~4% difficulty stretches to prevent stagnation.",
+      "Never abandon a working system solely because the honeymoon excitement wore off.",
+      "Flow lives on the edge of ability—enough wins for satisfaction, enough misses for desire.",
+      "Mood-independent execution is the dividing line between amateurs and professionals."
+    ],
+    "proverbs": "\"Men desire novelty to such an extent that those who are doing well wish for a change as much as those who are doing badly.\" — Machiavelli  •  \"Professionals stick to the schedule; amateurs let life get in the way.\" — James Clear",
+    "application": [
+      "Dialing the ~4% Stretch: Once a baseline habit runs effortlessly for 4–6 weeks, nudge difficulty slightly (add 2.5 lbs, write 50 more words, shave one minute off prep) instead of overhauling the system.",
+      "Anti-Fair-Weather Rule: Pick one core craft you commit to executing identically on low-energy, dreary days—zero mood bargaining allowed.",
+      "Curbing Shiny-Object Syndrome: When tempted to jump to a new diet, productivity app, or side project, ask 'Is this strategy broken, or am I just bored?' before switching."
+    ],
+    "recallPrompt": "Which solid habit or project are you tempted to overhaul right now simply because it feels routine rather than broken—and what tiny ~4% challenge would put it back inside the Goldilocks Zone?"
+  },
+  {
+    "number": 21,
+    "title": "Ch. 20: The Downside of Creating Good Habits",
+    "context": "Habits + deliberate practice = mastery—without reflection and review, autopilot breeds subtle complacency and brittle identity.",
+    "chapterLearnings": [
+      "Hidden Cost of Automaticity: Once fluency settles on autopilot, sensitivity to feedback drops and small errors slip by unnoticed—research shows performance often plateaus or slightly declines over time because repeating routines reinforces old habits instead of upgrading them.",
+      "Layering Mastery (Habits + Deliberate Practice): Real mastery treats each automated habit as the floor for the next frontier (like mastering off-hand layups only after dribbling is automatic), cycling deliberately between effortful practice and automation instead of resting at 'good enough.'",
+      "Career Best Effort (CBE) Review: Pat Riley reversed the 1986 Lakers' collapse by calculating each player's baseline (positive plays + 'unsung hero' deeds minus turnovers divided by minutes) and demanding a 1% season improvement—tracking year-over-year and peer benchmarks propelled back-to-back NBA titles.",
+      "Annual Review & Integrity Report: Clear pairs a December Annual Review (What went well? What didn't? What did I learn?) with a mid-year Integrity Report (Core values? Am I living with integrity? Higher future standard?) — offering 'conversational distance' in the mirror instead of zoomed-in daily obsession or total blindness.",
+      "Keeping Your Identity Small & Flexible: Clinging rigidly to one role ('I'm the athlete,' 'I'm the CEO,' 'I'm vegan') creates ego defense and breaks down when life changes — rewording identities around portable traits ('I'm mentally tough and love physical challenges') keeps you supple and resilient like water."
+    ],
+    "keyTakeaways": [
+      "Habits are necessary yet insufficient for elite performance; pair automatic foundations with deliberate refinement.",
+      "Without periodic reflection, we rationalize declines and hide flaws from ourselves.",
+      "Too much daily scrutiny creates noise; zero review invites drift—periodic reviews keep the full mountain range in view.",
+      "The tighter you cling to a single narrow identity, the harder it becomes to adapt and grow beyond it."
+    ],
+    "proverbs": "\"keep your identity small.\" — Paul Graham  •  \"The hard and stiff will be broken. The soft and supple will prevail.\" — Lao Tzu, Tao Te Ching  •  \"A lack of self-awareness is poison. Reflection and review is the antidote.\" — James Clear",
+    "application": [
+      "Calendar Two Reviews: Block 2 hours every December for an Annual Review (quantify key outputs + 3 reflection prompts) and every June for an Integrity Report aligned to core values.",
+      "Personal CBE Metric: Define one balanced baseline score in your craft that includes 'unsung hero' inputs (e.g., mentoring, quality checks) and aim for +1% quarter-over-quarter.",
+      "Identity Flexibility Audit: Rewrite one rigid job/role label ('I am an engineer/manager/runner') into a portable character trait ('I am someone who solves problems systematically / values vitality')."
+    ],
+    "recallPrompt": "Which well-established habit or role in your life has slipped onto 'good enough' autopilot—and how could you redefine that identity flexibly so a sudden change wouldn't break you?"
+  },
+  {
+    "number": 22,
+    "title": "Conclusion: The Secret to Results That Last",
+    "context": "The holy grail of habit change is not one 1% improvement, but stacking a thousand of them until the system works for you.",
+    "chapterLearnings": [
+      "The Sorites Paradox Applied to Habits: Asking 'Can one coin make a person rich?' mirrors 'Can one tiny habit transform your life?' — no single coin suffices, yet piling coin after coin proves no one becomes rich unless one coin can make them so; tiny habits accumulate past a tipping point where the system tilts permanently in your favor.",
+      "The Continuous Four-Laws Spectrum: Behaviors feel effortless when pushed toward the left poles (Obvious, Attractive, Easy, Satisfying) and difficult when bad habits are pushed right (Invisible, Unattractive, Hard, Unsatisfying) — diagnosing any stuck habit simply rotates through the Four Laws to locate the current bottleneck.",
+      "No Finish Line (Endless Refinement): Success is never a static peak crossed once, but a permanent loop of locating the next bottleneck and adding another 1% edge—small habits do not merely add up; they compound endlessly as long as you refuse to stop."
+    ],
+    "keyTakeaways": [
+      "Early improvements vanish beneath the weight of old systems—stay long enough for the scale to tip.",
+      "Every habit struggle maps to one of four fixable friction points: cue clarity, attractiveness, ease, or immediate satisfaction.",
+      "Cluster good habits left (obvious/attractive/easy/satisfying) and bad habits right (invisible/unattractive/hard/unsatisfying).",
+      "Results that last depend on one simple commitment: never stop making small improvements."
+    ],
+    "proverbs": "\"no one can be rich unless one coin can make him or her so.\" — Sorites Paradox  •  \"Small habits don't add up. They compound.\" — James Clear",
+    "application": [
+      "Quarterly Bottleneck Rotation: Revisit one key goal every 90 days and cycle through all four questions—more obvious? more attractive? easier? more satisfying?—fixing whichever single lever lags most.",
+      "Left-vs-Right Audit: Take a 2-column sheet placing your top 3 good habits vs. top 3 bad habits along the 4-spectrum poles, nudging just one lever per habit this week.",
+      "Compounding Horizon Check: Remind yourself when progress feels tiny that business, fitness, wealth, knowledge, and friendships reward those who simply refuse to stop."
+    ],
+    "recallPrompt": "If you refused to quit for the next five years and stacked one new 1% upgrade each quarter, which single bottleneck across Obvious, Attractive, Easy, or Satisfying would you fix first?"
+  },
+  {
+    "number": 23,
+    "title": "Appendix: Little Lessons from the Four Laws",
+    "context": "Beyond building habits, the cue–craving–response–reward loop illuminates desire, happiness, emotion, and peace of mind.",
+    "chapterLearnings": [
+      "Awareness, Peace & Happiness: Cravings require noticing a cue and wanting a state change—so observing without craving brings peace, and happiness is the fleeting space between one desire being fulfilled and the next forming (whereas suffering is the gap between craving and relief).",
+      "Expectation Governs Satisfaction (Liking − Wanting): Positive surprise delights (expect $10, get $100) while high hopes amplify disappointment (expect $100, get $10) — Clear's equation Satisfaction = Liking − Wanting explains hedonic adaptation (1,000 daily subscribers feeling ordinary years after 1,000 in 3 months felt thrilling).",
+      "Emotion First (System 1 vs. 2): Brain damage to emotional centers paralyzes action even when logic lists every benefit—fast, nonconscious System 1 feelings initiate every response before slow System 2 rationality steps in to justify or course-correct.",
+      "Desire Initiates; Pleasure Sustains: 'Wanting' (craving) launches behavior—meaning curiosity beats raw intelligence and a big enough 'why' conquers high friction—while 'liking' (pleasure) reinforces repetition; sacrifice of energy always precedes the reward.",
+      "Hope Declines With Experience: Brand-new plans sell intoxicating hope precisely because no real-world data caps expectations yet—whereas repeated practice replaces unbounded hope with realistic prediction, acceptance, and grounded action."
+    ],
+    "keyTakeaways": [
+      "Actions reveal true priorities far more accurately than stated goals; if you never act on a priority, you don't deeply want it yet.",
+      "Self-control feels draining because resisting a craving releases the urge rather than satisfying it.",
+      "Suffering and progress share the exact same root: wanting a change from your current state.",
+      "Neutral emotional framing lets decisions follow data instead of hijacked desires."
+    ],
+    "proverbs": "\"Happiness is the space between one desire being fulfilled and a new desire forming.\" — Caed Budris  •  \"He who has a why to live for can bear almost any how.\" — Friedrich Nietzsche  •  \"Being poor is not having too little, it is wanting more.\" — Seneca  •  \"Desire initiates. Pleasure sustains.\" — James Clear",
+    "application": [
+      "Expectation Calibration: When pursuing ambitious targets or reviewing wins, explicitly recall your baseline from 2–3 years ago to counter hedonic adaptation and keep Liking aligned with Wanting.",
+      "Curiosity Over Overthinking: Instead of demanding more intellect or willpower on a hard skill, cultivate one genuine question or spark of curiosity that turns effort into desire.",
+      "Neutral Decision Check: Before reacting emotionally to data or feedback, pause to separate System 1 feeling from System 2 analysis—ask what you would recommend from a calm outsider's seat."
+    ],
+    "recallPrompt": "Where in your life right now has unbounded 'wanting' outpaced 'liking'—and what old milestone that you once dreamed about are you forgetting to appreciate today?"
+  }
+];
+
+        const HAS_COVER = Boolean(BOOK_COVER && BOOK_COVER.startsWith('data:image/'));
+        // activeView: 'slide' | 'overview' | 'cheatsheet'
+        let currentIndex = 0, layoutMode = 'grid', focusedBoxIndex = 0, activeView = 'slide';
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatRichItem(raw) {
+            const text = String(raw ?? '');
+            const match = text.match(/^((?:\[[^\]]{1,24}\]\s*)?[^:\n—]{2,60}?)(:\s|\s—\s)([\s\S]+)$/);
+            if (match && match[1].trim().split(/\s+/).length <= 8) {
+                return `<strong class="font-semibold text-slate-100">${escapeHtml(match[1].trim())}${escapeHtml(match[2])}</strong>${escapeHtml(match[3])}`;
+            }
+            return escapeHtml(text);
+        }
+
+        function getLearnings(s) {
+            return Array.isArray(s.chapterLearnings) ? s.chapterLearnings : (Array.isArray(s.whatToLearn) ? s.whatToLearn : []);
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isLight = html.classList.toggle('light');
+            html.classList.toggle('dark', !isLight);
+            const sun = document.getElementById('icon-sun');
+            const moon = document.getElementById('icon-moon');
+            const btn = document.getElementById('btn-theme-toggle');
+            if (sun && moon) {
+                sun.classList.toggle('hidden', isLight);
+                moon.classList.toggle('hidden', !isLight);
+            }
+            if (btn) btn.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+        }
+
+        function init() {
+            const subtitleEl = document.getElementById('cover-subtitle');
+            if (subtitleEl && !subtitleEl.textContent.trim()) subtitleEl.classList.add('hidden');
+            const countEl = document.getElementById('cover-chapter-count');
+            if (countEl) countEl.textContent = `${SLIDES.length} Chapters`;
+            const overviewSub = document.getElementById('overview-subtitle');
+            if (overviewSub) overviewSub.textContent = `Complete ${SLIDES.length}-Chapter 2×2 Study Slide Deck`;
+
+            const tags = (Array.isArray(BOOK_TAGS) && BOOK_TAGS.length > 0)
+                ? BOOK_TAGS
+                : (BOOK_META && Array.isArray(BOOK_META.tags) ? BOOK_META.tags : []);
+            if (tags.length > 0) {
+                const tagHtml = tags.map(tag => `<span class="px-2.5 py-1 rounded-full bg-slate-950/70 border border-slate-700/80 text-[11px] font-medium text-indigo-300">${escapeHtml(tag)}</span>`).join('');
+                ['cover-tags', 'overview-tags'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) { el.innerHTML = tagHtml; el.classList.remove('hidden'); }
+                });
+            }
+
+            if (HAS_COVER) {
+                document.querySelectorAll('img[data-book-cover]').forEach(img => { img.src = BOOK_COVER; });
+                document.querySelectorAll('[data-cover-only]').forEach(el => { el.classList.remove('hidden'); });
+                const fav = document.getElementById('favicon');
+                if (fav) fav.href = BOOK_COVER;
+            }
+
+            const select = document.getElementById('chapter-select');
+            const coverTitle = (BOOK_META && BOOK_META.title) ? BOOK_META.title : 'Atomic Habits';
+            const coverOpt = HAS_COVER ? `<option value="0">Cover: ${escapeHtml(coverTitle)}</option>` : '';
+            const offset = HAS_COVER ? 1 : 0;
+            select.innerHTML = coverOpt +
+                SLIDES.map((s, i) => `<option value="${i + offset}">Slide ${String(s.number).padStart(2, '0')}: ${escapeHtml(s.title)}</option>`).join('');
+            renderSlide();
+            renderOverview();
+            renderCheatSheet();
+            setupTouchSwipe();
+        }
+
+        function totalPositions() { return HAS_COVER ? SLIDES.length + 1 : SLIDES.length; }
+
+        function renderSlide() {
+            const coverEl = document.getElementById('cover-slide');
+            const canvas = document.getElementById('slide-canvas');
+            const layoutGroup = document.getElementById('layout-toggle-group');
+            const total = totalPositions();
+
+            document.getElementById('chapter-select').value = currentIndex;
+            document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+            document.getElementById('btn-prev').disabled = currentIndex === 0;
+            document.getElementById('btn-next').disabled = currentIndex === total - 1;
+
+            if (HAS_COVER && currentIndex === 0) {
+                coverEl.classList.remove('hidden');
+                coverEl.classList.remove('slide-enter'); void coverEl.offsetWidth; coverEl.classList.add('slide-enter');
+                canvas.classList.add('hidden');
+                layoutGroup.classList.add('hidden');
+                document.getElementById('slide-counter').textContent = `Cover • ${SLIDES.length} Chapters`;
+                return;
+            }
+
+            coverEl.classList.add('hidden');
+            canvas.classList.remove('hidden');
+            if (activeView === 'slide') layoutGroup.classList.remove('hidden');
+
+            const s = SLIDES[HAS_COVER ? currentIndex - 1 : currentIndex];
+            canvas.classList.remove('slide-enter'); void canvas.offsetWidth; canvas.classList.add('slide-enter');
+            document.getElementById('slide-badge').textContent = `Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}`;
+            document.getElementById('slide-counter').textContent = `Slide ${s.number} of ${SLIDES.length}`;
+            document.getElementById('slide-title').textContent = s.title;
+            document.getElementById('slide-context').textContent = `"${s.context}"`;
+            document.getElementById('box-learn').innerHTML = getLearnings(s).map(item => `<li>${formatRichItem(item)}</li>`).join('');
+            document.getElementById('box-takeaways').innerHTML = s.keyTakeaways.map(item => `<li>${formatRichItem(item)}</li>`).join('');
+            const proverbsEl = document.getElementById('box-proverbs');
+            proverbsEl.innerHTML = s.proverbs === "None found in this chapter."
+                ? `<p class="italic text-slate-500">${escapeHtml(s.proverbs)}</p>`
+                : `<blockquote class="pl-3.5 border-l-2 border-indigo-500/70 font-serif italic text-slate-100">${escapeHtml(s.proverbs)}</blockquote>`;
+            document.getElementById('box-application').innerHTML = s.application.map(item => `<li>${formatRichItem(item)}</li>`).join('');
+
+            const recallWrap = document.getElementById('recall-container');
+            const recallEl = document.getElementById('slide-recall');
+            if (s.recallPrompt && s.recallPrompt.trim()) {
+                recallEl.textContent = s.recallPrompt;
+                recallWrap.classList.remove('hidden');
+            } else {
+                recallWrap.classList.add('hidden');
+            }
+            applyLayoutMode();
+        }
+
+        function setLayoutMode(mode) {
+            layoutMode = mode;
+            document.getElementById('btn-layout-grid').className = mode === 'grid' ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition" : "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+            document.getElementById('btn-layout-focus').className = mode === 'focus' ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition" : "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+            applyLayoutMode();
+        }
+        function selectFocusBox(boxIdx) { focusedBoxIndex = boxIdx; applyLayoutMode(); }
+        function applyLayoutMode() {
+            const grid = document.getElementById('bento-grid'), focusTabs = document.getElementById('focus-tabs');
+            if (layoutMode === 'grid') {
+                focusTabs.classList.add('hidden');
+                grid.className = "grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5";
+                for (let i = 0; i < 4; i++) {
+                    const box = document.getElementById(`box-${i}`);
+                    box.classList.remove('hidden', 'p-6', 'sm:p-8'); box.classList.add('p-5', 'sm:p-6');
+                }
+            } else {
+                focusTabs.classList.remove('hidden');
+                grid.className = "grid grid-cols-1 gap-4";
+                for (let i = 0; i < 4; i++) {
+                    const box = document.getElementById(`box-${i}`), tab = document.getElementById(`ftab-${i}`);
+                    if (i === focusedBoxIndex) {
+                        box.classList.remove('hidden', 'p-5', 'sm:p-6'); box.classList.add('p-6', 'sm:p-8');
+                        tab.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm transition";
+                    } else {
+                        box.classList.add('hidden');
+                        tab.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-400 hover:text-slate-200 transition";
+                    }
+                }
+            }
+        }
+
+        function setView(view) {
+            activeView = view;
+            document.getElementById('slide-view').classList.toggle('hidden', view !== 'slide');
+            document.getElementById('deck-overview').classList.toggle('hidden', view !== 'overview');
+            document.getElementById('cheat-sheet-view').classList.toggle('hidden', view !== 'cheatsheet');
+            document.getElementById('layout-toggle-group').classList.toggle('hidden', view !== 'slide' || (HAS_COVER && currentIndex === 0));
+
+            const btnOverview = document.getElementById('btn-view-mode');
+            btnOverview.textContent = view === 'overview' ? 'Slide View' : 'All Slides';
+            btnOverview.className = view === 'overview'
+                ? "px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition"
+                : "px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition";
+
+            const btnCheat = document.getElementById('btn-cheat-sheet');
+            btnCheat.className = view === 'cheatsheet'
+                ? "px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition"
+                : "px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition";
+        }
+        function toggleOverview() { setView(activeView === 'overview' ? 'slide' : 'overview'); }
+        function toggleCheatSheet() { setView(activeView === 'cheatsheet' ? 'slide' : 'cheatsheet'); }
+        function goToSlide(idx) { currentIndex = parseInt(idx, 10); if (activeView !== 'slide') setView('slide'); renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        function nextSlide() { if (currentIndex < totalPositions() - 1) { currentIndex++; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        function prevSlide() { if (currentIndex > 0) { currentIndex--; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        function openCoverModal() { if (HAS_COVER) document.getElementById('cover-modal').classList.remove('hidden'); }
+        function closeCoverModal() { document.getElementById('cover-modal').classList.add('hidden'); }
+
+        function renderOverview() {
+            const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+            const container = document.getElementById('overview-container');
+            const filtered = SLIDES.filter(s => !query || [s.title, s.context, s.proverbs, s.recallPrompt || '', ...getLearnings(s), ...s.keyTakeaways, ...s.application].join(' ').toLowerCase().includes(query));
+            const offset = HAS_COVER ? 0 : -1;
+            container.innerHTML = filtered.length ? filtered.map(s => `
+                <section class="print-slide bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-8 shadow-lg">
+                    <div class="pb-4 mb-5 border-b border-slate-800 flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}</span>
+                            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-1">${escapeHtml(s.title)}</h2>
+                            <p class="mt-2 text-sm text-amber-200/90 font-serif italic">"${escapeHtml(s.context)}"</p>
+                        </div>
+                        <button type="button" onclick="goToSlide(${s.number + offset})" class="no-print px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition">Open Slide</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">1. Chapter Learnings</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400">${getLearnings(s).map(i => `<li>${formatRichItem(i)}</li>`).join('')}</ul>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">2. Key Takeaways</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.keyTakeaways.map(i => `<li>${formatRichItem(i)}</li>`).join('')}</ul>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">3. Proverbs &amp; Notable Sayings</h3>
+                            <p class="text-sm leading-relaxed ${s.proverbs === 'None found in this chapter.' ? 'italic text-slate-500' : 'font-serif italic text-slate-100'}">${escapeHtml(s.proverbs)}</p>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">4. Day-to-Day &amp; Work Application</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.application.map(i => `<li>${formatRichItem(i)}</li>`).join('')}</ul>
+                        </div>
+                    </div>
+                    ${s.recallPrompt ? `<div class="print-box mt-4 bg-indigo-950/35 border border-indigo-500/30 rounded-xl px-4 py-3">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300 block mb-0.5">Recall &amp; Reflection Prompt</span>
+                        <p class="text-sm text-slate-100 font-serif italic">${escapeHtml(s.recallPrompt)}</p>
+                    </div>` : ''}
+                </section>`).join('') : `<p class="text-center text-sm text-slate-500 py-12">No slides match your search.</p>`;
+        }
+
+        function renderCheatSheet() {
+            const container = document.getElementById('cheat-sheet-content');
+            const cs = MASTER_CHEAT_SHEET || {};
+            const sections = [
+                { title: 'Core Mental Models & Principles', color: 'text-indigo-400', marker: 'marker:text-indigo-400', items: cs.corePrinciples || [] },
+                { title: 'Top Actionable Rules & Habits', color: 'text-amber-400', marker: 'marker:text-amber-400', items: cs.actionRules || [] },
+                { title: 'Signature Quotes & Frameworks', color: 'text-indigo-400', marker: 'marker:text-indigo-400', items: cs.keyQuotes || [] },
+                { title: 'Watch-Outs & Common Traps', color: 'text-amber-400', marker: 'marker:text-amber-400', items: cs.commonTraps || [] }
+            ].filter(sec => sec.items.length > 0);
+            container.innerHTML = sections.length
+                ? sections.map(sec => `
+                    <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-2xl p-5 sm:p-6">
+                        <h3 class="text-xs font-bold uppercase tracking-wider ${sec.color} mb-3">${escapeHtml(sec.title)}</h3>
+                        <ul class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 ${sec.marker}">
+                            ${sec.items.map(item => `<li>${formatRichItem(item)}</li>`).join('')}
+                        </ul>
+                    </div>`).join('')
+                : `<p class="text-sm text-slate-500 italic col-span-full">No master cheat sheet data provided for this deck.</p>`;
+        }
+
+        function saveOfflineDeck() {
+            const blob = new Blob(['<!DOCTYPE html>' + String.fromCharCode(10) + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob), link = document.createElement('a');
+            link.href = url; link.download = DOWNLOAD_FILENAME; document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(url);
+            const toast = document.getElementById('toast'); toast.classList.remove('opacity-0'); setTimeout(() => toast.classList.add('opacity-0'), 2200);
+        }
+        function setupTouchSwipe() {
+            let startX = 0; const target = document.getElementById('slide-view');
+            target.addEventListener('touchstart', e => { startX = e.changedTouches[0].screenX; }, { passive: true });
+            target.addEventListener('touchend', e => { const diff = startX - e.changedTouches[0].screenX; if (Math.abs(diff) > 55) diff > 0 ? nextSlide() : prevSlide(); }, { passive: true });
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { closeCoverModal(); return; }
+            if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName) || activeView !== 'slide') return;
+            if (e.key === 'ArrowRight') nextSlide();
+            else if (e.key === 'ArrowLeft') prevSlide();
+            else if ((!HAS_COVER || currentIndex > 0) && layoutMode === 'focus' && ['1', '2', '3', '4'].includes(e.key)) selectFocusBox(parseInt(e.key, 10) - 1);
+        });
+        window.onload = init;
+    </script>
+</body>
+</html>
