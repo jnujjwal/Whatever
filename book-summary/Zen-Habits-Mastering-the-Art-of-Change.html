@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Leo Babauta">
+    <meta name="description" content="A practical, mindfulness-based guide to building lasting habits, overcoming mental resistance, and navigating life's constant changes by letting go of the Mind Movie.">
+    <meta name="keywords" content="Habits, Mindfulness, Behavior Change, Zen Philosophy, Self-Discipline, Personal Growth">
+    <title>Zen Habits — 2×2 Study Slide Deck</title>
+    <link id="favicon" rel="icon" type="image/webp" href="">
+    <style>
+        :root {
+            color-scheme: dark;
+            --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-serif: "Lora", Georgia, Cambria, "Times New Roman", Times, serif;
+        }
+        html.light {
+            color-scheme: light;
+        }
+
+        /* Preflight Reset (Zero-Dependency Offline Base) */
+        *, *::before, *::after { box-sizing: border-box; }
+        html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: var(--font-sans); }
+        body { margin: 0; background-color: #0F172A; color: #F1F5F9; font-family: var(--font-sans); line-height: inherit; transition: background-color 0.2s ease, color 0.2s ease; }
+        h1, h2, h3, h4, h5, h6, p, blockquote, figure, ul, ol { margin: 0; padding: 0; }
+        h1, h2, h3 { font-size: inherit; font-weight: inherit; }
+        ul, ol { list-style: none; }
+        img { display: block; max-width: 100%; height: auto; }
+        button, input, select, textarea {
+            font-family: inherit; font-size: 100%; font-weight: inherit; line-height: inherit;
+            color: inherit; margin: 0; padding: 0; background-color: transparent; border: 0 solid transparent;
+        }
+        button, select { text-transform: none; }
+        button { cursor: pointer; background-image: none; }
+        select { appearance: auto; }
+        select option { background-color: #0F172A; color: #F1F5F9; }
+        ::placeholder { color: #64748b; opacity: 1; }
+        ::selection { background-color: rgba(99, 102, 241, 0.3); color: #c7d2fe; }
+        [hidden] { display: none; }
+
+        /* Layout & Display */
+        .block { display: block; }
+        .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
+        .grid { display: grid; }
+        .hidden { display: none; }
+
+        .relative { position: relative; }
+        .fixed { position: fixed; }
+        .sticky { position: sticky; }
+        .absolute { position: absolute; }
+        .inset-0 { inset: 0; }
+        .-inset-1 { inset: -0.25rem; }
+        .top-0 { top: 0; }
+        .-top-3 { top: -0.75rem; }
+        .-right-3 { right: -0.75rem; }
+        .bottom-5 { bottom: 1.25rem; }
+        .left-1\/2 { left: 50%; }
+        .-translate-x-1\/2 { transform: translateX(-50%); }
+        .z-30 { z-index: 30; }
+        .z-50 { z-index: 50; }
+
+        .flex-1 { flex: 1 1 0%; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .shrink-0 { flex-shrink: 0; }
+        .items-start { align-items: flex-start; }
+        .items-center { align-items: center; }
+        .items-stretch { align-items: stretch; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .col-span-full { grid-column: 1 / -1; }
+
+        .gap-1\.5 { gap: 0.375rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-2\.5 { gap: 0.625rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-5 { gap: 1.25rem; }
+        .gap-8 { gap: 2rem; }
+
+        .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+        .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+        .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+        .space-y-8 > :not([hidden]) ~ :not([hidden]) { margin-top: 2rem; }
+
+        /* Sizing */
+        .min-h-screen { min-height: 100vh; }
+        .min-w-0 { min-width: 0; }
+        .w-px { width: 1px; }
+        .w-4 { width: 1rem; }
+        .w-8 { width: 2rem; }
+        .w-24 { width: 6rem; }
+        .w-56 { width: 14rem; }
+        .w-full { width: 100%; }
+        .max-w-sm { max-width: 24rem; }
+        .max-w-xl { max-width: 36rem; }
+        .max-w-6xl { max-width: 72rem; }
+        .h-0\.5 { height: 0.125rem; }
+        .h-4 { height: 1rem; }
+        .h-6 { height: 1.5rem; }
+        .h-8 { height: 2rem; }
+        .h-11 { height: 2.75rem; }
+        .h-full { height: 100%; }
+
+        /* Spacing */
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .mt-0\.5 { margin-top: 0.125rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-2\.5 { margin-top: 0.625rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mt-5 { margin-top: 1.25rem; }
+        .mb-0\.5 { margin-bottom: 0.125rem; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-1\.5 { margin-bottom: 0.375rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-2\.5 { margin-bottom: 0.625rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-5 { margin-bottom: 1.25rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+
+        .p-1 { padding: 0.25rem; }
+        .p-4 { padding: 1rem; }
+        .p-5 { padding: 1.25rem; }
+        .p-6 { padding: 1.5rem; }
+        .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+        .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+        .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+        .pt-1 { padding-top: 0.25rem; }
+        .pt-2 { padding-top: 0.5rem; }
+        .pb-4 { padding-bottom: 1rem; }
+        .pb-5 { padding-bottom: 1.25rem; }
+        .pl-3\.5 { padding-left: 0.875rem; }
+        .pl-4 { padding-left: 1rem; }
+
+        /* Typography */
+        .font-sans { font-family: var(--font-sans); }
+        .font-serif { font-family: var(--font-serif); }
+        .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+        .text-\[11px\] { font-size: 0.6875rem; line-height: 1rem; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .italic { font-style: italic; }
+        .uppercase { text-transform: uppercase; }
+        .tracking-wider { letter-spacing: 0.05em; }
+        .tracking-widest { letter-spacing: 0.1em; }
+        .leading-tight { line-height: 1.25; }
+        .leading-snug { line-height: 1.375; }
+        .leading-relaxed { line-height: 1.625; }
+        .text-center { text-align: center; }
+        .whitespace-nowrap { white-space: nowrap; }
+        .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .list-disc { list-style-type: disc; }
+
+        /* Text Colors */
+        .text-white { color: #ffffff; }
+        .text-slate-50 { color: #f8fafc; }
+        .text-slate-100 { color: #f1f5f9; }
+        .text-slate-200 { color: #e2e8f0; }
+        .text-slate-300 { color: #cbd5e1; }
+        .text-slate-400 { color: #94a3b8; }
+        .text-slate-500 { color: #64748b; }
+        .text-indigo-300 { color: #a5b4fc; }
+        .text-indigo-400 { color: #818cf8; }
+        .text-amber-200\/90 { color: rgba(253, 230, 138, 0.9); }
+        .text-amber-300 { color: #fcd34d; }
+        .text-amber-400 { color: #fbbf24; }
+        .text-amber-400\/90 { color: rgba(251, 191, 36, 0.9); }
+
+        .marker\:text-indigo-400 li::marker, .marker\:text-indigo-400::marker { color: #818cf8; }
+        .marker\:text-amber-400 li::marker, .marker\:text-amber-400::marker { color: #fbbf24; }
+        .placeholder-slate-500::placeholder { color: #64748b; }
+
+        /* Backgrounds & Gradients */
+        .bg-\[\#0F172A\]\/90 { background-color: rgba(15, 23, 42, 0.9); }
+        .bg-slate-800 { background-color: #1e293b; }
+        .bg-slate-800\/90 { background-color: rgba(30, 41, 59, 0.9); }
+        .bg-slate-900 { background-color: #0f172a; }
+        .bg-slate-900\/75 { background-color: rgba(15, 23, 42, 0.75); }
+        .bg-slate-900\/90 { background-color: rgba(15, 23, 42, 0.9); }
+        .bg-slate-950\/60 { background-color: rgba(2, 6, 23, 0.6); }
+        .bg-slate-950\/70 { background-color: rgba(2, 6, 23, 0.7); }
+        .bg-slate-950\/85 { background-color: rgba(2, 6, 23, 0.85); }
+        .bg-indigo-500\/15 { background-color: rgba(99, 102, 241, 0.15); }
+        .bg-indigo-600 { background-color: #4f46e5; }
+        .bg-indigo-950\/35 { background-color: rgba(30, 27, 75, 0.35); }
+        .bg-amber-500\/10 { background-color: rgba(245, 158, 11, 0.1); }
+
+        .bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-gradient-stops)); }
+        .bg-gradient-to-tr { background-image: linear-gradient(to top right, var(--tw-gradient-stops)); }
+        .from-indigo-500 { --tw-gradient-from: #6366f1; --tw-gradient-to: rgba(99, 102, 241, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .from-indigo-500\/30 { --tw-gradient-from: rgba(99, 102, 241, 0.3); --tw-gradient-to: rgba(99, 102, 241, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .via-teal-500\/20 { --tw-gradient-to: rgba(20, 184, 166, 0); --tw-gradient-stops: var(--tw-gradient-from), rgba(20, 184, 166, 0.2), var(--tw-gradient-to); }
+        .to-amber-400 { --tw-gradient-to: #fbbf24; }
+        .to-amber-400\/30 { --tw-gradient-to: rgba(251, 191, 36, 0.3); }
+
+        /* Borders & Radii */
+        .border { border-width: 1px; }
+        .border-b { border-bottom-width: 1px; }
+        .border-l-2 { border-left-width: 2px; }
+        .border-slate-600 { border-color: #475569; }
+        .border-slate-700 { border-color: #334155; }
+        .border-slate-700\/70 { border-color: rgba(51, 65, 85, 0.7); }
+        .border-slate-700\/80 { border-color: rgba(51, 65, 85, 0.8); }
+        .border-slate-800 { border-color: #1e293b; }
+        .border-slate-800\/80 { border-color: rgba(30, 41, 59, 0.8); }
+        .border-slate-800\/90 { border-color: rgba(30, 41, 59, 0.9); }
+        .border-indigo-500\/30 { border-color: rgba(99, 102, 241, 0.3); }
+        .border-indigo-500\/70 { border-color: rgba(99, 102, 241, 0.7); }
+        .border-amber-500\/30 { border-color: rgba(245, 158, 11, 0.3); }
+
+        .rounded-md { border-radius: 0.375rem; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-full { border-radius: 9999px; }
+
+        /* Effects */
+        .overflow-hidden { overflow: hidden; }
+        .object-cover { object-fit: cover; }
+        .opacity-0 { opacity: 0; }
+        .opacity-70 { opacity: 0.7; }
+        .pointer-events-none { pointer-events: none; }
+        .cursor-pointer { cursor: pointer; }
+        .blur-md { filter: blur(12px); }
+        .backdrop-blur-sm { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+        .backdrop-blur-md { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+
+        .shadow-sm { box-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgba(0, 0, 0, 0.05)); }
+        .shadow-lg { box-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)); }
+        .shadow-xl { box-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgba(0, 0, 0, 0.1)); }
+        .shadow-2xl { box-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgba(0, 0, 0, 0.25)); }
+        .shadow-black\/40 { --tw-shadow-color: rgba(0, 0, 0, 0.4); }
+        .shadow-black\/60 { --tw-shadow-color: rgba(0, 0, 0, 0.6); }
+        .shadow-indigo-950\/50 { --tw-shadow-color: rgba(30, 27, 75, 0.5); }
+
+        /* Transitions */
+        .transition {
+            transition-property: color, background-color, border-color, opacity, box-shadow, transform, filter;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-colors { transition-property: color, background-color, border-color; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-opacity { transition-property: opacity; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-transform { transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .duration-200 { transition-duration: 200ms; }
+        .duration-300 { transition-duration: 300ms; }
+
+        /* Interactive States */
+        .hover\:bg-slate-700:hover { background-color: #334155; }
+        .hover\:bg-slate-800:hover { background-color: #1e293b; }
+        .hover\:bg-indigo-500:hover { background-color: #6366f1; }
+        .hover\:bg-amber-500\/20:hover { background-color: rgba(245, 158, 11, 0.2); }
+        .hover\:text-slate-200:hover { color: #e2e8f0; }
+        .hover\:border-amber-400\/70:hover { border-color: rgba(251, 191, 36, 0.7); }
+        .hover\:border-indigo-500\/40:hover { border-color: rgba(99, 102, 241, 0.4); }
+        .hover\:border-amber-500\/40:hover { border-color: rgba(245, 158, 11, 0.4); }
+        .group:hover .group-hover\:scale-105 { transform: scale(1.05); }
+        .group:hover .group-hover\:opacity-100 { opacity: 1; }
+        .focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+        .focus\:ring-2:focus { box-shadow: 0 0 0 2px var(--tw-ring-color, rgba(99, 102, 241, 0.6)); }
+        .focus\:ring-indigo-500\/60:focus { --tw-ring-color: rgba(99, 102, 241, 0.6); }
+        button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid rgba(99, 102, 241, 0.7); outline-offset: 2px; }
+        .disabled\:opacity-35:disabled { opacity: 0.35; }
+        .disabled\:pointer-events-none:disabled { pointer-events: none; }
+
+        /* Light Mode Overrides (No localStorage — toggled purely in memory) */
+        html.light body { background-color: #f8fafc; color: #0f172a; }
+        html.light header { background-color: rgba(255, 255, 255, 0.92); border-bottom-color: #e2e8f0; }
+        html.light select option { background-color: #ffffff; color: #0f172a; }
+        html.light .bg-\[\#0F172A\]\/90 { background-color: rgba(255, 255, 255, 0.92); }
+        html.light .bg-slate-900 { background-color: #f1f5f9; }
+        html.light .bg-slate-900\/75 { background-color: #ffffff; }
+        html.light .bg-slate-900\/90 { background-color: #ffffff; }
+        html.light .bg-slate-950\/60 { background-color: #f8fafc; }
+        html.light .bg-slate-950\/70 { background-color: #f1f5f9; }
+        html.light .bg-slate-800 { background-color: #e2e8f0; }
+        html.light .bg-slate-800\/90 { background-color: #e2e8f0; }
+        html.light .bg-indigo-950\/35 { background-color: #eef2ff; }
+        html.light .bg-indigo-500\/15 { background-color: #e0e7ff; }
+        html.light .bg-amber-500\/10 { background-color: #fef3c7; }
+        html.light .border-slate-800,
+        html.light .border-slate-800\/80,
+        html.light .border-slate-800\/90 { border-color: #e2e8f0; }
+        html.light .border-slate-700,
+        html.light .border-slate-700\/70,
+        html.light .border-slate-700\/80 { border-color: #cbd5e1; }
+        html.light .border-indigo-500\/30 { border-color: #c7d2fe; }
+        html.light .border-amber-500\/30 { border-color: #fde68a; }
+        html.light .text-slate-50,
+        html.light .text-slate-100 { color: #0f172a; }
+        html.light .text-slate-200 { color: #1e293b; }
+        html.light .text-slate-300 { color: #334155; }
+        html.light .text-slate-400 { color: #475569; }
+        html.light .text-slate-500 { color: #64748b; }
+        html.light .text-indigo-300,
+        html.light .text-indigo-400 { color: #4338ca; }
+        html.light .text-amber-200\/90,
+        html.light .text-amber-300,
+        html.light .text-amber-400,
+        html.light .text-amber-400\/90 { color: #b45309; }
+        html.light .marker\:text-indigo-400 li::marker { color: #4338ca; }
+        html.light .marker\:text-amber-400 li::marker { color: #b45309; }
+        html.light .hover\:bg-slate-800:hover { background-color: #e2e8f0; }
+        html.light .hover\:bg-slate-700:hover { background-color: #cbd5e1; }
+        html.light .hover\:text-slate-200:hover { color: #0f172a; }
+        html.light .shadow-black\/40 { --tw-shadow-color: rgba(15, 23, 42, 0.08); }
+        html.light .shadow-black\/60 { --tw-shadow-color: rgba(15, 23, 42, 0.14); }
+        html.light ::-webkit-scrollbar-track { background: #f1f5f9; }
+        html.light ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+
+        /* Responsive Breakpoints */
+        @media (min-width: 640px) {
+            .sm\:block { display: block; }
+            .sm\:inline { display: inline; }
+            .sm\:inline-block { display: inline-block; }
+            .sm\:flex-initial { flex: 0 1 auto; }
+            .sm\:flex-row { flex-direction: row; }
+            .sm\:items-center { align-items: center; }
+            .sm\:justify-start { justify-content: flex-start; }
+            .sm\:gap-5 { gap: 1.25rem; }
+            .sm\:w-28 { width: 7rem; }
+            .sm\:w-64 { width: 16rem; }
+            .sm\:mt-6 { margin-top: 1.5rem; }
+            .sm\:p-5 { padding: 1.25rem; }
+            .sm\:p-6 { padding: 1.5rem; }
+            .sm\:p-8 { padding: 2rem; }
+            .sm\:p-10 { padding: 2.5rem; }
+            .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+            .sm\:py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+            .sm\:py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+            .sm\:text-left { text-align: left; }
+            .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+            .sm\:text-\[15px\] { font-size: 0.9375rem; line-height: 1.55rem; }
+            .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+            .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+            .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+            .sm\:rounded-3xl { border-radius: 1.5rem; }
+        }
+
+        @media (min-width: 768px) {
+            .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .md\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+            .md\:col-span-5 { grid-column: span 5 / span 5; }
+            .md\:col-span-7 { grid-column: span 7 / span 7; }
+            .md\:justify-start { justify-content: flex-start; }
+            .md\:w-72 { width: 18rem; }
+            .md\:mx-0 { margin-left: 0; margin-right: 0; }
+            .md\:text-left { text-align: left; }
+            .md\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+            .md\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+        }
+
+        /* Animations & Scrollbar */
+        .slide-enter { animation: slideFade 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes slideFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0F172A; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+
+        /* Print Styles */
+        @media print {
+            header, nav, .no-print { display: none !important; }
+            body { background: #ffffff !important; color: #0f172a !important; }
+            #slide-view { display: none !important; }
+            #deck-overview { display: block !important; }
+            #cheat-sheet-view { display: block !important; padding-top: 0 !important; }
+            .print-slide { break-inside: avoid; border: 1px solid #cbd5e1 !important; background: #ffffff !important; color: #0f172a !important; margin-bottom: 1.5rem !important; box-shadow: none !important; }
+            .print-box { border: 1px solid #e2e8f0 !important; background: #f8fafc !important; color: #1e293b !important; }
+            .print-slide h2, .print-slide p, .print-box li, .print-box strong, .print-box blockquote { color: #0f172a !important; }
+            .print-slide span { color: #475569 !important; }
+            .print-slide .text-indigo-400, .print-slide .text-indigo-300 { color: #3730a3 !important; }
+            .print-slide .text-amber-400, .print-slide .text-amber-400\/90, .print-slide .text-amber-200\/90 { color: #92400e !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+    <header class="sticky top-0 z-30 bg-[#0F172A]/90 backdrop-blur-md border-b border-slate-800/80 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0 flex-1 sm:flex-initial">
+                <button type="button" data-cover-only onclick="openCoverModal()" title="View full book cover"
+                    class="hidden shrink-0 group relative rounded-md overflow-hidden border border-slate-700/80 hover:border-amber-400/70 transition focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+                    <img data-book-cover alt="Zen Habits Book Cover" class="w-8 h-11 object-cover block group-hover:scale-105 transition-transform duration-200">
+                </button>
+                <div class="hidden sm:block">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90 block">Leo Babauta</span>
+                    <h1 class="text-sm font-bold text-slate-100 leading-tight">Zen Habits</h1>
+                </div>
+                <span class="hidden sm:inline-block h-6 w-px bg-slate-800"></span>
+                <select id="chapter-select" aria-label="Jump to slide" onchange="goToSlide(this.value)"
+                    class="w-full sm:w-64 md:w-72 bg-slate-900/90 border border-slate-700/80 text-slate-200 text-xs sm:text-sm font-medium rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 transition truncate">
+                </select>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+                <div id="layout-toggle-group" class="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-800" role="group" aria-label="Slide layout mode">
+                    <button type="button" id="btn-layout-grid" onclick="setLayoutMode('grid')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition">2×2 Grid</button>
+                    <button type="button" id="btn-layout-focus" onclick="setLayoutMode('focus')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition">Focused Box</button>
+                </div>
+                <button type="button" id="btn-view-mode" onclick="toggleOverview()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition">All Slides</button>
+                <button type="button" id="btn-cheat-sheet" onclick="toggleCheatSheet()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition">Cheat Sheet</button>
+                <button type="button" id="btn-theme-toggle" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light / dark mode"
+                    class="px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 inline-flex items-center justify-center transition">
+                    <svg id="icon-sun" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg id="icon-moon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button type="button" onclick="saveOfflineDeck()" class="px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-xs font-semibold text-amber-300 transition">Save</button>
+            </div>
+        </div>
+        <div class="w-full h-0.5 bg-slate-900">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-amber-400 transition-all duration-300" style="width: 8%;"></div>
+        </div>
+    </header>
+
+    <main id="slide-view" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8 flex flex-col justify-between">
+        <!-- Cover Slide (Slide 0, shown when BOOK_COVER is provided) -->
+        <section id="cover-slide" class="hidden slide-enter bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/40">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-5 flex justify-center">
+                    <div class="relative group cursor-pointer" onclick="openCoverModal()">
+                        <div class="absolute -inset-1 bg-gradient-to-tr from-indigo-500/30 via-teal-500/20 to-amber-400/30 rounded-2xl blur-md opacity-70 group-hover:opacity-100 transition"></div>
+                        <img data-book-cover alt="Zen Habits Book Cover"
+                            class="relative w-56 sm:w-64 md:w-72 rounded-xl shadow-2xl shadow-black/60 border border-slate-700/70 block">
+                    </div>
+                </div>
+                <div class="md:col-span-7 space-y-5 text-center md:text-left">
+                    <div>
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-xs font-bold uppercase tracking-widest text-indigo-300">2×2 Study Slide Deck</span>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-amber-400/90 mb-1.5">Leo Babauta</p>
+                        <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-50 leading-tight">Zen Habits</h2>
+                        <p id="cover-subtitle" class="text-sm sm:text-base text-slate-400 mt-1">Mastering the Art of Change</p>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto md:mx-0">A practical, mindfulness-based guide to building lasting habits, overcoming mental resistance, and navigating life's constant changes by letting go of the Mind Movie.</p>
+                    <div id="cover-tags" class="hidden flex flex-wrap items-center justify-center md:justify-start gap-2"></div>
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 text-xs text-slate-400 pt-1">
+                        <span id="cover-chapter-count" class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800"></span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">4-Box Bento Schema</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800">Recall Prompts &amp; Cheat Sheet</span>
+                    </div>
+                    <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                        <button type="button" onclick="goToSlide(1)"
+                            class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 transition">
+                            Start Deck →
+                        </button>
+                        <button type="button" onclick="toggleOverview()"
+                            class="px-5 py-3 rounded-xl bg-slate-950/70 hover:bg-slate-800 border border-slate-700/80 text-sm font-semibold text-slate-200 transition">
+                            Browse All Chapters
+                        </button>
+                        <button type="button" onclick="toggleCheatSheet()"
+                            class="px-5 py-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-sm font-semibold text-amber-300 transition">
+                            Master Cheat Sheet
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter Slide Canvas -->
+        <section id="slide-canvas" class="hidden slide-enter bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl shadow-black/40 flex flex-col justify-between">
+            <div class="pb-5 mb-6 border-b border-slate-800/90">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span id="slide-badge" class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter 01</span>
+                    <span class="text-xs text-slate-500 hidden sm:inline">Use ← → keys or swipe to navigate</span>
+                </div>
+                <h2 id="slide-title" class="font-serif text-xl sm:text-2xl md:text-3xl font-semibold text-slate-50 leading-snug"></h2>
+                <p id="slide-context" class="mt-2.5 text-sm sm:text-base text-amber-200/90 font-serif italic leading-relaxed"></p>
+            </div>
+
+            <div id="focus-tabs" class="hidden mb-5 flex flex-wrap gap-2">
+                <button type="button" onclick="selectFocusBox(0)" id="ftab-0" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">1. Chapter Learnings</button>
+                <button type="button" onclick="selectFocusBox(1)" id="ftab-1" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">2. Key Takeaways</button>
+                <button type="button" onclick="selectFocusBox(2)" id="ftab-2" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">3. Proverbs &amp; Sayings</button>
+                <button type="button" onclick="selectFocusBox(3)" id="ftab-3" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-800 transition">4. Day-to-Day &amp; Work</button>
+            </div>
+
+            <div id="bento-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                <article id="box-0" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">1. Chapter Learnings</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Concept + Mechanism</span>
+                        </div>
+                        <ul id="box-learn" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400"></ul>
+                    </div>
+                </article>
+                <article id="box-1" class="bg-slate-950/60 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">2. Key Takeaways</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Core Insights</span>
+                        </div>
+                        <ul id="box-takeaways" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400"></ul>
+                    </div>
+                </article>
+                <article id="box-2" class="bg-slate-950/60 border border-slate-800/90 hover:border-indigo-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400">3. Proverbs &amp; Notable Sayings</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Memorable Wisdom</span>
+                        </div>
+                        <div id="box-proverbs" class="text-sm sm:text-[15px] leading-relaxed"></div>
+                    </div>
+                </article>
+                <article id="box-3" class="bg-slate-950/60 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">4. Day-to-Day &amp; Work Application</h3>
+                            <span class="text-[11px] font-medium text-slate-500">Actionable Steps</span>
+                        </div>
+                        <ul id="box-application" class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400"></ul>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Recall & Reflection Prompt -->
+            <div id="recall-container" class="hidden mt-5 bg-indigo-950/35 border border-indigo-500/30 rounded-2xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex-1">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300 block mb-1">Recall &amp; Reflection Prompt</span>
+                    <p id="slide-recall" class="text-sm sm:text-[15px] text-slate-100 font-serif italic leading-relaxed"></p>
+                </div>
+            </div>
+        </section>
+
+        <nav class="mt-5 sm:mt-6 flex items-center justify-between gap-3 no-print">
+            <button type="button" id="btn-prev" onclick="prevSlide()" class="px-4 sm:px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs sm:text-sm font-semibold text-slate-200 disabled:opacity-35 disabled:pointer-events-none transition">← Previous</button>
+            <div class="text-center"><span id="slide-counter" class="text-xs sm:text-sm font-semibold text-slate-300"></span></div>
+            <button type="button" id="btn-next" onclick="nextSlide()" class="px-4 sm:px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 disabled:opacity-35 disabled:pointer-events-none transition">Next →</button>
+        </nav>
+    </main>
+
+    <!-- All Slides Overview & Print View -->
+    <section id="deck-overview" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <div data-cover-only class="hidden print-slide mb-6 bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-5">
+            <img data-book-cover alt="Zen Habits Book Cover" class="w-24 sm:w-28 rounded-lg shadow-lg border border-slate-700/70 shrink-0">
+            <div class="text-center sm:text-left">
+                <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90">Leo Babauta</span>
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-0.5">Zen Habits</h2>
+                <p id="overview-subtitle" class="text-xs sm:text-sm text-slate-400 mt-1"></p>
+                <div id="overview-tags" class="hidden mt-2.5 flex flex-wrap justify-center sm:justify-start gap-1.5"></div>
+            </div>
+        </div>
+
+        <div class="mb-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 no-print">
+            <input type="text" id="search-input" oninput="renderOverview()" placeholder="Search across all slides..." class="flex-1 bg-slate-900 border border-slate-800 text-slate-200 placeholder-slate-500 text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+            <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 whitespace-nowrap transition">Print / Save PDF</button>
+        </div>
+        <div id="overview-container" class="space-y-8"></div>
+    </section>
+
+    <!-- Master Cheat Sheet View -->
+    <section id="cheat-sheet-view" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <div class="print-slide bg-slate-900/75 border border-slate-800/90 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/40 space-y-8">
+            <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-800">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">One-Page Synthesis</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-slate-50 mt-1">Master Cheat Sheet</h2>
+                    <p class="text-sm text-slate-400 mt-1">Zen Habits — Leo Babauta</p>
+                </div>
+                <button type="button" onclick="window.print()" class="no-print px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">Print Cheat Sheet</button>
+            </div>
+            <div id="cheat-sheet-content" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
+    </section>
+
+    <!-- Full-Size Cover Lightbox Modal -->
+    <div id="cover-modal" onclick="closeCoverModal()" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="relative max-w-sm w-full" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeCoverModal()" aria-label="Close cover preview"
+                class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm font-bold flex items-center justify-center shadow-lg transition">✕</button>
+            <img data-book-cover alt="Zen Habits Book Cover" class="w-full rounded-xl shadow-2xl border border-slate-700/80 block">
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-800 border border-slate-700 text-slate-100 text-xs font-medium px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 no-print">Saved offline HTML deck</div>
+
+    <script>
+        const DOWNLOAD_FILENAME = "Zen-Habits-Mastering-the-Art-of-Change-2x2-Study-Slides.html";
+        const BOOK_COVER = "data:image/webp;base64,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";
+        const BOOK_META = {
+  "title": "Zen Habits",
+  "author": "Leo Babauta",
+  "subtitle": "Mastering the Art of Change",
+  "description": "A practical, mindfulness-based guide to building lasting habits, overcoming mental resistance, and navigating life's constant changes by letting go of the Mind Movie.",
+  "slug": "Zen-Habits-Mastering-the-Art-of-Change",
+  "tags": [
+    "Habits",
+    "Mindfulness",
+    "Behavior Change",
+    "Zen Philosophy",
+    "Self-Discipline",
+    "Personal Growth"
+  ],
+  "chapters": 45
+};
+        const BOOK_TAGS = [
+  "Habits",
+  "Mindfulness",
+  "Behavior Change",
+  "Zen Philosophy",
+  "Self-Discipline",
+  "Personal Growth"
+];
+        const MASTER_CHEAT_SHEET = {
+  "corePrinciples": [
+    "The One Problem (Mind Movie): Most everyday suffering—procrastination, stress, habit failure, and frustration—comes from reality clashing with an idealized fantasy playing in our heads.",
+    "Childish Mind: A survival-driven part of the brain constantly seeks comfort and pleasure while resisting discomfort and uncertainty through rationalizations and bargains.",
+    "Impermanence (Plum Blossoms): Everything in life is transient and in flux; fixed plans break, so adaptability and continuous readjustment outperform rigid perfectionism.",
+    "Grow a Plant, Don't Sculpt Clay: You cannot directly control outcomes (weight loss, success, others' reactions), only inputs—intention, effort, environment, and mindfulness.",
+    "Forget the Self: Anxiety and procrastination stem from defending a 'special' Self-image; full immersion in the present moment dissolves self-consciousness and unlocks action."
+  ],
+  "actionRules": [
+    "One Small Habit at a Time: Create space by committing to a single, ridiculously easy habit (2–5 minutes) and completing 4 successful weekly Habit Sprints before adding a second.",
+    "Trigger-Habit Heartbeat: Fuse every new habit immediately to an existing daily routine (ba-PUM) so automaticity gradually replaces willpower.",
+    "Never Miss Two Days in a Row: Missing one day is feedback, not failure—attach an embarrassing consequence to two consecutive misses to prevent downward guilt spirals.",
+    "Minimum Viable Habit (Lace Up Your Shoes): On high-resistance days, shrink the habit to its least objectionable starting step to keep the streak alive.",
+    "Weekly Habit Sprint Review: At the end of each week, audit completed days, identify real-world obstacles, and update your Habit Plan with concrete solutions."
+  ],
+  "keyQuotes": [
+    "\"The art of life lies in a constant readjustment to our surroundings.\" — Okakura Kakuzo",
+    "\"Putting things off is the biggest waste of life... The whole future lies in uncertainty: live immediately.\" — Seneca",
+    "\"This dewlike life fades away; time speeds swiftly. In this short life of ours, avoid involvement in superfluous things and just study the Way.\" — Dogen",
+    "\"It's not the things that happen to us that cause us to suffer, it's what we say to ourselves about the things that are happening.\" — Pema Chodron",
+    "\"The other person is never the problem.\" — Charlotte Joko Beck"
+  ],
+  "commonTraps": [
+    "Juggling Multiple Habits at Once: Overfilling your limited attention guarantees collapse like a house of cards when one habit falters.",
+    "Relying on Willpower or Mood: Unfavorable feedback loops and the Childish Mind always outlast raw willpower; environment and triggers must carry the load.",
+    "Guilt Spirals After a Miss: Short-term shame hurts far more than the missed day itself, turning a brief lapse into weeks of avoidance.",
+    "Train-Track Planning: Treating a Habit Plan as rigid tracks causes total derailment during travel, illness, or busyness instead of flowing around obstacles like water.",
+    "Starting With a Hard Bad Habit: Quitting deep addictions requires managing intense urges and replacement coping mechanisms—build positive habit skills first."
+  ]
+};
+        const SLIDES = [
+  {
+    "number": 1,
+    "title": "Introduction: Become the Master of Change",
+    "context": "All our problems—from procrastination to failed habits—stem from one root cause: the idealized Mind Movie playing inside our heads.",
+    "chapterLearnings": [
+      "The One Problem (Mind Movie): Our minds run a constant internal projector displaying fantasies of comfort, perfection, and control — when messy reality fails to match this film, anxiety, procrastination, and frustration follow.",
+      "Mind Watching vs. Automatic Obedience: Unseen mental debates rationalize giving in to urges instantly — simply observing these thoughts like a film creates the distance needed to choose reality over fantasy.",
+      "Slow Change Through Daily Practice: Reading about change produces zero lasting skill — committing just 10 minutes a day to one small, real-world change trains your brain to handle discomfort gradually."
+    ],
+    "keyTakeaways": [
+      "Your mind seeks comfort and avoids uncertainty, working against your best intentions unless you observe it.",
+      "Turning attention from the Mind Movie to present reality removes the need for fear and procrastination.",
+      "Mastering change is a practical skill built through daily action, not passive skimming."
+    ],
+    "proverbs": "\"The art of life lies in a constant readjustment to our surroundings.\" — Okakura Kakuzo",
+    "application": [
+      "Daily Practice: Commit to one small habit change as you work through the book and write it down publicly or on your calendar.",
+      "Work: When you notice yourself procrastinating on a hard task, pause and identify the ideal comfort movie your mind is defending."
+    ],
+    "recallPrompt": "What single 'Mind Movie' expectation is currently stopping you from making a change you already know how to do?"
+  },
+  {
+    "number": 2,
+    "title": "Ch. 0: Why Make a Change?",
+    "context": "Learning to change habits transforms not just what you do, but how deeply you trust yourself and understand life.",
+    "chapterLearnings": [
+      "Unstuck Through Self-Trust: Repeated small habit wins prove to yourself that you can follow through — shifting your identity from helpless and stuck to capable and trustworthy.",
+      "Mindfulness as a Choice Engine: Habit change surfaces everyday frustrations with yourself and others — applying mindfulness turns reactive annoyance into calm, conscious decision-making.",
+      "Emergent Outcomes: You cannot predict or rigidly control every benefit of change — growth, peace, and stronger relationships emerge naturally from committing to the learning process."
+    ],
+    "keyTakeaways": [
+      "The deepest reward of habit change is self-trust, not just fitness or productivity.",
+      "Every obstacle in a habit reveals how your mind works under friction.",
+      "Start by checking your real commitment level before jumping into action."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Everyday Life: Rate your honest commitment (1–10) to starting one small change within the next seven days.",
+      "Relationships: Notice how calming your own frustration through mindfulness changes the tone of difficult conversations."
+    ],
+    "recallPrompt": "If you built unshakable trust in your own word over the next year, how would your daily peace of mind change?"
+  },
+  {
+    "number": 3,
+    "title": "Ch. 1: Create a Space",
+    "context": "Trying to change multiple habits at once overfills your limited attention; give one small change the entire room.",
+    "chapterLearnings": [
+      "Attention as a Small Room: Every new habit demands far more focus, troubleshooting, and energy than initial enthusiasm predicts — stuffing multiple habits into one room leaves none of them space to thrive.",
+      "One Change at a Time: Focusing exclusively on a single small habit maximizes your odds of success — once it becomes automatic, you can move on to the next change.",
+      "Trial-and-Error Mastery: You cannot learn change theoretically — executing one tiny habit lets you make mistakes, adjust, and actually understand how behavior works."
+    ],
+    "keyTakeaways": [
+      "Doing multiple habits simultaneously multiplies difficulty and triggers failure.",
+      "Let go of the Mind Movie that you must transform your entire life overnight.",
+      "Pick one tiny, specific, actionable habit—even randomly—rather than over-analyzing."
+    ],
+    "proverbs": "\"This is a marathon, not a sprint.\"",
+    "application": [
+      "Daily Habit: Choose one 1–5 minute habit (e.g., drink a glass of water, 5 pushups, 2 minutes of meditation) and write it in a Habit Plan.",
+      "Work: Temporarily defer secondary self-improvement goals so your single focus habit gets full mental room."
+    ],
+    "recallPrompt": "Which extra goals do you need to clear out of your mental room so your one chosen habit can breathe?"
+  },
+  {
+    "number": 4,
+    "title": "Ch. 2: Overcome the Childish Mind",
+    "context": "Your brain acts like a clever child dodging discomfort; make the starting habit so ridiculously easy it has no excuses to rebel.",
+    "chapterLearnings": [
+      "Childish Mind Syndrome: The comfort-seeking part of your brain negotiates, bargains, and invents excuses whenever a task feels hard — starting big (e.g., 30-minute runs) triggers immediate rebellion.",
+      "Lowering the Barrier to Entry: Shrinking the habit to its smallest possible version (e.g., 2 minutes of meditation or a few minutes of jogging) bypasses the Childish Mind's alarm system so starting feels effortless.",
+      "Gradual Scaling: Once a tiny habit takes root, expanding duration or intensity happens naturally without triggering resistance."
+    ],
+    "keyTakeaways": [
+      "Starting big is the fastest path to quitting within a week.",
+      "If your habit feels 'too easy,' you have sized it correctly for Week 1.",
+      "Great achievements (like marathons) are built from absurdly humble daily beginnings."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Fitness: Instead of committing to a 45-minute workout, commit to putting on your shoes and running for 2 minutes.",
+      "Writing: Commit to writing just two minutes a day for your first week before thinking about word counts."
+    ],
+    "recallPrompt": "How can you shrink your chosen habit until it feels almost laughably easy to complete on your worst day?"
+  },
+  {
+    "number": 5,
+    "title": "Ch. 3: Make a Vow",
+    "context": "A shallow 'should' collapses under discomfort; anchor your habit to a heartfelt Vow for others and a respect for this fleeting, dewlike life.",
+    "chapterLearnings": [
+      "Deeper Motivation (The Vow): Doing a habit out of love, service, or protection for others carries far more emotional weight than vanity — when the Childish Mind urges you to quit, breaking a vow feels like letting loved ones down.",
+      "Dewlike Life Urgency: Recognizing how brief and uncertain life is breaks the illusion that you have unlimited tomorrows — turning procrastination into immediate presence.",
+      "Time Blocking as Proof: Scheduling a specific 10-minute calendar block proves the habit is a real priority rather than a wish."
+    ],
+    "keyTakeaways": [
+      "Selfish or vague goals crumble quickly when urges and discomfort spike.",
+      "A powerful 'Why' rooted in compassion or example-setting sustains hard habits.",
+      "If you do not schedule a specific time for the habit, urgent clutter will push it aside."
+    ],
+    "proverbs": "\"Putting things off is the biggest waste of life: it snatches away each day as it comes, and denies us the present by promising the future... live immediately.\" — Seneca | \"This dewlike life fades away; time speeds swiftly... avoid involvement in superfluous things and just study the Way.\" — Dogen",
+    "application": [
+      "Habit Plan: Write down a clear Vow naming who benefits from your change and why it matters right now.",
+      "Calendar: Block off a dedicated 10-minute buffer every day even if your starter habit takes only 2 minutes."
+    ],
+    "recallPrompt": "Who besides yourself will benefit if you keep this Vow—and what would refusing to waste this dewlike life look like today?"
+  },
+  {
+    "number": 6,
+    "title": "Ch. 4: The Rhythm of Your Heartbeat",
+    "context": "A habit without a daily trigger relies forever on willpower; fuse the action directly to an existing routine to create an automatic pulse.",
+    "chapterLearnings": [
+      "Trigger-Habit Fusion (Heartbeat Rhythm): Pairing two behaviors back-to-back repeatedly fuses them neurologically like a heartbeat (ba-PUM) — the existing trigger automatically sparks the urge for the new habit.",
+      "Daily vs. Irregular Triggers: Anchoring to a once-a-day routine (waking, first coffee, brushing teeth) builds consistency far faster than relying on variable times or rare events.",
+      "Ending Willpower Dependency: Doing a habit 'whenever it's convenient' prevents true habit formation, forcing you to spend finite willpower every single day."
+    ],
+    "keyTakeaways": [
+      "Every habit must be tied to a specific, reliable trigger already in your routine.",
+      "Execute the habit immediately after the trigger, without delay, until the link fuses.",
+      "Morning triggers typically face fewer disruptions than crowded evening schedules."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Everyday Life: Attach 'meditate for 2 minutes' right after 'putting the coffee kettle on.'",
+      "Work: Attach 'write for 2 minutes' immediately after 'opening your laptop at your desk.'"
+    ],
+    "recallPrompt": "What single rock-solid daily event will serve as the 'ba' to your new habit's 'PUM'?"
+  },
+  {
+    "number": 7,
+    "title": "Ch. 5: Create Your Groove",
+    "context": "Willpower always loses to friction; shape your environment with incentives and roadblocks so the Childish Mind naturally follows your chosen groove.",
+    "chapterLearnings": [
+      "Groove in the Snow Metaphor: The first time you attempt a new behavior, every direction feels hard and open — repeating the same path carves a groove that becomes the path of least resistance.",
+      "Roadblocks Over Willpower: Placing barriers on off-path choices (accountability, consequences, reminders) prevents the Childish Mind from drifting off course when motivation dips.",
+      "Incentives Along the Path: Small daily rewards, social enjoyment, and making the habit pleasant entice your brain to stay in the groove voluntarily."
+    ],
+    "keyTakeaways": [
+      "Design your environment so doing the right habit is easier than skipping it.",
+      "Roadblocks (consequences and public visibility) are even more effective than rewards.",
+      "Physical reminders at the trigger location outperform easily dismissed digital alerts."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Environment: Place running shoes beside your bed, a cushion by the coffee maker, or a sticky note on your laptop.",
+      "Social: Pair your habit with a friend or enjoyable ritual to make the groove inviting."
+    ],
+    "recallPrompt": "What physical reminder or roadblock can you place at your trigger point today so forgetting becomes nearly impossible?"
+  },
+  {
+    "number": 8,
+    "title": "Ch. 6: Create Commitment",
+    "context": "Private promises are easy to abandon; grease the slope against quitting with public accountability and real consequences.",
+    "chapterLearnings": [
+      "The Greased Slope: Making it embarrassing or costly to step off your habit path removes escape hatches — your Childish Mind cannot casually rationalize skipping when others are watching.",
+      "Public vs. Private Stakes: Treating a change as a minor private chore leads to instant deferral when urges hit — public pledges, shared logs, and real stakes elevate the habit to a top priority.",
+      "Consequence Design: Effective consequences hit something you genuinely care about (e.g., donating to a disliked cause or an embarrassing public forfeit)."
+    ],
+    "keyTakeaways": [
+      "Public commitment dramatically outperforms silent willpower.",
+      "Even a single dedicated accountability partner creates meaningful upward pressure.",
+      "Choose a consequence motivating enough that you truly refuse to pay it."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Social Accountability: Share your daily Habit Plan with a friend, group chat, or public blog with scheduled check-ins.",
+      "Stakes: Pledge a financial donation or playful forfeit if you miss your weekly commitment."
+    ],
+    "recallPrompt": "What escape hatch are you still keeping open—and what public commitment will close it today?"
+  },
+  {
+    "number": 9,
+    "title": "Ch. 7: Take the First Small Step",
+    "context": "The mind exaggerates the difficulty of starting; make the very first motion effortless because movement begets movement.",
+    "chapterLearnings": [
+      "First-Step Illusion: Our brains treat the first step like a looming disaster ('a doozie'), fueling hours of procrastination — reframing it as a trivial cinch dissolves starting friction.",
+      "Movement Begets Movement: Once your body or mind initiates the smallest motion (opening a doc, sitting on a cushion), momentum takes over and continuing becomes far easier.",
+      "Quit While It's Easy: Stopping early on Day 1 while the habit still feels pleasant leaves a positive memory trace that invites tomorrow's repetition."
+    ],
+    "keyTakeaways": [
+      "Lower the requirement to start until it is almost nothing.",
+      "Celebrate completing the first tiny step as full success on Day 1.",
+      "Avoid pushing into exhaustion early on—protect momentum and build the streak."
+    ],
+    "proverbs": "\"Watch out for that first step: it's a doozie!\" (reversed to: that first step is a cinch.)",
+    "application": [
+      "Work: Beat writer's block by committing only to opening the file and typing a single sentence.",
+      "Daily Habit: Execute your new habit once today, right after your trigger, and stop while it feels easy."
+    ],
+    "recallPrompt": "What is the literal 10-second physical motion that starts your habit without triggering dread?"
+  },
+  {
+    "number": 10,
+    "title": "Ch. 8: Tangled in Feedback Loops",
+    "context": "Good habits feel punishing at first while bad habits feel rewarding; reverse the feedback loops to tip behavior in your favor.",
+    "chapterLearnings": [
+      "Dual Feedback Loops: Addictions persist because acting yields immediate pleasure (positive loop) while abstaining hurts (negative loop) — new healthy habits face the reverse, combining immediate discomfort with comfortable skipping.",
+      "Flipping the Script: Attaching immediate rewards, pride, and social warmth to doing the habit — and embarrassment or loss to skipping — aligns natural feedback with your long-term goals.",
+      "Social Enjoyment as Fuel: Doing a habit with a partner, class, or coach injects instant human connection right into the activity."
+    ],
+    "keyTakeaways": [
+      "Behavior is governed more by immediate feedback loops than by distant logical goals.",
+      "Make doing the habit immediately rewarding and skipping it immediately uncomfortable.",
+      "Socializing a habit is one of the highest-leverage positive feedback loops available."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Fitness: Join a running buddy, walking group, or class so showing up feels socially rewarding.",
+      "Daily Habit: Pair your solo habit with an immediate small reward (like relaxing tea or checking off a streak)."
+    ],
+    "recallPrompt": "Right now, what hidden positive reward are you getting from NOT doing your habit—and how can you flip it?"
+  },
+  {
+    "number": 11,
+    "title": "Ch. 9: The Spotlight of Mindfulness",
+    "context": "Distant rewards lose their pull; use mindful awareness to turn the habit activity itself into an immediate, intrinsic reward.",
+    "chapterLearnings": [
+      "The Spotlight of Mindfulness: Consciously illuminating your breath, body sensations, surroundings, and fleeing thoughts brings hidden discomfort out of the dark where it loses its intimidating grip.",
+      "Sensations Without Resistance: When you pay close, relaxed attention to physical exertion or boredom, the raw sensation is rarely as awful as the Mind Movie claims.",
+      "Intrinsic Positive Feedback: Finding real appreciation inside the task itself (e.g., enjoying the wind and rhythm of a run) makes the habit self-rewarding in real time."
+    ],
+    "keyTakeaways": [
+      "External treats are often too delayed to motivate daily action.",
+      "Mindfulness follows a simple cycle: notice breath, scan body, notice wandering thoughts, return to the moment, appreciate.",
+      "Enjoying the process turns your habit into a mindful break rather than a chore."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Daily Habit: Spend your 2-minute habit fully noticing breath, posture, textures, and sounds with curiosity.",
+      "Stressful Tasks: Treat routine chores (dishes, emails, walking) as mini-mindfulness practices rather than obstacles to rush through."
+    ],
+    "recallPrompt": "What single sensory detail inside your habit can you appreciate today so the task itself feels like a reward?"
+  },
+  {
+    "number": 12,
+    "title": "Ch. 10: The Mirror of Change",
+    "context": "Without self-reflection you repeat mistakes blindly; a simple journal acts as a mirror that keeps you course-correcting.",
+    "chapterLearnings": [
+      "The Mirror Effect: Just as applying makeup without a mirror guarantees repeating errors, attempting habits on autopilot prevents seeing what went wrong — self-reflection gives instant corrective feedback.",
+      "Three Functions of Reflection: Reviewing your habit keeps you conscious, pinpoints recurring obstacles for adjustment, and reinforces positive feedback when things go right.",
+      "Public Reflection Amplifier: Writing a short journal or blog for others forces honest clarity before sharing, combining accountability with learning."
+    ],
+    "keyTakeaways": [
+      "Consistent reflection turns missed days into usable data rather than vague regret.",
+      "Keep logging frictionless: a one-sentence daily journal or weekly review is enough.",
+      "Share failures alongside wins to get real feedback and remove shame."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Journaling: Write one sentence every day noting whether you did your habit and what helped or got in the way.",
+      "Accountability: Send your brief weekly reflection to your habit partner or group every seven days."
+    ],
+    "recallPrompt": "What recurring mistake might you be repeating on autopilot simply because you aren't looking in a daily mirror?"
+  },
+  {
+    "number": 13,
+    "title": "Ch. 11: Be Mindful of Your Movie",
+    "context": "Idealized fantasies inspire you to start, but they trigger discouragement when messy reality refuses to match the script.",
+    "chapterLearnings": [
+      "Fantasy vs. Friction: Visualizing effortless triumph (the Mind Movie) sparks initial excitement — yet when real training feels slow, awkward, or exhausting, the contrast breeds disappointment and quitting.",
+      "Curiosity Over Comparison: Shining mindfulness onto your story separates fantasy from fact, allowing you to approach the real task with curiosity instead of resentment.",
+      "Gratitude for Reality: When you stop measuring today's habit against a Hollywood montage, the actual imperfect moment becomes surprisingly satisfying."
+    ],
+    "keyTakeaways": [
+      "The story in your head is useful at Day 0, but dangerous once daily effort begins.",
+      "Expect reality to be clumsier and harder than your imagination promised.",
+      "Replace 'Why isn't this matching my ideal?' with 'What is actually happening right now?'"
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Journaling: Briefly describe the idealized movie you picture when thinking about your habit, then contrast it with reality.",
+      "Work: Before starting a difficult project, drop expectations of effortless brilliance and focus simply on the real work in front of you."
+    ],
+    "recallPrompt": "Where is your real-world habit falling short of your Mind Movie—and how can you appreciate the imperfect reality instead?"
+  },
+  {
+    "number": 14,
+    "title": "Ch. 12: Grow a Plant—Don't Attach to Results",
+    "context": "Stop trying to sculpt outcomes like clay; focus solely on nurturing daily inputs like a gardener tending a plant.",
+    "chapterLearnings": [
+      "Sculpting vs. Growing: Treating change like clay assumes direct control over results (pounds lost, revenue, mastery) — when results fluctuate or lag, discouragement destroys consistency.",
+      "Input Control: Like a gardener who cannot force a plant to sprout faster, you only control the soil, sunlight, and water — your intention, effort, environment, and mindfulness.",
+      "Non-Attachment to Outcomes: Anchoring success to today's controllable inputs keeps you steady and motivated regardless of slow or unpredictable short-term metrics."
+    ],
+    "keyTakeaways": [
+      "Results-obsessed habits break whenever progress plateaus or dips temporarily.",
+      "Measure success by quality of intention and environment, not today's scale or scoreboard.",
+      "Trust that steady, compassionate inputs produce organic growth over time."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Health: Focus on eating mindfully and moving daily instead of obsessing over daily weigh-ins.",
+      "Career: Track deep-focus hours and helpful outreach rather than tying your mood to uncontrollable external approval."
+    ],
+    "recallPrompt": "Which uncontrollable outcome are you clinging to tightly right now—and what controllable 'water and sunlight' can you tend instead?"
+  },
+  {
+    "number": 15,
+    "title": "Ch. 13: Shine a Light on Invisible Urges",
+    "context": "Urges hijack your behavior because they operate in the dark; pause and watch them mindfully to strip away their power.",
+    "chapterLearnings": [
+      "The Urge-Act-Guilt Cycle: Unnoticed urges trigger instant automatic avoidance (checking email, snacking), followed by self-blame — breaking the loop requires interrupting the very first unseen moment.",
+      "Making the Invisible Visible: Pausing for just one second to observe the physical sensation of an urge (tightness in chest or neck) converts an invisible command into an ordinary feeling.",
+      "Natural Decay: Urges peak sharply and create fake panic, but if you simply sit and watch without acting, they inevitably weaken and pass."
+    ],
+    "keyTakeaways": [
+      "You do not need to fight an urge—only observe it clearly.",
+      "Awareness turns compulsion back into conscious choice.",
+      "Delaying action by even one or two minutes often dissolves the urge entirely."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Anti-Procrastination: When tempted to check email or social media mid-task, pause 60 seconds and feel the urge physically.",
+      "Journaling: Describe where urges show up in your body and how quickly they fade when unheeded."
+    ],
+    "recallPrompt": "What does your strongest distraction urge feel like physically when you pause instead of immediately obeying it?"
+  },
+  {
+    "number": 16,
+    "title": "Ch. 14: The Habit Sprint: Get Better and Better at Habits",
+    "context": "Treat each week as an iterative sprint—review obstacles honestly and refine your plan so every week beats the last.",
+    "chapterLearnings": [
+      "The Weekly Habit Sprint: Adapted from Agile Scrum, running a habit in 7-day cycles with an end-of-week obstacle review turns real-world failure into structured system upgrades.",
+      "Mistakes as Mandatory Data: A missed week is still a success if you diagnose what blocked you and patch the plan — the only real failure is refusing to adjust.",
+      "Optimal Skill Learning: Combining spaced repetition (daily tiny doses), learning from errors, regular practice, and deliberate mindful focus rapidly builds lasting habit mastery."
+    ],
+    "keyTakeaways": [
+      "Never repeat the same broken Habit Plan week after week without adjustment.",
+      "Weekly reviews convert frustrating lapses into practical problem-solving.",
+      "Deliberate, daily practice beats sporadic intensity every time."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Weekly Review: Every seventh day, record days completed, list exact obstacles, and add one concrete fix to your Habit Plan.",
+      "Work: Run short weekly retrospectives on personal workflows to continuously remove friction."
+    ],
+    "recallPrompt": "Looking back at your last seven days, what single obstacle blocked your habit—and what plan update fixes it next week?"
+  },
+  {
+    "number": 17,
+    "title": "Ch. 15: Watch the Plum Blossom Fall",
+    "context": "Impermanence is not a flaw to fight—it is the beauty of life and the reason flexible adjustment beats rigid plans.",
+    "chapterLearnings": [
+      "Impermanence as Beauty: Like falling plum blossoms, every moment, relationship, and stage of life is fleeting — accepting transience makes each moment more precious and softens grief or frustration.",
+      "Change Enables Growth: Nothing grows, blooms, or deepens into love without changing — resisting impermanence is resisting life itself.",
+      "Flexible Habit Mindset: Because reality constantly shifts, rigid fixed plans are guaranteed to break — seeing habits as continuous readjustment lets you adapt smoothly without quitting."
+    ],
+    "keyTakeaways": [
+      "Nothing stays fixed—neither difficult urges nor perfect routines.",
+      "When a plan breaks, you have two choices: get upset and quit, or adjust calmly.",
+      "Flexibility is the secret weapon of long-term habit consistency."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Habits: When your schedule shifts unexpectedly, treat modifying the routine as part of the practice rather than a failure.",
+      "Relationships: Pause to appreciate loved ones today with fresh awareness of how fleeting every shared moment is."
+    ],
+    "recallPrompt": "Where did reality deviate from your plan recently—and how could embracing impermanence help you adjust faster next time?"
+  },
+  {
+    "number": 18,
+    "title": "Ch. 16: Don't Miss Two Days in a Row",
+    "context": "One missed day is harmless feedback; attach your biggest consequence to two consecutive misses to stop downward spirals cold.",
+    "chapterLearnings": [
+      "Preventing the Downward Spiral: Missing one day often triggers shame, which breeds avoidance on Day 2 and total abandonment by Day 3 — capping lapses at one day breaks the chain early.",
+      "Stepping-Stone Feedback: Like crossing a river blindly on stones, stepping into water tells you to adjust your footing, not to dive deeper into the river in self-disgust.",
+      "Positive Habit Association: Punishing yourself mentally after a lapse turns the habit into a dreaded app you stop opening — keeping a curious, positive tone keeps you coming back."
+    ],
+    "keyTakeaways": [
+      "Rule of thumb: it is okay to miss one day, but never miss two days in a row.",
+      "Use every missed day to immediately diagnose and fix the cause before tomorrow.",
+      "Replace self-blame with curiosity so the habit stays emotionally welcoming."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Accountability: Set an embarrassing consequence specifically for missing two consecutive days and register it with your partner.",
+      "Contingency Planning: Whenever travel or chaos causes a miss, immediately write down the adjustment before Day 2."
+    ],
+    "recallPrompt": "What adjustment do you need right now to ensure that even a busy, messy day never turns into two missed days in a row?"
+  },
+  {
+    "number": 19,
+    "title": "Ch. 17: Watch for the Noisy Children",
+    "context": "The interruptions, discomfort, and irritations you resist can shift from enemies into gifts the moment you greet them with gratitude.",
+    "chapterLearnings": [
+      "The Noisy Child Metaphor: Everyday disturbances—like a child making noise during quiet meditation—only ruin your peace when you resist them and demand silence.",
+      "Acceptance to Gratitude: Shifting from 'Why is this happening to me?' to 'Yay, I have this in my life!' dissolves internal friction and transforms resistance into appreciation.",
+      "Reframing Discomfort: Physical exertion, rude drivers, or tough tasks remind you that you are alive and growing—making effort meaningful rather than miserable."
+    ],
+    "keyTakeaways": [
+      "Resistance multiplies discomfort; acceptance immediately softens it.",
+      "Every irritation carries a hidden gift worth appreciating.",
+      "Greeting resistance warmly builds resilience across both habits and relationships."
+    ],
+    "proverbs": "\"Yay! I have a noisy child nearby!\"",
+    "application": [
+      "Daily Habit: When you notice reluctance or physical discomfort, smile and appreciate being healthy enough to attempt the habit.",
+      "Work & Home: Treat unexpected interruptions as 'noisy children'—pause, accept them, and respond warmly."
+    ],
+    "recallPrompt": "What 'noisy child' resistance are you fighting right now—and how can you genuinely thank it today?"
+  },
+  {
+    "number": 20,
+    "title": "Ch. 18: Just Lace Up Your Shoes",
+    "context": "Never let your mood dictate action; keep a Minimum Viable Habit ready so resistance has no reasonable objection.",
+    "chapterLearnings": [
+      "Mood as a Poor Compass: Waiting until you 'feel like it' guarantees inconsistency because feelings fluctuate constantly — worthwhile actions must decouple from temporary mood.",
+      "The Minimum Viable Habit (MVH): Shrinking a habit to its absolute smallest entry point (lacing up shoes, reading one sentence, flossing one tooth) makes the proposition unobjectionable.",
+      "Inertia Override: Once the MVH overcomes initial couch-inertia, natural momentum frequently carries you through the full session."
+    ],
+    "keyTakeaways": [
+      "Have two tiers: your normal Small Step, and an even smaller Minimum Viable Habit for tough days.",
+      "Doing the MVH counts as a full win for keeping the habit alive.",
+      "Consistent low-mood showing up builds ironclad reliability."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Fitness: On exhausted days, commit only to lacing up your shoes and stepping outside.",
+      "Creative Work: Commit only to opening the document and writing a single word or sentence."
+    ],
+    "recallPrompt": "What is your exact, unobjectionable Minimum Viable Habit for days when your energy and mood hit zero?"
+  },
+  {
+    "number": 21,
+    "title": "Ch. 19: Turn from the Story to the Moment",
+    "context": "Getting trapped in mental stories causes frustration and makes you miss the vivid, sunsoaked reality right in front of you.",
+    "chapterLearnings": [
+      "Virtual Story vs. Living Moment: Just as scrolling a phone in a park steals you away from your family, fixating on the Mind Movie steals you away from lived reality.",
+      "Clashing Realities: Becoming attached to how things 'should' go turns ordinary imperfections into anger and disappointment — releasing the story restores instant calm.",
+      "Habit as Meditation: Treating every habit session as a practice in dropping stories and noticing what actually is turns daily routines into grounding meditation."
+    ],
+    "keyTakeaways": [
+      "Notice when your mind is trapped in a fantasy, worry, or digital rabbit hole.",
+      "Shift attention deliberately from internal narration to present sensory reality.",
+      "Even gloomy or imperfect moments hold something real to accept and appreciate."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Family & Friends: Put phones away during shared time and intentionally turn toward the living moment.",
+      "Daily Habit: Drop mental complaints about how hard the habit feels and simply experience each physical second."
+    ],
+    "recallPrompt": "What real moment in front of you right now are you risking missing because your mind is glued to a story?"
+  },
+  {
+    "number": 22,
+    "title": "Ch. 20: Let the Clouds Go",
+    "context": "You are not your urges or fears; watch them float across your sky like passing clouds without needing to obey them.",
+    "chapterLearnings": [
+      "Dis-Identification From Urges: Treating cravings or panic as commands creates helplessness — viewing them as separate, temporary clouds passing in the sky restores calm sovereignty.",
+      "Panic as Just Another Cloud: When an urge intensifies, a secondary wave of panic often demands immediate relief — watching that panic pass too clears the sky.",
+      "Let Two Pass Rule: Practicing letting the first two urges to quit or procrastinate drift by before acting systematically trains urge-tolerance."
+    ],
+    "keyTakeaways": [
+      "Urges always arise, crest, and float away if you refuse to feed them.",
+      "Procrastination is simply obeying the passing cloud of discomfort avoidance.",
+      "You are the open sky, not the temporary weather moving through it."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Daily Habit: Notice the first two urges to quit or postpone during your session and let both float away before acting.",
+      "Work: When panic or self-doubt hits a tough task, label it 'passing cloud' and stay seated with your breath."
+    ],
+    "recallPrompt": "Which recurring urge do you still treat as an order—and what happens when you practice letting two pass like clouds?"
+  },
+  {
+    "number": 23,
+    "title": "Ch. 21: Work Despite Discomfort",
+    "context": "Discomfort is not an emergency; gradually expanding your discomfort zone lets you act steadily through pain, fear, and confusion.",
+    "chapterLearnings": [
+      "Pain vs. Discomfort: Actual injury pain warns you to stop, whereas everyday physical or mental discomfort simply signals unfamiliar effort — learning the difference unlocks endurance.",
+      "Working Alongside Feelings: You do not need to wait until fear, confusion, or tiredness vanish before acting — you can execute well right alongside uncomfortable sensations.",
+      "Progressive Exposure: Stretching just slightly past your comfort edge in safe doses builds resilience capable of carrying you through monumental challenges."
+    ],
+    "keyTakeaways": [
+      "Gradual daily training prepares your mind for intense future challenges.",
+      "External encouragement helps, but internal discomfort tolerance sustains you when alone.",
+      "Dip your toes just past comfort—never force drastic, overwhelming leaps early on."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Daily Habit: Extend today's habit slightly longer than usual just to prove to yourself you are okay inside mild discomfort.",
+      "Work: Spend 10 focused minutes on a confusing task (like taxes or admin) without fleeing to distractions."
+    ],
+    "recallPrompt": "Where are you waiting to 'feel comfortable' before acting when you could safely dip your toes into discomfort today?"
+  },
+  {
+    "number": 24,
+    "title": "Ch. 22: See the Mountains: Working with Gratitude & Appreciation",
+    "context": "Focusing impatiently on the destination blinds you to the miracle along the way; gratitude melts resistance instantly.",
+    "chapterLearnings": [
+      "Backseat Impatience: Asking 'Are we there yet?' pulls your focus to a distant finish line while missing the breathtaking mountains outside — redirecting attention to the present restores wonder.",
+      "Gratitude Dissolves Resistance: Every frustrating moment presupposes something precious (an argument means you have a partner; workout fatigue means you have a capable body).",
+      "Peace Before Action: Gratitude moves you out of anger and fear into clarity, enabling calmer, wiser, more compassionate action."
+    ],
+    "keyTakeaways": [
+      "Treat impatience as an inner child in the backseat and gently point out the scenery.",
+      "Even painful losses and tough seasons contain real things worth appreciating.",
+      "Melting resistance with gratitude turns grueling effort into grounded joy."
+    ],
+    "proverbs": "\"Are we almost there yet?\" (Redirect the impatient mind to appreciate the mountains.)",
+    "application": [
+      "Daily Habit: Midway through your habit, name three concrete details you appreciate about being able to do it right now.",
+      "Conflict: When frustrated with a loved one or colleague, pause and find one genuine reason to be grateful they are in your life."
+    ],
+    "recallPrompt": "What 'beautiful mountain' are you driving right past today because your mind is obsessed with reaching the finish line?"
+  },
+  {
+    "number": 25,
+    "title": "Ch. 23: Turn Toward the Fear",
+    "context": "Avoiding bills, mirrors, or hard truths makes fear grow; comfort the frightened child inside, face it gently, and take one small step.",
+    "chapterLearnings": [
+      "Avoidance Fuels Fear: Stuffing bills in a drawer or avoiding the scale hides problems temporarily while keeping constant low-grade dread alive in the background.",
+      "Compassionate Parenting of the Self: You are not the cowering Childish Mind — stepping into the calm adult role lets you comfort the fear warmly and still take constructive action.",
+      "Facing Fear Dissolves It: Simply pulling out the bills and writing a list transforms an overwhelming monster into manageable, concrete steps."
+    ],
+    "keyTakeaways": [
+      "Problems do not heal by being ignored—turning toward them is the first step of recovery.",
+      "Fear is just another passing cloud, not a permanent prison.",
+      "Gentle courage pairs emotional acceptance with tiny practical action."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Finances: Open one intimidating bill or account today and simply list the facts—no fixing required yet.",
+      "Health & Habits: Name the fear behind your avoidance in your journal, comfort it, and complete your small step anyway."
+    ],
+    "recallPrompt": "What drawer of unopened bills or deferred truths is quietly draining your peace because you haven't turned toward it?"
+  },
+  {
+    "number": 26,
+    "title": "Ch. 24: Flowing Around Disruptions",
+    "context": "Rigid plans shatter like derailed trains; adopt the mindset of water and reflow smoothly around life's inevitable rocks.",
+    "chapterLearnings": [
+      "Train Tracks vs. Water: Treating a Habit Plan as rigid tracks means any disruption (travel, illness, crisis) triggers a crash and guilt — water simply flows around rocks without bemoaning its fate.",
+      "Reflowing Instead of Failing: Reframing interruptions as 'reflowing' keeps your overall direction intact while adapting daily tactics to the changed landscape.",
+      "Reassessing Priorities: Disruptions sometimes reveal that pausing or adjusting a habit temporarily (e.g., on a honeymoon or during illness) is the wiser choice."
+    ],
+    "keyTakeaways": [
+      "Plans are directions and rough guesses, never unbreakable laws.",
+      "We tend to overestimate capacity and can typically sustain far less than our optimistic ideals.",
+      "Common derails (work spikes, travel, illness, exhaustion) become harmless when pre-planned."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Travel: Swap your normal gym routine for a 5-minute hotel-room bodyweight flow before leaving for the day.",
+      "Flow Plan: List your top 2 likely upcoming disruptions and write one adaptive reflow response for each."
+    ],
+    "recallPrompt": "Which upcoming travel, busy week, or disruption could bend your tracks—and how will you flow around it like water?"
+  },
+  {
+    "number": 27,
+    "title": "Ch. 25: The Heart of Any Problem",
+    "context": "Every everyday struggle—from stress to relationship conflict—is just one problem: clinging tightly to a Mind Movie that reality won't match.",
+    "chapterLearnings": [
+      "Unified Theory of Suffering: Distraction, anger, guilt, loneliness, and self-doubt are all low-grade forms of suffering caused not by events themselves, but by our internal stories demanding reality match our ideals.",
+      "Why We Cling: Our minds hold onto idealized movies because fantasies promise safety, certainty, and comfort — letting go feels threatening when life is inherently unpredictable.",
+      "Core Conflict: Suffering arises in the friction between our desire for permanent security and the undeniable impermanence of real life."
+    ],
+    "keyTakeaways": [
+      "You do not need separate solutions for dozens of life problems—they share one root.",
+      "Creating a Mind Movie is human; clinging tightly to it is what causes pain.",
+      "Recognizing the clinging loosens its grip immediately."
+    ],
+    "proverbs": "\"It's not the things that happen to us that cause us to suffer, it's what we say to ourselves about the things that are happening.\" — Pema Chodron",
+    "application": [
+      "Daily Awareness: Catch one moment of irritation or anxiety today and ask: 'What Mind Movie is reality violating right now?'",
+      "Work: Separate objective facts (e.g., missed sales target) from self-worth stories attached to them."
+    ],
+    "recallPrompt": "Think of your biggest frustration today—what hidden ideal are you clinging to that reality is refusing to obey?"
+  },
+  {
+    "number": 28,
+    "title": "Ch. 26: Dealing with the Heart",
+    "context": "Melt the hard tightness of resistance in your body and see the fleeting plum-blossom beauty in people and reality as they truly are.",
+    "chapterLearnings": [
+      "Melting Physical Resistance: Holding onto ideals creates literal tension (clenched jaw, tight chest) — consciously breathing and softening that tension melts mental rigidity.",
+      "Demanding vs. Accepting: In any conflict, you can cling to how someone 'should' act and suffer, or soften into who they actually are and deepen connection.",
+      "Plum Blossom Acceptance: Embracing the transient, imperfect beauty of people and circumstances frees you from heartbreak caused by wishing fleeting things stayed frozen."
+    ],
+    "keyTakeaways": [
+      "Letting go of ideals starts with softening physical tightness in the body.",
+      "Acceptance does not mean passivity—it means seeing reality clearly before responding.",
+      "Appreciating imperfect people right now prevents needless resentment."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Relationships: During a disagreement, unclench your jaw, breathe deeply, drop your 'should' story, and notice one beautiful quality in the other person.",
+      "Self-Acceptance: Apply the same gentle acceptance to your own imperfect habits and personality today."
+    ],
+    "recallPrompt": "Who in your life are you wishing would match your ideal—and how can you melt into accepting them as they are today?"
+  },
+  {
+    "number": 29,
+    "title": "Ch. 27: Forget the Self",
+    "context": "Fear of failure and defensiveness protect an imagined 'special Self'; immerse fully in the present moment to forget the Self and act freely.",
+    "chapterLearnings": [
+      "The Burden of Specialness: Procrastination, perfectionism, and defensiveness all stem from the Childish Mind guarding an image of ourselves as uniquely impressive, comfortable, and beyond criticism.",
+      "Mutually Exclusive Focus: You cannot simultaneously be wholly immersed in the physical present moment and preoccupied with protecting your Self-image — full attention temporarily erases the Self.",
+      "Service Over Ego: Doing your habit or creative work to love and help others removes the pressure to be praised on a pedestal."
+    ],
+    "keyTakeaways": [
+      "You do not need to destroy the Self—simply forget it by entering the moment.",
+      "Acknowledging ego chatter calmly and returning to breath/surroundings dissolves worry.",
+      "Criticism loses its sting when there is no fragile specialness left to defend."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Creative Work: Write or build for the person it will help rather than worrying whether it makes you look brilliant.",
+      "Daily Habit: Repeatedly shift attention from self-conscious thoughts onto physical light, textures, breath, and sound."
+    ],
+    "recallPrompt": "How much lighter would your hardest task feel if you temporarily forgot about protecting your 'special' Self-image?"
+  },
+  {
+    "number": 30,
+    "title": "Ch. 28: Zen in the Middle of Chaos: How to Get Good at Change",
+    "context": "Picture yourself as a flowing river; trade the illusion of control and certainty for openness, curiosity, and trust.",
+    "chapterLearnings": [
+      "The River Metaphor: Trying to freeze sudden newsroom chaos or disrupted plans creates intense stress — picturing yourself as a river lets events flow through you while you focus calmly on one task at a time.",
+      "Letting Go of 'Knowing': Elaborate itineraries and mental scripts create a comforting illusion of control, yet reality rarely follows them — admitting 'I don't know how this will turn out' opens the door to curiosity.",
+      "Trust Over Fear: Approaching high-stakes meetings or uncertainty with curiosity and good intentions removes anxiety, because any outcome delivers learning."
+    ],
+    "keyTakeaways": [
+      "Approach change with openness, curiosity, freedom, trust, and good intentions.",
+      "Focus on one task at a time inside chaos rather than clutching everything at once.",
+      "Calm trust that you will be okay beats anxious micromanagement every time."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Meetings & Events: Prepare thoughtfully, then release fixed outcome expectations and stay curious about the people and conversation.",
+      "Chaotic Days: Smile, breathe, picture events flowing through you like water, and handle just the single task in front of you."
+    ],
+    "recallPrompt": "Where are you pretending to know and control the future—and how can you swap dread for genuine curiosity?"
+  },
+  {
+    "number": 31,
+    "title": "Ch. 29: Progress Gradually, Change Normal",
+    "context": "Drastic leaps shock the mind into rejection; step gradually into slightly cooler water until each improvement feels completely normal.",
+    "chapterLearnings": [
+      "Taste-Bud Adaptation: Plunging straight into bitterness (like raw kale) or freezing water triggers immediate rejection — tiny incremental exposures gradually rewire what your brain perceives as normal and even enjoyable.",
+      "Gradual Compounding: Expanding a running habit from 5 minutes to 7 minutes to a 5K, marathon, and 50-miler succeeds because each step barely registers as a threat.",
+      "New Normal Cycles: Hold each small upgrade for a week until it feels ordinary before stepping up again."
+    ],
+    "keyTakeaways": [
+      "Reject drastic overhauls in favor of barely noticeable weekly increases.",
+      "Once a level feels comfortable, nudge it slightly higher to establish a new normal.",
+      "Patience compounds tiny shifts into extraordinary transformations."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Daily Habit: After a few steady weeks, increase your duration or volume by just 10–20% and stabilize for seven days.",
+      "Diet: Introduce disliked healthy foods in tiny portions mixed into familiar meals rather than forcing an abrupt overhaul."
+    ],
+    "recallPrompt": "After stabilizing your current habit, what barely noticeable upgrade can become your next 'new normal'?"
+  },
+  {
+    "number": 32,
+    "title": "Ch. 30: When Others Don't Support Our Changes",
+    "context": "You cannot force others to join your journey; include them early, accept their habits without judgment, and lead quietly by example.",
+    "chapterLearnings": [
+      "Implicit Threat Mechanism: Seeing someone change (quit smoking, eat clean) can unconsciously threaten others' self-image — making them defensive unless you explicitly show zero judgment.",
+      "Early Inclusion: Springing a finalized decision on family skips the thinking process you had — involving them when the idea first sparks invites curiosity instead of resistance.",
+      "Leading by Example & Support: Quietly living your change, asking simply for non-judgmental space, running optional fun group challenges, and supporting their goals builds long-term goodwill."
+    ],
+    "keyTakeaways": [
+      "Never force change on loved ones—ask for their support rather than their compliance.",
+      "Accepting others' imperfect habits disarms defensiveness immediately.",
+      "When home lacks support, supplement with online or local peer communities."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Family: Share why a habit excites you early on, reassure loved ones you accept their choices, and invite them to a fun optional challenge.",
+      "Solo Support: Join a dedicated online forum or local group if household routines clash with your change."
+    ],
+    "recallPrompt": "Who might feel subtly judged by your habit change—and how can you reassure and include them without pressure today?"
+  },
+  {
+    "number": 33,
+    "title": "Ch. 31: Guilt from Failing",
+    "context": "Guilt hurts far more than a missed day; zoom out to the long view so short-term shame never turns a slip into a shutdown.",
+    "chapterLearnings": [
+      "Shame-Avoidance Loop: Embarrassment after failing drives people to hide from coaches and abandon habits for weeks — multiplying a harmless 2-day slip into a massive setback.",
+      "The Long View: Across an entire year or lifetime, missing a few days changes virtually nothing — consistent majority-of-days effort is what actually determines transformation.",
+      "Lesson Framing: Treating slips as normal learning tuition eliminates guilt and speeds up getting back on track."
+    ],
+    "keyTakeaways": [
+      "Guilt is short-term thinking that sabotages long-term consistency.",
+      "Never hide from accountability partners out of embarrassment—report slips openly.",
+      "Brush yourself off, extract one practical lesson, and resume immediately."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Accountability: Message your partner honestly the same day you miss rather than vanishing in shame.",
+      "Perspective: Ask yourself: 'Will these two missed days matter a year from now if I restart today?'"
+    ],
+    "recallPrompt": "Where is lingering guilt over a past slip still keeping you frozen instead of letting you restart today?"
+  },
+  {
+    "number": 34,
+    "title": "Ch. 32: Feeling Tired, Stressed, Overwhelmed, or Lacking Time",
+    "context": "Habit tactics fail on an empty battery; protect sleep, trim incoming noise, take breaks, and shrink your habit during busy seasons.",
+    "chapterLearnings": [
+      "Energy Before Discipline: High stress and chronic sleep debt drain finite willpower, triggering instant laziness and procrastination regardless of how clever your habit system is.",
+      "Cutting Overwhelm & Inflow: Listing active commitments, pausing non-essentials, limiting daily tasks to 3–5 priorities, and unsubscribing from noisy feeds restores mental breathing room.",
+      "Busy-Season Protocol: When genuine emergencies claim priority, either take a defined break (with a firm restart commitment) or drop temporarily to your 2-minute Minimum Viable Habit."
+    ],
+    "keyTakeaways": [
+      "Prioritize sleep, short walks, stretching, and mindful breathing as core habit fuel.",
+      "Shrinking a habit to 2 minutes defeats 'no time,' 'too tired,' and 'overwhelmed' simultaneously.",
+      "Always question whether exhaustion is real or just the Childish Mind dodging discomfort."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Energy Audit: Go to bed 30–60 minutes earlier or take a brief walk break away from screens during high-stress days.",
+      "Priority Defense: Pick just 3–5 key tasks today and drop back to your Minimum Viable Habit during peak weeks."
+    ],
+    "recallPrompt": "Is your habit struggling because of a flawed plan—or because your energy battery desperately needs rest and fewer inputs?"
+  },
+  {
+    "number": 35,
+    "title": "Ch. 33: Quitting Bad Habits",
+    "context": "Bad habits survive because they help you cope with stress and boredom; build positive habit skills first, then replace the coping loop.",
+    "chapterLearnings": [
+      "Coping-Mechanism Root: Unhealthy habits (smoking, junk food, doomscrolling) aren't random flaws — they reliably soothe stress, boredom, or loneliness until healthier replacements fill that exact need.",
+      "10-Step Quit Blueprint: Combine a deep Why, firm quit date, daily accountability, trigger tracking, need identification, targeted replacements, visual reminders, gradual reduction, mistake learning, and urge delaying.",
+      "Sitting With Discomfort: The deepest skill for quitting is staying calmly with stress or boredom like a passing cloud rather than instantly escaping into a harmful habit."
+    ],
+    "keyTakeaways": [
+      "Practice forming several small positive habits before tackling a stubborn bad habit.",
+      "Replace each trigger's unhealthy habit with a healthy alternative meeting the same need.",
+      "Quit out of self-love and compassion, not self-punishment."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Trigger Mapping: Tally every occurrence of a bad habit for 2 days and record what happened right before the urge.",
+      "Healthy Coping: Swap stress/boredom impulses for a brisk walk, pushups, breathing, tea, or creative play."
+    ],
+    "recallPrompt": "What uncomfortable feeling (stress, boredom, loneliness) is your most stubborn bad habit quietly helping you soothe?"
+  },
+  {
+    "number": 36,
+    "title": "Ch. 34: Negative Thoughts—I Can't Do It",
+    "context": "Self-defeating chatter roars loudest in discomfort; spot negative thoughts early, meet them with realistic rebuttals, and let them pass.",
+    "chapterLearnings": [
+      "Negative Self-Talk as Escape Tactics: Phrases like 'I'm not strong enough' or 'just this once won't hurt' are clever Childish Mind arguments designed to pull you back to comfort.",
+      "Realistic Mindset Over Fake Optimism: Pretending everything will be easy backfires the moment obstacles hit — realistic encouragement ('this is hard, mistakes teach me, and I can handle discomfort') stays credible under fire.",
+      "Pre-Prepared Counterarguments: Writing calm responses before discomfort arrives prevents losing debates in the heat of an urge."
+    ],
+    "keyTakeaways": [
+      "Seeing negative self-talk clearly strips away its illusion of absolute truth.",
+      "Never believe the Childish Mind when it insists you are weak or deserve to quit.",
+      "Observe doubts like passing clouds while acting with compassion."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Preparation: Write down your top 3 recurring excuses ('I'm too tired,' 'I can't') beside calm, realistic replies.",
+      "In the Moment: Acknowledge negative thoughts kindly, smile at your comfort-seeking mind, and keep moving."
+    ],
+    "recallPrompt": "What is the single most persuasive negative sentence your mind repeats—and what realistic rebuttal answers it?"
+  },
+  {
+    "number": 37,
+    "title": "Ch. 35: Automation & Your Second Habit",
+    "context": "Stacking habits early builds a fragile house of cards; complete four solid Habit Sprints before putting Habit 1 in maintenance mode.",
+    "chapterLearnings": [
+      "The House of Cards Trap: Starting a second or third habit before the first is stable causes one wobble to knock everything down simultaneously.",
+      "Automation Threshold: Repeating a trigger-habit loop across ~4 successful weekly sprints (~70–80% consistency) builds strong momentum; ~10 sprints solidifies full autopilot.",
+      "Maintenance Mode: Once ready for Habit 2, keep Habit 1 protected with lighter weekly check-ins and the two-missed-days rule while focusing fresh energy on the new habit."
+    ],
+    "keyTakeaways": [
+      "Do not count weak sprints—earn your second habit with four consistent weeks.",
+      "Even automated habits benefit from periodic reflection and accountability.",
+      "Every mastered habit teaches lessons that make the next one easier."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Audit: Check your last four Habit Sprints—if under 70% consistency, stay focused on Habit 1.",
+      "Transition: Move a stabilized habit to weekly check-ins before drafting a full Habit Plan for Habit 2."
+    ],
+    "recallPrompt": "Have you genuinely earned four solid weekly sprints on your current habit before eyeing the next one?"
+  },
+  {
+    "number": 38,
+    "title": "Ch. 36: The Zen Habits Game",
+    "context": "Turn habit building into a motivating team sport with points, streaks, weekly reviews, and playful consequences.",
+    "chapterLearnings": [
+      "Gamified Accountability: Combining friendly competition, transparent shared logs, and funny consequences (like pies in the face or singing videos) transforms solitary discipline into fun community momentum.",
+      "Asymmetric Miss Penalties: Borrowing from Toku's HABITS game, deducting escalating points for consecutive misses (1 point day 1, 2 more day 2, 3 more day 3) sharply discourages giving up after a single slip.",
+      "Weekly Scoring Loop: Starting at 5 points, adding +3 for a 7-day streak and +2 for the Sprint Review yields a perfect 10—and resetting weekly encourages continuous improvement."
+    ],
+    "keyTakeaways": [
+      "Play in small groups (2–11 people) even if each player tracks a different personal habit.",
+      "Reward both perfect weeks and score improvements over the prior week.",
+      "Ending at 0 points or dropping 2+ points triggers the agreed embarrassing consequence."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Group Setup: Invite a few friends to a shared spreadsheet tracking daily completions, streaks, and Sunday Sprint Reviews.",
+      "Milestone Reward: Set a fun group reward (dinner, outing, party) when everyone averages 30 points over four sprints."
+    ],
+    "recallPrompt": "Which two or three friends could turn your next 4-week Habit Sprint into an energizing game?"
+  },
+  {
+    "number": 39,
+    "title": "Ch. 37: The Zen Habits Method",
+    "context": "Eight interrelated principles unify everything you practiced—guiding both daily habits and major life upheaval with calm peace.",
+    "chapterLearnings": [
+      "The 8-Step Framework: (1) Spotlight (mindful presence), (2) Plum Blossoms (embrace impermanence), (3) Create a Space (one thing at a time), (4) Mind Movie (drop rigid ideals).",
+      "Completing the Circle: (5) Grow a Plant (focus on intentions over outcomes), (6) Childish Mind (let go of ego demands), (7) See the Mountains (appreciate with gratitude), (8) Dewlike Life (don't waste a moment).",
+      "Universal Operating System: Together, these eight angles point to one posture—stay present, soften attachment, act with good intention, and treasure what is right in front of you."
+    ],
+    "keyTakeaways": [
+      "Mindfulness (Spotlight) unlocks every other step in the method.",
+      "Handling one crisis or change at a time prevents paralysis and overwhelm.",
+      "The same toolkit works for running habits, moving cities, grief, and daily irritation."
+    ],
+    "proverbs": "\"Be in the moment, embracing life's impermanence / Deal with things as they come, without expectations, without ego / With good intention, appreciation and gratitude / Without wasting a moment.\"",
+    "application": [
+      "Quick Reset: When overwhelmed, run quickly through Spotlight → Create a Space → Mind Movie → See the Mountains.",
+      "Reference: Keep the 8-step method visible on your desk or journal as a go-to compass for tough days."
+    ],
+    "recallPrompt": "Which single pillar of the 8-step Zen Habits Method would transform your toughest current situation?"
+  },
+  {
+    "number": 40,
+    "title": "Ch. 38: Dealing with Major Life Changes",
+    "context": "Big upheaval hurts most because it shakes your old identity; let go of who you were, take one piece at a time, and explore the new chapter.",
+    "chapterLearnings": [
+      "Identity Shift Friction: Beyond practical logistics (moving cities, losing a job, illness), major changes force us to release an old Mind Movie of who we thought we were.",
+      "Chunking Upheaval: Applying 'Create a Space' breaks a scary life transition into individual tasks—housing, routines, friendships—handled calmly one by one.",
+      "Gratitude for Reinvention: Embracing impermanence turns frightening uncertainty into an open canvas for learning and fresh identity."
+    ],
+    "keyTakeaways": [
+      "Expect fear and doubt during major shifts—they are normal Childish Mind reactions.",
+      "Focus on the intention to stay open rather than forcing instant non-attachment.",
+      "Look directly at what the new chapter offers instead of only mourning what changed."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Transitions: List every sub-problem in a major change and deliberately work on just one item today.",
+      "Perspective: Write three genuine opportunities made possible by your new city, role, or life phase."
+    ],
+    "recallPrompt": "What outdated label of 'who you used to be' can you gently release to step more freely into this new chapter?"
+  },
+  {
+    "number": 41,
+    "title": "Ch. 39: Dealing with Loss",
+    "context": "Grief is deeply human and necessary; let the storm wash over you while cherishing impermanence and honoring loss by living fully.",
+    "chapterLearnings": [
+      "Permission to Grieve: Blocking pain prolongs suffering — accepting grief as a temporary, stormy cloud allows healing to unfold naturally.",
+      "Double Loss (Loved One + Old Self): Mourning includes letting go of both the person (or job/health/relationship) and the old version of yourself who lived alongside them.",
+      "Honoring Through Presence: Because time together is fleeting, it was precious — wasting remaining days wishing reality were different dishonors the gift of having known them."
+    ],
+    "keyTakeaways": [
+      "Mindfulness does not erase grief; it gives you a steady container to cope with it.",
+      "Impermanence is what made your connection meaningful and transformative in the first place.",
+      "Let loss awaken deeper gratitude and urgency for your own dewlike life."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Grief: Give yourself quiet space to feel sadness without judging yourself for grieving.",
+      "Gratitude: Write down three ways a person or chapter you lost permanently enriched who you are today."
+    ],
+    "recallPrompt": "How can you honor a person or chapter you have lost by living one moment of today more fully?"
+  },
+  {
+    "number": 42,
+    "title": "Ch. 40: Dealing with Health Issues",
+    "context": "Illness reshapes daily reality; separate your identity from the disease, build gentle support, and find gratitude inside today's life.",
+    "chapterLearnings": [
+      "Compassion & Support First: Managing serious health issues begins with gentle self-care (nutrition, movement, rest) and honest, blame-free communication with loved ones and peer support groups.",
+      "Disease Is Not Identity: Just as the Self is ever-changing, an illness is a phenomenon in your environment rather than the entirety of who you are.",
+      "Releasing the Pain-Free Ideal: Clinging furiously to the old healthy Mind Movie adds heavy emotional suffering on top of physical pain — softening loosens that extra burden."
+    ],
+    "keyTakeaways": [
+      "Direct frustration at the condition itself, never at caregivers or loved ones.",
+      "Online or local support groups dissolve the isolation of chronic or severe illness.",
+      "Even inside pain, small anchors of gratitude—love, music, art, breath—remain accessible."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Support: Share honestly with a trusted friend or support group about how illness is impacting you emotionally.",
+      "Mindset: Practice naming two simple sensory gifts (music, warmth, loved ones) still available today."
+    ],
+    "recallPrompt": "When facing physical limits, what small, gentle habit or sensory joy can still nourish your spirit today?"
+  },
+  {
+    "number": 43,
+    "title": "Ch. 41: Dealing with Frustrations with Others",
+    "context": "Other people are never the problem—our rigid expectations of them are; assume the colliding rowboat is empty and respond calmly.",
+    "chapterLearnings": [
+      "The Other Person Is Never the Problem: People will always act imperfectly — anger springs from clinging to a Mind Movie demanding they act according to our personal script.",
+      "The Empty Rowboat Story: Getting bumped by a manned boat sparks rage at 'inconsideration,' yet getting bumped by an empty boat prompts simple steering — dropping stories frees wise action.",
+      "Compassion for Shared Suffering: Viewing rude or careless behavior as evidence that the other person is also suffering shifts your response from retaliation to calm boundaries and kindness."
+    ],
+    "keyTakeaways": [
+      "You cannot control others' behavior, only your own interpretation and response.",
+      "Dropping anger enables far more effective responses (calm feedback, systems, apologies, boundaries).",
+      "In relationships, owning your contribution and offering acceptance disarms conflict quickly."
+    ],
+    "proverbs": "\"The other person is never the problem.\" — Charlotte Joko Beck | \"Always act as if the rowboat is empty.\"",
+    "application": [
+      "Everyday Irritations: When cut off in traffic or snapped at, picture an empty rowboat and simply steer around calmly.",
+      "Relationships: Before confronting someone, imagine advising a friend in your shoes to gain calm, compassionate distance."
+    ],
+    "recallPrompt": "In your most annoying interaction this week, what happens if you treat the other person's rowboat as completely empty?"
+  },
+  {
+    "number": 44,
+    "title": "Ch. 42: Why We're Unhappy with Ourselves",
+    "context": "Self-sabotage hides beneath a quiet lack of self-trust; drop fantasy perfection ideals and discover that you are already okay right now.",
+    "chapterLearnings": [
+      "The Self-Trust Deficit: Many failed habits aren't caused by bad plans — they stem from broken promises to ourselves that breed quiet shame, low self-worth, and escapist comfort-seeking.",
+      "Constant Ideal-Mismatch: Holding unspoken perfection ideals (always disciplined, fit, calm, successful) guarantees daily disappointment with your real human self.",
+      "Being OK Right Now: Sitting still without checking anything or fixing yourself reveals a grounding truth—you are already sufficient in this exact moment, which loosens fear of failure."
+    ],
+    "keyTakeaways": [
+      "Feeling down on yourself is a universal human habit, not proof you are broken.",
+      "You do not need to achieve a fantasy self-image before trusting yourself today.",
+      "Recognizing your basic OK-ness weakens procrastination and insecurity at the root."
+    ],
+    "proverbs": "None found in this chapter.",
+    "application": [
+      "Self-Trust: Rebuild trust with one tiny daily promise you keep relentlessly for a week.",
+      "Stillness: Sit quietly for 2 minutes with no task or phone and simply notice that right now, you are completely okay."
+    ],
+    "recallPrompt": "What unrealistic standard of perfection are you using to grade yourself—and what feels possible if you accept you are already okay?"
+  },
+  {
+    "number": 45,
+    "title": "Epilogue: The Empyrean, Our Journey's End",
+    "context": "After stripping away ideals, goals, and resistance, the single unifying force that binds habits, mindfulness, and change together is boundless love.",
+    "chapterLearnings": [
+      "Love as the Binding Force: Like Dante discovering at the end of The Divine Comedy that love moves the stars, every principle in Zen Habits—mindfulness, gratitude, letting go—flows from love.",
+      "Love Fuels Action Without Ego: Extending boundless love to yourself, others, and all living beings powers healthy eating, writing, exercise, and patience far more sustainably than self-hatred.",
+      "From Bitterness to Softness: Love transforms anger into kindness, resistance into acceptance, and harsh self-judgment into gentle self-compassion."
+    ],
+    "keyTakeaways": [
+      "Love is both the path you walk and the quiet force that moves you forward.",
+      "Practice expanding warmth from your heart outward to all beings—even strangers.",
+      "Pass what you learn onward so others can lighten their own suffering too."
+    ],
+    "proverbs": "\"By the Love which moves the sun and the other stars.\" — Dante Alighieri | \"We will develop love, we will practice it, we will make it both a way and a basis...\" — Buddha",
+    "application": [
+      "Compassion Practice: Pause for 60 seconds today and silently extend warm goodwill to yourself, loved ones, and strangers.",
+      "Paying It Forward: Share one small habit lesson or encouragement with someone struggling to change."
+    ],
+    "recallPrompt": "How would your habits and relationships shift today if love—not pressure or perfection—were the quiet engine driving you?"
+  }
+];
+
+        const HAS_COVER = Boolean(BOOK_COVER && BOOK_COVER.startsWith('data:image/'));
+        // activeView: 'slide' | 'overview' | 'cheatsheet'
+        let currentIndex = 0, layoutMode = 'grid', focusedBoxIndex = 0, activeView = 'slide';
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatRichItem(raw) {
+            const text = String(raw ?? '');
+            const match = text.match(/^((?:\[[^\]]{1,24}\]\s*)?[^:\n—]{2,60}?)(:\s|\s—\s)([\s\S]+)$/);
+            if (match && match[1].trim().split(/\s+/).length <= 8) {
+                return `<strong class="font-semibold text-slate-100">${escapeHtml(match[1].trim())}${escapeHtml(match[2])}</strong>${escapeHtml(match[3])}`;
+            }
+            return escapeHtml(text);
+        }
+
+        function getLearnings(s) {
+            return Array.isArray(s.chapterLearnings) ? s.chapterLearnings : (Array.isArray(s.whatToLearn) ? s.whatToLearn : []);
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isLight = html.classList.toggle('light');
+            html.classList.toggle('dark', !isLight);
+            const sun = document.getElementById('icon-sun');
+            const moon = document.getElementById('icon-moon');
+            const btn = document.getElementById('btn-theme-toggle');
+            if (sun && moon) {
+                sun.classList.toggle('hidden', isLight);
+                moon.classList.toggle('hidden', !isLight);
+            }
+            if (btn) btn.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+        }
+
+        function init() {
+            const subtitleEl = document.getElementById('cover-subtitle');
+            if (subtitleEl && !subtitleEl.textContent.trim()) subtitleEl.classList.add('hidden');
+            const countEl = document.getElementById('cover-chapter-count');
+            if (countEl) countEl.textContent = `${SLIDES.length} Chapters`;
+            const overviewSub = document.getElementById('overview-subtitle');
+            if (overviewSub) overviewSub.textContent = `Complete ${SLIDES.length}-Chapter 2×2 Study Slide Deck`;
+
+            const tags = (Array.isArray(BOOK_TAGS) && BOOK_TAGS.length > 0)
+                ? BOOK_TAGS
+                : (BOOK_META && Array.isArray(BOOK_META.tags) ? BOOK_META.tags : []);
+            if (tags.length > 0) {
+                const tagHtml = tags.map(tag => `<span class="px-2.5 py-1 rounded-full bg-slate-950/70 border border-slate-700/80 text-[11px] font-medium text-indigo-300">${escapeHtml(tag)}</span>`).join('');
+                ['cover-tags', 'overview-tags'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) { el.innerHTML = tagHtml; el.classList.remove('hidden'); }
+                });
+            }
+
+            if (HAS_COVER) {
+                document.querySelectorAll('img[data-book-cover]').forEach(img => { img.src = BOOK_COVER; });
+                document.querySelectorAll('[data-cover-only]').forEach(el => { el.classList.remove('hidden'); });
+                const fav = document.getElementById('favicon');
+                if (fav) fav.href = BOOK_COVER;
+            }
+
+            const select = document.getElementById('chapter-select');
+            const coverTitle = (BOOK_META && BOOK_META.title) ? BOOK_META.title : 'Zen Habits';
+            const coverOpt = HAS_COVER ? `<option value="0">Cover: ${escapeHtml(coverTitle)}</option>` : '';
+            const offset = HAS_COVER ? 1 : 0;
+            select.innerHTML = coverOpt +
+                SLIDES.map((s, i) => `<option value="${i + offset}">Slide ${String(s.number).padStart(2, '0')}: ${escapeHtml(s.title)}</option>`).join('');
+            renderSlide();
+            renderOverview();
+            renderCheatSheet();
+            setupTouchSwipe();
+        }
+
+        function totalPositions() { return HAS_COVER ? SLIDES.length + 1 : SLIDES.length; }
+
+        function renderSlide() {
+            const coverEl = document.getElementById('cover-slide');
+            const canvas = document.getElementById('slide-canvas');
+            const layoutGroup = document.getElementById('layout-toggle-group');
+            const total = totalPositions();
+
+            document.getElementById('chapter-select').value = currentIndex;
+            document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+            document.getElementById('btn-prev').disabled = currentIndex === 0;
+            document.getElementById('btn-next').disabled = currentIndex === total - 1;
+
+            if (HAS_COVER && currentIndex === 0) {
+                coverEl.classList.remove('hidden');
+                coverEl.classList.remove('slide-enter'); void coverEl.offsetWidth; coverEl.classList.add('slide-enter');
+                canvas.classList.add('hidden');
+                layoutGroup.classList.add('hidden');
+                document.getElementById('slide-counter').textContent = `Cover • ${SLIDES.length} Chapters`;
+                return;
+            }
+
+            coverEl.classList.add('hidden');
+            canvas.classList.remove('hidden');
+            if (activeView === 'slide') layoutGroup.classList.remove('hidden');
+
+            const s = SLIDES[HAS_COVER ? currentIndex - 1 : currentIndex];
+            canvas.classList.remove('slide-enter'); void canvas.offsetWidth; canvas.classList.add('slide-enter');
+            document.getElementById('slide-badge').textContent = `Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}`;
+            document.getElementById('slide-counter').textContent = `Slide ${s.number} of ${SLIDES.length}`;
+            document.getElementById('slide-title').textContent = s.title;
+            document.getElementById('slide-context').textContent = `"${s.context}"`;
+            document.getElementById('box-learn').innerHTML = getLearnings(s).map(item => `<li>${formatRichItem(item)}</li>`).join('');
+            document.getElementById('box-takeaways').innerHTML = s.keyTakeaways.map(item => `<li>${formatRichItem(item)}</li>`).join('');
+            const proverbsEl = document.getElementById('box-proverbs');
+            proverbsEl.innerHTML = s.proverbs === "None found in this chapter."
+                ? `<p class="italic text-slate-500">${escapeHtml(s.proverbs)}</p>`
+                : `<blockquote class="pl-3.5 border-l-2 border-indigo-500/70 font-serif italic text-slate-100">${escapeHtml(s.proverbs)}</blockquote>`;
+            document.getElementById('box-application').innerHTML = s.application.map(item => `<li>${formatRichItem(item)}</li>`).join('');
+
+            const recallWrap = document.getElementById('recall-container');
+            const recallEl = document.getElementById('slide-recall');
+            if (s.recallPrompt && s.recallPrompt.trim()) {
+                recallEl.textContent = s.recallPrompt;
+                recallWrap.classList.remove('hidden');
+            } else {
+                recallWrap.classList.add('hidden');
+            }
+            applyLayoutMode();
+        }
+
+        function setLayoutMode(mode) {
+            layoutMode = mode;
+            document.getElementById('btn-layout-grid').className = mode === 'grid' ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition" : "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+            document.getElementById('btn-layout-focus').className = mode === 'focus' ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition" : "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition";
+            applyLayoutMode();
+        }
+        function selectFocusBox(boxIdx) { focusedBoxIndex = boxIdx; applyLayoutMode(); }
+        function applyLayoutMode() {
+            const grid = document.getElementById('bento-grid'), focusTabs = document.getElementById('focus-tabs');
+            if (layoutMode === 'grid') {
+                focusTabs.classList.add('hidden');
+                grid.className = "grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5";
+                for (let i = 0; i < 4; i++) {
+                    const box = document.getElementById(`box-${i}`);
+                    box.classList.remove('hidden', 'p-6', 'sm:p-8'); box.classList.add('p-5', 'sm:p-6');
+                }
+            } else {
+                focusTabs.classList.remove('hidden');
+                grid.className = "grid grid-cols-1 gap-4";
+                for (let i = 0; i < 4; i++) {
+                    const box = document.getElementById(`box-${i}`), tab = document.getElementById(`ftab-${i}`);
+                    if (i === focusedBoxIndex) {
+                        box.classList.remove('hidden', 'p-5', 'sm:p-6'); box.classList.add('p-6', 'sm:p-8');
+                        tab.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm transition";
+                    } else {
+                        box.classList.add('hidden');
+                        tab.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-400 hover:text-slate-200 transition";
+                    }
+                }
+            }
+        }
+
+        function setView(view) {
+            activeView = view;
+            document.getElementById('slide-view').classList.toggle('hidden', view !== 'slide');
+            document.getElementById('deck-overview').classList.toggle('hidden', view !== 'overview');
+            document.getElementById('cheat-sheet-view').classList.toggle('hidden', view !== 'cheatsheet');
+            document.getElementById('layout-toggle-group').classList.toggle('hidden', view !== 'slide' || (HAS_COVER && currentIndex === 0));
+
+            const btnOverview = document.getElementById('btn-view-mode');
+            btnOverview.textContent = view === 'overview' ? 'Slide View' : 'All Slides';
+            btnOverview.className = view === 'overview'
+                ? "px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition"
+                : "px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition";
+
+            const btnCheat = document.getElementById('btn-cheat-sheet');
+            btnCheat.className = view === 'cheatsheet'
+                ? "px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition"
+                : "px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition";
+        }
+        function toggleOverview() { setView(activeView === 'overview' ? 'slide' : 'overview'); }
+        function toggleCheatSheet() { setView(activeView === 'cheatsheet' ? 'slide' : 'cheatsheet'); }
+        function goToSlide(idx) { currentIndex = parseInt(idx, 10); if (activeView !== 'slide') setView('slide'); renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        function nextSlide() { if (currentIndex < totalPositions() - 1) { currentIndex++; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        function prevSlide() { if (currentIndex > 0) { currentIndex--; renderSlide(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+        function openCoverModal() { if (HAS_COVER) document.getElementById('cover-modal').classList.remove('hidden'); }
+        function closeCoverModal() { document.getElementById('cover-modal').classList.add('hidden'); }
+
+        function renderOverview() {
+            const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+            const container = document.getElementById('overview-container');
+            const filtered = SLIDES.filter(s => !query || [s.title, s.context, s.proverbs, s.recallPrompt || '', ...getLearnings(s), ...s.keyTakeaways, ...s.application].join(' ').toLowerCase().includes(query));
+            const offset = HAS_COVER ? 0 : -1;
+            container.innerHTML = filtered.length ? filtered.map(s => `
+                <section class="print-slide bg-slate-900/75 border border-slate-800/90 rounded-2xl p-5 sm:p-8 shadow-lg">
+                    <div class="pb-4 mb-5 border-b border-slate-800 flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Chapter ${String(s.number).padStart(2, '0')} of ${SLIDES.length}</span>
+                            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 mt-1">${escapeHtml(s.title)}</h2>
+                            <p class="mt-2 text-sm text-amber-200/90 font-serif italic">"${escapeHtml(s.context)}"</p>
+                        </div>
+                        <button type="button" onclick="goToSlide(${s.number + offset})" class="no-print px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition">Open Slide</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">1. Chapter Learnings</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-400">${getLearnings(s).map(i => `<li>${formatRichItem(i)}</li>`).join('')}</ul>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">2. Key Takeaways</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.keyTakeaways.map(i => `<li>${formatRichItem(i)}</li>`).join('')}</ul>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2.5">3. Proverbs &amp; Notable Sayings</h3>
+                            <p class="text-sm leading-relaxed ${s.proverbs === 'None found in this chapter.' ? 'italic text-slate-500' : 'font-serif italic text-slate-100'}">${escapeHtml(s.proverbs)}</p>
+                        </div>
+                        <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-xl p-4 sm:p-5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">4. Day-to-Day &amp; Work Application</h3>
+                            <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-4 marker:text-amber-400">${s.application.map(i => `<li>${formatRichItem(i)}</li>`).join('')}</ul>
+                        </div>
+                    </div>
+                    ${s.recallPrompt ? `<div class="print-box mt-4 bg-indigo-950/35 border border-indigo-500/30 rounded-xl px-4 py-3">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300 block mb-0.5">Recall &amp; Reflection Prompt</span>
+                        <p class="text-sm text-slate-100 font-serif italic">${escapeHtml(s.recallPrompt)}</p>
+                    </div>` : ''}
+                </section>`).join('') : `<p class="text-center text-sm text-slate-500 py-12">No slides match your search.</p>`;
+        }
+
+        function renderCheatSheet() {
+            const container = document.getElementById('cheat-sheet-content');
+            const cs = MASTER_CHEAT_SHEET || {};
+            const sections = [
+                { title: 'Core Mental Models & Principles', color: 'text-indigo-400', marker: 'marker:text-indigo-400', items: cs.corePrinciples || [] },
+                { title: 'Top Actionable Rules & Habits', color: 'text-amber-400', marker: 'marker:text-amber-400', items: cs.actionRules || [] },
+                { title: 'Signature Quotes & Frameworks', color: 'text-indigo-400', marker: 'marker:text-indigo-400', items: cs.keyQuotes || [] },
+                { title: 'Watch-Outs & Common Traps', color: 'text-amber-400', marker: 'marker:text-amber-400', items: cs.commonTraps || [] }
+            ].filter(sec => sec.items.length > 0);
+            container.innerHTML = sections.length
+                ? sections.map(sec => `
+                    <div class="print-box bg-slate-950/60 border border-slate-800/90 rounded-2xl p-5 sm:p-6">
+                        <h3 class="text-xs font-bold uppercase tracking-wider ${sec.color} mb-3">${escapeHtml(sec.title)}</h3>
+                        <ul class="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed list-disc pl-4 ${sec.marker}">
+                            ${sec.items.map(item => `<li>${formatRichItem(item)}</li>`).join('')}
+                        </ul>
+                    </div>`).join('')
+                : `<p class="text-sm text-slate-500 italic col-span-full">No master cheat sheet data provided for this deck.</p>`;
+        }
+
+        function saveOfflineDeck() {
+            const blob = new Blob(['<!DOCTYPE html>' + String.fromCharCode(10) + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob), link = document.createElement('a');
+            link.href = url; link.download = DOWNLOAD_FILENAME; document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(url);
+            const toast = document.getElementById('toast'); toast.classList.remove('opacity-0'); setTimeout(() => toast.classList.add('opacity-0'), 2200);
+        }
+        function setupTouchSwipe() {
+            let startX = 0; const target = document.getElementById('slide-view');
+            target.addEventListener('touchstart', e => { startX = e.changedTouches[0].screenX; }, { passive: true });
+            target.addEventListener('touchend', e => { const diff = startX - e.changedTouches[0].screenX; if (Math.abs(diff) > 55) diff > 0 ? nextSlide() : prevSlide(); }, { passive: true });
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { closeCoverModal(); return; }
+            if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName) || activeView !== 'slide') return;
+            if (e.key === 'ArrowRight') nextSlide();
+            else if (e.key === 'ArrowLeft') prevSlide();
+            else if ((!HAS_COVER || currentIndex > 0) && layoutMode === 'focus' && ['1', '2', '3', '4'].includes(e.key)) selectFocusBox(parseInt(e.key, 10) - 1);
+        });
+        window.onload = init;
+    </script>
+</body>
+</html>
